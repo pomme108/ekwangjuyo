@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 
 import './scss/header-footer.scss'
-import { useAccount } from '../../pages/mypages/AccountContext'
+import { useAccount } from '../../pages/account/AccountContext'
 import { SearchPanel } from './SearchPanel'
 
 // 메인 메뉴 + 하위 메뉴

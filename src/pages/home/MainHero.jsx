@@ -1,6 +1,6 @@
 
 import { useState } from 'react'
-import { useAccount } from '../mypages/AccountContext'
+import { useAccount } from '../account/AccountContext'
 
 import { StoryTimeline } from './StoryTimeline'
 import { SoundToggle } from './SoundToggle'

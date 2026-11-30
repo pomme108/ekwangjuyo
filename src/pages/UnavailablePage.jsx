@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom'
-import { Action } from './mypages/ui'
+import { Action } from './account/ui'
 
 const sections = {
   products: '제품',

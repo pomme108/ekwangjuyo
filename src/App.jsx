@@ -2,16 +2,18 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { MainLayout } from './components/layout/MainLayout'
 import { Home } from './pages/home/Home'
 import { UnavailablePage } from './pages/UnavailablePage'
-import { AccountProvider } from './pages/mypages/AccountContext'
-import { GuestOrderPage, LoginPage, RequireAccount, SignupPage } from './pages/mypages/AuthPages'
-import { CartPage, PurchasePage, WishlistPage } from './pages/mypages/CommercePages'
-import { MemberLayout, MemberPage } from './pages/mypages/MemberPages'
-import './pages/mypages/account.scss'
+import { AccountProvider } from './pages/account/AccountContext'
+import { GuestOrderPage, LoginPage, RequireAccount, SignupPage } from './pages/account/AuthPages'
+import { CartPage, WishlistPage } from './pages/account/CommercePages'
+import { PurchasePage } from './pages/account/PurchasePage'
+import { MemberLayout, MemberPage } from './pages/account/MemberPages'
+import './pages/account/account.scss'
 
 function App() {
   return (
     <AccountProvider>
       <Routes>
+        <Route path="/purchase" element={<PurchasePage />} />
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/search" element={<Navigate to="/" replace state={{ openSearch: true }} />} />
@@ -20,7 +22,6 @@ function App() {
           <Route path="/guest-order" element={<GuestOrderPage />} />
           <Route path="/wishlist" element={<RequireAccount><WishlistPage /></RequireAccount>} />
           <Route path="/cart" element={<CartPage />} />
-          <Route path="/purchase" element={<PurchasePage />} />
           <Route path="/mypage" element={<RequireAccount><MemberLayout /></RequireAccount>}>
             <Route index element={<MemberPage />} />
             <Route path="orders" element={<MemberPage key="orders" page="orders" />} />
