@@ -8,6 +8,7 @@ import PromotionBanner from './PromotionBanner';
 import MyTable from './MyTable';
 import Review from './Review'
 import SNS from './SNS'
+import { HomeSupport } from './HomeSupport'
 
 
 export const Home = () => {
@@ -23,6 +24,7 @@ export const Home = () => {
       <MyTable/>
       <Review/>
       <SNS/>
+      <HomeSupport />
     </>
   )
 }

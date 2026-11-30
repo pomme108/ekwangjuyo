@@ -1,7 +1,9 @@
-import { useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 
 import './scss/header-footer.scss'
+import { useAccount } from '../../pages/mypages/AccountContext'
+import { SearchPanel } from './SearchPanel'
 
 // 메인 메뉴 + 하위 메뉴
 // - groups: 제목 + 메뉴 묶음이 있는 경우 (제품)
@@ -67,91 +69,160 @@ const mainMenu = [
   },
 ]
 
+const englishMenu = ['Products', 'About', 'Community', 'Partnership']
+
 export const Header = () => {
-  // null: 닫힘 / 숫자: 해당 메인 메뉴의 하위 메뉴 / 'account': 계정 박스
   const [active, setActive] = useState(null)
+  const [utility, setUtility] = useState(null)
+  const { pathname, key, state } = useLocation()
+  const { user, language, setLanguage, cart, logout } = useAccount()
+  const navigate = useNavigate()
+  const [logoutError, setLogoutError] = useState(false)
+  const header = useRef(null)
+  const isOverlay = pathname === '/'
+  const english = language === 'en'
+  const activeMenu = mainMenu.find(menu => menu.id === active)
 
-  const { pathname } = useLocation()
-  const isOverlay = pathname === '/'   // 메인 페이지에서만 헤더를 영상 위에 겹침
+  useEffect(() => {
+    setActive(null)
+    setUtility(state?.openSearch ? 'search' : null)
+  }, [key, state])
 
-  const activeMenu = mainMenu.find((m) => m.id === active)
-  const isAccountOpen = active === 'account'
-  const isLangOpen = active === 'lang'
+  useEffect(() => {
+    if (!utility || utility === 'search') return
+    function outside(event) {
+      if (!header.current.contains(event.target)) setUtility(null)
+    }
+    function escape(event) {
+      if (event.key !== 'Escape') return
+      header.current.querySelector(`[data-utility-trigger="${utility}"]`)?.focus()
+      setUtility(null)
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [utility])
+
+  function toggle(name) {
+    setActive(null)
+    setUtility(current => current === name ? null : name)
+  }
+
+  function hoverUtility(event, name) {
+    if (event.pointerType !== 'mouse') return
+    setActive(null)
+    setUtility(name)
+  }
+
+  function leaveUtility(event, name) {
+    if (event.pointerType !== 'mouse') return
+    setUtility(current => current === name ? null : current)
+  }
+
+  function selectLanguage(value) {
+    setLanguage(value)
+    header.current.querySelector('[data-utility-trigger="lang"]')?.focus()
+    setUtility(null)
+  }
+
+  async function signOut() {
+    setLogoutError(false)
+    try {
+      await logout()
+      setUtility(null)
+      navigate('/login', { replace: true })
+    } catch {
+      setLogoutError(true)
+    }
+  }
+
+  const accountLabel = english ? 'My account' : '마이페이지'
+  const loginLabel = english ? 'Log in / Sign up' : '로그인/회원가입'
+  const logoutLabel = english ? 'Log out' : '로그아웃'
+  const accountLink = user
+    ? <Link to="/mypage">{accountLabel}</Link>
+    : <span className="site-header__account-disabled" aria-disabled="true">{accountLabel}</span>
+  const logoutButton = user && <button type="button" className="site-header__logout" onClick={signOut}>{logoutLabel}</button>
+
+  function closeSearch() {
+    setUtility(null)
+  }
 
   return (
-    <header
-      className={`site-header${isOverlay ? ' site-header--overlay' : ''}`}
-      onMouseLeave={() => setActive(null)}
-    >
+    <header ref={header} className={`site-header${isOverlay ? ' site-header--overlay' : ''}`}
+      data-utility={utility ?? undefined} onMouseLeave={() => setActive(null)}>
       <div className="site-header__inner">
-        <nav className="site-header__nav" aria-label="주 메뉴">
-          {mainMenu.map(({ id, menu, path }) => (
-            <NavLink
-              key={id}
-              to={path}
-              data-active={active === id ? 'true' : undefined}
-              onMouseEnter={() => setActive(id)}
-              onFocus={() => setActive(id)}
-            >
-              {menu}
+        <button type="button" className="site-header__mobile-menu" aria-label={english ? 'Menu' : '메뉴'}
+          data-utility-trigger="mobile" aria-expanded={utility === 'mobile'} onClick={() => toggle('mobile')}>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <nav className="site-header__nav" aria-label={english ? 'Main navigation' : '주 메뉴'}>
+          {mainMenu.map(({ id, menu, path }, index) => (
+            <NavLink key={id} to={path} data-active={active === id ? 'true' : undefined}
+              onMouseEnter={() => { if (!utility) setActive(id) }} onFocus={() => { if (!utility) setActive(id) }}>
+              {english ? englishMenu[index] : menu}
             </NavLink>
           ))}
         </nav>
 
-        {!isOverlay && (
-          <h1 className="site-header__logo">
-            <Link to="/" aria-label="광주요 홈">
-              <img src="/images/header-footer/logo.png" alt="광주요" />
-            </Link>
-          </h1>
-        )}
+        <Link className={`site-header__logo${isOverlay ? ' site-header__logo--home' : ''}`} to="/" aria-label={english ? 'KWANGJUYO home' : '광주요 홈'}>
+          <img src="/images/header-footer/logo.png" alt={english ? 'KWANGJUYO' : '광주요'} />
+        </Link>
 
         <div className="site-header__utilities">
-          <div
-            className="site-header__lang"
-            onMouseEnter={() => setActive('lang')}
-            onFocus={() => setActive('lang')}
-          >
-            <button type="button" aria-label="현재 언어: 한국어">KR</button>
-
-            {isLangOpen && (
-              <ul className="site-header__lang-menu">
-                <li>
-                  <button type="button" aria-label="English">EN</button>
-                </li>
-              </ul>
-            )}
+          <div className="site-header__lang" onPointerEnter={event => hoverUtility(event, 'lang')}
+            onPointerLeave={event => leaveUtility(event, 'lang')}>
+            <button type="button" aria-label={english ? 'Language: English' : '언어 선택: 한국어'}
+              data-utility-trigger="lang" aria-expanded={utility === 'lang'} onClick={event => event.detail && event.nativeEvent.pointerType === 'mouse' ? hoverUtility(event.nativeEvent, 'lang') : toggle('lang')}>{english ? 'EN' : 'KR'}</button>
+            {utility === 'lang' && <div className="site-header__language-panel">
+              {[['ko', '한국어', 'KR'], ['en', 'English', 'EN']].map(([value, name, code]) =>
+                <button key={value} type="button" aria-pressed={language === value} onClick={() => selectLanguage(value)}>
+                  <span lang={value}>{name}</span><span>{code}</span><span aria-hidden="true">{language === value ? '✓' : ''}</span>
+                </button>)}
+            </div>}
           </div>
-          <nav className="site-header__shortcuts" aria-label="사용자 메뉴">
-            <div
-              className="site-header__account"
-              onMouseEnter={() => setActive('account')}
-              onFocus={() => setActive('account')}
-            >
-              <Link to="/login" aria-label="로그인">
+          <nav className="site-header__shortcuts" aria-label={english ? 'Shortcuts' : '사용자 메뉴'}>
+            <div className="site-header__account" onPointerEnter={event => hoverUtility(event, 'account')}
+            onPointerLeave={event => leaveUtility(event, 'account')}>
+              <button type="button" data-utility-trigger="account" aria-expanded={utility === 'account'}
+                aria-label={english ? 'Account' : '계정'} onClick={event => event.detail && event.nativeEvent.pointerType === 'mouse' ? hoverUtility(event.nativeEvent, 'account') : toggle('account')}>
                 <img src="/images/header-footer/account.svg" alt="" className="site-header__account-icon" />
-              </Link>
-
-              {isAccountOpen && (
-                <ul className="site-header__account-menu">
-                  <li><Link to="/login">로그인/회원가입</Link></li>
-                  <li><Link to="/mypage">마이페이지</Link></li>
-                </ul>
-              )}
+              </button>
+              {utility === 'account' && <ul className="site-header__account-menu">
+                {!user && <li><Link to="/login">{loginLabel}</Link></li>}
+                <li>{accountLink}</li>
+                {logoutButton && <li>{logoutButton}</li>}
+              </ul>}
             </div>
-
-            <Link to="/search" aria-label="검색">
-              <img src="/images/header-footer/search.svg" alt="" />
-            </Link>
-            <Link to="/wishlist" aria-label="찜하기">
+            <button type="button" aria-label={english ? 'Search' : '검색'} aria-haspopup="dialog" data-utility-trigger="search"
+              onClick={() => toggle('search')}><img src="/images/header-footer/search.svg" alt="" /></button>
+            {user && <Link className="site-header__wish" to="/wishlist" aria-label={english ? 'Wishlist' : '찜하기'}>
               <img src="/images/header-footer/wishlist.svg" alt="" />
-            </Link>
-            <Link to="/cart" aria-label="장바구니">
+            </Link>}
+            <Link className="site-header__cart" to="/cart" aria-label={english ? 'Cart' : '장바구니'}>
               <img src="/images/header-footer/cart.svg" alt="" />
+              {Object.keys(cart).length > 0 && <span aria-hidden="true" />}
             </Link>
           </nav>
         </div>
       </div>
+
+      {utility === 'mobile' && <nav className="site-header__mobile-panel" aria-label={english ? 'Menu' : '메뉴'}>
+        {mainMenu.map(({ id, menu, path }, index) => <Link key={id} to={path}>{english ? englishMenu[index] : menu}</Link>)}
+        {!user && <Link to="/login">{loginLabel}</Link>}
+        {accountLink}
+        {logoutButton}
+        {user && <Link to="/wishlist">{english ? 'Wishlist' : '찜한 상품'}</Link>}
+        <button type="button" onClick={() => toggle('lang')}>{english ? 'Language · EN' : '언어 선택 · KR'}</button>
+      </nav>}
+
+      {logoutError && <p className="site-header__logout-error" role="alert">
+        {english ? 'Could not log out. Try again.' : '로그아웃하지 못했습니다. 다시 시도해 주세요.'}
+      </p>}
+      <SearchPanel open={utility === 'search'} onClose={closeSearch} english={english} />
 
       {/* 메인 메뉴 하위 메뉴 */}
       {activeMenu && (
