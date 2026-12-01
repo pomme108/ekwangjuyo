@@ -111,7 +111,7 @@ export function LoginPage() {
           <path fill="#FBBC05" d="M12.55 27.67a12 12 0 0 1 0-7.34v-5.29H5.73a20 20 0 0 0 0 17.92z" />
           <path fill="#EA4335" d="M24 11.91c3 0 5.69 1.03 7.81 3.05l5.85-5.85C34.12 5.8 29.5 4 24 4A20 20 0 0 0 5.73 15.04l6.82 5.29c1.61-4.83 6.13-8.42 11.45-8.42z" />
         </svg>
-        구글 로그인
+        Google 로그인
       </Action>
       <Action className="account-auth__kakao" disabled={busy} onClick={() => setMessage({ text: '카카오 로그인은 제공자 설정 후 이용할 수 있습니다.' })}><span className="account-social-icon account-social-icon--kakao" aria-hidden="true" />카카오 로그인</Action>
       <Action className="account-auth__naver" disabled={busy} onClick={() => setMessage({ text: '네이버 로그인은 제공자 설정 후 이용할 수 있습니다.' })}><b aria-hidden="true">N</b>네이버 로그인</Action>
