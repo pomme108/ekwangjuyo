@@ -1,5 +1,5 @@
 .review {
-  --review-gallery-width: 59.6875%;
+  --review-gallery-width: 66.0417%;
 
   position: relative;
   width: 100%;
@@ -12,13 +12,17 @@
   &__heading {
     position: absolute;
     top: 106px;
-    right: calc(var(--review-gallery-width) + 66px);
+    right: calc(var(--review-gallery-width) + 89px);
     width: max-content;
-    max-width: calc(100% - var(--review-gallery-width) - 66px - 20px);
+    max-width: calc(100% - var(--review-gallery-width) - 89px - 20px);
 
     display: flex;
     flex-direction: column;
     gap: 16px;
+
+@media (min-width: 1201px) {
+  gap: clamp(16px, 1.5625vw, 30px);
+}
   }
 
   // 제목
@@ -321,7 +325,7 @@
     top: 0;
     left: 0;
 
-    width: 25%;
+    width: 27.66%;
     height: 4px;
 
     background: #b4b8c0;

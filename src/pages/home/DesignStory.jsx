@@ -1,5 +1,6 @@
 
 import { useEffect, useRef, useState } from 'react'
+import { RollingText } from './RollingText'
 import { StoryTitle } from './StoryTitle'
 import './scss/design-story.scss'
 
@@ -106,6 +107,7 @@ export const DesignStory = () => {
 
   const items = designData[activeTab]
   const activeItem = items[activeIndex]
+  const hasHeritageCatalog = activeItem?.id === 1
   const photoCount = activeItem?.photos?.length ?? 0
   const activePhoto = activeItem?.photos?.[photoIndex] ?? activeItem?.image
 
@@ -319,10 +321,20 @@ export const DesignStory = () => {
           </div>
         )}
 
+        {hasHeritageCatalog && (
+          <a className="design-story__more" href="#design-story-heritage-catalog">
+            <RollingText>더보기</RollingText>
+            <img src="/images/icon/review-plus.svg" alt="" width={16} height={16} />
+          </a>
+        )}
       </div>
 
-      {activeItem?.id === 1 && (
-        <ul className="design-story__heritage-catalog" aria-label="헤리티지 상품">
+      {hasHeritageCatalog && (
+        <ul
+          id="design-story-heritage-catalog"
+          className="design-story__heritage-catalog"
+          aria-label="헤리티지 상품"
+        >
           {heritageProducts.map(({ name, image, price, soldOut }) => (
             <li key={image} className="design-story__catalog-item">
               <img

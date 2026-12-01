@@ -167,7 +167,7 @@ export default function Review() {
     const rect = progress.getBoundingClientRect();
 
     // 기존 피그마 스크롤바 너비 25%
-    const thumbWidth = rect.width * 0.25;
+    const thumbWidth = rect.width * 0.2766;
 
     const maxTravel = rect.width - thumbWidth;
 
@@ -392,7 +392,7 @@ export default function Review() {
             <div
               className="review__progress-bar"
               style={{
-                left: `${scrollProgress * 75}%`,
+                left: `${scrollProgress * 72.34}%`,
               }}
             />
 
