@@ -2,8 +2,8 @@ import { useRef, useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAccount } from './AccountContext'
 import { Field, ProductPhoto } from './ui'
-import { money, products, saveAddress } from './sampleData'
-import './purchase.scss'
+import { money, products, saveAddress } from '../../service/sampleData'
+import './scss/purchase.scss'
 
 const emptyContact = { recipient: '', phone: '', landline: '', postcode: '', address: '', detail: '' }
 const methods = [['card', '카드 결제'], ['escrow', '에스크로 (실시간 계좌이체)'], ['deposit', '무통장 입금']]

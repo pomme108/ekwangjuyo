@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { products, money } from '../../pages/account/sampleData'
+import { products, money } from '../../service/sampleData'
 import { Action, ProductPhoto } from '../../pages/account/ui'
 
 const suggestions = ['소리잔', '청자', '담 시리즈', '선물세트']

@@ -2,8 +2,8 @@ import { useRef, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate, useOutletContext, useParams, useSearchParams } from 'react-router-dom'
 import { useAccount } from './AccountContext'
 import { AccountPopup } from './AccountPopup'
-import { authError, saveProfile, usesGoogleReauth } from './authActions'
-import { blankAddress, money, orders, products, saveAddress, starterRequests } from './sampleData'
+import { authError, saveProfile, usesGoogleReauth } from '../../service/authActions'
+import { blankAddress, money, orders, products, saveAddress, starterRequests } from '../../service/sampleData'
 import { Action, Check, Field, FormMessage, myCrumbs, orderCrumbs, Page, ProductPhoto, profileCrumbs } from './ui'
 
 function OrderProduct({ order, summary, children }) {

@@ -27,7 +27,10 @@
   }
 
   & > &__title {
-    margin: 0;
+    max-width: 440px;
+    margin: 0 auto;
+    word-break: keep-all;
+    text-wrap: balance;
     font-size: 19px;
     font-weight: 700;
     line-height: 1.35;

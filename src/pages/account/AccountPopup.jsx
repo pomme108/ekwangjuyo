@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { Action } from './ui'
-import './account-popup.scss'
+import './scss/account-popup.scss'
 
 export function AccountPopup({
   dialogRef, title, description, children, onClose, onConfirm,

@@ -2,7 +2,7 @@ import {
   EmailAuthProvider, GoogleAuthProvider, createUserWithEmailAndPassword, reauthenticateWithCredential, reauthenticateWithPopup,
   sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, updateProfile, verifyBeforeUpdateEmail,
 } from 'firebase/auth'
-import { auth } from '../../firebase/firebase'
+import { auth } from '../firebase/firebase'
 
 function getConfiguredAuth() {
   if (!auth) throw Object.assign(new Error('Firebase 설정 필요'), { code: 'app/auth-not-configured' })

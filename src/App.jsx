@@ -7,7 +7,7 @@ import { GuestOrderPage, LoginPage, RequireAccount, SignupPage } from './pages/a
 import { CartPage, WishlistPage } from './pages/account/CommercePages'
 import { PurchasePage } from './pages/account/PurchasePage'
 import { MemberLayout, MemberPage } from './pages/account/MemberPages'
-import './pages/account/account.scss'
+import './pages/account/scss/account.scss'
 
 function App() {
   return (

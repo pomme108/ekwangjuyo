@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAccount } from './AccountContext'
-import { authError, login, loginWithGoogle, register, resetPassword } from './authActions'
+import { authError, login, loginWithGoogle, register, resetPassword } from '../../service/authActions'
 import { Action, Check, Field, FormMessage } from './ui'
-import { money, orders } from './sampleData'
+import { money, orders } from '../../service/sampleData'
 
 function redirectTarget(value) {
   return typeof value === 'string' && (value === '/wishlist' || /^\/mypage(?:\/|$)/.test(value)) ? value : '/mypage'

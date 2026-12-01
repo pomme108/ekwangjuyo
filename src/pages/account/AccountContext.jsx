@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import { auth } from '../../firebase/firebase'
-import { products, starterCart, starterAddresses } from './sampleData'
+import { products, starterCart, starterAddresses } from '../../service/sampleData'
 
 const AccountContext = createContext(null)
 const demoSessionKey = 'kwangjuyo-demo-login'
