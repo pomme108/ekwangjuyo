@@ -1,15 +1,27 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import './firebase/firebase';
 
+// 공통 레이아웃
 import { MainLayout } from './components/layout/MainLayout';
 
-// 메인 메뉴
+// 메인
 import { Home } from './pages/home/Home';
+
+// 제품
 import { Product } from './pages/product/Product';
+
+// 브랜드
+import { About } from './pages/brand/About';
+import { Journal } from './pages/brand/Journal';
+import { News } from './pages/brand/News';
+import { Store } from './pages/brand/Store';
+
+// 미구현 페이지
 import { UnavailablePage } from './pages/UnavailablePage';
 
 // 회원 관련
 import { AccountProvider } from './pages/account/AccountContext';
+
 import {
   GuestOrderPage,
   LoginPage,
@@ -29,19 +41,29 @@ import {
   MemberPage
 } from './pages/account/MemberPages';
 
+// 회원 관련 스타일
 import './pages/account/scss/account.scss';
 
 function App() {
   return (
     <AccountProvider>
       <Routes>
-        {/* 주문·결제 (공통 레이아웃 제외) */}
-        <Route path="/purchase" element={<PurchasePage />} />
 
+        {/* 주문·결제 (공통 레이아웃 제외) */}
+        <Route
+          path="/purchase"
+          element={<PurchasePage />}
+        />
+
+        {/* 공통 헤더·푸터 레이아웃 */}
         <Route element={<MainLayout />}>
 
-          {/* 메인·검색 */}
+          {/* ==============================
+              메인·검색
+          ============================== */}
+
           <Route path="/" element={<Home />} />
+
           <Route
             path="/search"
             element={
@@ -53,15 +75,72 @@ function App() {
             }
           />
 
-          {/* 제품 */}
-          <Route path="/product" element={<Product />} />
+          {/* ==============================
+              제품
+          ============================== */}
 
-          {/* 로그인·회원가입·비회원 주문조회 */}
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/signup" element={<SignupPage />} />
-          <Route path="/guest-order" element={<GuestOrderPage />} />
+          <Route
+            path="/product"
+            element={<Product />}
+          />
 
-          {/* 찜 상품·장바구니 */}
+          <Route
+            path="/products"
+            element={<Product />}
+          />
+
+          {/* ==============================
+              브랜드
+          ============================== */}
+
+          <Route
+            path="/brand"
+            element={<About />}
+          />
+
+          <Route
+            path="/brand/about"
+            element={<About />}
+          />
+
+          <Route
+            path="/brand/journal"
+            element={<Journal />}
+          />
+
+          <Route
+            path="/brand/news"
+            element={<News />}
+          />
+
+          <Route
+            path="/brand/store"
+            element={<Store />}
+          />
+
+          {/* ==============================
+              로그인·회원가입·비회원 주문조회
+          ============================== */}
+
+          <Route
+            path="/login"
+            element={<LoginPage />}
+          />
+
+          <Route
+            path="/signup"
+            element={<SignupPage />}
+          />
+
+          <Route
+            path="/guest-order"
+            element={<GuestOrderPage />}
+          />
+
+          {/* ==============================
+              찜 상품·장바구니
+          ============================== */}
+
           <Route
             path="/wishlist"
             element={
@@ -70,9 +149,16 @@ function App() {
               </RequireAccount>
             }
           />
-          <Route path="/cart" element={<CartPage />} />
 
-          {/* 마이페이지 */}
+          <Route
+            path="/cart"
+            element={<CartPage />}
+          />
+
+          {/* ==============================
+              마이페이지
+          ============================== */}
+
           <Route
             path="/mypage"
             element={
@@ -81,53 +167,85 @@ function App() {
               </RequireAccount>
             }
           >
-            <Route index element={<MemberPage />} />
+
+            {/* 마이페이지 메인 */}
+            <Route
+              index
+              element={<MemberPage />}
+            />
 
             {/* 주문·배송 조회 및 요청 */}
             <Route
               path="orders"
-              element={<MemberPage key="orders" page="orders" />}
+              element={
+                <MemberPage
+                  key="orders"
+                  page="orders"
+                />
+              }
             />
+
             <Route
               path="orders/:orderId"
-              element={<MemberPage key="order" page="order" />}
+              element={
+                <MemberPage
+                  key="order"
+                  page="order"
+                />
+              }
             />
+
             <Route
               path="requests"
               element={<MemberPage page="requests" />}
             />
 
-            {/* 쿠폰·적립금, 최근 본 상품, 나의 게시글 */}
+            {/* 쿠폰·적립금 */}
             <Route
               path="benefits"
               element={<MemberPage page="benefits" />}
             />
+
+            {/* 최근 본 상품 */}
             <Route
               path="recent"
               element={<MemberPage page="recent" />}
             />
+
+            {/* 나의 게시글 */}
             <Route
               path="posts"
               element={<MemberPage page="posts" />}
             />
 
-            {/* 회원정보·배송지 관리 */}
+            {/* 회원정보 관리 */}
             <Route
               path="profile"
               element={<MemberPage page="profile" />}
             />
+
+            {/* 배송지 관리 */}
             <Route
               path="addresses"
               element={<MemberPage page="addresses" />}
             />
+
+            {/* 배송지 추가 */}
             <Route
               path="addresses/new"
               element={<MemberPage page="address" />}
             />
+
           </Route>
 
-          {/* 미구현 페이지 */}
-          <Route path="*" element={<UnavailablePage />} />
+          {/* ==============================
+              미구현 페이지
+          ============================== */}
+
+          <Route
+            path="*"
+            element={<UnavailablePage />}
+          />
 
         </Route>
       </Routes>
