@@ -1,7 +1,7 @@
 .sns {
   width: 100%;
-  margin-top: 115px;
-  padding: 0 0 88px;
+  margin-top: 160px;
+  padding: 0 0 200px;
   box-sizing: border-box;
 
   &__inner {
@@ -12,6 +12,7 @@
 
   // 타이틀
   &__heading {
+    min-height: 223px;
     margin-bottom: 40px;
     text-align: center;
 
@@ -162,6 +163,7 @@
 // 태블릿
 @media (max-width: 1024px) {
   .sns {
+    padding-bottom: 88px;
     &__inner {
       width: calc(100% - 48px);
     }
@@ -171,6 +173,8 @@
     }
 
     &__heading {
+      min-height: 0;
+
       h2 {
         font-size: 36px;
         line-height: 48px;

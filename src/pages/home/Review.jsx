@@ -1,27 +1,44 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import { RollingText } from './RollingText'
 import './scss/review.scss';
 
 const reviewItems = [
   {
     id: 1,
-    image: '/images/main/review/review-01.jpg',
-    title: '담 시리즈 원형 턱 접시',
-    description:
-      '은은하게 비치는 푸른빛이 세련되고 청량한 분위기를 더해주고, 표면도 요철없이 아주 매끈해서 완성도가 높아보여요. 마감도 깔끔하고 전체적인 퀄리티가',
-    rating: 4.9,
+    image: '/images/main/review/photo-meal.png',
+    title: '반찬을 차린 식탁',
+    description: '흰 도자기에 담은 여러 가지 반찬',
   },
   {
     id: 2,
-    image: '/images/main/review/review-02.jpg',
-    title: '포토리뷰',
-    description: '리뷰 문구 준비 중',
+    image: '/images/main/review/photo-centered-tableware.png',
+    title: '흰 공기와 접시',
+    description: '공기 두 개와 접시 두 개를 놓은 모습',
   },
   {
     id: 3,
-    image: '/images/main/review/review-03.jpg',
-    title: '포토리뷰',
-    description: '리뷰 문구 준비 중',
+    image: '/images/main/review/photo-strawberry-dessert.png',
+    title: '딸기 디저트',
+    description: '접시에 담은 딸기와 크림 디저트',
+  },
+  {
+    id: 4,
+    image: '/images/main/review/photo-lidded-ceramic.png',
+    title: '백색 뚜껑 그릇',
+    description: '나뭇결 위에 놓인 주름 무늬 도자기',
+  },
+  {
+    id: 5,
+    image: '/images/main/review/photo-gift-cups.png',
+    title: '소리잔 선물 세트',
+    description: '붉은 상자에 담긴 네 개의 소리잔',
+  },
+  {
+    id: 6,
+    image: '/images/main/review/photo-ivory-tableware.png',
+    title: '아이보리 그릇 모음',
+    description: '공기와 접시, 세 칸 찬기를 함께 놓은 모습',
   },
 ];
 
@@ -280,7 +297,7 @@ export default function Review() {
         to="/review"
         className="review__more"
       >
-        <span>더보기</span>
+        <RollingText>더보기</RollingText>
 
         <img
           src="/images/icon/review-plus.svg"

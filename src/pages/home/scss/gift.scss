@@ -2,7 +2,7 @@
 .gift {
   width: 100%;
   min-height: 800px;
-  margin-top: 150px;
+  margin-top: 160px;
   padding: 123px 0 63px;
   box-sizing: border-box;
 
@@ -182,15 +182,6 @@
     color: #30333a;
     text-decoration: none;
     white-space: nowrap;
-
-    span {
-      display: inline-block;
-      transition: transform 0.3s ease;
-    }
-
-    &:hover span {
-      transform: translateX(5px);
-    }
   }
 
   // ==============================

@@ -14,19 +14,19 @@ const mainMenu = [
       {
         id: 101, title: '전체상품', path: '/products',
         items: [
-          { id: 1011, name: '그릇세트', path: '/products/bowl-set' },
-          { id: 1012, name: '잔 시리즈', path: '/products/cup-series' },
-          { id: 1013, name: '공기대접 세트', path: '/products/rice-bowl-set' },
-          { id: 1014, name: '볼', path: '/products/bowl' },
-          { id: 1015, name: '종지', path: '/products/small-dish' },
-          { id: 1016, name: '찬기', path: '/products/side-dish' },
-          { id: 1017, name: '접시', path: '/products/plate' },
-          { id: 1018, name: '잔/머그', path: '/products/cup-mug' },
-          { id: 1019, name: '다기/주기', path: '/products/tea-liquor' },
-          { id: 1020, name: '수저받침', path: '/products/rest' },
-          { id: 1021, name: '원호', path: '/products/wonho' },
-          { id: 1022, name: '기타/오브제', path: '/products/object' },
-          { id: 1023, name: '커트러리', path: '/products/cutlery' },
+          { id: 1011, name: '그릇세트', path: '/products/bowl-set', image: '/images/header-footer/bowlset.jpg' },
+          { id: 1012, name: '잔 시리즈', path: '/products/cup-series', image: '/images/header-footer/menu-cup-series.png' },
+          { id: 1013, name: '공기대접 세트', path: '/products/rice-bowl-set', image: '/images/header-footer/menu-rice-bowl-set.png' },
+          { id: 1014, name: '볼', path: '/products/bowl', image: '/images/header-footer/menu-bowl.png' },
+          { id: 1015, name: '종지', path: '/products/small-dish', image: '/images/header-footer/menu-small-dish.png' },
+          { id: 1016, name: '찬기', path: '/products/side-dish', image: '/images/header-footer/menu-side-dish.png' },
+          { id: 1017, name: '접시', path: '/products/plate', image: '/images/header-footer/menu-plate.png' },
+          { id: 1018, name: '잔/머그', path: '/products/cup-mug', image: '/images/header-footer/menu-cup-mug.png' },
+          { id: 1019, name: '다기/주기', path: '/products/tea-liquor', image: '/images/header-footer/menu-tea-liquor.png' },
+          { id: 1020, name: '수저받침', path: '/products/rest', image: '/images/header-footer/menu-rest.png' },
+          { id: 1021, name: '원호', path: '/products/wonho', image: '/images/header-footer/menu-wonho.png' },
+          { id: 1022, name: '기타/오브제', path: '/products/object', image: '/images/header-footer/menu-object.png' },
+          { id: 1023, name: '커트러리', path: '/products/cutlery', image: '/images/header-footer/menu-cutlery.png' },
         ],
       },
       {
@@ -70,18 +70,26 @@ const mainMenu = [
 export const Header = () => {
   // null: 닫힘 / 숫자: 해당 메인 메뉴의 하위 메뉴 / 'account': 계정 박스
   const [active, setActive] = useState(null)
+  const [previewImage, setPreviewImage] = useState(null)
 
   const { pathname } = useLocation()
   const isOverlay = pathname === '/'   // 메인 페이지에서만 헤더를 영상 위에 겹침
 
   const activeMenu = mainMenu.find((m) => m.id === active)
+  const subImage = previewImage ?? activeMenu?.image
+
+  const openMenu = (menu) => {
+    setActive(menu)
+    setPreviewImage(null)
+  }
+
   const isAccountOpen = active === 'account'
   const isLangOpen = active === 'lang'
 
   return (
     <header
       className={`site-header${isOverlay ? ' site-header--overlay' : ''}`}
-      onMouseLeave={() => setActive(null)}
+      onMouseLeave={() => openMenu(null)}
     >
       <div className="site-header__inner">
         <nav className="site-header__nav" aria-label="주 메뉴">
@@ -90,8 +98,8 @@ export const Header = () => {
               key={id}
               to={path}
               data-active={active === id ? 'true' : undefined}
-              onMouseEnter={() => setActive(id)}
-              onFocus={() => setActive(id)}
+              onMouseEnter={() => openMenu(id)}
+              onFocus={() => openMenu(id)}
             >
               {menu}
             </NavLink>
@@ -109,8 +117,8 @@ export const Header = () => {
         <div className="site-header__utilities">
           <div
             className="site-header__lang"
-            onMouseEnter={() => setActive('lang')}
-            onFocus={() => setActive('lang')}
+            onMouseEnter={() => openMenu('lang')}
+            onFocus={() => openMenu('lang')}
           >
             <button type="button" aria-label="현재 언어: 한국어">KR</button>
 
@@ -125,8 +133,8 @@ export const Header = () => {
           <nav className="site-header__shortcuts" aria-label="사용자 메뉴">
             <div
               className="site-header__account"
-              onMouseEnter={() => setActive('account')}
-              onFocus={() => setActive('account')}
+              onMouseEnter={() => openMenu('account')}
+              onFocus={() => openMenu('account')}
             >
               <Link to="/login" aria-label="로그인">
                 <img src="/images/header-footer/account.svg" alt="" className="site-header__account-icon" />
@@ -161,12 +169,18 @@ export const Header = () => {
               {activeMenu.groups.map(({ id, title, path, items }) => (
                 <section key={id} className="site-header__group">
                   <p className="site-header__group-title">
-                    <Link to={path}>{title}</Link>
+                    <Link to={path} onMouseEnter={() => setPreviewImage(null)} onFocus={() => setPreviewImage(null)}>{title}</Link>
                   </p>
                   <ul className="site-header__group-list">
-                    {items.map(({ id, name, path }) => (
+                    {items.map(({ id, name, path, image }) => (
                       <li key={id}>
-                        <Link to={path}>{name}</Link>
+                        <Link
+                          to={path}
+                          onMouseEnter={() => setPreviewImage(image)}
+                          onFocus={() => setPreviewImage(image)}
+                        >
+                          {name}
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -183,8 +197,8 @@ export const Header = () => {
             </ul>
           )}
 
-          {activeMenu.image && (
-            <img className="site-header__sub-image" src={activeMenu.image} alt="" />
+          {subImage && (
+            <img className="site-header__sub-image" src={subImage} alt="" />
           )}
         </div>
       )}
