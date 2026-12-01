@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 
 import './scss/header-footer.scss'
@@ -43,9 +43,9 @@ const mainMenu = [
     id: 2, menu: '브랜드', path: '/brand', class: 'brand',
     children: [
       { id: 21, name: '브랜드 소개', path: '/brand/about' },
-      { id: 22, name: '저널', path: '/brand/about' },
+      { id: 22, name: '매거진', path: '/brand/journal' },
       { id: 23, name: '뉴스', path: '/brand/news' },
-      { id: 24, name: '브랜드 소개', path: '/brand/location' },
+      { id: 24, name: '스토어', path: '/brand/store' },
     ],
   },
   {
@@ -75,12 +75,45 @@ export const Header = () => {
   const { pathname } = useLocation()
   const isOverlay = pathname === '/'   // 메인 페이지에서만 헤더를 영상 위에 겹침
 
+  // 스크롤 상태
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 0)
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, {
+      passive: true
+    })
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [pathname])
+
   const activeMenu = mainMenu.find((m) => m.id === active)
   const subImage = previewImage ?? activeMenu?.image
 
+  const closeTimer = useRef(null)
+
+  const keepMenu = () => {
+    clearTimeout(closeTimer.current)
+    closeTimer.current = null
+  }
+
   const openMenu = (menu) => {
+    keepMenu() // 기존 닫힘 타이머 취소
     setActive(menu)
     setPreviewImage(null)
+  }
+
+  const closeMenu = () => {
+    keepMenu()
+
+    closeTimer.current = setTimeout(() => {
+      setActive(null)
+      setPreviewImage(null)
+    }, 150)
   }
 
   const isAccountOpen = active === 'account'
@@ -88,8 +121,8 @@ export const Header = () => {
 
   return (
     <header
-      className={`site-header${isOverlay ? ' site-header--overlay' : ''}`}
-      onMouseLeave={() => openMenu(null)}
+      className={`site-header${isOverlay ? ' site-header--overlay' : ''}${isOverlay && isScrolled ? ' site-header--scrolled' : ''}`}
+      onMouseLeave={closeMenu}
     >
       <div className="site-header__inner">
         <nav className="site-header__nav" aria-label="주 메뉴">
@@ -99,6 +132,7 @@ export const Header = () => {
               to={path}
               data-active={active === id ? 'true' : undefined}
               onMouseEnter={() => openMenu(id)}
+              onMouseLeave={closeMenu}
               onFocus={() => openMenu(id)}
             >
               {menu}
@@ -106,18 +140,17 @@ export const Header = () => {
           ))}
         </nav>
 
-        {!isOverlay && (
           <h1 className="site-header__logo">
             <Link to="/" aria-label="광주요 홈">
               <img src="/images/header-footer/logo.png" alt="광주요" />
             </Link>
           </h1>
-        )}
 
         <div className="site-header__utilities">
           <div
             className="site-header__lang"
             onMouseEnter={() => openMenu('lang')}
+            onMouseLeave={closeMenu}
             onFocus={() => openMenu('lang')}
           >
             <button type="button" aria-label="현재 언어: 한국어">KR</button>
@@ -134,6 +167,7 @@ export const Header = () => {
             <div
               className="site-header__account"
               onMouseEnter={() => openMenu('account')}
+              onMouseLeave={closeMenu}
               onFocus={() => openMenu('account')}
             >
               <Link to="/login" aria-label="로그인">
@@ -163,7 +197,10 @@ export const Header = () => {
 
       {/* 메인 메뉴 하위 메뉴 */}
       {activeMenu && (
-        <div className={`site-header__sub site-header__sub--${activeMenu.class}`}>
+        <div className={`site-header__sub site-header__sub--${activeMenu.class}`}
+          onMouseEnter={keepMenu}
+          onMouseLeave={closeMenu}
+        >
           {activeMenu.groups ? (
             <div className="site-header__groups">
               {activeMenu.groups.map(({ id, title, path, items }) => (

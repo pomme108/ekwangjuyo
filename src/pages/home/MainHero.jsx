@@ -54,9 +54,6 @@ export const MainHero = () => {
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
       />
 
-      <h1 className="main-hero__logo">
-        <img src="/images/header-footer/logo.png" alt="광주요" />
-      </h1>
 
       {/* 영상 위 컨트롤 */}
       <div className="main-hero__controls">
