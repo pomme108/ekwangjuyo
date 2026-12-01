@@ -56,6 +56,8 @@ export function WishlistPage() {
   const [detail, setDetail] = useState(null)
   const [cartToast, setCartToast] = useState(0)
   const toastTimer = useRef(null)
+  const removeDialog = useRef(null)
+  const [pendingRemoval, setPendingRemoval] = useState(null)
 
   useEffect(() => () => window.clearTimeout(toastTimer.current), [])
   const rows = products.filter(product => wishlist.includes(product.id))
@@ -89,7 +91,10 @@ export function WishlistPage() {
           <div className="account-wish-actions">
             <Action aria-haspopup="dialog" aria-label={product.name + ' 상세보기'} onClick={() => { recordProductView(product.id); setDetail(product) }}>상세보기</Action>
             <Action onClick={() => add([product.id])}>장바구니 담기</Action>
-            <Action kind="danger" aria-label={product.name + ' 찜 해제'} onClick={() => remove(product)}>찜 해제</Action>
+            <Action kind="danger" aria-label={product.name + ' 찜 해제'} aria-haspopup="dialog" onClick={() => {
+              setPendingRemoval(product)
+              removeDialog.current.showModal()
+            }}>찜 해제</Action>
           </div>
         </li>)}
       </ul> : <p className="account-empty">찜한 상품이 없습니다.</p>}
@@ -108,6 +113,9 @@ export function WishlistPage() {
         document.body,
       )}
       {detail && <WishlistDetail product={detail} onClose={() => setDetail(null)} />}
+      <AccountPopup dialogRef={removeDialog} title="찜을 해제하시겠습니까?"
+        description={pendingRemoval?.name} confirmLabel="찜 해제" confirmKind="danger-filled"
+        onConfirm={() => remove(pendingRemoval)} />
     </div>
   </Page>
 }
@@ -118,6 +126,8 @@ export function CartPage() {
   const [excluded, setExcluded] = useState(new Set())
   const navigate = useNavigate()
   const purchaseDialog = useRef(null)
+  const removeDialog = useRef(null)
+  const [pendingRemoval, setPendingRemoval] = useState(null)
   const available = products.filter(product => cart[product.id])
   const domestic = shipment === 'domestic'
   const rows = domestic ? available : []
@@ -161,7 +171,10 @@ export function CartPage() {
                 <button type="button" aria-label={product.name + ' 수량 늘리기'} onClick={() => changeQuantity(product.id, 1)} disabled={cart[product.id] >= 99}>+</button>
               </div>
               <strong>{money(product.price * cart[product.id])}</strong>
-              <button type="button" className="account-remove" aria-label={product.name + ' 삭제'} onClick={() => remove(product.id)}>×</button>
+              <button type="button" className="account-remove" aria-label={product.name + ' 삭제'} aria-haspopup="dialog" onClick={() => {
+                setPendingRemoval(product)
+                removeDialog.current.showModal()
+              }}>×</button>
             </div>
           </li>)}
         </ul> : <p className="account-empty">{domestic ? '장바구니에 담긴 상품이 없습니다.' : '해외배송 상품이 없습니다.'}</p>}
@@ -181,6 +194,18 @@ export function CartPage() {
         <Link className="account-link" to="/">쇼핑 계속하기 →</Link>
       </aside>
     </div>
+    <AccountPopup
+      dialogRef={removeDialog}
+      title="장바구니에서 상품을 삭제하시겠습니까?"
+      description={pendingRemoval?.name}
+      confirmLabel="삭제"
+      confirmKind="danger-filled"
+      confirmDisabled={!pendingRemoval}
+      onConfirm={() => {
+        if (!pendingRemoval) return
+        remove(pendingRemoval.id)
+      }}
+    />
     <AccountPopup dialogRef={purchaseDialog} title="구매하시겠습니까?"
       description="선택한 상품의 구매 페이지로 이동합니다." confirmDisabled={!selection.size}
       onConfirm={() => navigate('/purchase', { state: { productIds: [...selection] } })} />
