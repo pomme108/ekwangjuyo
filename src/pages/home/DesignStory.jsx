@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react'
 import { RollingText } from './RollingText'
 import { StoryTitle } from './StoryTitle'
@@ -40,7 +39,7 @@ const designData = {
       description:
         '매년 새해를 기념해 십이지신을 모티프로 제작하는 한정판 청자 시리즈입니다. 고려청자의 은은한 비색과 정교한 목단문을 통해 전통의 아름다움과 소장 가치를 전합니다.',
       image: 'zodiac-sheep.png',
-     },
+    },
     {
       id: 5,
       name: '원호',
@@ -48,24 +47,25 @@ const designData = {
       description:
         '달항아리의 둥글고 부드러운 곡선을 대칭적이고 균형 잡힌 형태로 재해석한 도자기입니다. 28일간의 정교한 수작업과 광주요만의 흙과 유약을 통해 한국 전통 백자의 아름다움을 전합니다.',
       image: 'wonho-white.png',
-       photos: ['wonho-white.png', 'mokdan-bab.png', 'wonho-tree.png'],
-     },
-     {
+      photos: ['wonho-white.png', 'mokdan-bab.png', 'wonho-tree.png'],
+    },
+    {
       id: 6,
       name: '진사',
       title: '흙과 불이 빚어낸 붉은빛의 미학',
       description:
         '가마 속 산화와 환원 반응을 통해 깊고 다채로운 붉은빛을 구현한 도자기 시리즈입니다. 불의 작용으로 자연스럽게 변화하는 색감이 기물마다 고유한 아름다움을 선사합니다.',
       image: 'jinsa-plate.png',
-       photos: ['jinsa-plate.png', 'jinsa-cup.png'],
-     },
-    { id: 7,
+      photos: ['jinsa-plate.png', 'jinsa-cup.png'],
+    },
+    {
+      id: 7,
       name: '십장생문 3단 합',
       title: '장수와 복을 담은 세 겹의 아름다움',
       description:
         '건강과 장수를 상징하는 한국 전통 십장생 문양을 담은 도자기입니다. 세 단으로 쌓아 올린 합의 형태로 전통의 아름다움과 실용성을 함께 전합니다.',
       image: 'sipjangsaeng.png',
-     },
+    },
   ],
 
   modern: [],
@@ -103,6 +103,7 @@ export const DesignStory = () => {
   const [thumbnailPage, setThumbnailPage] = useState(0)
   const [photoIndex, setPhotoIndex] = useState(0)
   const [isAutomatic, setIsAutomatic] = useState(false)
+
   const imageRef = useRef(null)
 
   const items = designData[activeTab]
@@ -111,8 +112,10 @@ export const DesignStory = () => {
   const photoCount = activeItem?.photos?.length ?? 0
   const activePhoto = activeItem?.photos?.[photoIndex] ?? activeItem?.image
 
+  // 메인 이미지 자동 전환
   useEffect(() => {
     const image = imageRef.current
+
     if (!image || photoCount < 2) return
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -121,6 +124,7 @@ export const DesignStory = () => {
 
     const scheduleNext = () => {
       window.clearTimeout(timer)
+
       if (!isVisible || motion.matches || document.hidden) return
 
       timer = window.setTimeout(() => {
@@ -129,10 +133,15 @@ export const DesignStory = () => {
       }, 3000)
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      isVisible = entry.isIntersecting
-      scheduleNext()
-    }, { threshold: 0.25 })
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting
+        scheduleNext()
+      },
+      {
+        threshold: 0.25,
+      }
+    )
 
     observer.observe(image)
     motion.addEventListener('change', scheduleNext)
@@ -155,6 +164,7 @@ export const DesignStory = () => {
     setPhotoIndex(0)
   }
 
+  // 시리즈 선택
   const selectSeries = (index) => {
     setIsAutomatic(false)
     setActiveIndex(index)
@@ -163,15 +173,26 @@ export const DesignStory = () => {
   }
 
   // 선택한 시리즈 다음 번호부터 순환하는 썸네일 목록
-  const indexedItems = items.map((item, index) => ({ ...item, index }))
+  const indexedItems = items.map((item, index) => ({
+    ...item,
+    index,
+  }))
+
   const otherItems = [
     ...indexedItems.slice(activeIndex + 1),
     ...indexedItems.slice(0, activeIndex),
   ]
 
-  const thumbnailPageCount = Math.ceil(otherItems.length / THUMBNAILS_PER_PAGE)
+  const thumbnailPageCount = Math.ceil(
+    otherItems.length / THUMBNAILS_PER_PAGE
+  )
+
   const firstThumbnail = thumbnailPage * THUMBNAILS_PER_PAGE
-  const visibleThumbnails = otherItems.slice(firstThumbnail, firstThumbnail + THUMBNAILS_PER_PAGE)
+
+  const visibleThumbnails = otherItems.slice(
+    firstThumbnail,
+    firstThumbnail + THUMBNAILS_PER_PAGE
+  )
 
   const handleNextThumbnails = () => {
     setThumbnailPage((page) => (page + 1) % thumbnailPageCount)
@@ -238,15 +259,24 @@ export const DesignStory = () => {
             >
               {items.flatMap((item) =>
                 (item.photos ?? [item.image]).map((photo) => {
-                  const isActive = item.id === activeItem.id && photo === activePhoto
+                  const isActive =
+                    item.id === activeItem.id &&
+                    photo === activePhoto
 
                   return (
                     <div
                       key={`${item.id}-${photo}`}
-                      className={`design-story__image-layer ${photo === 'heritage.png' ? 'design-story__image-layer--heritage' : ''} ${isActive ? 'is-active' : ''}`}
+                      className={`design-story__image-layer ${
+                        photo === 'heritage.png'
+                          ? 'design-story__image-layer--heritage'
+                          : ''
+                      } ${isActive ? 'is-active' : ''}`}
                       aria-hidden={!isActive}
                     >
-                      <img src={`/images/main/${photo}`} alt={item.name} />
+                      <img
+                        src={`/images/main/${photo}`}
+                        alt={item.name}
+                      />
                     </div>
                   )
                 })
@@ -321,14 +351,26 @@ export const DesignStory = () => {
           </div>
         )}
 
+        {/* 헤리티지 상품 더보기 버튼 */}
         {hasHeritageCatalog && (
-          <a className="design-story__more" href="#design-story-heritage-catalog">
+          <a
+            className="design-story__more"
+            href="#design-story-heritage-catalog"
+          >
             <RollingText>더보기</RollingText>
-            <img src="/images/icon/review-plus.svg" alt="" width={16} height={16} />
+
+            <img
+              src="/images/icon/review-plus.svg"
+              alt=""
+              width={16}
+              height={16}
+            />
           </a>
         )}
+
       </div>
 
+      {/* 헤리티지 상품 목록 */}
       {hasHeritageCatalog && (
         <ul
           id="design-story-heritage-catalog"
@@ -336,7 +378,10 @@ export const DesignStory = () => {
           aria-label="헤리티지 상품"
         >
           {heritageProducts.map(({ name, image, price, soldOut }) => (
-            <li key={image} className="design-story__catalog-item">
+            <li
+              key={image}
+              className="design-story__catalog-item"
+            >
               <img
                 src={`/images/main/heritage-products/${image}`}
                 alt=""
@@ -344,13 +389,26 @@ export const DesignStory = () => {
                 height={500}
                 loading="lazy"
               />
-              <p className="design-story__catalog-name">{name}</p>
-              <p className="design-story__catalog-price">{price}</p>
-              {soldOut && <span className="design-story__catalog-status">일시품절</span>}
+
+              <p className="design-story__catalog-name">
+                {name}
+              </p>
+
+              <p className="design-story__catalog-price">
+                {price}
+              </p>
+
+              {soldOut && (
+                <span className="design-story__catalog-status">
+                  일시품절
+                </span>
+              )}
+
             </li>
           ))}
         </ul>
       )}
+
     </section>
   )
 }

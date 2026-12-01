@@ -20,9 +20,9 @@
     flex-direction: column;
     gap: 16px;
 
-@media (min-width: 1201px) {
-  gap: clamp(16px, 1.5625vw, 30px);
-}
+    @media (min-width: 1201px) {
+      gap: clamp(16px, 1.5625vw, 30px);
+    }
   }
 
   // 제목
@@ -93,12 +93,14 @@
 
     display: grid;
     grid-auto-flow: column;
+
     // 1920px에서는 약 2.5장, 2560px 이상에서는 3.5장 노출
     grid-auto-columns: clamp(
       calc((100% - 3 * var(--review-card-gap)) / 3.5),
       calc(537px - 4.42vw),
       39.4415%
     );
+
     gap: var(--review-card-gap);
 
     width: 100%;
@@ -336,11 +338,12 @@
 }
 
 // =============================
-// 태블릿
+// 태블릿 반응형
 // =============================
+
 @media (max-width: 1200px) {
   .review {
-  --review-gallery-width: 59.6875%;
+    --review-gallery-width: 59.6875%;
 
     min-height: auto;
     padding-bottom: 60px;
@@ -372,17 +375,20 @@
     }
 
     &__slider {
-      grid-auto-columns: calc((100% - 2 * var(--review-card-gap)) / 3);
+      grid-auto-columns: calc(
+        (100% - 2 * var(--review-card-gap)) / 3
+      );
     }
   }
 }
 
 // =============================
-// 모바일
+// 모바일 반응형
 // =============================
+
 @media (max-width: 767px) {
   .review {
-  --review-gallery-width: 59.6875%;
+    --review-gallery-width: 59.6875%;
 
     margin-top: 80px;
     padding-bottom: 40px;
