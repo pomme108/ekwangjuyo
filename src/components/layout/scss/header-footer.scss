@@ -460,3 +460,28 @@
     gap: 12px;
   }
 }
+
+
+// 일반 페이지: 흰색 헤더에서는 검정 로고, 메뉴 및 아이콘 유지.
+// 홈 영상 위 overlay 헤더의 기존 동작은 유지.
+.site-header:not(.site-header--overlay) {
+  background-color: #fff;
+  color: #111;
+  z-index: 100;
+
+  .site-header__nav a,
+  .site-header__utilities,
+  .site-header__lang button {
+    color: #111;
+  }
+
+  .site-header__logo img,
+  .site-header__shortcuts img {
+    filter: brightness(0);
+  }
+
+  .site-header__sub {
+    background-color: #fff;
+    color: #111;
+  }
+}
