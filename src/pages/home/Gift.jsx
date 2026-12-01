@@ -1,5 +1,5 @@
-
 import { Link } from 'react-router-dom'
+import { RollingText } from './RollingText'
 import './scss/gift.scss'
 
 const giftItems = [
@@ -100,7 +100,9 @@ export const Gift = () => {
                 to="/products?category=gift"
                 className="gift__more"
               >
-                선물 고르기 <span>→</span>
+                <RollingText>선물 고르기</RollingText>
+                {' '}
+                <span aria-hidden="true">→</span>
               </Link>
 
             </div>

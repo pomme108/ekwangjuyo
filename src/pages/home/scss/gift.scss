@@ -1,8 +1,7 @@
-
 .gift {
   width: 100%;
   min-height: 800px;
-  margin-top: 150px;
+  margin-top: 160px;
   padding: 123px 0 63px;
   box-sizing: border-box;
 
@@ -183,12 +182,13 @@
     text-decoration: none;
     white-space: nowrap;
 
-    span {
+    // RollingText를 제외한 화살표 이동 효과
+    > span[aria-hidden='true']:last-child {
       display: inline-block;
       transition: transform 0.3s ease;
     }
 
-    &:hover span {
+    &:hover > span[aria-hidden='true']:last-child {
       transform: translateX(5px);
     }
   }
@@ -482,7 +482,7 @@
   .gift__banner-image,
   .gift__product-image img,
   .gift__product-name span,
-  .gift__more span {
+  .gift__more > span[aria-hidden='true']:last-child {
     transition: none;
   }
 }

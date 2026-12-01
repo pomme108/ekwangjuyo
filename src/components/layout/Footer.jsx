@@ -31,10 +31,12 @@ export const Footer = () => {
         <Link to="/" className="site-footer__logo" aria-label="광주요 홈">
           <img src="/images/header-footer/footer-logo.png" alt="광주요" />
         </Link>
+
         <nav className="site-footer__mobile-links" aria-label="고객 지원">
           <Link to="/community/notice">공지사항</Link>
           <Link to="/mypage/orders">주문 · 배송</Link>
         </nav>
+
         <address className="site-footer__info">
           {companyInfo.map((text) => (
             <p key={text}>{text}</p>

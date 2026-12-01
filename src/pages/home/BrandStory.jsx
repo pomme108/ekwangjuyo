@@ -1,6 +1,6 @@
-
 import { useEffect, useRef, useState } from 'react'
 import { StoryTitle } from './StoryTitle'
+import { RollingText } from './RollingText'
 import './scss/brand-story.scss'
 
 export const BrandStory = () => {
@@ -62,7 +62,7 @@ export const BrandStory = () => {
             href="/brand/history"
             className="brand-story__link"
           >
-            <span>History</span>
+            <RollingText>History</RollingText>
             <img
               src="/images/icon/history-plus.svg"
               alt=""

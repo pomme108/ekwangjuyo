@@ -1,21 +1,28 @@
 .review {
+  --review-gallery-width: 66.0417%;
+
   position: relative;
   width: 100%;
-  max-width: 1920px;
   min-height: 830px;
-  margin: 110px auto 0;
+  margin: 160px auto 0;
   overflow: hidden;
   background: #fff;
 
   // 왼쪽 제목 영역
   &__heading {
     position: absolute;
-    top: 88px;
-    left: 8.229%;
+    top: 106px;
+    right: calc(var(--review-gallery-width) + 89px);
+    width: max-content;
+    max-width: calc(100% - var(--review-gallery-width) - 89px - 20px);
 
     display: flex;
     flex-direction: column;
     gap: 16px;
+
+    @media (min-width: 1201px) {
+      gap: clamp(16px, 1.5625vw, 30px);
+    }
   }
 
   // 제목
@@ -23,9 +30,10 @@
     margin: 0;
 
     font-family: 'Noto Serif KR', serif;
-    font-size: 48px;
+    font-size: clamp(40px, 3.33vw, 48px);
     font-weight: 500;
     line-height: 56px;
+    word-break: keep-all;
 
     color: #111;
   }
@@ -70,10 +78,10 @@
   &__gallery {
     position: relative;
 
-    width: 63.125%;
+    width: var(--review-gallery-width);
     min-width: 0;
 
-    margin-left: 36.875%;
+    margin-left: auto;
     padding-top: 106px;
 
     box-sizing: border-box;
@@ -81,9 +89,19 @@
 
   // 가로 스크롤 영역
   &__slider {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 15px;
+    --review-card-gap: 15px;
+
+    display: grid;
+    grid-auto-flow: column;
+
+    // 1920px에서는 약 2.5장, 2560px 이상에서는 3.5장 노출
+    grid-auto-columns: clamp(
+      calc((100% - 3 * var(--review-card-gap)) / 3.5),
+      calc(537px - 4.42vw),
+      39.4415%
+    );
+
+    gap: var(--review-card-gap);
 
     width: 100%;
     min-width: 0;
@@ -126,12 +144,8 @@
   &__card {
     position: relative;
 
-    flex: 0 0 452px;
-    flex-shrink: 0;
-
-    width: 452px;
-    min-width: 452px;
-    height: 618px;
+    min-width: 0;
+    aspect-ratio: 452 / 618;
 
     overflow: hidden;
     background: #d9d9d9;
@@ -149,20 +163,6 @@
       .review__rating {
         opacity: 1;
         transform: translateY(0);
-      }
-    }
-
-    // 두 번째 이미지 크롭
-    &--2 {
-      .review__image {
-        position: absolute;
-
-        width: 140%;
-        height: 135.04%;
-        max-width: none;
-
-        left: -19.97%;
-        top: -20.74%;
       }
     }
   }
@@ -198,13 +198,13 @@
   &__info {
     position: absolute;
 
-    left: 39px;
-    right: 39px;
-    top: 368px;
+    left: clamp(8px, 1.3vw, 25px);
+    right: clamp(8px, 1.3vw, 25px);
+    bottom: clamp(34px, 4vw, 88px);
 
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: clamp(6px, 1vw, 18px);
 
     color: #fff;
     opacity: 0;
@@ -223,9 +223,9 @@
     margin: 0;
 
     font-family: 'Noto Serif KR', serif;
-    font-size: 28px;
+    font-size: clamp(12px, 1.6vw, 28px);
     font-weight: 600;
-    line-height: 35px;
+    line-height: 1.25;
     letter-spacing: -0.56px;
   }
 
@@ -239,27 +239,18 @@
     overflow: hidden;
 
     font-family: 'Pretendard', sans-serif;
-    font-size: 20px;
+    font-size: clamp(11px, 1.2vw, 20px);
     font-weight: 500;
-    line-height: 30px;
+    line-height: 1.5;
     letter-spacing: -0.4px;
-  }
-
-  // 두 번째, 세 번째 리뷰 문구 위치
-  &__card--2,
-  &__card--3 {
-    .review__info {
-      top: 440px;
-      gap: 18px;
-    }
   }
 
   // 평점
   &__rating {
     position: absolute;
 
-    left: 25px;
-    bottom: 36px;
+    left: clamp(8px, 1.3vw, 25px);
+    bottom: clamp(8px, 1.6vw, 30px);
 
     display: flex;
     align-items: center;
@@ -268,7 +259,7 @@
     color: #fff;
 
     font-family: 'Pretendard', sans-serif;
-    font-size: 20px;
+    font-size: clamp(12px, 1.3vw, 20px);
     font-weight: 500;
 
     opacity: 0;
@@ -281,8 +272,8 @@
     pointer-events: none;
 
     img {
-      width: 28px;
-      height: 34px;
+      width: clamp(12px, 1.5vw, 28px);
+      height: auto;
       object-fit: contain;
     }
   }
@@ -308,7 +299,7 @@
     touch-action: none;
 
     &[aria-disabled='true'] {
-      cursor: default;
+      display: none;
     }
 
     &:active {
@@ -336,7 +327,7 @@
     top: 0;
     left: 0;
 
-    width: 25%;
+    width: 27.66%;
     height: 4px;
 
     background: #b4b8c0;
@@ -347,17 +338,22 @@
 }
 
 // =============================
-// 태블릿
+// 태블릿 반응형
 // =============================
+
 @media (max-width: 1200px) {
   .review {
+    --review-gallery-width: 59.6875%;
+
     min-height: auto;
     padding-bottom: 60px;
 
     &__heading {
       position: relative;
       top: auto;
-      left: auto;
+      right: auto;
+      width: auto;
+      max-width: none;
 
       padding: 0 40px;
     }
@@ -373,18 +369,27 @@
     }
 
     &__gallery {
-      width: calc(100% - 40px);
-      margin-left: 40px;
+      width: calc(100% - 80px);
+      margin-inline: 40px;
       padding-top: 40px;
+    }
+
+    &__slider {
+      grid-auto-columns: calc(
+        (100% - 2 * var(--review-card-gap)) / 3
+      );
     }
   }
 }
 
 // =============================
-// 모바일
+// 모바일 반응형
 // =============================
+
 @media (max-width: 767px) {
   .review {
+    --review-gallery-width: 59.6875%;
+
     margin-top: 80px;
     padding-bottom: 40px;
 
@@ -415,54 +420,17 @@
     }
 
     &__gallery {
-      width: calc(100% - 20px);
-      margin-left: 20px;
+      width: calc(100% - 40px);
+      margin-inline: 20px;
       padding-top: 20px;
     }
 
     &__slider {
-      gap: 12px;
-    }
-
-    &__card {
-      flex-basis: 280px;
-
-      width: 280px;
-      min-width: 280px;
-      height: 383px;
-    }
-
-    &__info {
-      left: 20px;
-      right: 20px;
-      top: auto;
-      bottom: 70px;
-
-      gap: 16px;
-    }
-
-    &__card--2,
-    &__card--3 {
-      .review__info {
-        top: auto;
-        bottom: 70px;
-      }
-    }
-
-    &__product {
-      font-size: 20px;
-      line-height: 28px;
+      --review-card-gap: 12px;
     }
 
     &__comment {
-      font-size: 15px;
-      line-height: 22px;
-    }
-
-    &__rating {
-      left: 20px;
-      bottom: 20px;
-      font-size: 16px;
+      -webkit-line-clamp: 2;
     }
 
     &__progress {

@@ -6,12 +6,11 @@ export default function MyTable() {
     <section className="my-table">
 
       {/* 배경 이미지 */}
-      <div className="my-table__background">
-        <img
-          src="/images/main/my-table.png"
-          alt="광주요 도자기로 꾸민 식탁"
-        />
-      </div>
+      <div
+        className="my-table__background"
+        role="img"
+        aria-label="광주요 도자기로 꾸민 식탁"
+      />
 
       {/* 검정색 오버레이 */}
       <div className="my-table__overlay" />
