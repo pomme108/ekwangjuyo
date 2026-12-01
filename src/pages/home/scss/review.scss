@@ -95,11 +95,9 @@
     grid-auto-flow: column;
 
     // 1920px에서는 약 2.5장, 2560px 이상에서는 3.5장 노출
-    grid-auto-columns: clamp(
-      calc((100% - 3 * var(--review-card-gap)) / 3.5),
-      calc(537px - 4.42vw),
-      39.4415%
-    );
+    grid-auto-columns: clamp(calc((100% - 3 * var(--review-card-gap)) / 3.5),
+        calc(537px - 4.42vw),
+        39.4415%);
 
     gap: var(--review-card-gap);
 
@@ -131,6 +129,7 @@
 
       .review__card:hover,
       .review__card:focus-visible {
+
         .review__overlay,
         .review__info,
         .review__rating {
@@ -206,14 +205,17 @@
     flex-direction: column;
     gap: clamp(6px, 1vw, 18px);
 
+    @media (min-width: 1201px) {
+      gap: clamp(18px, 1.5625vw, 30px);
+    }
+
     color: #fff;
     opacity: 0;
 
     transform: translateY(15px);
 
-    transition:
-      opacity 0.4s ease,
-      transform 0.4s ease;
+    transition: opacity 0.4s ease,
+    transform 0.4s ease;
 
     pointer-events: none;
   }
@@ -252,6 +254,11 @@
     left: clamp(8px, 1.3vw, 25px);
     bottom: clamp(8px, 1.6vw, 30px);
 
+    @media (min-width: 1201px) {
+      left: 31px;
+      bottom: 36px;
+    }
+
     display: flex;
     align-items: center;
     gap: 9px;
@@ -261,6 +268,7 @@
     font-family: 'Pretendard', sans-serif;
     font-size: clamp(12px, 1.3vw, 20px);
     font-weight: 500;
+    line-height: 1.5;
 
     opacity: 0;
     transform: translateY(15px);
@@ -270,12 +278,13 @@
       transform 0.4s ease;
 
     pointer-events: none;
+  }
 
-    img {
-      width: clamp(12px, 1.5vw, 28px);
-      height: auto;
-      object-fit: contain;
-    }
+  &__rating-star {
+    flex: none;
+    width: clamp(12px, 1.25vw, 24px);
+    height: auto;
+    margin: -1px;
   }
 
   // =============================
@@ -375,9 +384,7 @@
     }
 
     &__slider {
-      grid-auto-columns: calc(
-        (100% - 2 * var(--review-card-gap)) / 3
-      );
+      grid-auto-columns: calc((100% - 2 * var(--review-card-gap)) / 3);
     }
   }
 }
@@ -436,5 +443,18 @@
     &__progress {
       margin-top: 16px;
     }
+  }
+}
+
+@media (min-width: 1201px) {
+  .review__title {
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 80px;
+  }
+
+  .review__description {
+    font-size: 24px;
+    line-height: 40px;
   }
 }

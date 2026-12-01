@@ -7,36 +7,42 @@ const reviewItems = [
   {
     id: 1,
     image: '/images/main/review/photo-meal.png',
+    rating: '4.9',
     title: '반찬을 차린 식탁',
     description: '흰 도자기에 담은 여러 가지 반찬',
   },
   {
     id: 2,
     image: '/images/main/review/photo-centered-tableware.png',
+    rating: '4.9',
     title: '흰 공기와 접시',
     description: '공기 두 개와 접시 두 개를 놓은 모습',
   },
   {
     id: 3,
     image: '/images/main/review/photo-strawberry-dessert.png',
+    rating: '5.0',
     title: '딸기 디저트',
     description: '접시에 담은 딸기와 크림 디저트',
   },
   {
     id: 4,
     image: '/images/main/review/photo-lidded-ceramic.png',
+    rating: '4.9',
     title: '백색 뚜껑 그릇',
     description: '나뭇결 위에 놓인 주름 무늬 도자기',
   },
   {
     id: 5,
     image: '/images/main/review/photo-gift-cups.png',
+    rating: '4.9',
     title: '소리잔 선물 세트',
     description: '붉은 상자에 담긴 네 개의 소리잔',
   },
   {
     id: 6,
     image: '/images/main/review/photo-ivory-tableware.png',
+    rating: '4.9',
     title: '아이보리 그릇 모음',
     description: '공기와 접시, 세 칸 찬기를 함께 놓은 모습',
   },
@@ -359,12 +365,12 @@ export default function Review() {
               {item.rating && (
                 <div className="review__rating">
                   <img
-                    src="/images/main/review/review-rating.png"
-                    alt="평점"
+                    className="review__rating-star"
+                    src="/images/main/review/review-star-figma.png"
+                    alt=""
                     draggable={false}
                   />
-
-                  <span>{item.rating}</span>
+                  <span aria-label={`평점 ${item.rating}`}>{item.rating}</span>
                 </div>
               )}
 

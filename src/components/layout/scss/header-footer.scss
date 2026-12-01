@@ -913,3 +913,18 @@ html[lang='en'] .site-header__logo--home {
   background: #fff;
   color: #8a342b;
 }
+
+@media (min-width: 1201px) {
+  .main-hero ~ .site-footer {
+    .site-footer__info,
+    .site-footer__cs dt {
+      font-weight: 500;
+      line-height: 30px;
+    }
+
+    .site-footer__copy {
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+}

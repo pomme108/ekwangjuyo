@@ -44,12 +44,22 @@
     width: 43.125%;
     padding: 0 40px 0 75px;
     box-sizing: border-box;
+
+    @media (min-width: 1201px) {
+      &[data-promotion-id="2"] {
+        padding-top: 54px;
+      }
+    }
   }
 
   &__text {
     display: flex;
     flex-direction: column;
     gap: 20px;
+
+    @media (min-width: 1201px) {
+      gap: 28px;
+    }
   }
 
   // 행사 제목
@@ -103,6 +113,17 @@
     text-decoration: none;
     transition: background 0.3s;
 
+    @media (min-width: 1201px) {
+      justify-content: flex-start;
+      column-gap: 88px;
+      padding-inline: 30px;
+      white-space: nowrap;
+
+      img {
+        flex-shrink: 0;
+      }
+    }
+
     img {
       width: 16px;
       height: 16px;
@@ -143,6 +164,27 @@
 
       img {
         transform: scaleX(-1);
+      }
+    }
+
+    @media (min-width: 1201px) {
+      box-sizing: border-box;
+
+      img {
+        flex-shrink: 0;
+        width: 23.844px;
+      }
+
+      &--prev {
+        left: 1px;
+        justify-content: flex-start;
+        padding-left: 26px;
+      }
+
+      &--next {
+        right: 1px;
+        justify-content: flex-end;
+        padding-right: 26px;
       }
     }
   }
@@ -262,5 +304,23 @@
       width: 10px;
       height: 10px;
     }
+  }
+}
+
+@media (min-width: 1201px) {
+  .promotion-banner__title {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 56px;
+  }
+
+  .promotion-banner__discount {
+    font-family: 'Pretendard', sans-serif;
+    font-weight: 500;
+    line-height: 30px;
+  }
+
+  .promotion-banner__more {
+    line-height: 26px;
   }
 }

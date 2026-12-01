@@ -215,3 +215,14 @@
     transition: none;
   }
 }
+
+@media (min-width: 1201px) {
+  .brand-story__description {
+    line-height: 40px;
+  }
+
+  .brand-story__link {
+    font-size: 20px;
+    line-height: 30px;
+  }
+}
