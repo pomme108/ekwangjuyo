@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { RollingText } from './RollingText'
+import { RollingText } from './RollingText';
 import './scss/review.scss';
 
 const reviewItems = [
@@ -41,6 +41,9 @@ const reviewItems = [
     description: '공기와 접시, 세 칸 찬기를 함께 놓은 모습',
   },
 ];
+
+// 하단 스크롤바 너비 비율
+const THUMB_RATIO = 0.2766;
 
 export default function Review() {
   const scrollRef = useRef(null);
@@ -166,8 +169,8 @@ export default function Review() {
 
     const rect = progress.getBoundingClientRect();
 
-    // 기존 피그마 스크롤바 너비 25%
-    const thumbWidth = rect.width * 0.25;
+    // 피그마 스크롤바 너비 27.66%
+    const thumbWidth = rect.width * THUMB_RATIO;
 
     const maxTravel = rect.width - thumbWidth;
 
@@ -203,7 +206,7 @@ export default function Review() {
 
     const rect = progress.getBoundingClientRect();
 
-    const thumbWidth = rect.width * 0.25;
+    const thumbWidth = rect.width * THUMB_RATIO;
 
     const thumbLeft =
       scrollProgress * (rect.width - thumbWidth);
@@ -369,7 +372,7 @@ export default function Review() {
           ))}
         </div>
 
-        {/* 기존 디자인의 하단 스크롤바 */}
+        {/* 하단 스크롤바 */}
         <div
           ref={progressRef}
           className="review__progress"
@@ -392,7 +395,8 @@ export default function Review() {
             <div
               className="review__progress-bar"
               style={{
-                left: `${scrollProgress * 75}%`,
+                width: `${THUMB_RATIO * 100}%`,
+                left: `${scrollProgress * (1 - THUMB_RATIO) * 100}%`,
               }}
             />
 

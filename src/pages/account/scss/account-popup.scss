@@ -1,0 +1,70 @@
+.account-popup {
+  --popup-button-width: 155px;
+  --popup-button-gap: 12px;
+  --popup-content-width: calc(2 * var(--popup-button-width) + var(--popup-button-gap));
+
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  max-height: calc(100% - 40px);
+  margin: auto;
+  padding: 36px;
+  overflow: auto;
+  border: 1px solid var(--account-line, #d4d7dc);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--account-ink, #191919);
+  font-size: 16px;
+  text-align: center;
+
+  &::backdrop { background: rgb(0 0 0 / 45%); }
+
+  &__title,
+  &__description {
+    max-width: var(--popup-content-width);
+    letter-spacing: .02em;
+    overflow-wrap: anywhere;
+  }
+
+  & > &__title {
+    max-width: 440px;
+    margin: 0 auto;
+    word-break: keep-all;
+    text-wrap: balance;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  &__description {
+    margin: 20px auto 0;
+    font-size: 14px;
+  }
+
+  &__body {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    margin-top: 20px;
+
+    .account-product-photo { width: 64px; }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--popup-button-gap);
+    margin-top: 24px;
+
+    > .account-action {
+      box-sizing: border-box;
+      width: var(--popup-button-width);
+      height: 48px;
+      min-height: 48px;
+      padding: 4px 8px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+  }
+}
