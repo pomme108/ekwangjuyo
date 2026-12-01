@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import { useAccount } from './AccountContext'
+import { AccountPopup } from './AccountPopup'
 import { Action, Check, FormMessage, Page, ProductPhoto } from './ui'
 import { addToCart, money, products } from './sampleData'
 
@@ -36,21 +37,16 @@ function ProductInfo({ product }) {
 
 function WishlistDetail({ product, onClose }) {
   const dialog = useRef(null)
-  const titleId = useId()
 
   useEffect(() => {
     const element = dialog.current
     element.showModal()
   }, [])
 
-  return <dialog className="account-delete-dialog account-wish-detail" ref={dialog}
-    aria-labelledby={titleId} onClose={onClose}>
+  return <AccountPopup dialogRef={dialog} title={product.name} description={product.option} onClose={onClose}>
     <ProductPhoto product={product} />
-    <h2 id={titleId}>{product.name}</h2>
-    <p>{product.option}</p>
     <strong>{money(product.price)}</strong>
-    <Action autoFocus onClick={() => dialog.current.close()}>닫기</Action>
-  </dialog>
+  </AccountPopup>
 }
 
 export function WishlistPage() {
@@ -122,8 +118,6 @@ export function CartPage() {
   const [excluded, setExcluded] = useState(new Set())
   const navigate = useNavigate()
   const purchaseDialog = useRef(null)
-  const purchaseTitle = useId()
-  const purchaseDescription = useId()
   const available = products.filter(product => cart[product.id])
   const domestic = shipment === 'domestic'
   const rows = domestic ? available : []
@@ -187,18 +181,9 @@ export function CartPage() {
         <Link className="account-link" to="/">쇼핑 계속하기 →</Link>
       </aside>
     </div>
-    <dialog ref={purchaseDialog} className="account-delete-dialog account-purchase-dialog"
-      aria-labelledby={purchaseTitle} aria-describedby={purchaseDescription}>
-      <h2 id={purchaseTitle}>구매하시겠습니까?</h2>
-      <p id={purchaseDescription}>선택한 상품의 구매 페이지로 이동합니다.</p>
-      <div className="account-actions">
-        <Action autoFocus onClick={() => purchaseDialog.current.close()}>취소</Action>
-        <Action kind="primary" disabled={!selection.size} onClick={() => {
-          purchaseDialog.current.close()
-          navigate('/purchase', { state: { productIds: [...selection] } })
-        }}>확인</Action>
-      </div>
-    </dialog>
+    <AccountPopup dialogRef={purchaseDialog} title="구매하시겠습니까?"
+      description="선택한 상품의 구매 페이지로 이동합니다." confirmDisabled={!selection.size}
+      onConfirm={() => navigate('/purchase', { state: { productIds: [...selection] } })} />
   </Page>
 }
 

@@ -1,6 +1,7 @@
-import { useId, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate, useOutletContext, useParams, useSearchParams } from 'react-router-dom'
 import { useAccount } from './AccountContext'
+import { AccountPopup } from './AccountPopup'
 import { authError, saveProfile, usesGoogleReauth } from './authActions'
 import { blankAddress, money, orders, products, saveAddress, starterRequests } from './sampleData'
 import { Action, Check, Field, FormMessage, myCrumbs, orderCrumbs, Page, ProductPhoto, profileCrumbs } from './ui'
@@ -62,22 +63,13 @@ const requestsPath = '/mypage/requests'
 function RequestActions({ order }) {
   const [pending, setPending] = useState(null)
   const dialog = useRef(null)
-  const title = useId()
   const navigate = useNavigate()
   return <>
     {(requestOptions[order.status] ?? []).map(([type, label]) => <Action key={type} aria-haspopup="dialog"
       onClick={() => { setPending(type); dialog.current.showModal() }}>{label}</Action>)}
-    <dialog ref={dialog} className="account-delete-dialog" aria-labelledby={title}>
-      <h2 id={title}>{pending && requestLabels[pending]} 화면으로 이동하시겠습니까?</h2>
-      <p>{order.product.name}</p>
-      <div className="account-actions">
-        <Action autoFocus onClick={() => dialog.current.close()}>취소</Action>
-        <Action kind="primary" onClick={() => {
-          dialog.current.close()
-          navigate(requestsPath + '?' + new URLSearchParams({ order: order.id, type: pending }))
-        }}>확인</Action>
-      </div>
-    </dialog>
+    <AccountPopup dialogRef={dialog} title={pending && `${requestLabels[pending]} 화면으로 이동하시겠습니까?`}
+      description={order.product.name}
+      onConfirm={() => navigate(requestsPath + '?' + new URLSearchParams({ order: order.id, type: pending }))} />
   </>
 }
 
@@ -119,7 +111,7 @@ export function OrdersPage() {
   const visible = orders.filter(order => new Date(order.date.replaceAll('.', '-') + 'T00:00:00') >= cutoff)
   return <Page title="주문·배송 조회" description="주문한 상품과 배송 상태를 확인하세요." minHeight="1098px" crumbs={myCrumbs}>
     <OrderHistoryTabs />
-    <section className="account-inset">
+    <section className="account-inset account-order-history">
       <div className="account-section-heading">
         <h2>최근 주문 {visible.length}건</h2>
       </div>
@@ -193,7 +185,7 @@ export function RequestsPage({ requests, onRequest }) {
       <div className="account-section-heading account-section-heading--line"><h2>요청 내역</h2><span className="account-description">전체 {requests.length}건</span></div>
       {requests.map(({ id, order, type, status, reason }) => <div key={id} className="account-panel account-request">
         <OrderProduct order={order}><span className="account-tag">{status}</span></OrderProduct>
-        <div className="account-request__receipt"><strong>{requestLabels[type]} 접수</strong>{reason && <p>신청 사유 · {reason}</p>}<p>{type === '교환' ? '상품을 확인한 뒤 교환 방법을 안내해 드립니다.' : '요청 내용을 확인한 뒤 안내해 드립니다.'}</p></div>
+        <div className="account-request__receipt"><strong>{status}</strong>{reason && <p>신청 사유 · {reason}</p>}<p>{type === '교환' ? '상품을 확인한 뒤 교환 방법을 안내해 드립니다.' : '요청 내용을 확인한 뒤 안내해 드립니다.'}</p></div>
       </div>)}
       <Action to="/mypage/orders">주문·배송 조회로 돌아가기</Action>
     </section>
@@ -248,8 +240,12 @@ function AccountActivity({ kind, entries, setEntries }) {
       <Action type="submit" kind="primary">저장</Action>
     </form>}
     {items.length ? <ul className="account-activity-list">
-      {items.map(item => <li key={item.id} className="account-panel">
-        {posts ? <details><summary>{item.title}</summary><p>{item.body}</p></details>
+      {items.map(item => <li key={item.id} className={posts ? 'account-panel account-post' : 'account-panel'}>
+        {posts ? <>
+          <details><summary>{item.title}</summary><p>{item.body}</p></details>
+          <button type="button" className="account-post__remove" aria-label={item.title + ' 게시글 삭제'}
+            onClick={() => setEntries(previous => previous.filter(post => post.id !== item.id))}>×</button>
+        </>
           : <div className="account-product-info"><ProductPhoto product={item} /><div><strong>{item.name}</strong><p>{money(item.price)}</p></div></div>}
       </li>)}
     </ul> : <p className="account-empty">{posts ? '작성한 게시글이 없습니다.' : '최근 본 상품이 없습니다.'}</p>}
@@ -307,22 +303,12 @@ function ProfilePage({ profile, setProfile }) {
 
 function AddressDeleteAction({ label = '삭제', onDelete }) {
   const dialogRef = useRef(null)
-  const titleId = useId()
-  const descriptionId = useId()
 
   return <>
     <Action kind="danger" onClick={() => dialogRef.current.showModal()}>{label}</Action>
-    <dialog ref={dialogRef} className="account-delete-dialog" aria-labelledby={titleId} aria-describedby={descriptionId}>
-      <h2 id={titleId}>배송지를 삭제하시겠습니까?</h2>
-      <p id={descriptionId}>저장된 배송지가 목록에서 제거됩니다.</p>
-      <div className="account-actions">
-        <Action autoFocus onClick={() => dialogRef.current.close()}>취소</Action>
-        <Action kind="danger-filled" onClick={() => {
-          dialogRef.current.close()
-          onDelete()
-        }}>삭제</Action>
-      </div>
-    </dialog>
+    <AccountPopup dialogRef={dialogRef} title="배송지를 삭제하시겠습니까?"
+      description="저장된 배송지가 목록에서 제거됩니다."
+      confirmLabel="삭제" confirmKind="danger-filled" onConfirm={onDelete} />
   </>
 }
 
@@ -408,7 +394,7 @@ function MemberSession() {
       const id = `${order.id}-${type}`
       return list.some(entry => entry.order.id === order.id && entry.type === type)
         ? list
-        : [{ id, order, type, reason, status: `${type} 요청 접수` }, ...list]
+        : [{ id, order, type, reason, status: `${type} 요청 접수 중` }, ...list]
     })
     navigate('/mypage/requests')
   }

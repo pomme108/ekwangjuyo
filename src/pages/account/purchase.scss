@@ -32,8 +32,9 @@
 .checkout summary { cursor: pointer; list-style: none; }
 .checkout summary::-webkit-details-marker { display: none; }
 .checkout-card > summary span { margin-inline-start: auto; color: #555b52; font-weight: 500; }
-.checkout-card > summary::after { content: '⌄'; font-size: 16px; }
-.checkout-card[open] > summary::after { transform: rotate(180deg); }
+.checkout-card__chevron { flex: none; margin-inline-start: auto; }
+.checkout-card > summary span + .checkout-card__chevron { margin-inline-start: 0; }
+.checkout-card[open] > summary .checkout-card__chevron { transform: rotate(180deg); }
 .checkout-card__body { display: grid; gap: 16px; padding: 18px; border-top: 1px solid #eeede7; }
 .checkout-fields { display: grid; gap: 12px; }
 .checkout .account-field, .checkout-field { display: grid; gap: 6px; margin: 0; min-width: 0; font-size: 14px; }

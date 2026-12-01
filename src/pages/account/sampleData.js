@@ -10,7 +10,7 @@ export const orders = [
 ]
 
 export const starterCart = { moon: 1, flower: 1 }
-export const starterRequests = [{ id: 'sample', order: orders[1], type: '교환', status: '교환 검토 중' }]
+export const starterRequests = [{ id: 'sample', order: orders[1], type: '교환', status: '교환 요청 접수 중' }]
 export const starterAddresses = [{
   id: 'sample', label: '집', recipient: '박민수', phone: '010-••••-1234',
   postcode: '', address: '서울특별시 서초구', detail: '상세주소 예시', primary: true,

@@ -54,8 +54,10 @@ export function LoginPage() {
         await resetPassword(email.trim())
         setMessage({ text: '등록된 계정으로 비밀번호 재설정 안내를 보냈습니다.' })
       } else {
-        if (email.trim() === demoEmail && password === demoPassword) loginDemo()
-        else await login(email.trim(), password)
+        if (email.trim().toLowerCase() === demoEmail && password === demoPassword) {
+          event.currentTarget.reset()
+          loginDemo()
+        } else await login(email.trim(), password)
       }
     } catch (error) {
       setMessage(error.code === 'auth/user-not-found' && isReset
@@ -87,12 +89,15 @@ export function LoginPage() {
       <Link to="/login" aria-current="page">로그인</Link><Link to="/guest-order">비회원 배송조회</Link>
     </nav>}
     <form key={mode} onSubmit={submit}>
-      <Field label={isReset ? '이메일' : '아이디'} name="email" type="email" autoComplete="username" defaultValue={isReset ? undefined : demoEmail}
+      <Field label={isReset ? '이메일' : '아이디'} name="email" type="email" autoComplete="username"
         placeholder={isReset ? 'example@email.com' : '이메일 주소를 입력해 주세요'} required />
-      {!isReset && <Field label="비밀번호" name="password" type="password" autoComplete="current-password" defaultValue={demoPassword}
+      {!isReset && <Field label="비밀번호" name="password" type="password" autoComplete="current-password"
         placeholder="비밀번호를 입력해 주세요" required />}
       <Action type="submit" kind="primary" disabled={busy || !ready}>{isReset ? '재설정 이메일 보내기' : '로그인'}</Action>
     </form>
+    {!isReset && <Action className="account-auth__demo" disabled={busy || !ready} onClick={loginDemo}>
+      테스트 계정으로 로그인
+    </Action>}
     {!isReset && <div className="account-auth__links">
       <button type="button" disabled={busy} onClick={() => setMessage({ text: '회원가입에 사용한 이메일 주소가 아이디입니다.' })}>아이디 찾기</button>
       <button type="button" disabled={busy} onClick={() => changeMode('reset')}>비밀번호 찾기</button>

@@ -87,32 +87,6 @@
   gap: 30px;
 }
 
-// KR 언어 선택 (hover 시 EN 박스)
-.site-header__lang {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 68px;           // 헤더 높이와 같게 해서 박스가 헤더 바로 아래에 붙음
-}
-
-.site-header__lang-menu {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);   // KR 글자 가운데 정렬
-  width: 59px;
-  background-color: var(--color-neutral-white);
-  color: var(--color-neutral-black);
-  font-size: 14px;
-  line-height: 17px;
-
-  button {
-    display: block;
-    width: 100%;
-    height: 46px;
-  }
-}
-
 .site-header__shortcuts {
   display: flex;
   align-items: center;
@@ -137,27 +111,6 @@
     width: 17.2983px;
     height: 18.1739px;
   }
-}
-
-// 사람 아이콘 hover 시 나오는 계정 박스
-.site-header__account {
-  position: relative;
-}
-
-.site-header__account-menu {
-  position: absolute;
-  top: calc(100% + 22px);   // 헤더 아래 끝 = (헤더 68px - 아이콘 24px) / 2
-  left: 0;
-  width: 130px;
-  display: grid;
-  gap: 16px;
-  padding: 22px 20px;
-  background-color: var(--color-neutral-white);
-  font-size: 14px;
-  line-height: 17px;
-  white-space: nowrap;
-
-  a, .site-header__logout { color: var(--color-neutral-black); }
 }
 
 // 메인 메뉴 하위 메뉴
@@ -266,11 +219,7 @@
     height: auto;
   }
 
-  .site-header__sub,
-  .site-header__account-menu,
-  .site-header__lang-menu {
-    display: none;
-  }
+  .site-header__sub { display: none; }
 }
 
 // =====================================================
@@ -479,31 +428,66 @@ html[lang='en'] .site-header__logo--home { visibility: visible; transform: none;
 }
 .site-header__cart { position: relative; }
 .site-header__cart span { position: absolute; right: 0; bottom: 1px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-celadon-500); }
-.site-header__account-menu { top: 100%; left: 50%; transform: translateX(-50%); z-index: 1; display: grid; box-shadow: 0 4px 12px rgb(0 0 0 / 9%); }
-.site-header__language-panel {
+.site-header__lang,
+.site-header__account { position: relative; }
+
+.site-header__lang > button {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 40px;
+}
+
+.site-header__utility-popup {
   position: absolute;
   top: 100%;
   left: 50%;
   transform: translateX(-50%);
   width: 176px;
+  box-sizing: border-box;
+  display: grid;
+  grid-auto-rows: 36px;
   padding: 12px 16px;
   z-index: 2;
-  background: white;
+  background: var(--color-neutral-white);
   color: var(--color-neutral-black);
   font-size: 14px;
   line-height: 17px;
   box-shadow: 0 4px 12px rgb(0 0 0 / 9%);
 
-  > button {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 24px 14px;
-    align-items: center;
-    gap: 6px;
-    width: 100%;
-    min-height: 32px;
-    text-align: left;
-    padding: 0;
+  &::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-inline: 8px solid transparent;
+    border-bottom: 8px solid var(--color-neutral-white);
+    pointer-events: none;
   }
+
+  > * + * { border-top: 1px solid var(--color-neutral-lighter-gray); }
+}
+
+.site-header__language-panel > button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px 14px;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  font-weight: 400;
+
+  &[aria-pressed='true'] { font-weight: 600; }
+}
+
+.site-header__account-menu > li > * {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  text-align: left;
 }
 .site-footer__mobile-links { display: none; }
 
@@ -518,7 +502,7 @@ html[lang='en'] .site-header__logo--home { visibility: visible; transform: none;
   .site-header__nav, .site-header__account { display: none; }
   .site-header__lang { position: static; }
   .site-header__lang > button { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
-  .site-header__language-panel { top: 60px; right: 20px; left: auto; transform: none; width: min(176px, calc(100vw - 40px)); }
+  .site-header__language-panel { top: 60px; left: 20px; transform: none; width: min(176px, calc(100vw - 40px)); }
   .site-header .site-header__logo, .site-header:not(.site-header--overlay) .site-header__logo { width: 90px; height: 46px; transform: none; visibility: visible; }
   .site-header .site-header__logo img { height: 100%; object-fit: contain; }
   .site-header__shortcuts > a, .site-header__shortcuts > button { width: 32px; height: 40px; }

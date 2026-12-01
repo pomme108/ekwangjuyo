@@ -8,9 +8,15 @@ import './purchase.scss'
 const emptyContact = { recipient: '', phone: '', landline: '', postcode: '', address: '', detail: '' }
 const methods = [['card', '카드 결제'], ['escrow', '에스크로 (실시간 계좌이체)'], ['deposit', '무통장 입금']]
 
-function Panel({ title, caption, children, expanded = true }) {
-  return <details className="checkout-card" open={expanded}>
-    <summary>{title}<span>{caption}</span></summary>
+function Panel({ title, caption, children }) {
+  return <details className="checkout-card" open>
+    <summary>
+      {title}
+      {caption && <span>{caption}</span>}
+      <svg className="checkout-card__chevron" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </summary>
     <div className="checkout-card__body">{children}</div>
   </details>
 }
@@ -88,7 +94,7 @@ export function PurchasePage() {
       if (panel) panel.open = true
     }}>
       <div className="checkout-main">
-        <Panel title="구매상품" caption={quantity + '개'} expanded={false}>
+        <Panel title="구매상품" caption={quantity + '개'}>
           <ul className="checkout-items">
             {items.map(product => <li key={product.id}>
               <ProductPhoto product={product} />

@@ -177,7 +177,7 @@ export const Header = () => {
             onPointerLeave={event => leaveUtility(event, 'lang')}>
             <button type="button" aria-label={english ? 'Language: English' : '언어 선택: 한국어'}
               data-utility-trigger="lang" aria-expanded={utility === 'lang'} onClick={event => event.detail && event.nativeEvent.pointerType === 'mouse' ? hoverUtility(event.nativeEvent, 'lang') : toggle('lang')}>{english ? 'EN' : 'KR'}</button>
-            {utility === 'lang' && <div className="site-header__language-panel">
+            {utility === 'lang' && <div className="site-header__utility-popup site-header__language-panel">
               {[['ko', '한국어', 'KR'], ['en', 'English', 'EN']].map(([value, name, code]) =>
                 <button key={value} type="button" aria-pressed={language === value} onClick={() => selectLanguage(value)}>
                   <span lang={value}>{name}</span><span>{code}</span><span aria-hidden="true">{language === value ? '✓' : ''}</span>
@@ -191,7 +191,7 @@ export const Header = () => {
                 aria-label={english ? 'Account' : '계정'} onClick={event => event.detail && event.nativeEvent.pointerType === 'mouse' ? hoverUtility(event.nativeEvent, 'account') : toggle('account')}>
                 <img src="/images/header-footer/account.svg" alt="" className="site-header__account-icon" />
               </button>
-              {utility === 'account' && <ul className="site-header__account-menu">
+              {utility === 'account' && <ul className="site-header__utility-popup site-header__account-menu">
                 {!user && <li><Link to="/login">{loginLabel}</Link></li>}
                 <li>{accountLink}</li>
                 {logoutButton && <li>{logoutButton}</li>}
