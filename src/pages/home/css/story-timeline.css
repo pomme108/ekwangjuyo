@@ -1,0 +1,75 @@
+.story-timeline {
+  position: absolute;
+  inset: 0;
+  color: var(--color-neutral-white);
+}
+
+.story-timeline__chapters {
+  position: absolute;
+  top: 0;
+  left: 32px;
+  width: 265px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-timeline__chapter {
+  position: absolute;
+  top: 0;
+}
+.story-timeline__chapter button {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  transform: translateX(-50%);
+  padding: 12px 10px 20px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-neutral-white);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.story-timeline__chapter button:hover {
+  opacity: 0.7;
+}
+.story-timeline__chapter button:focus-visible {
+  outline: 1px solid var(--color-neutral-white);
+  outline-offset: -2px;
+}
+
+.story-timeline__dot {
+  position: absolute;
+  top: 41px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.story-timeline__chapter[data-active=true] .story-timeline__dot {
+  background: var(--color-neutral-white);
+}
+
+.story-timeline__track {
+  position: absolute;
+  top: 41px;
+  left: 32px;
+  width: 265px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.story-timeline__bar {
+  display: block;
+  height: 100%;
+  background: var(--color-neutral-white);
+  transition: width 0.25s linear;
+}
