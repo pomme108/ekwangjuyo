@@ -22,7 +22,7 @@
   overflow: hidden;
 }
 
-.pt-hero>img {
+.pt-hero > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -39,7 +39,7 @@
   z-index: -1;
 }
 
-.pt-hero>div {
+.pt-hero > div {
   padding: 40px 20px;
 }
 
@@ -107,7 +107,7 @@
   font-weight: 700;
 }
 
-.pt-group>p {
+.pt-group > p {
   font-size: 20px;
   margin: 8px 0 24px;
 }
@@ -125,7 +125,7 @@
 }
 
 .pt-card {
-  flex: 0 0 calc((100% - 60px)/4);
+  flex: 0 0 calc((100% - 60px) / 4);
   min-width: 0;
   scroll-snap-align: start;
   color: inherit;
@@ -135,7 +135,7 @@
 
 .pt-card img {
   width: 100%;
-  aspect-ratio: 350/250;
+  aspect-ratio: 350 / 250;
   object-fit: cover;
   display: block;
 }
@@ -311,120 +311,125 @@
   outline-offset: 4px;
 }
 
-@media(max-width:1024px) {
+@media (max-width: 1024px) {
   .pt-content {
     padding: 64px 0;
-    width: calc(100% - 48px)
+    width: calc(100% - 48px);
   }
 
   .pt-card {
-    flex-basis: calc((100% - 40px)/3)
+    flex-basis: calc((100% - 40px) / 3);
   }
 
   .pt-card strong {
-    font-size: 20px
+    font-size: 20px;
   }
 
   .pt-group h3 {
-    font-size: 28px
+    font-size: 28px;
   }
 
-  .pt-group>p {
-    font-size: 17px
+  .pt-group > p {
+    font-size: 17px;
   }
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
   .pt-content {
     width: calc(100% - 32px);
-    padding: 48px 0
+    padding: 48px 0;
   }
 
   .pt-card {
-    flex-basis: calc((100% - 20px)/2)
+    flex-basis: calc((100% - 20px) / 2);
   }
 
   .pt-card strong {
-    font-size: 16px
+    font-size: 16px;
   }
 
   .pt-card span {
-    font-size: 13px
+    font-size: 13px;
   }
 
   .pt-group {
-    margin-bottom: 48px
+    margin-bottom: 48px;
   }
 
   .pt-group h3 {
-    font-size: 24px
+    font-size: 24px;
   }
 
-  .pt-group>p,
+  .pt-group > p,
   .pt-heading p {
-    font-size: 15px
+    font-size: 15px;
   }
 
   .pt-gallery {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
   }
 
   .pt-process ol {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
   }
 
   .pt-dialog-inner {
-    padding: 40px 20px
+    padding: 40px 20px;
   }
 
   .pt-dialog a {
-    font-size: 17px
+    font-size: 17px;
   }
 
   .pt-faq summary {
-    font-size: 16px
+    font-size: 16px;
   }
 }
 
 .pt-dialog {
   height: 728px;
   max-height: calc(100dvh - 32px);
-  animation: pt-dissolve .2s ease-out;
+  animation: pt-dissolve 0.2s ease-out;
 }
 
 @keyframes pt-dissolve {
   from {
-    opacity: 0
+    opacity: 0;
   }
 
   to {
-    opacity: 1
+    opacity: 1;
   }
 }
 
 .pt-card strong {
   line-height: 30px;
-  margin: 12px 0 8px
+  margin: 12px 0 8px;
 }
 
 .pt-card span {
   display: block;
   line-height: 24px;
-  color: #3a3b3e
+  color: #3a3b3e;
 }
 
 .pt-rail {
-  min-height: 324px
+  min-height: 324px;
 }
 
-/* Contact dialog — supplied 546 × 728 design */
+// =====================================================
+// 협업 문의 팝업
+// =====================================================
+
 .pt-contact-dialog {
   width: min(546px, calc(100vw - 32px));
   height: 728px;
   max-height: calc(100dvh - 32px);
   box-sizing: border-box;
   overflow: auto;
-  background: #f7f4ef url('/images/partnership/contact/background.webp') center bottom / 100% 100% no-repeat;
+  background: #f7f4ef
+    url('/images/partnership/contact/background.webp')
+    center bottom / 100% 100% no-repeat;
   font-family: 'Noto Serif KR', serif;
   color: #111;
 }
@@ -502,7 +507,7 @@
   min-height: 56px;
   padding: 10px 15px;
   margin: 0 0 10px;
-  background: rgba(255, 255, 255, .94);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid #c5c2bd;
   border-radius: 8px;
   text-decoration: none;
@@ -545,52 +550,55 @@
   color: #767676;
 }
 
-@media(max-width:550px) {
+@media (max-width: 550px) {
   .pt-contact-dialog .pt-dialog-inner {
-    padding: 42px 20px 150px
+    padding: 42px 20px 150px;
   }
 
   .pt-contact-dialog .pt-close {
     right: 10px;
-    top: 10px
+    top: 10px;
   }
 
   .pt-contact-dialog h2 {
     font-size: 30px;
-    line-height: 42px
+    line-height: 42px;
   }
 
   .pt-contact-dialog .pt-contact-description {
     font-size: 13px;
     line-height: 21px;
-    margin-bottom: 28px
+    margin-bottom: 28px;
   }
 
   .pt-contact-dialog section a {
     font-size: clamp(14px, 4.2vw, 20px);
     gap: 8px;
-    padding: 10px
+    padding: 10px;
   }
 
   .pt-contact-dialog .pt-contact-icon,
   .pt-contact-dialog .pt-contact-chevron {
     width: 24px;
     height: 24px;
-    flex-basis: 24px
+    flex-basis: 24px;
   }
 
   .pt-contact-dialog h3 {
-    font-size: 18px
+    font-size: 18px;
   }
 }
 
-@media(prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) {
   .pt-contact-dialog {
-    animation: none
+    animation: none;
   }
 }
 
-/* Main partnership hero — Figma 3:1065–3:1070 */
+// =====================================================
+// 파트너십 메인 배너
+// =====================================================
+
 .pt-page .pt-hero-main {
   height: 640px;
   min-height: 0;
@@ -603,14 +611,14 @@
   content: none;
 }
 
-.pt-hero-main>img {
+.pt-hero-main > img {
   object-fit: cover;
   object-position: center;
 }
 
-.pt-hero-main>div {
+.pt-hero-main > div {
   position: absolute;
-  left: max(24px, calc((100% - 1600px)/2));
+  left: max(24px, calc((100% - 1600px) / 2));
   top: 128px;
   padding: 0;
   width: min(789px, calc(100% - 48px));
@@ -655,19 +663,19 @@
   letter-spacing: 0;
 }
 
-@media(max-width:1600px) {
-  .pt-hero-main>div {
+@media (max-width: 1600px) {
+  .pt-hero-main > div {
     left: 8.333333%;
     width: 83.333333%;
   }
 }
 
-@media(max-width:1024px) {
+@media (max-width: 1024px) {
   .pt-page .pt-hero-main {
     height: 480px;
   }
 
-  .pt-hero-main>div {
+  .pt-hero-main > div {
     top: 80px;
     gap: 28px;
   }
@@ -683,12 +691,12 @@
   }
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
   .pt-page .pt-hero-main {
     height: 420px;
   }
 
-  .pt-hero-main>div {
+  .pt-hero-main > div {
     top: 48px;
     gap: 24px;
     left: 6%;
@@ -716,7 +724,10 @@
   }
 }
 
-/* Partnership main — Figma 3:1060, desktop coordinates relative to hero. */
+// =====================================================
+// 파트너십 메인 콘텐츠
+// =====================================================
+
 .pt-main-page .pt-content {
   width: min(1460px, calc(100% - 64px));
   padding: 50px 0;
@@ -768,7 +779,7 @@
   color: #111;
 }
 
-.pt-main-page .pt-group>p {
+.pt-main-page .pt-group > p {
   font-family: Pretendard, sans-serif;
   font-size: 14px;
   font-weight: 500;
@@ -802,78 +813,81 @@
   min-height: 0;
 }
 
-@media(max-width:1024px) {
+@media (max-width: 1024px) {
   .pt-main-page .pt-content {
-    width: calc(100% - 48px)
+    width: calc(100% - 48px);
   }
 
   .pt-main-page .pt-heading p {
     font-size: 44px;
-    line-height: 60px
+    line-height: 60px;
   }
 
   .pt-main-page .pt-heading h2 {
     font-size: 26px;
-    line-height: 36px
+    line-height: 36px;
   }
 
   .pt-main-page .pt-card strong {
     font-size: 20px;
-    line-height: 28px
+    line-height: 28px;
   }
 
   .pt-main-page .pt-group {
-    margin-bottom: 52px
+    margin-bottom: 52px;
   }
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
   .pt-main-page .pt-content {
     width: calc(100% - 32px);
-    padding: 40px 0
+    padding: 40px 0;
   }
 
   .pt-main-page .pt-heading {
-    margin-bottom: 40px
+    margin-bottom: 40px;
   }
 
   .pt-main-page .pt-heading h2 {
     font-size: 20px;
-    line-height: 28px
+    line-height: 28px;
   }
 
   .pt-main-page .pt-heading p {
     font-size: 28px;
-    line-height: 40px
+    line-height: 40px;
   }
 
   .pt-main-page .pt-group h3 {
     font-size: 21px;
-    line-height: 30px
+    line-height: 30px;
   }
 
-  .pt-main-page .pt-group>p {
+  .pt-main-page .pt-group > p {
     font-size: 13px;
     line-height: 20px;
-    margin-bottom: 24px
+    margin-bottom: 24px;
   }
 
   .pt-main-page .pt-card strong {
     font-size: 16px;
-    line-height: 24px
+    line-height: 24px;
   }
 
   .pt-main-page .pt-card span {
     font-size: 13px;
-    line-height: 20px
+    line-height: 20px;
   }
 
   .pt-main-page .pt-group {
-    margin-bottom: 40px
+    margin-bottom: 40px;
   }
 }
 
-/* Mouse drag: disable snapping only while the pointer is dragging. */
+// =====================================================
+// 마우스 드래그 및 무한 스크롤
+// =====================================================
+
 .pt-rail {
   cursor: grab;
 }
@@ -897,189 +911,194 @@
   -webkit-user-drag: none;
 }
 
-/* Seamless repeated rail: keep existing card geometry. */
 .pt-rail {
   position: relative;
 }
 
-/* Responsive Figma: 1024 / 390. Scope all overrides to partnership. */
+// =====================================================
+// 반응형 레이아웃 보정
+// =====================================================
+
 .pt-main-page,
 .pt-subpage {
   min-width: 0;
-  overflow-x: clip
+  overflow-x: clip;
 }
 
 .pt-rail-wrap {
   min-width: 0;
   max-width: 100%;
-  overflow: hidden
+  overflow: hidden;
 }
 
 .pt-main-page .pt-card strong {
   overflow-wrap: anywhere;
-  word-break: keep-all
+  word-break: keep-all;
 }
 
 .pt-page .pt-hero-main .pt-button {
-  font-family: Pretendard, sans-serif
+  font-family: Pretendard, sans-serif;
 }
 
-@media(max-width:1024px) {
+@media (max-width: 1024px) {
   .pt-page .pt-hero-main {
-    height: 420px
+    height: 420px;
   }
 
-  .pt-hero-main>div {
+  .pt-hero-main > div {
     left: 80px;
     width: calc(100% - 160px);
     top: 50%;
     transform: translateY(-50%);
-    gap: 20px
+    gap: 20px;
   }
 
   .pt-hero-main h1 {
     font-size: 32px;
-    line-height: 40px
+    line-height: 40px;
   }
 
   .pt-hero-main p {
     font-size: 20px;
     line-height: 30px;
-    word-break: keep-all
+    word-break: keep-all;
   }
 
   .pt-page .pt-hero-main .pt-button {
     width: 117px;
     height: 41px;
-    font-size: 14px
+    font-size: 14px;
   }
 
   .pt-main-page .pt-content {
     width: calc(100% - 160px);
-    padding: 40px 0
+    padding: 40px 0;
   }
 
   .pt-main-page .pt-heading h2 {
     font-size: 24px;
-    line-height: 32px
+    line-height: 32px;
   }
 
   .pt-main-page .pt-heading p {
     font-size: 32px;
-    line-height: 40px
+    line-height: 40px;
   }
 
   .pt-main-page .pt-group h3 {
     font-size: 20px;
-    line-height: 30px
+    line-height: 30px;
   }
 
-  .pt-main-page .pt-group>p {
+  .pt-main-page .pt-group > p {
     font-size: 14px;
     line-height: 24px;
-    margin: 8px 0 24px
+    margin: 8px 0 24px;
   }
 
   .pt-main-page .pt-card {
-    flex-basis: calc((100% - 40px)/3)
+    flex-basis: calc((100% - 40px) / 3);
   }
 
   .pt-main-page .pt-card strong {
     font-size: 16px;
     line-height: 24px;
-    margin: 8px 0 4px
+    margin: 8px 0 4px;
   }
 
   .pt-main-page .pt-card span {
     font-size: 14px;
-    line-height: 20px
+    line-height: 20px;
   }
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
   .pt-page .pt-hero-main {
-    height: 380px
+    height: 380px;
   }
 
-  .pt-hero-main>div {
+  .pt-hero-main > div {
     left: 20px;
     width: calc(100% - 40px);
-    gap: 16px
+    gap: 16px;
   }
 
   .pt-hero-main h1 {
     font-size: 32px;
-    line-height: 40px
+    line-height: 40px;
   }
 
   .pt-hero-main p {
     font-size: 14px;
-    line-height: 20px
+    line-height: 20px;
   }
 
   .pt-main-page .pt-content {
     width: calc(100% - 40px);
-    padding: 32px 0
+    padding: 32px 0;
   }
 
   .pt-main-page .pt-heading h2 {
     font-size: 16px;
-    line-height: 24px
+    line-height: 24px;
   }
 
   .pt-main-page .pt-heading p {
     font-size: 24px;
     line-height: 32px;
-    word-break: keep-all
+    word-break: keep-all;
   }
 
   .pt-main-page .pt-group h3 {
     font-size: 16px;
-    line-height: 24px
+    line-height: 24px;
   }
 
-  .pt-main-page .pt-group>p {
+  .pt-main-page .pt-group > p {
     font-size: 11px;
     line-height: 18px;
-    margin: 8px 0 24px
+    margin: 8px 0 24px;
   }
 
   .pt-main-page .pt-rail {
-    gap: 12px
+    gap: 12px;
   }
 
   .pt-main-page .pt-card {
-    flex-basis: calc((100% - 12px)/2)
+    flex-basis: calc((100% - 12px) / 2);
   }
 
   .pt-main-page .pt-card strong {
     font-size: 14px;
     line-height: 20px;
-    margin: 6px 0 2px
+    margin: 6px 0 2px;
   }
 
   .pt-main-page .pt-card span {
     font-size: 11px;
-    line-height: 16px
+    line-height: 16px;
   }
 
   .pt-contact-dialog {
     width: min(390px, 100%);
     height: auto;
-    max-height: 100dvh
+    max-height: 100dvh;
   }
 
   .pt-contact-dialog .pt-dialog-inner {
-    padding-inline: 20px
+    padding-inline: 20px;
   }
 
   .pt-contact-dialog h2 {
     font-size: 24px;
-    line-height: 32px
+    line-height: 32px;
   }
 }
 
-/* Figma contact popup corner radii: Desktop / Tablet / Mobile. */
+// =====================================================
+// 협업 문의 팝업 모서리
+// =====================================================
+
 .pt-contact-dialog {
   border-radius: 16px;
 }
@@ -1096,7 +1115,10 @@
   }
 }
 
-/* Continuous hover rail: prevent snap from cancelling incremental scrolling. */
+// =====================================================
+// 호버 자동 스크롤
+// =====================================================
+
 .pt-main-page .pt-rail {
   scroll-snap-type: none;
   scroll-behavior: auto;
@@ -1106,7 +1128,10 @@
   scroll-snap-align: none;
 }
 
-/* Compact mobile contact popup: shrink content, not just the viewport. */
+// =====================================================
+// 모바일 협업 문의 팝업
+// =====================================================
+
 @media (max-width: 600px) {
   .pt-contact-dialog {
     width: min(350px, calc(100% - 32px));
@@ -1194,7 +1219,10 @@
   }
 }
 
-/* Native dialog: avoid stretching between top and bottom when height is auto. */
+// =====================================================
+// 모바일 팝업 중앙 정렬
+// =====================================================
+
 @media (max-width: 600px) {
   dialog.pt-dialog.pt-contact-dialog {
     inset: 50% auto auto 50% !important;
@@ -1207,12 +1235,16 @@
     overflow: auto;
   }
 
-  dialog.pt-dialog.pt-contact-dialog>.pt-dialog-inner {
+  dialog.pt-dialog.pt-contact-dialog > .pt-dialog-inner {
     height: auto !important;
     min-height: 0 !important;
     padding-bottom: 22px;
   }
 }
+
+// =====================================================
+// 태블릿 카드 레이아웃
+// =====================================================
 
 @media (min-width: 601px) and (max-width: 1024px) {
   .pt-main-page .pt-rail {
@@ -1224,7 +1256,10 @@
   }
 }
 
-/* Responsive Korean typography: keep words intact and balance headings. */
+// =====================================================
+// 한글 줄바꿈 및 텍스트 보정
+// =====================================================
+
 .pt-main-page :is(h1, h2, h3, p, strong),
 .pt-contact-dialog :is(h2, h3, p, small) {
   white-space: normal;
@@ -1237,13 +1272,13 @@
   text-wrap: balance;
 }
 
-.pt-main-page :is(.pt-hero-main p, .pt-group>p),
+.pt-main-page :is(.pt-hero-main p, .pt-group > p),
 .pt-contact-dialog .pt-contact-description {
   text-wrap: pretty;
 }
 
-.pt-main-page .pt-hero-main>div,
-.pt-main-page .pt-heading>* {
+.pt-main-page .pt-hero-main > div,
+.pt-main-page .pt-heading > * {
   min-width: 0;
   max-width: 100%;
 }
@@ -1260,7 +1295,7 @@
   word-break: normal;
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
   .pt-main-page .pt-hero-main h1 {
     font-size: clamp(24px, 8.2vw, 32px);
   }
@@ -1270,7 +1305,10 @@
   }
 }
 
-/* Hover motion remains enabled at every viewport width. */
+// =====================================================
+// 모든 화면에서 호버 스크롤 유지
+// =====================================================
+
 .pt-main-page .pt-rail {
   width: 100%;
   min-width: 0;

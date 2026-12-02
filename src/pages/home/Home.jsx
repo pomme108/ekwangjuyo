@@ -4,11 +4,11 @@ import { BrandTimeline } from './BrandTimeline'
 import { DesignStory } from './DesignStory'
 import { Best } from './Best'
 import { Gift } from './Gift'
-import PromotionBanner from './PromotionBanner';
-import MyTable from './MyTable';
+import PromotionBanner from './PromotionBanner'
+import MyTable from './MyTable'
 import Review from './Review'
 import SNS from './SNS'
-
+import { HomeSupport } from './HomeSupport'
 
 export const Home = () => {
   return (
@@ -20,9 +20,10 @@ export const Home = () => {
       <Best />
       <Gift />
       <PromotionBanner />
-      <MyTable/>
-      <Review/>
-      <SNS/>
+      <MyTable />
+      <Review />
+      <SNS />
+      <HomeSupport />
     </>
   )
 }

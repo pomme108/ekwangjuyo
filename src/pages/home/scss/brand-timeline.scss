@@ -231,3 +231,15 @@
     }
   }
 }
+
+@media (min-width: 1201px) {
+  .brand-timeline__title,
+  .brand-timeline__name {
+    font-weight: 500;
+  }
+
+  .brand-timeline__description {
+    font-weight: 500;
+    line-height: 20px;
+  }
+}

@@ -1,306 +1,335 @@
- .pt-brand-content {
-     width: 83.333333%;
-     max-width: 1600px;
-     margin: 0 auto;
-     font-family: Pretendard, sans-serif;
-     color: #111;
-     letter-spacing: 0;
-     container-type: inline-size
- }
+.pt-brand-content {
+  width: 83.333333%;
+  max-width: 1600px;
+  margin: 0 auto;
+  font-family: Pretendard, sans-serif;
+  color: #111;
+  letter-spacing: 0;
+  container-type: inline-size;
+}
 
- .pt-brand-content h2,
- .pt-brand-content p {
-     margin: 0;
-     letter-spacing: 0
- }
+.pt-brand-content h2,
+.pt-brand-content p {
+  margin: 0;
+  letter-spacing: 0;
+}
 
- .pt-brand-content h2 {
-     font-size: clamp(16px, 2cqw, 32px);
-     line-height: 1.25;
-     font-weight: 700
- }
+.pt-brand-content h2 {
+  font-size: clamp(16px, 2cqw, 32px);
+  line-height: 1.25;
+  font-weight: 700;
+}
 
- .pt-brand-content p {
-     font-size: clamp(13px, 1.5cqw, 24px);
-     line-height: 1.666667;
-     font-weight: 400;
-     white-space: pre-line;
-     overflow-wrap: anywhere
- }
+.pt-brand-content p {
+  font-size: clamp(13px, 1.5cqw, 24px);
+  line-height: 1.666667;
+  font-weight: 400;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
 
- .pt-brand-content .pt-brand-label {
-     font-weight: 500;
-     padding: 2.8125% 1.25% 2%;
-     border-bottom: 1px solid #555
- }
+// 상세정보 제목
+.pt-brand-content .pt-brand-label {
+  font-weight: 500;
+  padding: 2.8125% 1.25% 2%;
+  border-bottom: 1px solid #555;
+}
 
- .pt-brand-logo {
-     display: grid;
-     place-items: center;
-     padding: 8.5% 0 8.1875%
- }
+// 브랜드 로고
+.pt-brand-logo {
+  display: grid;
+  place-items: center;
+  padding: 8.5% 0 8.1875%;
+}
 
- .pt-brand-logo img {
-     width: 17.1875%;
-     aspect-ratio: 275/143;
-     object-fit: contain;
-     display: block
- }
+.pt-brand-logo img {
+  width: 17.1875%;
+  aspect-ratio: 275 / 143;
+  object-fit: contain;
+  display: block;
+}
 
- .pt-brand-intro {
-     display: grid;
-     grid-template-columns: 1fr 1fr;
-     gap: 1%;
-     align-items: center
- }
+// 브랜드 소개
+.pt-brand-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1%;
+  align-items: center;
+}
 
- .pt-brand-copy {
-     text-align: center;
-     padding: 0 2%
- }
+.pt-brand-copy {
+  text-align: center;
+  padding: 0 2%;
+}
 
- .pt-brand-copy p {
-     margin-top: 5.375%
- }
+.pt-brand-copy p {
+  margin-top: 5.375%;
+}
 
- .pt-brand-photo {
-     width: 100%;
-     aspect-ratio: 793/584;
-     object-fit: cover;
-     display: block
- }
+.pt-brand-photo {
+  width: 100%;
+  aspect-ratio: 793 / 584;
+  object-fit: cover;
+  display: block;
+}
 
- .pt-brand-collab {
-     text-align: center;
-     margin: 9.125% 0 9.375%
- }
+// 협업 소개
+.pt-brand-collab {
+  text-align: center;
+  margin: 9.125% 0 9.375%;
+}
 
- .pt-brand-collab p {
-     margin: 1.625% auto 0;
-     max-width: 100%
- }
+.pt-brand-collab p {
+  margin: 1.625% auto 0;
+  max-width: 100%;
+}
 
- .pt-brand-gallery {
-     display: grid;
-     grid-template-columns: 809fr 349fr 424fr;
-     gap: .5%;
-     align-items: stretch;
-     margin-bottom: 6.25%
- }
+// 브랜드 이미지 갤러리
+.pt-brand-gallery {
+  display: grid;
+  grid-template-columns: 809fr 349fr 424fr;
+  gap: 0.5%;
+  align-items: stretch;
+  margin-bottom: 6.25%;
+}
 
- .pt-brand-gallery img {
-     display: block;
-     width: 100%;
-     height: 36.1875cqw;
-     object-fit: cover
- }
+.pt-brand-gallery img {
+  display: block;
+  width: 100%;
+  height: 36.1875cqw;
+  object-fit: cover;
+}
 
- .pt-brand-content:has(img[src*="/detail/1/"]) .pt-brand-collab p {
-     max-width: 41.25%
- }
+.pt-brand-content:has(img[src*="/detail/1/"]) .pt-brand-collab p {
+  max-width: 41.25%;
+}
 
- @media(max-width:768px) {
-     .pt-brand-content {
-         width: 92%
-     }
+// =====================================================
+// 768px 이하 반응형
+// =====================================================
 
-     .pt-brand-intro {
-         grid-template-columns: 1fr;
-         gap: 24px
-     }
+@media (max-width: 768px) {
+  .pt-brand-content {
+    width: 92%;
+  }
 
-     .pt-brand-copy {
-         padding: 0
-     }
+  .pt-brand-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 
-     .pt-brand-logo img {
-         width: 35%
-     }
+  .pt-brand-copy {
+    padding: 0;
+  }
 
-     .pt-brand-copy p {
-         margin-top: 16px
-     }
+  .pt-brand-logo img {
+    width: 35%;
+  }
 
-     .pt-brand-content p {
-         white-space: normal
-     }
+  .pt-brand-copy p {
+    margin-top: 16px;
+  }
 
-     .pt-brand-content:has(img[src*="/detail/1/"]) .pt-brand-collab p {
-         max-width: 100%
-     }
+  .pt-brand-content p {
+    white-space: normal;
+  }
 
-     .pt-brand-gallery {
-         gap: 4px
-     }
+  .pt-brand-content:has(img[src*="/detail/1/"]) .pt-brand-collab p {
+    max-width: 100%;
+  }
 
-     .pt-brand-collab p {
-         margin-top: 12px
-     }
- }
+  .pt-brand-gallery {
+    gap: 4px;
+  }
 
- .pt-brand-content p {
-     white-space: normal;
-     word-break: keep-all;
-     overflow-wrap: break-word;
-     text-wrap: pretty
- }
+  .pt-brand-collab p {
+    margin-top: 12px;
+  }
+}
 
- @media(max-width:1024px) {
-     .pt-brand-content {
-         width: calc(100% - 160px)
-     }
+// 한글 줄바꿈 설정
+.pt-brand-content p {
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
 
-     .pt-brand-content h2 {
-         font-size: 20px;
-         line-height: 30px
-     }
+// =====================================================
+// 태블릿 반응형
+// =====================================================
 
-     .pt-brand-content p {
-         font-size: 16px;
-         line-height: 24px
-     }
+@media (max-width: 1024px) {
+  .pt-brand-content {
+    width: calc(100% - 160px);
+  }
 
-     .pt-brand-logo {
-         padding: 40px 0
-     }
+  .pt-brand-content h2 {
+    font-size: 20px;
+    line-height: 30px;
+  }
 
-     .pt-brand-logo img {
-         width: 180px;
-         max-width: 100%
-     }
+  .pt-brand-content p {
+    font-size: 16px;
+    line-height: 24px;
+  }
 
-     .pt-brand-intro {
-         grid-template-columns: repeat(2, minmax(0, 1fr));
-         gap: 20px
-     }
+  .pt-brand-logo {
+    padding: 40px 0;
+  }
 
-     .pt-brand-copy {
-         padding: 0
-     }
+  .pt-brand-logo img {
+    width: 180px;
+    max-width: 100%;
+  }
 
-     .pt-brand-photo {
-         aspect-ratio: 462/340
-     }
+  .pt-brand-intro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
 
-     .pt-brand-collab {
-         margin: 40px 0 24px
-     }
+  .pt-brand-copy {
+    padding: 0;
+  }
 
-     .pt-brand-gallery {
-         grid-template-columns: 464fr 204fr 260fr;
-         gap: 8px
-     }
+  .pt-brand-photo {
+    aspect-ratio: 462 / 340;
+  }
 
-     .pt-brand-gallery img {
-         height: auto;
-         aspect-ratio: auto;
-         min-height: 0;
-         height: 36cqw
-     }
- }
+  .pt-brand-collab {
+    margin: 40px 0 24px;
+  }
 
- @media(max-width:600px) {
-     .pt-brand-content {
-         width: calc(100% - 40px)
-     }
+  .pt-brand-gallery {
+    grid-template-columns: 464fr 204fr 260fr;
+    gap: 8px;
+  }
 
-     .pt-brand-content h2 {
-         font-size: 16px;
-         line-height: 24px
-     }
+  .pt-brand-gallery img {
+    height: auto;
+    aspect-ratio: auto;
+    min-height: 0;
+    height: 36cqw;
+  }
+}
 
-     .pt-brand-content p {
-         font-size: 14px;
-         line-height: 24px
-     }
+// =====================================================
+// 모바일 반응형
+// =====================================================
 
-     .pt-brand-logo {
-         padding: 24px 0
-     }
+@media (max-width: 600px) {
+  .pt-brand-content {
+    width: calc(100% - 40px);
+  }
 
-     .pt-brand-logo img {
-         width: 150px
-     }
+  .pt-brand-content h2 {
+    font-size: 16px;
+    line-height: 24px;
+  }
 
-     .pt-brand-intro {
-         grid-template-columns: 1fr;
-         gap: 16px
-     }
+  .pt-brand-content p {
+    font-size: 14px;
+    line-height: 24px;
+  }
 
-     .pt-brand-photo {
-         aspect-ratio: 350/258
-     }
+  .pt-brand-logo {
+    padding: 24px 0;
+  }
 
-     .pt-brand-collab {
-         margin: 32px 0 20px
-     }
+  .pt-brand-logo img {
+    width: 150px;
+  }
 
-     .pt-brand-gallery {
-         grid-template-columns: repeat(2, minmax(0, 1fr));
-         gap: 8px
-     }
+  .pt-brand-intro {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 
-     .pt-brand-gallery img {
-         height: auto;
-         aspect-ratio: 171/260
-     }
+  .pt-brand-photo {
+    aspect-ratio: 350 / 258;
+  }
 
-     .pt-brand-gallery img:first-child {
-         grid-column: 1/-1;
-         aspect-ratio: 350/250
-     }
- }
+  .pt-brand-collab {
+    margin: 32px 0 20px;
+  }
 
- @media (min-width: 601px) and (max-width: 1024px) {
-     .pt-brand-intro {
-         grid-template-columns: repeat(2, minmax(0, 1fr));
-     }
+  .pt-brand-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
 
-     .pt-brand-photo {
-         aspect-ratio: 422 / 340;
-     }
+  .pt-brand-gallery img {
+    height: auto;
+    aspect-ratio: 171 / 260;
+  }
 
-     .pt-brand-gallery {
-         grid-template-columns: minmax(0, 464fr) minmax(0, 204fr) minmax(0, 260fr);
-     }
+  .pt-brand-gallery img:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 350 / 250;
+  }
+}
 
-     .pt-brand-gallery img {
-         height: 39.35185185cqw;
-         min-width: 0;
-     }
+// =====================================================
+// 태블릿 이미지 및 레이아웃 보정
+// =====================================================
 
-     .pt-brand-copy {
-         min-width: 0;
-     }
- }
+@media (min-width: 601px) and (max-width: 1024px) {
+  .pt-brand-intro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
- /* Let brand copy grow vertically rather than splitting Korean words. */
- .pt-brand-content :is(h2, p) {
-     white-space: normal;
-     word-break: keep-all;
-     overflow-wrap: break-word;
-     height: auto;
- }
+  .pt-brand-photo {
+    aspect-ratio: 422 / 340;
+  }
 
- .pt-brand-content h2 {
-     text-wrap: balance;
- }
+  .pt-brand-gallery {
+    grid-template-columns:
+      minmax(0, 464fr)
+      minmax(0, 204fr)
+      minmax(0, 260fr);
+  }
 
- .pt-brand-content p {
-     text-wrap: pretty;
- }
+  .pt-brand-gallery img {
+    height: 39.35185185cqw;
+    min-width: 0;
+  }
 
- .pt-brand-content :is(.pt-brand-copy, .pt-brand-collab) {
-     min-width: 0;
-     max-width: 100%;
- }
+  .pt-brand-copy {
+    min-width: 0;
+  }
+}
 
- .pt-brand-content .pt-brand-intro {
-     grid-template-columns: repeat(2, minmax(0, 1fr));
- }
+// =====================================================
+// 텍스트 줄바꿈 및 레이아웃 최종 보정
+// =====================================================
 
- @media(max-width:600px) {
-     .pt-brand-content .pt-brand-intro {
-         grid-template-columns: minmax(0, 1fr);
-     }
- }
+// 한글 단어가 중간에서 잘리지 않도록 설정
+.pt-brand-content :is(h2, p) {
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  height: auto;
+}
+
+.pt-brand-content h2 {
+  text-wrap: balance;
+}
+
+.pt-brand-content p {
+  text-wrap: pretty;
+}
+
+.pt-brand-content :is(.pt-brand-copy, .pt-brand-collab) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pt-brand-content .pt-brand-intro {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 600px) {
+  .pt-brand-content .pt-brand-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

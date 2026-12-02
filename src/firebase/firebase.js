@@ -1,6 +1,6 @@
 
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { connectAuthEmulator, getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
@@ -13,10 +13,17 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-const app = initializeApp(firebaseConfig);
+const app = firebaseConfig.apiKey && firebaseConfig.projectId
+  ? initializeApp(firebaseConfig)
+  : null;
 
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const storage = getStorage(app);
+export const auth = app ? getAuth(app) : null;
+export const db = app ? getFirestore(app) : null;
+export const storage = app && firebaseConfig.storageBucket ? getStorage(app) : null;
+
+const emulatorUrl = import.meta.env.VITE_FIREBASE_AUTH_EMULATOR_URL;
+if (auth && import.meta.env.DEV && emulatorUrl && !auth.emulatorConfig) {
+  connectAuthEmulator(auth, emulatorUrl, { disableWarnings: true });
+}
 
 export default app;

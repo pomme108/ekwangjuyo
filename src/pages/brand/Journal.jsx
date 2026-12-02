@@ -1,0 +1,148 @@
+import { useState } from 'react'
+import { BrandHeading, BrandPhoto, BrandSort, BrandCard, BrandPagination } from './BrandCommon'
+import './scss/brand.scss'
+import { Link } from 'react-router-dom'
+
+const journal = '/images/brand/journal/'
+const stories = [
+  ['DESIGN', '소리잔, 한 잔에 담긴 울림', '마상배에서 시작된 소리와 쓰임의 이야기', 'journal-01.png'],
+  ['DESIGN', '한결, 삼베의 결을 담다', '전통 직물의 섬세한 결을 담은 도자', 'journal-02.png'],
+  ['DESIGN', '구슬잔, 작은 구슬의 즐거움', '그릇을 사용하는 순간에 발견하는 색과 형태의 즐거움', 'journal-03.png'],
+  ['DESIGN', '미각, 선과 면의 아름다움', '절제된 형태와 빛에 따라 달라지는 도자의 표정', 'journal-04.png'],
+  ['DESIGN', '백합, 자연에서 얻은 곡선', '부드러운 곡선과 일상의 쓰임을 살펴보세요', 'journal-05.png'],
+  ['CRAFT', '흙과 손, 불이 만드는 깊이', '성형과 유약, 소성으로 이어지는 도자 제작의 과정', 'journal-06.png'],
+  ['CRAFT', '오름가마에 남은 시간', '오래된 가마와 광주요가 이어온 도자문화의 기억', 'journal-07.png'],
+  ['LIVING', '그릇으로 완성하는 우리 식탁', '음식과 그릇이 어우러지는 일상의 풍경', 'journal-08.png'],
+  ['DESIGN', '산수화, 식탁 위에 펼쳐진 풍경', '이천의 산과 능선을 닮은 유려한 곡선의 아름다움', 'journal-09.png'],
+].map(([category, title, description, image], i) => ({
+  id: i + 1,
+  category,
+  title,
+  description,
+  image: journal + image,
+  views: [1250, 980, 1820, 760, 1420, 620, 840, 1120, 540][i],
+  likes: [85, 120, 76, 42, 150, 38, 64, 92, 28][i],
+}))
+
+const featured = [
+  {
+    id: 'surface',
+    category: 'CRAFT',
+    title: '흙에서 피어난 우리의 빛깔',
+    description: '흙과 유약, 불의 온도가 만나 완성되는 저마다의 빛깔. 한국 도자에 깃든 깊고 은은한 색의 이야기를 만나보세요.',
+    image: journal + 'banner-01.png',
+  },
+  {
+    id: 'wolbaek',
+    category: 'DESIGN',
+    title: '월백, 달빛을 닮은 흰 그릇',
+    description: '가마에서 발견한 미완의 표면을 새로운 미감으로 풀어낸 월백. 은은한 반무광과 순백의 감각을 만나보세요.',
+    image: journal + 'banner-02.png',
+  },
+  {
+    id: 'living',
+    category: 'LIVING',
+    title: '한 잔에 깃든 우리의 풍류',
+    description: '술을 담는 그릇에서 함께하는 순간의 멋까지. 한국의 음주 문화와 그 안에 담긴 도자의 가치를 들여다봅니다.',
+    image: journal + 'banner-03.png',
+  },
+]
+const categories = ['ALL STORIES', 'DESIGN', 'CRAFT', 'LIVING']
+
+export const Journal = () => {
+  const [slide, setSlide] = useState(1)
+  const [category, setCategory] = useState(categories[0])
+  const [sort, setSort] = useState('latest')
+  const [page, setPage] = useState(1)
+  const move = delta => setSlide(i => (i + delta + featured.length) % featured.length)
+  const filtered = stories.filter(item =>
+    category === 'ALL STORIES' || item.category === category)
+
+  const sorted = [...filtered].sort((a, b) => {
+    switch (sort) {
+      case 'popular':
+        return b.likes - a.likes
+
+      case 'views':
+        return b.views - a.views
+
+      case 'latest':
+      default:
+        return a.id - b.id
+    }
+  })
+
+  const pageSize = 9
+  const pageCount = Math.max(1, Math.ceil(sorted.length / pageSize))
+  const visible = sorted.slice(
+    (page - 1) * pageSize,
+    page * pageSize
+  )
+
+  return <main className="brand-page brand-journal">
+    <BrandHeading title="매거진" />
+    <section className="brand-featured" aria-label="추천 매거진">
+      <div className="brand-featured__track">{[-1, 0, 1].map(offset => {
+        const item = featured[(slide + offset + featured.length) % featured.length]
+        return <article key={item.id} className="brand-featured__slide" aria-hidden={offset !== 0}>
+          <div className="brand-featured__image">
+            <BrandPhoto key={item.image} src={item.image} fallback={item.fallback} />
+          </div>
+          <div className="brand-featured__copy">
+            <span>FEATURED STORY / {item.category}</span>
+            <h2>{item.title}</h2><p>{item.description}</p>
+            <Link
+              to={`/brand/journal/${item.id}`}
+              className="brand-featured__more"
+              tabIndex={offset === 0 ? 0 : -1}
+            >
+              이야기 읽기
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </article>
+      })}
+      </div>
+      <button className="brand-featured__prev"
+        type="button"
+        onClick={() => move(-1)} aria-label="이전 추천 이야기">
+        <img src="/images/icon/promotion-arrow.svg" alt="" />
+      </button>
+      <button className="brand-featured__next"
+        type="button"
+        onClick={() => move(1)} aria-label="다음 추천 이야기">
+        <img src="/images/icon/promotion-arrow.svg" alt="" />
+      </button>
+    </section>
+    <section className="brand-inner brand-list">
+      <nav className="brand-tabs" aria-label="매거진 분류">{categories.map(c =>
+        <button
+          type="button" key={c} aria-pressed={c === category}
+          onClick={() => { setCategory(c); setPage(1) }}>{c}</button>)}
+      </nav>
+      <BrandSort
+        options={[
+          ['latest', '최신순'],
+          ['popular', '인기순'],
+          ['views', '조회순']
+        ]}
+        value={sort}
+        onChange={v => {
+          setSort(v)
+          setPage(1)
+        }}
+        count={sorted.length}
+        unit="stories" />
+      <div className="brand-grid">
+        {visible.map(item => (
+          <BrandCard key={item.id} item={item} />
+        ))}
+      </div>
+      <BrandPagination
+        page={page}
+        total={pageCount}
+        onChange={setPage}
+      />
+    </section>
+  </main>
+}

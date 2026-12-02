@@ -1,4 +1,3 @@
-
 .design-story {
   width: 100%;
   padding-top: 160px;
@@ -271,6 +270,35 @@
     }
   }
 
+  // ==============================
+  // 더보기 버튼
+  // ==============================
+
+  &__more {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: fit-content;
+    margin: 59px 0 0 auto;
+    color: var(--color-neutral-black);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 30px;
+    text-decoration: none;
+
+    @media (max-width: 1024px) {
+      margin-top: 34px;
+    }
+
+    @media (max-width: 767px) {
+      margin-top: 20px;
+    }
+  }
+
+  // ==============================
+  // 헤리티지 상품 목록
+  // ==============================
+
   &__heritage-catalog {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -278,18 +306,19 @@
     row-gap: 32px;
     width: calc(100% - 80px);
     max-width: 1644px;
-    margin: 110px auto 0;
+    margin: 21px auto 0;
     padding: 0 0 25px;
+    scroll-margin-top: 80px;
     list-style: none;
 
     @media (max-width: 1024px) {
-      margin-top: 70px;
+      margin-top: 6px;
     }
 
     @media (max-width: 767px) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       width: calc(100% - 40px);
-      margin-top: 56px;
+      margin-top: 6px;
     }
   }
 
@@ -463,9 +492,35 @@
   }
 }
 
+// 모션 감소 설정 대응
 @media (prefers-reduced-motion: reduce) {
   .design-story__image-layer,
   .design-story__product img {
     transition: none;
+  }
+}
+
+@media (min-width: 1201px) {
+  .design-story__description {
+    line-height: 40px;
+  }
+
+  .design-story__tab {
+    font-weight: 700;
+    line-height: 30px;
+  }
+
+  .design-story__series,
+  .design-story__summary {
+    line-height: 30px;
+  }
+
+  .design-story__subtitle {
+    font-weight: 500;
+    line-height: 40px;
+  }
+
+  .design-story__catalog-status {
+    line-height: 20px;
   }
 }

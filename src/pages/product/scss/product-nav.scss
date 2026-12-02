@@ -1,0 +1,101 @@
+.product-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 520px;
+  max-width: 100%;
+
+  gap: 80px;
+  margin: 22px auto 80px;
+
+  .product-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    flex-shrink: 0;
+    width: 120px;
+
+    gap: 20px;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    font-family: inherit;
+
+    &:disabled {
+      cursor: default;
+    }
+
+    .product-nav-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 120px;
+      height: 120px;
+
+      border-radius: 50%;
+
+      transition: background-color 0.3s ease;
+
+      img {
+        display: block;
+        width: 100px;
+        height: 100px;
+
+        object-fit: contain;
+      }
+    }
+
+    span {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 30px;
+      text-align: center;
+      color: #3a3b3e;
+    }
+
+    // 전체상품
+    &.product-nav-item--all {
+      .product-nav-icon {
+        background-color: #ddd;
+      }
+
+      &.active {
+        .product-nav-icon {
+          background-color: #a1a1a1;
+        }
+      }
+    }
+
+    // 컬렉션
+    &.product-nav-item--collection {
+      .product-nav-icon {
+        background-color: #e8d8c2;
+      }
+
+      &.active {
+        .product-nav-icon {
+          background-color: #a69267;
+        }
+      }
+    }
+
+    // 선물세트
+    &.product-nav-item--gift {
+      .product-nav-icon {
+        background-color: #bacec9;
+      }
+
+      &.active {
+        .product-nav-icon {
+          background-color: #6c9389;
+        }
+      }
+    }
+  }
+}

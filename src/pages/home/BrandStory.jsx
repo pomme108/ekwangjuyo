@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react'
 import { StoryTitle } from './StoryTitle'
 import { RollingText } from './RollingText'
