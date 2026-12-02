@@ -67,3 +67,94 @@
 
 /* Seamless repeated rail: keep existing card geometry. */
 .pt-rail { position: relative; }
+
+/* Responsive Figma: 1024 / 390. Scope all overrides to partnership. */
+.pt-main-page,.pt-subpage{min-width:0;overflow-x:clip}
+.pt-rail-wrap{min-width:0;max-width:100%;overflow:hidden}
+.pt-main-page .pt-card strong{overflow-wrap:anywhere;word-break:keep-all}
+.pt-page .pt-hero-main .pt-button{font-family:Pretendard,sans-serif}
+@media(max-width:1024px){
+ .pt-page .pt-hero-main{height:420px}
+ .pt-hero-main>div{left:80px;width:calc(100% - 160px);top:50%;transform:translateY(-50%);gap:20px}
+ .pt-hero-main h1{font-size:32px;line-height:40px}.pt-hero-main p{font-size:20px;line-height:30px;word-break:keep-all}
+ .pt-page .pt-hero-main .pt-button{width:117px;height:41px;font-size:14px}
+ .pt-main-page .pt-content{width:calc(100% - 160px);padding:40px 0}
+ .pt-main-page .pt-heading h2{font-size:24px;line-height:32px}.pt-main-page .pt-heading p{font-size:32px;line-height:40px}
+ .pt-main-page .pt-group h3{font-size:20px;line-height:30px}.pt-main-page .pt-group>p{font-size:14px;line-height:24px;margin:8px 0 24px}
+ .pt-main-page .pt-card{flex-basis:calc((100% - 40px)/3)}.pt-main-page .pt-card strong{font-size:16px;line-height:24px;margin:8px 0 4px}.pt-main-page .pt-card span{font-size:14px;line-height:20px}
+}
+@media(max-width:600px){
+ .pt-page .pt-hero-main{height:380px}.pt-hero-main>div{left:20px;width:calc(100% - 40px);gap:16px}.pt-hero-main h1{font-size:32px;line-height:40px}.pt-hero-main p{font-size:14px;line-height:20px}
+ .pt-main-page .pt-content{width:calc(100% - 40px);padding:32px 0}.pt-main-page .pt-heading h2{font-size:16px;line-height:24px}.pt-main-page .pt-heading p{font-size:24px;line-height:32px;word-break:keep-all}
+ .pt-main-page .pt-group h3{font-size:16px;line-height:24px}.pt-main-page .pt-group>p{font-size:11px;line-height:18px;margin:8px 0 24px}
+ .pt-main-page .pt-rail{gap:12px}.pt-main-page .pt-card{flex-basis:calc((100% - 12px)/2)}.pt-main-page .pt-card strong{font-size:14px;line-height:20px;margin:6px 0 2px}.pt-main-page .pt-card span{font-size:11px;line-height:16px}
+ .pt-contact-dialog{width:min(390px,100%);height:auto;max-height:100dvh}.pt-contact-dialog .pt-dialog-inner{padding-inline:20px}.pt-contact-dialog h2{font-size:24px;line-height:32px}
+}
+
+/* Figma contact popup corner radii: Desktop / Tablet / Mobile. */
+.pt-contact-dialog { border-radius: 16px; }
+@media (max-width: 1024px) { .pt-contact-dialog { border-radius: 12px; } }
+@media (max-width: 600px) { .pt-contact-dialog { border-radius: 8px; } }
+
+/* Continuous hover rail: prevent snap from cancelling incremental scrolling. */
+.pt-main-page .pt-rail { scroll-snap-type: none; scroll-behavior: auto; }
+.pt-main-page .pt-rail .pt-card { scroll-snap-align: none; }
+
+/* Compact mobile contact popup: shrink content, not just the viewport. */
+@media (max-width: 600px) {
+  .pt-contact-dialog { width: min(350px, calc(100% - 32px)); height: auto; min-height: 0; max-height: calc(100dvh - 24px); overflow: auto; border-radius: 8px; }
+  .pt-contact-dialog .pt-dialog-inner { min-height: 0; height: auto; padding: 20px 16px 22px; }
+  .pt-contact-dialog .pt-close { top: 6px; right: 6px; width: 32px; height: 32px; }
+  .pt-contact-dialog .pt-close img { width: 24px; height: 24px; }
+  .pt-contact-dialog .pt-contact-eyebrow { font-size: 11px; line-height: 16px; margin: 0 0 2px; }
+  .pt-contact-dialog h2 { font-size: 20px; line-height: 26px; margin: 0 0 6px; }
+  .pt-contact-dialog .pt-contact-description { font-size: 12px; line-height: 17px; margin: 0 0 12px; word-break: keep-all; }
+  .pt-contact-dialog .pt-contact-description br { display: none; }
+  .pt-contact-dialog section, .pt-contact-dialog section:last-of-type { margin: 0 0 10px; padding: 0; }
+  .pt-contact-dialog h3 { font-size: 14px; line-height: 20px; margin: 0 0 4px; }
+  .pt-contact-dialog section a { min-height: 44px; padding: 5px 8px; margin: 0 0 4px; gap: 6px; font-size: 13px; line-height: 18px; }
+  .pt-contact-dialog .pt-contact-icon, .pt-contact-dialog .pt-contact-chevron { width: 16px; height: 16px; flex-basis: 16px; }
+  .pt-contact-dialog small { font-size: 11px; line-height: 15px; padding-top: 6px; word-break: keep-all; }
+}
+
+/* Native dialog: avoid stretching between top and bottom when height is auto. */
+@media (max-width: 600px) {
+  dialog.pt-dialog.pt-contact-dialog {
+    inset: 50% auto auto 50% !important;
+    transform: translate(-50%, -50%);
+    margin: 0 !important;
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 24px) !important;
+    background-size: cover;
+    overflow: auto;
+  }
+  dialog.pt-dialog.pt-contact-dialog > .pt-dialog-inner {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 22px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+ .pt-main-page .pt-rail { gap: 20px; }
+ .pt-main-page .pt-card { flex: 0 0 calc((100% - 40px) / 3); }
+}
+
+/* Responsive Korean typography: keep words intact and balance headings. */
+.pt-main-page :is(h1,h2,h3,p,strong), .pt-contact-dialog :is(h2,h3,p,small) {
+  white-space: normal; word-break: keep-all; overflow-wrap: break-word;
+}
+.pt-main-page :is(h1,h2,h3), .pt-main-page .pt-heading p { text-wrap: balance; }
+.pt-main-page :is(.pt-hero-main p,.pt-group>p), .pt-contact-dialog .pt-contact-description { text-wrap: pretty; }
+.pt-main-page .pt-hero-main>div, .pt-main-page .pt-heading>* { min-width: 0; max-width: 100%; }
+.pt-main-page .pt-card strong { height: auto; min-height: 0; overflow: visible; }
+.pt-contact-dialog section a span { min-width: 0; overflow-wrap: anywhere; word-break: normal; }
+@media(max-width:600px) {
+  .pt-main-page .pt-hero-main h1 { font-size: clamp(24px, 8.2vw, 32px); }
+  .pt-main-page .pt-heading p { font-size: clamp(20px, 6.15vw, 24px); }
+}
+
+/* Hover motion remains enabled at every viewport width. */
+.pt-main-page .pt-rail { width:100%; min-width:0; max-width:100%; overflow-x:auto; scroll-snap-type:none !important; scroll-behavior:auto !important; }
+.pt-main-page .pt-rail .pt-card { scroll-snap-align:none !important; }
