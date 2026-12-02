@@ -48,11 +48,10 @@ export const ProductNav = () => {
           <button
             key={category.id}
             type="button"
-            className={`product-nav-item ${category.id} ${
+            className={`product-nav-item product-nav-item--${category.id} ${
               isActive ? 'active' : ''
             }`}
             aria-current={isActive ? 'page' : undefined}
-            disabled={category.id === 'gift'}
             onClick={() => navigate(category.path)}
           >
             <div className="product-nav-icon">

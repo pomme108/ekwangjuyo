@@ -11,6 +11,7 @@ import { Home } from './pages/home/Home';
 import { Product } from './pages/product/Product';
 import { ProductList } from './pages/product/ProductList';
 import { ProductCollection } from './pages/product/ProductCollection';
+import { ProductGift } from './pages/product/ProductGift';
 
 // 브랜드
 import { About } from './pages/brand/About';
@@ -97,6 +98,11 @@ function App() {
           <Route
             path="/products/collection"
             element={<ProductCollection />}
+          />
+
+          <Route
+            path="/products/gift"
+            element={<ProductGift />}
           />
 
           {/* 카테고리별 상품 목록 */}

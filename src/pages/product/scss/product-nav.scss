@@ -60,7 +60,7 @@
     }
 
     // 전체상품
-    &.all {
+    &.product-nav-item--all {
       .product-nav-icon {
         background-color: #ddd;
       }
@@ -73,7 +73,7 @@
     }
 
     // 컬렉션
-    &.collection {
+    &.product-nav-item--collection {
       .product-nav-icon {
         background-color: #e8d8c2;
       }
@@ -86,7 +86,7 @@
     }
 
     // 선물세트
-    &.gift {
+    &.product-nav-item--gift {
       .product-nav-icon {
         background-color: #bacec9;
       }
