@@ -19,7 +19,11 @@ import { Journal } from './pages/brand/Journal';
 import { News } from './pages/brand/News';
 import { Store } from './pages/brand/Store';
 
-import { Partnership, PartnershipDetail } from './pages/partnership/Partnership';
+// 파트너십
+import {
+  Partnership,
+  PartnershipDetail
+} from './pages/partnership/Partnership';
 
 // 미구현 페이지
 import { UnavailablePage } from './pages/UnavailablePage';
@@ -94,7 +98,6 @@ function App() {
             element={<Product />}
           />
 
-          {/* 컬렉션 */}
           <Route
             path="/products/collection"
             element={<ProductCollection />}
@@ -105,7 +108,6 @@ function App() {
             element={<ProductGift />}
           />
 
-          {/* 카테고리별 상품 목록 */}
           <Route
             path="/products/:category"
             element={<ProductList />}
@@ -141,13 +143,32 @@ function App() {
           />
 
           {/* ==============================
-              로그인·회원가입·비회원 주문조회
+              파트너십
           ============================== */}
 
-          <Route path="/partnership" element={<Partnership />} />
-          <Route path="/partnership/dining" element={<Partnership />} />
-          <Route path="/partnership/contact" element={<Partnership initialContact />} />
-          <Route path="/partnership/:id" element={<PartnershipDetail />} />
+          <Route
+            path="/partnership"
+            element={<Partnership />}
+          />
+
+          <Route
+            path="/partnership/dining"
+            element={<Partnership />}
+          />
+
+          <Route
+            path="/partnership/contact"
+            element={<Partnership initialContact />}
+          />
+
+          <Route
+            path="/partnership/:id"
+            element={<PartnershipDetail />}
+          />
+
+          {/* ==============================
+              로그인·회원가입·비회원 주문조회
+          ============================== */}
 
           <Route
             path="/login"
@@ -195,13 +216,11 @@ function App() {
             }
           >
 
-            {/* 마이페이지 메인 */}
             <Route
               index
               element={<MemberPage />}
             />
 
-            {/* 주문·배송 조회 및 요청 */}
             <Route
               path="orders"
               element={
@@ -227,37 +246,31 @@ function App() {
               element={<MemberPage page="requests" />}
             />
 
-            {/* 쿠폰·적립금 */}
             <Route
               path="benefits"
               element={<MemberPage page="benefits" />}
             />
 
-            {/* 최근 본 상품 */}
             <Route
               path="recent"
               element={<MemberPage page="recent" />}
             />
 
-            {/* 나의 게시글 */}
             <Route
               path="posts"
               element={<MemberPage page="posts" />}
             />
 
-            {/* 회원정보 관리 */}
             <Route
               path="profile"
               element={<MemberPage page="profile" />}
             />
 
-            {/* 배송지 관리 */}
             <Route
               path="addresses"
               element={<MemberPage page="addresses" />}
             />
 
-            {/* 배송지 추가 */}
             <Route
               path="addresses/new"
               element={<MemberPage page="address" />}

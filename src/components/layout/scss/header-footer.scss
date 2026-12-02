@@ -221,7 +221,8 @@
 
 .site-header__sub {
   clip-path: inset(-4px 0 0);
-  transition: clip-path var(--header-menu-slide-duration) ease, background-color 350ms ease;
+  transition: clip-path var(--header-menu-slide-duration) ease,
+    background-color 350ms ease;
 
   @starting-style {
     clip-path: inset(-4px 0 100%);
@@ -240,7 +241,10 @@
   justify-content: space-between;
   --submenu-padding-left: clamp(20px, 3.958333vw, 76px);
   padding: 23px clamp(20px, 3.177vw, 61px) 13px;
-  padding-left: max(var(--submenu-padding-left), calc((100% - 1920px) / 2 + var(--submenu-padding-left)));
+  padding-left: max(
+    var(--submenu-padding-left),
+    calc((100% - 1920px) / 2 + var(--submenu-padding-left))
+  );
   background-color: rgb(255 255 255 / 95%);
   color: $color-bg;
   font-size: 14px;
@@ -287,6 +291,7 @@
   @media (width > 1920px) {
     padding-right: calc((100% - 1920px) / 2 + 67px);
   }
+
   font-size: 15px;
   line-height: 20px;
 
@@ -337,19 +342,19 @@
 .site-header__sub :is(.site-header__group, .site-header__sub-list > li) {
   opacity: 1;
   //transition: opacity 330ms ease;
-  transition:1000ms;
+  transition: 1000ms;
   transition-delay: calc(10ms + var(--header-item-order, 0) * 165ms);
 
   &:focus-within {
     opacity: 1;
-    //오설록 헤더효과
+    // 오설록 헤더효과
     transform: translateY(0px);
     transition: none;
   }
 
   @starting-style {
     opacity: 0;
-    //오설록 헤더효과
+    // 오설록 헤더효과
     transform: translateY(-20px);
   }
 }
@@ -565,7 +570,8 @@
   display: block;
   width: 25px;
   height: 25px;
-  background: url(/images/header-footer/chevron-down.svg) no-repeat center / contain;
+  background: url(/images/header-footer/chevron-down.svg)
+    no-repeat center / contain;
   transition: transform 0.2s;
 }
 
@@ -614,7 +620,8 @@
   display: block;
   width: 20px;
   height: 20px;
-  background: url(/images/header-footer/arrow-up-right.svg) no-repeat center / contain;
+  background: url(/images/header-footer/arrow-up-right.svg)
+    no-repeat center / contain;
 }
 
 // Copyright / 약관
@@ -667,12 +674,40 @@
 }
 
 // =====================================================
+// 일반 페이지 헤더
+// =====================================================
+
+// 일반 페이지: 흰색 헤더에서는 검정 로고, 메뉴 및 아이콘 유지.
+// 홈 영상 위 overlay 헤더의 기존 동작은 유지.
+.site-header:not(.site-header--overlay) {
+  background-color: #fff;
+  color: #111;
+  z-index: 100;
+
+  .site-header__nav a,
+  .site-header__utilities,
+  .site-header__lang button {
+    color: #111;
+  }
+
+  .site-header__logo img,
+  .site-header__shortcuts img {
+    filter: brightness(0);
+  }
+
+  .site-header__sub {
+    background-color: #fff;
+    color: #111;
+  }
+}
+
+// =====================================================
 // 헤더 오른쪽 메뉴 및 모바일 공통 헤더
 // =====================================================
 
 .site-header:not(.site-header--overlay) {
   color: var(--color-neutral-black);
-  z-index: 10;
+  z-index: 100;
 }
 
 .site-header:not(.site-header--overlay) .site-header__logo img {
