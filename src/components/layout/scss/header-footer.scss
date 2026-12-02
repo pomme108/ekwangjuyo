@@ -1,4 +1,5 @@
 .site-header {
+  --header-padding-inline: clamp(20px, 4.166667vw, 80px);
   position: sticky;
   top: 0;
   left: 0;
@@ -25,10 +26,6 @@
   width: 100%;
   z-index: 100;
 
-  .site-header__logo {
-    transform: none;
-  }
-
   .site-header__logo img,
   .site-header__utilities img {
     filter: brightness(0) invert(1);
@@ -37,7 +34,7 @@
 
 // 서브 페이지: 헤더 기본 스타일 고정
 .site-header:not(.site-header--overlay) {
-  background-color: rgb(255 255 255 / 70%);
+  background-color: rgb(255 255 255 / 95%);
   color: $color-bg;
 
   .site-header__logo img,
@@ -50,11 +47,39 @@
   }
 }
 
+.site-header--overlay::before {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 100dvh;
+  z-index: -1;
+  pointer-events: none;
+  background-color: rgb(0 0 0 / 24%);
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+
+.site-header--overlay[data-menu-open]::before {
+  opacity: 1;
+}
+
 // 메인 페이지: Hover 시 스타일 변경
 @media (hover: hover) {
-  .site-header--overlay:hover {
-    background-color: rgb(255 255 255 / 70%);
+  .site-header--overlay {
+    transition: background-color 550ms ease, color 300ms ease;
+  }
+
+  .site-header--overlay:is(:hover, [data-menu-open]) {
+    background-color: rgb(255 255 255 / 95%);
     color: $color-bg;
+
+    & ~ .main-hero .main-hero__logo {
+      visibility: hidden;
+    }
+
+    .site-header__logo--home {
+      visibility: visible;
+    }
 
     .site-header__logo img,
     .site-header__utilities img {
@@ -85,6 +110,10 @@
     background-color: #fff;
   }
 
+  & ~ .main-hero .main-hero__logo {
+    visibility: hidden;
+  }
+
   .site-header__logo--home {
     visibility: visible;
   }
@@ -102,7 +131,7 @@
   min-height: 68px;
   max-width: 1920px;
   margin-inline: auto;
-  padding-inline: clamp(20px, 3.854vw, 74px) clamp(20px, 3.177vw, 61px);
+  padding-inline: var(--header-padding-inline);
 }
 
 // 메인 메뉴
@@ -111,6 +140,7 @@
   display: flex;
   align-items: center;
   gap: clamp(16px, 2.1875vw, 42px);
+  line-height: 24px;
 
   a {
     white-space: nowrap;
@@ -121,13 +151,26 @@
   }
 }
 
+@media (width >= 1920px) {
+  .site-header__nav:lang(ko) > a:nth-child(1) {
+    min-width: 28px;
+  }
+
+  .site-header__nav:lang(ko) > a:nth-child(2) {
+    min-width: 42px;
+  }
+
+  .site-header__nav:lang(ko) > a:nth-child(n + 3) {
+    min-width: 56px;
+  }
+}
+
 // 헤더 로고
 .site-header__logo {
   grid-area: logo;
   display: block;
   width: 130px;
   height: 68px;
-  transform: translateX(clamp(0px, calc((100vw - 960px) * 0.052604), 50.5px));
 
   img {
     display: block;
@@ -177,6 +220,13 @@
 // =====================================================
 
 .site-header__sub {
+  clip-path: inset(-4px 0 0);
+  transition: clip-path var(--header-menu-slide-duration) ease, background-color 350ms ease;
+
+  @starting-style {
+    clip-path: inset(-4px 0 100%);
+  }
+
   position: absolute;
   top: 100%;
   left: 0;
@@ -188,8 +238,10 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: 23px clamp(20px, 3.177vw, 61px) 13px clamp(20px, 3.854vw, 74px);
-  background-color: rgb(255 255 255 / 70%);
+  --submenu-padding-left: clamp(20px, 3.958333vw, 76px);
+  padding: 23px clamp(20px, 3.177vw, 61px) 13px;
+  padding-left: max(var(--submenu-padding-left), calc((100% - 1920px) / 2 + var(--submenu-padding-left)));
+  background-color: rgb(255 255 255 / 95%);
   color: $color-bg;
   font-size: 14px;
   line-height: 18px;
@@ -215,9 +267,41 @@
   }
 }
 
+.site-header .site-header__sub[inert] {
+  clip-path: inset(-4px 0 100%);
+  background-color: transparent;
+  pointer-events: none;
+}
+
+@starting-style {
+  .site-header .site-header__sub {
+    background-color: transparent;
+  }
+}
+
 // 메뉴별 하위 메뉴 높이
 .site-header__sub--products {
   min-height: 288px;
+  padding-right: clamp(20px, 3.489583vw, 67px);
+
+  @media (width > 1920px) {
+    padding-right: calc((100% - 1920px) / 2 + 67px);
+  }
+  font-size: 15px;
+  line-height: 20px;
+
+  .site-header__group {
+    gap: 18px;
+  }
+
+  .site-header__group:not(:last-child) {
+    min-height: 58px;
+    align-content: start;
+  }
+
+  .site-header__group-list:empty {
+    display: none;
+  }
 }
 
 .site-header__sub--brand {
@@ -250,14 +334,61 @@
   color: #2d5a47;
 }
 
-.site-header__group-list,
-.site-header__sub-list {
-  a {
-    white-space: nowrap;
+.site-header__sub :is(.site-header__group, .site-header__sub-list > li) {
+  opacity: 1;
+  //transition: opacity 330ms ease;
+  transition:1000ms;
+  transition-delay: calc(10ms + var(--header-item-order, 0) * 165ms);
 
-    &:hover {
-      color: #888;
-    }
+  &:focus-within {
+    opacity: 1;
+    //오설록 헤더효과
+    transform: translateY(0px);
+    transition: none;
+  }
+
+  @starting-style {
+    opacity: 0;
+    //오설록 헤더효과
+    transform: translateY(-20px);
+  }
+}
+
+.site-header__sub:not([inert]) .site-header__group:not(:focus-within) {
+  transition-duration: 560ms;
+  transition-timing-function: cubic-bezier(0.35, 0, 0.25, 1);
+  transition-delay: calc(40ms + var(--header-item-order, 0) * 315ms);
+}
+
+.site-header__sub[inert] :is(.site-header__group, .site-header__sub-list > li) {
+  opacity: 0;
+  transition-duration: 330ms;
+  transition-delay: 0ms;
+}
+
+.site-header__sub a {
+  transition: opacity 330ms ease, color 300ms ease;
+
+  &:hover,
+  &:focus-visible {
+    color: #2d5a47;
+    opacity: 0.75;
+  }
+}
+
+.site-header__group-list a,
+.site-header__sub-list a {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header--overlay,
+  .site-header__sub,
+  .site-header--overlay::before,
+  .site-header__sub :is(.site-header__group, .site-header__sub-list > li),
+  .site-header__sub:not([inert]) .site-header__group:not(:focus-within),
+  .site-header__sub a {
+    transition: none;
   }
 }
 
@@ -274,6 +405,8 @@
   display: flex;
   flex-direction: column;
   gap: 28px;
+  font-size: 15px;
+  line-height: 20px;
 }
 
 // 제품 하위 메뉴 미리보기 이미지
@@ -542,11 +675,6 @@
   z-index: 10;
 }
 
-.site-header:not(.site-header--overlay) .site-header__logo {
-  transform: none;
-  width: 100px;
-}
-
 .site-header:not(.site-header--overlay) .site-header__logo img {
   object-fit: contain;
   filter: brightness(0);
@@ -574,7 +702,6 @@
 // 영어 모드에서는 헤더 로고 표시
 html[lang='en'] .site-header__logo--home {
   visibility: visible;
-  transform: none;
 }
 
 // 모바일 메뉴 기본 숨김

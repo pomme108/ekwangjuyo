@@ -9,6 +9,8 @@ import { Home } from './pages/home/Home';
 
 // 제품
 import { Product } from './pages/product/Product';
+import { ProductList } from './pages/product/ProductList';
+import { ProductCollection } from './pages/product/ProductCollection';
 
 // 브랜드
 import { About } from './pages/brand/About';
@@ -87,6 +89,18 @@ function App() {
           <Route
             path="/products"
             element={<Product />}
+          />
+
+          {/* 컬렉션 */}
+          <Route
+            path="/products/collection"
+            element={<ProductCollection />}
+          />
+
+          {/* 카테고리별 상품 목록 */}
+          <Route
+            path="/products/:category"
+            element={<ProductList />}
           />
 
           {/* ==============================

@@ -208,8 +208,11 @@ const englishMenu = [
   'Partnership'
 ]
 
+const menuSlideDuration = 380
+
 export const Header = () => {
   const [active, setActive] = useState(null)
+  const [menuClosing, setMenuClosing] = useState(false)
   const [previewImage, setPreviewImage] = useState(null)
   const [utility, setUtility] = useState(null)
   const [logoutError, setLogoutError] = useState(false)
@@ -270,19 +273,25 @@ export const Header = () => {
   // 메뉴 열기 및 이미지 초기화
   function openMenu(id) {
     keepMenu()
+    setMenuClosing(false)
     setActive(id)
     setPreviewImage(null)
   }
 
   // 메뉴 닫기 지연
   function closeMenu() {
+    if (!active || menuClosing) return
     keepMenu()
 
     closeTimer.current = setTimeout(() => {
-      setActive(null)
-      setPreviewImage(null)
-      closeTimer.current = null
-    }, 150)
+      setMenuClosing(true)
+      closeTimer.current = setTimeout(() => {
+        setActive(null)
+        setPreviewImage(null)
+        setMenuClosing(false)
+        closeTimer.current = null
+      }, menuSlideDuration)
+    }, 80)
   }
 
   // 컴포넌트 제거 시 타이머 정리
@@ -301,6 +310,7 @@ export const Header = () => {
     closeTimer.current = null
 
     setActive(null)
+    setMenuClosing(false)
     setPreviewImage(null)
     setUtility(state?.openSearch ? 'search' : null)
   }, [key, state])
@@ -453,6 +463,8 @@ export const Header = () => {
     <header
       ref={header}
       className={`site-header${isOverlay ? ' site-header--overlay' : ''}${isOverlay && isScrolled ? ' site-header--scrolled' : ''}`}
+      style={{ '--header-menu-slide-duration': `${menuSlideDuration}ms` }}
+      data-menu-open={activeMenu && !menuClosing ? 'true' : undefined}
       data-utility={utility ?? undefined}
       onMouseLeave={closeMenu}
     >
@@ -761,17 +773,19 @@ export const Header = () => {
       {activeMenu && (
         <div
           className={`site-header__sub site-header__sub--${activeMenu.class}`}
+          inert={menuClosing}
           onMouseEnter={keepMenu}
           onMouseLeave={closeMenu}
         >
           {activeMenu.groups ? (
-            <div className="site-header__groups">
+            <div key={activeMenu.id} className="site-header__groups">
 
               {activeMenu.groups.map(
-                ({ id, title, path, items }) => (
+                ({ id, title, path, items }, index) => (
                   <section
                     key={id}
                     className="site-header__group"
+                    style={{ '--header-item-order': index }}
                   >
                     <p className="site-header__group-title">
                       <Link
@@ -812,10 +826,10 @@ export const Header = () => {
 
             </div>
           ) : (
-            <ul className="site-header__sub-list">
+            <ul key={activeMenu.id} className="site-header__sub-list">
               {activeMenu.children.map(
-                ({ id, name, path }) => (
-                  <li key={id}>
+                ({ id, name, path }, index) => (
+                  <li key={id} style={{ '--header-item-order': index }}>
                     <Link to={path}>
                       {name}
                     </Link>
