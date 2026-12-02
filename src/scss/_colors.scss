@@ -1,27 +1,27 @@
 // 광주요 Figma 컬러 변수 가이드에 표시된 HEX 값
 $palette: (
   // Primary · 광주요 청자색
-  celadon-100: #e8f0ec,
-  celadon-200: #c2cfca,
-  celadon-300: #aec3ba,
-  celadon-400: #5a776b,
-  celadon-500: #25513f,
+  celadon-100: #E8F0EC,
+  celadon-200: #BACEC9,
+  celadon-300: #85A19A,
+  celadon-400: #30564D,
+  celadon-500: #0F452F,
   celadon-600: #0e3324,
 
   // Subcolor · 아이보리금색
   ivory-gold-100: #fdfbf6, //100
   ivory-gold-200: #f8f2e4, //200
-  ivory-gold-300: #e8dbc2,
-  ivory-gold-400: #c8b99a,
+  ivory-gold-300: #E8D8C2,
+  ivory-gold-400: #A69267,
   ivory-gold-500: #7e6d48,
 
   // Neutral
-  neutral-lighter-gray: #e4e6ea,
-  neutral-light-gray: #b4b8c0,
-  neutral-medium-gray-1: #9599a1, //중간 회색1
-  neutral-medium-gray-2: #757982, //중간 회색2
-  neutral-gray: #565a63, //회색
-  neutral-dark-gray: #3d4048, //짙은 회색
+  neutral-lighter-gray: #DDDDDD, //밝은회색
+  neutral-light-gray: #C1C1C1, //연회색
+  neutral-medium-gray-1: #A1A1A1, //중간 회색1
+  neutral-medium-gray-2: #767676, //중간 회색2
+  neutral-gray: #54565A, //회색
+  neutral-dark-gray: #3A3B3E, //짙은 회색
   neutral-black: #111111,
   neutral-white: #ffffff,
 
@@ -29,6 +29,33 @@ $palette: (
   navy-100: #e5e8f6, //100
   navy-200: #878db8, //200
   navy-300: #191c57, //300
+
+  //overylay
+  //1. 청자
+  overlay-celadon-30: rgba(194,207,202,0.3),
+  overlay-celadon-60: rgba(194,207,202,0.6),
+  overlay-celadon-70: rgba(194,207,202,0.7),
+  overlay-celadon-80: rgba(194,207,202,0.8),
+
+  //2. 화이트
+  overlay-white-10:rgba(255,255,255,0.1),
+  overlay-white-20:rgba(255,255,255,0.2),
+  overlay-white-30:rgba(255,255,255,0.3),
+  overlay-white-40:rgba(255,255,255,0.4),
+  overlay-white-50:rgba(255,255,255,0.5),
+  overlay-white-60:rgba(255,255,255,0.6),
+  overlay-white-70:rgba(255,255,255,0.7),
+  overlay-white-80:rgba(255,255,255,0.8),
+
+  //3. 블랙
+  overlay-black-10:rgba(0,0,0,0.1),
+  overlay-black-20:rgba(0,0,0,0.2),
+  overlay-black-30:rgba(0,0,0,0.3),
+  overlay-black-40:rgba(0,0,0,0.4),
+  overlay-black-50:rgba(0,0,0,0.5),
+  overlay-black-60:rgba(0,0,0,0.6),
+  overlay-black-70:rgba(0,0,0,0.7),
+  overlay-black-80:rgba(0,0,0,0.8),
 );
 
 :root {

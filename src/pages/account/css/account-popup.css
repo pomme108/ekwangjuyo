@@ -1,0 +1,64 @@
+.account-popup {
+  --popup-button-width: 155px;
+  --popup-button-gap: 12px;
+  --popup-content-width: calc(2 * var(--popup-button-width) + var(--popup-button-gap));
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  max-height: calc(100% - 40px);
+  margin: auto;
+  padding: 36px;
+  overflow: auto;
+  border: 1px solid var(--account-line, #d4d7dc);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--account-ink, #191919);
+  font-size: 16px;
+  text-align: center;
+}
+.account-popup::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+.account-popup__title, .account-popup__description {
+  max-width: var(--popup-content-width);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+.account-popup > .account-popup__title {
+  max-width: 440px;
+  margin: 0 auto;
+  word-break: keep-all;
+  text-wrap: balance;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.account-popup__description {
+  margin: 20px auto 0;
+  font-size: 14px;
+}
+.account-popup__body {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 20px;
+}
+.account-popup__body .account-product-photo {
+  width: 64px;
+}
+.account-popup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--popup-button-gap);
+  margin-top: 24px;
+}
+.account-popup__actions > .account-action {
+  box-sizing: border-box;
+  width: var(--popup-button-width);
+  height: 48px;
+  min-height: 48px;
+  padding: 4px 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
