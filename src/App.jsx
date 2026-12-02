@@ -16,6 +16,8 @@ import { Journal } from './pages/brand/Journal';
 import { News } from './pages/brand/News';
 import { Store } from './pages/brand/Store';
 
+import { Partnership, PartnershipDetail } from './pages/partnership/Partnership';
+
 // 미구현 페이지
 import { UnavailablePage } from './pages/UnavailablePage';
 
@@ -121,6 +123,11 @@ function App() {
           {/* ==============================
               로그인·회원가입·비회원 주문조회
           ============================== */}
+
+          <Route path="/partnership" element={<Partnership />} />
+          <Route path="/partnership/dining" element={<Partnership />} />
+          <Route path="/partnership/contact" element={<Partnership initialContact />} />
+          <Route path="/partnership/:id" element={<PartnershipDetail />} />
 
           <Route
             path="/login"
