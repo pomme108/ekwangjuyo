@@ -10,24 +10,22 @@ import { UnavailablePage } from './pages/UnavailablePage';
 
 // 회원 관련
 import { AccountProvider } from './pages/account/AccountContext';
-import {
-  GuestOrderPage,
-  LoginPage,
-  RequireAccount,
-  SignupPage
-} from './pages/account/AuthPages';
-
-import {
-  CartPage,
-  WishlistPage
-} from './pages/account/CommercePages';
-
+import { RequireAccount } from './pages/account/AuthLayout';
+import { LoginPage } from './pages/account/LoginPage';
+import { SignupPage } from './pages/account/SignupPage';
+import { GuestOrderPage } from './pages/account/GuestOrderPage';
+import { CartPage } from './pages/account/CartPage';
+import { WishlistPage } from './pages/account/WishlistPage';
 import { PurchasePage } from './pages/account/PurchasePage';
-
-import {
-  MemberLayout,
-  MemberPage
-} from './pages/account/MemberPages';
+import { MemberLayout } from './pages/account/MemberLayout';
+import { DashboardPage } from './pages/account/DashboardPage';
+import { OrdersPage } from './pages/account/OrdersPage';
+import { OrderDetailPage } from './pages/account/OrderDetailPage';
+import { RequestsPage } from './pages/account/RequestsPage';
+import { BenefitsPage } from './pages/account/BenefitsPage';
+import { AccountActivity } from './pages/account/ActivityPage';
+import { ProfilePage } from './pages/account/ProfilePage';
+import { AddressBook, AddressForm } from './pages/account/AddressPage';
 
 import './pages/account/scss/account.scss';
 
@@ -81,49 +79,22 @@ function App() {
               </RequireAccount>
             }
           >
-            <Route index element={<MemberPage />} />
+            <Route index element={<DashboardPage />} />
 
             {/* 주문·배송 조회 및 요청 */}
-            <Route
-              path="orders"
-              element={<MemberPage key="orders" page="orders" />}
-            />
-            <Route
-              path="orders/:orderId"
-              element={<MemberPage key="order" page="order" />}
-            />
-            <Route
-              path="requests"
-              element={<MemberPage page="requests" />}
-            />
+            <Route path="orders" element={<OrdersPage key="orders" />} />
+            <Route path="orders/:orderId" element={<OrderDetailPage key="order" />} />
+            <Route path="requests" element={<RequestsPage />} />
 
             {/* 쿠폰·적립금, 최근 본 상품, 나의 게시글 */}
-            <Route
-              path="benefits"
-              element={<MemberPage page="benefits" />}
-            />
-            <Route
-              path="recent"
-              element={<MemberPage page="recent" />}
-            />
-            <Route
-              path="posts"
-              element={<MemberPage page="posts" />}
-            />
+            <Route path="benefits" element={<BenefitsPage />} />
+            <Route path="recent" element={<AccountActivity key="recent" kind="recent" />} />
+            <Route path="posts" element={<AccountActivity key="posts" kind="posts" />} />
 
             {/* 회원정보·배송지 관리 */}
-            <Route
-              path="profile"
-              element={<MemberPage page="profile" />}
-            />
-            <Route
-              path="addresses"
-              element={<MemberPage page="addresses" />}
-            />
-            <Route
-              path="addresses/new"
-              element={<MemberPage page="address" />}
-            />
+            <Route path="profile" element={<ProfilePage />} />
+            <Route path="addresses" element={<AddressBook />} />
+            <Route path="addresses/new" element={<AddressForm />} />
           </Route>
 
           {/* 미구현 페이지 */}
