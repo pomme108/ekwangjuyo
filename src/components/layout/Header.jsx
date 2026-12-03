@@ -453,6 +453,7 @@ export const Header = () => {
         open={utility === 'search'}
         onClose={closeSearch}
         english={english}
+        navigation={mainMenu.map(({ path, menu }, index) => ({ path, label: english ? englishMenu[index] : menu }))}
       />
 
       {/* 메인 메뉴 하위 메뉴 */}

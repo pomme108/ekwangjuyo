@@ -1,5 +1,6 @@
 
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { Route, Routes } from 'react-router-dom';
 
 import './firebase/firebase';
 
@@ -43,6 +44,9 @@ import { AddressBook, AddressForm } from './pages/account/AddressPage';
 import './pages/account/scss/account.scss';
 import './pages/account/scss/auth.scss';
 
+// 상품 검색 결과 페이지
+const SearchResults = lazy(() => import('./pages/search/SearchResults'));
+
 function App() {
   return (
     <AccountProvider>
@@ -54,17 +58,22 @@ function App() {
         {/* 공통 레이아웃 */}
         <Route element={<MainLayout />}>
 
-          {/* 메인·검색 */}
+          {/* 메인 */}
           <Route path="/" element={<Home />} />
 
+          {/* 상품 검색 */}
           <Route
             path="/search"
             element={
-              <Navigate
-                to="/"
-                replace
-                state={{ openSearch: true }}
-              />
+              <Suspense
+                fallback={
+                  <main role="status">
+                    상품 검색을 불러오는 중입니다.
+                  </main>
+                }
+              >
+                <SearchResults />
+              </Suspense>
             }
           />
 
