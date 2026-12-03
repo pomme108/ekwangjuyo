@@ -12,7 +12,7 @@
 
   // 타이틀
   &__heading {
-    min-height: 191px;
+    min-height: 177px;
     margin-bottom: 40px;
     text-align: center;
 
@@ -248,18 +248,5 @@
 
   .sns__skeleton {
     animation: none;
-  }
-}
-
-@media (min-width: 1201px) {
-  .sns__heading h2 {
-    font-size: 56px;
-    font-weight: 600;
-    line-height: 80px;
-  }
-
-  .sns__heading p {
-    font-size: 24px;
-    line-height: 40px;
   }
 }

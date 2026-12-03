@@ -1,15 +1,7 @@
-import { ProductIntro } from './ProductIntro'
-import { ProductNav } from './ProductNav'
-import { ProductCategory } from './ProductCategory'
-
-import './scss/product.scss'
+import React from 'react';
 
 export const Product = () => {
   return (
-    <main className="product">
-      <ProductIntro />
-      <ProductNav />
-      <ProductCategory />
-    </main>
-  )
-}
+    <div>Product</div>
+  );
+};

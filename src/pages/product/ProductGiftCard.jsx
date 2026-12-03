@@ -26,7 +26,7 @@ export const ProductGiftCard = ({ item }) => {
   return (
     <article className="product-gift-card">
       {activeColor ? (
-        <div className="product-gift-card__gallery">
+        <div className={`product-gift-card__gallery${colors.length === 2 ? " product-gift-card__gallery--two-colors" : ""}`}>
           {colors.map(color => {
             const selected = color.name === activeColor.name
 
