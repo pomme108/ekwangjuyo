@@ -79,12 +79,3 @@
   background: var(--color-neutral-white);
   transition: width 0.25s linear;   // timeupdate가 초당 4번쯤이라 부드럽게
 }
-
-@media (min-width: 1201px) {
-  .story-timeline__chapter button {
-    font-family: 'Noto Sans KR', sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: normal;
-  }
-}

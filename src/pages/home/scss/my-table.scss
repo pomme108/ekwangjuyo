@@ -30,7 +30,7 @@
   &__content {
     position: absolute;
     left: 50%;
-    bottom: 67px;
+    bottom: 83px;
     transform: translateX(-50%);
     z-index: 1;
 
@@ -162,39 +162,6 @@
       font-size: 15px;
       line-height: 24px;
       word-break: keep-all;
-    }
-  }
-}
-
-@media (min-width: 1201px) {
-  .my-table {
-    &__content {
-      bottom: 53px;
-    }
-
-    &__title {
-      font-weight: 600;
-    }
-
-    &__description {
-      font-size: 24px;
-      line-height: 40px;
-    }
-
-    &__button {
-      justify-content: flex-start;
-      column-gap: 120px;
-      width: 294px;
-      height: 68px;
-      padding-inline: 24px;
-      font-size: 18px;
-      line-height: 26px;
-      white-space: nowrap;
-
-      span,
-      img {
-        flex-shrink: 0;
-      }
     }
   }
 }
