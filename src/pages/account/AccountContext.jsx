@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
+import { Outlet, useNavigate } from 'react-router-dom'
 import { auth } from '../../firebase/firebase'
-import { products, starterCart, starterAddresses } from '../../service/sampleData'
+import { products, starterCart, starterAddresses, starterRequests } from '../../service/sampleData'
 
 const AccountContext = createContext(null)
 const demoSessionKey = 'kwangjuyo-demo-login'
@@ -23,7 +24,9 @@ function storeDemoLogin(signedIn) {
   try {
     if (signedIn) sessionStorage.setItem(demoSessionKey, 'yes')
     else sessionStorage.removeItem(demoSessionKey)
-  } catch { /* The demo session still works in memory. */ }
+  } catch {
+    /* 저장 실패 시 현재 로그인 상태 유지 */
+  }
 }
 
 const starterWishlist = products.map(({ id }) => id)
@@ -35,10 +38,12 @@ function readCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(cartKey))
     if (!saved?.cart || saved.expires <= Date.now()) return starterCart
-    return Object.fromEntries(products.flatMap(({ id }) => {
-      const quantity = saved.cart[id]
-      return Number.isInteger(quantity) && quantity >= 1 && quantity <= 99 ? [[id, quantity]] : []
-    }))
+    return Object.fromEntries(
+      products.flatMap(({ id }) => {
+        const quantity = saved.cart[id]
+        return Number.isInteger(quantity) && quantity >= 1 && quantity <= 99 ? [[id, quantity]] : []
+      }),
+    )
   } catch {
     return starterCart
   }
@@ -59,13 +64,19 @@ function useAccountActivity(key, initial = []) {
     try {
       const value = JSON.parse(localStorage.getItem(key))
       if (Array.isArray(value)) entries = value
-    } catch { /* Use an empty history if storage is unavailable. */ }
+    } catch {
+      /* 저장된 내역이 없으면 기본값 사용 */
+    }
   }
   function update(transform) {
     if (!key) return
     const next = transform(entries)
-    try { localStorage.setItem(key, JSON.stringify(next)) } catch { /* Keep the current session history. */ }
-    setFallback(previous => ({ ...previous, [key]: next }))
+    try {
+      localStorage.setItem(key, JSON.stringify(next))
+    } catch {
+      /* 현재 내역 유지 */
+    }
+    setFallback((previous) => ({ ...previous, [key]: next }))
   }
   return [entries, update]
 }
@@ -80,7 +91,7 @@ export function AccountProvider({ children }) {
 
   useEffect(() => {
     if (!auth) return
-    return onAuthStateChanged(auth, user => {
+    return onAuthStateChanged(auth, (user) => {
       const uid = user?.uid ?? null
       if (uid && lastFirebaseUid.current !== uid) setWishlist(starterWishlist)
       lastFirebaseUid.current = uid
@@ -94,13 +105,19 @@ export function AccountProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = language
-    try { sessionStorage.setItem('kwangjuyo-language', language) } catch { /* Storage may be disabled. */ }
+    try {
+      sessionStorage.setItem('kwangjuyo-language', language)
+    } catch {
+      /* 저장 설정을 사용할 수 없는 경우 */
+    }
   }, [language])
 
   useEffect(() => {
     try {
       localStorage.setItem(cartKey, JSON.stringify({ cart, expires: Date.now() + cartLifetime }))
-    } catch { /* The cart stays available for the current session. */ }
+    } catch {
+      /* 현재 장바구니 유지 */
+    }
   }, [cart])
 
   const refreshUser = () => setFirebaseSession({ ready: true, user: auth.currentUser })
@@ -122,15 +139,65 @@ export function AccountProvider({ children }) {
   const ready = firebaseSession.ready || isDemoUser
   const [recentProducts, setRecentProducts] = useAccountActivity(user && 'kwangjuyo-recent-' + user.uid)
   const [posts, setPosts] = useAccountActivity(user && 'kwangjuyo-posts-' + user.uid)
-  const [addresses, setAddresses] = useAccountActivity(user && 'kwangjuyo-addresses-' + user.uid, starterAddresses)
-  const recordProductView = id => setRecentProducts(items => [id, ...items.filter(item => item !== id)].slice(0, 20))
+  const [addresses, setAddresses] = useAccountActivity(
+    user && 'kwangjuyo-addresses-' + user.uid,
+    starterAddresses,
+  )
+  const recordProductView = (id) =>
+    setRecentProducts((items) => [id, ...items.filter((item) => item !== id)].slice(0, 20))
 
-  return <AccountContext.Provider value={{
-    user, ready, firebaseConfigured: Boolean(auth), isDemoUser, loginDemo, logout,
-    addresses, setAddresses, cart, setCart, wishlist, setWishlist, recentProducts, recordProductView, posts, setPosts, language, setLanguage, refreshUser,
-  }}>
-    {children}
-  </AccountContext.Provider>
+  return (
+    <AccountContext.Provider
+      value={{
+        user,
+        ready,
+        firebaseConfigured: Boolean(auth),
+        isDemoUser,
+        loginDemo,
+        logout,
+        addresses,
+        setAddresses,
+        cart,
+        setCart,
+        wishlist,
+        setWishlist,
+        recentProducts,
+        recordProductView,
+        posts,
+        setPosts,
+        language,
+        setLanguage,
+        refreshUser,
+      }}
+    >
+      {children}
+    </AccountContext.Provider>
+  )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAccount = () => useContext(AccountContext)
+
+export function MemberLayout() {
+  const { user } = useAccount()
+  return <MemberSession key={user.uid} />
+}
+
+function MemberSession() {
+  const { addresses, setAddresses } = useAccount()
+  const [profile, setProfile] = useState({ phone: '', smsOptIn: false, emailOptIn: false })
+  const [requests, setRequests] = useState(starterRequests)
+  const navigate = useNavigate()
+
+  function onRequest(order, type, reason) {
+    setRequests((list) => {
+      const id = `${order.id}-${type}`
+      return list.some((entry) => entry.order.id === order.id && entry.type === type)
+        ? list
+        : [{ id, order, type, reason, status: `${type} 요청 접수 중` }, ...list]
+    })
+    navigate('/mypage/requests')
+  }
+
+  return <Outlet context={{ addresses, setAddresses, profile, setProfile, requests, onRequest }} />
+}

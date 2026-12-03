@@ -1,49 +1,47 @@
+
 import { Navigate, Route, Routes } from 'react-router-dom';
+
 import './firebase/firebase';
 
-// 공통 레이아웃
 import { MainLayout } from './components/layout/MainLayout';
 
-// 메인
+// 메인 메뉴
 import { Home } from './pages/home/Home';
-
-// 제품
 import { Product } from './pages/product/Product';
+import { UnavailablePage } from './pages/UnavailablePage';
 
 // 브랜드
 import { About } from './pages/brand/About';
 import { Journal } from './pages/brand/Journal';
 import { News } from './pages/brand/News';
 import { Store } from './pages/brand/Store';
+import { BrandDetail } from './pages/brand/BrandDetail';
 
-// 미구현 페이지
-import { UnavailablePage } from './pages/UnavailablePage';
+// 커뮤니티
+import { Notice } from './pages/community/Notice';
+import { Review } from './pages/community/Review';
 
 // 회원 관련
-import { AccountProvider } from './pages/account/AccountContext';
-
-import {
-  GuestOrderPage,
-  LoginPage,
-  RequireAccount,
-  SignupPage
-} from './pages/account/AuthPages';
-
-import {
-  CartPage,
-  WishlistPage
-} from './pages/account/CommercePages';
-
+import { AccountProvider, MemberLayout } from './pages/account/AccountContext';
+import { RequireAccount } from './pages/account/ui';
+import { LoginPage } from './pages/account/LoginPage';
+import { SignupPage } from './pages/account/SignupPage';
+import { GuestOrderPage } from './pages/account/GuestOrderPage';
+import { CartPage } from './pages/account/CartPage';
+import { WishlistPage } from './pages/account/WishlistPage';
 import { PurchasePage } from './pages/account/PurchasePage';
+import { DashboardPage } from './pages/account/DashboardPage';
+import { OrdersPage } from './pages/account/OrdersPage';
+import { OrderDetailPage } from './pages/account/OrderDetailPage';
+import { RequestsPage } from './pages/account/RequestsPage';
+import { BenefitsPage } from './pages/account/BenefitsPage';
+import { AccountActivity } from './pages/account/ActivityPage';
+import { ProfilePage } from './pages/account/ProfilePage';
+import { AddressBook, AddressForm } from './pages/account/AddressPage';
 
-import {
-  MemberLayout,
-  MemberPage
-} from './pages/account/MemberPages';
-
-// 회원 관련 스타일
+// 회원 관련 SCSS
 import './pages/account/scss/account.scss';
-import { BrandDetail } from './pages/brand/BrandDetail';
+import './pages/account/scss/auth.scss';
 
 function App() {
   return (
@@ -56,13 +54,10 @@ function App() {
           element={<PurchasePage />}
         />
 
-        {/* 공통 헤더·푸터 레이아웃 */}
+        {/* 공통 레이아웃 */}
         <Route element={<MainLayout />}>
 
-          {/* ==============================
-              메인·검색
-          ============================== */}
-
+          {/* 메인·검색 */}
           <Route path="/" element={<Home />} />
 
           <Route
@@ -76,29 +71,13 @@ function App() {
             }
           />
 
-          {/* ==============================
-              제품
-          ============================== */}
-
+          {/* 제품 */}
           <Route
             path="/product"
             element={<Product />}
           />
 
-          <Route
-            path="/products"
-            element={<Product />}
-          />
-
-          {/* ==============================
-              브랜드
-          ============================== */}
-
-          <Route
-            path="/brand"
-            element={<About />}
-          />
-
+          {/* 브랜드 */}
           <Route
             path="/brand/about"
             element={<About />}
@@ -108,6 +87,7 @@ function App() {
             path="/brand/journal"
             element={<Journal />}
           />
+
           <Route
             path="/brand/journal/:id"
             element={<BrandDetail type="journal" />}
@@ -117,6 +97,7 @@ function App() {
             path="/brand/news"
             element={<News />}
           />
+
           <Route
             path="/brand/news/:id"
             element={<BrandDetail type="news" />}
@@ -127,10 +108,18 @@ function App() {
             element={<Store />}
           />
 
-          {/* ==============================
-              로그인·회원가입·비회원 주문조회
-          ============================== */}
+          {/* 커뮤니티 */}
+          <Route
+            path="/community/notice"
+            element={<Notice />}
+          />
 
+          <Route
+            path="/community/review"
+            element={<Review />}
+          />
+
+          {/* 로그인·회원가입·비회원 주문조회 */}
           <Route
             path="/login"
             element={<LoginPage />}
@@ -146,10 +135,7 @@ function App() {
             element={<GuestOrderPage />}
           />
 
-          {/* ==============================
-              찜 상품·장바구니
-          ============================== */}
-
+          {/* 찜 상품·장바구니 */}
           <Route
             path="/wishlist"
             element={
@@ -164,10 +150,7 @@ function App() {
             element={<CartPage />}
           />
 
-          {/* ==============================
-              마이페이지
-          ============================== */}
-
+          {/* 마이페이지 */}
           <Route
             path="/mypage"
             element={
@@ -177,86 +160,82 @@ function App() {
             }
           >
 
-            {/* 마이페이지 메인 */}
             <Route
               index
-              element={<MemberPage />}
+              element={<DashboardPage />}
             />
 
             {/* 주문·배송 조회 및 요청 */}
             <Route
               path="orders"
-              element={
-                <MemberPage
-                  key="orders"
-                  page="orders"
-                />
-              }
+              element={<OrdersPage key="orders" />}
             />
 
             <Route
               path="orders/:orderId"
-              element={
-                <MemberPage
-                  key="order"
-                  page="order"
-                />
-              }
+              element={<OrderDetailPage key="order" />}
             />
 
             <Route
               path="requests"
-              element={<MemberPage page="requests" />}
+              element={<RequestsPage />}
             />
 
             {/* 쿠폰·적립금 */}
             <Route
               path="benefits"
-              element={<MemberPage page="benefits" />}
+              element={<BenefitsPage />}
             />
 
             {/* 최근 본 상품 */}
             <Route
               path="recent"
-              element={<MemberPage page="recent" />}
+              element={
+                <AccountActivity
+                  key="recent"
+                  kind="recent"
+                />
+              }
             />
 
             {/* 나의 게시글 */}
             <Route
               path="posts"
-              element={<MemberPage page="posts" />}
+              element={
+                <AccountActivity
+                  key="posts"
+                  kind="posts"
+                />
+              }
             />
 
             {/* 회원정보 관리 */}
             <Route
               path="profile"
-              element={<MemberPage page="profile" />}
+              element={<ProfilePage />}
             />
 
             {/* 배송지 관리 */}
             <Route
               path="addresses"
-              element={<MemberPage page="addresses" />}
+              element={<AddressBook />}
             />
 
-            {/* 배송지 추가 */}
             <Route
               path="addresses/new"
-              element={<MemberPage page="address" />}
+              element={<AddressForm />}
             />
 
           </Route>
 
-          {/* ==============================
-              미구현 페이지
-          ============================== */}
-
+          {/* 미구현 페이지 */}
           <Route
             path="*"
             element={<UnavailablePage />}
           />
 
         </Route>
+
       </Routes>
     </AccountProvider>
   );
