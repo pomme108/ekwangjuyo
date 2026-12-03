@@ -1,3 +1,22 @@
+const seonDinnerSetColors = [
+  { name: '연백색', swatch: '#F3F2ED', image: '/images/product/gift/seon-dinner-set-12p/ivory.png' },
+  { name: '연하늘색', swatch: '#E6EBE6', image: '/images/product/gift/seon-dinner-set-12p/sky-blue.png' },
+  { name: '회청색', swatch: '#CECEC4', image: '/images/product/gift/seon-dinner-set-12p/gray-blue.png' },
+]
+
+const seonFourPersonSetColors = [
+  { name: '믹스', swatch: 'linear-gradient(90deg, #F3F2ED 0 33%, #E6EBE6 33% 67%, #CECEC4 67% 100%)', image: '/images/product/gift/seon-dinner-set-20p/mixed.png' },
+  ...seonDinnerSetColors.map(color => ({
+    ...color,
+    image: color.image.replace('seon-dinner-set-12p', 'seon-dinner-set-20p'),
+  })),
+]
+
+const seonBowlSetColors = seonDinnerSetColors.map(color => ({
+  ...color,
+  image: color.image.replace('seon-dinner-set-12p', 'seon-bowl-set-4p'),
+}))
+
 const hangyeolFourPersonSetColors = [
   { name: '믹스', swatch: 'linear-gradient(90deg, #EBEBE0 50%, #D2D8D4 50%)', image: '/images/product/gift/hangyeol-dinner-set-21p/mixed.png' },
   { name: '설백', swatch: '#EBEBE0', image: '/images/product/gift/hangyeol-dinner-set-21p/seolbaek.png' },
@@ -18,6 +37,11 @@ const baekhapDeepPlateColors = [
   { name: '백색', swatch: '#ECECEA', image: '/images/product/gift/baekhap-deep-plate-23cm-2p/white.png' },
   { name: '유백색', swatch: '#EAE4D4', image: '/images/product/gift/baekhap-deep-plate-23cm-2p/ivory.png' },
 ]
+
+const baekhapBowlSetColors = baekhapDeepPlateColors.map(color => ({
+  ...color,
+  image: color.image.replace('baekhap-deep-plate-23cm-2p', 'baekhap-bowl-set-4p'),
+}))
 
 const yeonhwaDeepPlateColors = [
   { name: '설빛', swatch: '#F3F2ED', image: '/images/product/gift/yeonhwa-deep-plate-set-3p/seolbit.png' },
@@ -68,6 +92,20 @@ const miSeriesColors = folder => [
   image: `/images/product/gift/${folder}/${file}.png`,
 }))
 
+const damDamsoTallMugColors = [
+  { name: '믹스', swatch: 'linear-gradient(90deg, #E0DEDC 50%, #B5B2AB 50%)', image: '/images/product/gift/dam-damso-tall-mug-2p/mixed.png' },
+  { name: '담백색', swatch: '#E0DEDC', image: '/images/product/gift/dam-damso-tall-mug-2p/damwhite.png' },
+  { name: '담회색', swatch: '#B5B2AB', image: '/images/product/gift/dam-damso-tall-mug-2p/damgray.png' },
+]
+
+const damDamsoShortMugColors = [
+  { name: '믹스', swatch: 'linear-gradient(90deg, #E0DEDC 50%, #C2C7B7 50%)', image: '/images/product/gift/dam-damso-short-mug-2p/mixed.png' },
+  ...damDamsoTallMugColors.slice(1).map(color => ({
+    ...color,
+    image: color.image.replace('tall-mug', 'short-mug'),
+  })),
+]
+
 const damSoriCupColors = [
   { name: '담회색', swatch: '#B9B5AF', image: '/images/product/gift/dam-sori-cup-2p/damgray.png' },
   { name: '담녹색', swatch: '#C7CBBE', image: '/images/product/gift/dam-sori-cup-2p/damgreen.png' },
@@ -113,11 +151,11 @@ export const giftProducts = [
   {"id":8131,"name":"미각 2인 그릇세트 12P","price":259200,"image":"/images/product/gift/catalog-8131.jpg","originalPrice":288000,"discount":10,"purposes":["결혼"],"priceGroups":[4]},
   {"id":8130,"name":"미각 4인 그릇세트 20P","price":453600,"image":"/images/product/gift/catalog-8130.jpg","originalPrice":504000,"discount":10,"priceGroups":[4]},
   {"id":8142,"colorVariants":damTwoPersonSetColors,"name":"담 시리즈 2인 그릇세트 12P","price":224000,"image":"/images/product/gift/catalog-8142.jpg","purposes":["결혼"],"priceGroups":[4]},
-  {"id":8659,"name":"선 시리즈 2인 그릇세트 12P","price":280000,"image":"/images/product/gift/catalog-8659.jpg","purposes":["결혼"]},
-  {"id":8658,"name":"선 시리즈 4인 그릇세트 20P","price":486000,"image":"/images/product/gift/catalog-8658.jpg","purposes":["결혼"]},
+  {"id":8659,"colorVariants":seonDinnerSetColors,"name":"선 시리즈 2인 그릇세트 12P","price":280000,"image":"/images/product/gift/catalog-8659.jpg","purposes":["결혼"]},
+  {"id":8658,"colorVariants":seonFourPersonSetColors,"name":"선 시리즈 4인 그릇세트 20P","price":486000,"image":"/images/product/gift/catalog-8658.jpg","purposes":["결혼"]},
   {"id":8480,"name":"미각 소리잔 2P","price":59500,"image":"/images/product/gift/catalog-8480.jpg","originalPrice":70000,"discount":15,"purposes":["집들이"],"priceGroups":[2]},
-  {"id":8605,"name":"[선물포장] 담 시리즈 담소 세트 2P (높은 머그)","price":53000,"image":"/images/product/gift/catalog-8605.jpg","purposes":["선물"],"priceGroups":[2]},
-  {"id":8604,"name":"[선물포장] 담 시리즈 담소 세트 2P (낮은 머그)","price":51000,"image":"/images/product/gift/catalog-8604.jpg","purposes":["선물"],"priceGroups":[2]},
+  {"id":8605,"colorVariants":damDamsoTallMugColors,"name":"[선물포장] 담 시리즈 담소 세트 2P (높은 머그)","price":53000,"image":"/images/product/gift/catalog-8605.jpg","purposes":["선물"],"priceGroups":[2]},
+  {"id":8604,"colorVariants":damDamsoShortMugColors,"name":"[선물포장] 담 시리즈 담소 세트 2P (낮은 머그)","price":51000,"image":"/images/product/gift/catalog-8604.jpg","purposes":["선물"],"priceGroups":[2]},
   {"id":8002,"name":"청자 음각 목단문 십이지신 호랑이 합 1조","price":490000,"image":"/images/product/gift/catalog-8002.jpg","purposes":["선물"]},
   {"id":7791,"name":"청자 음각 목단문 십이지신 토끼 합 1조","price":490000,"image":"/images/product/gift/catalog-7791.jpg","purposes":["선물"]},
   {"id":7996,"name":"청자 음각 목단문 십이지신 용 합 1조","price":490000,"image":"/images/product/gift/catalog-7996.jpg","purposes":["선물"]},
@@ -128,9 +166,9 @@ export const giftProducts = [
   {"id":8327,"name":"귀얄 원형 평 접시 2P","price":97000,"image":"/images/product/gift/catalog-8327.jpg","purposes":["명절"],"priceGroups":[2]},
   {"id":8322,"name":"귀얄 평접시 + 머그 세트 2P","price":68000,"image":"/images/product/gift/catalog-8322.jpg","purposes":["명절"],"priceGroups":[2]},
   {"id":8021,"name":"백자 도라지문 소리잔","price":200000,"image":"/images/product/gift/catalog-8021.jpg","purposes":["명절"]},
-  {"id":8663,"name":"선 시리즈 2인 공기대접 세트 4P","price":94000,"image":"/images/product/gift/catalog-8663.jpg","purposes":["결혼"],"priceGroups":[2]},
+  {"id":8663,"colorVariants":seonBowlSetColors,"name":"선 시리즈 2인 공기대접 세트 4P","price":94000,"image":"/images/product/gift/catalog-8663.jpg","purposes":["결혼"],"priceGroups":[2]},
   {"id":8808,"name":"[보자기 포장] 미각 소리잔 2P","price":66300,"image":"/images/product/gift/catalog-8808.jpg","originalPrice":78000,"discount":15,"purposes":["결혼"],"priceGroups":[2]},
-  {"id":8264,"name":"백합 2인 공기대접 세트 4P","price":102000,"image":"/images/product/gift/catalog-8264.jpg","purposes":["결혼"],"priceGroups":[3]},
+  {"id":8264,"colorVariants":baekhapBowlSetColors,"name":"백합 2인 공기대접 세트 4P","price":102000,"image":"/images/product/gift/catalog-8264.jpg","purposes":["결혼"],"priceGroups":[3]},
   {"id":8862,"name":"청자 네 쪽 접이 접시 28cm","price":162000,"image":"/images/product/gift/catalog-8862.jpg","originalPrice":180000,"discount":10,"purposes":["집들이"],"priceGroups":[3]},
   {"id":8804,"name":"목부용 담화 원형 턱 접시 25cm","price":50000,"image":"/images/product/gift/catalog-8804.jpg","originalPrice":58000,"discount":14,"purposes":["명절"],"priceGroups":[1,2]}
 ]

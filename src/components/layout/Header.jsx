@@ -98,12 +98,6 @@ const mainMenu = [
             path: '/products/object',
             image: '/images/header-footer/menu-object.png'
           },
-          {
-            id: 1023,
-            name: '커트러리',
-            path: '/products/cutlery',
-            image: '/images/header-footer/menu-cutlery.png'
-          },
         ],
       },
       {

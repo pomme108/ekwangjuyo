@@ -1,0 +1,88 @@
+.community-review .review-list {
+  .review-list-entries { margin-top: 44px; }
+
+  .review-list-entry {
+    scroll-margin-top: 90px;
+    display: grid;
+    grid-template-columns: minmax(0, 14.5%) minmax(0, 1fr);
+    padding: 7px 0 26px;
+    border-bottom: 1px solid #ddd;
+
+    + .review-list-entry { margin-top: 38px; }
+  }
+
+  .review-list-author {
+    display: grid;
+    align-content: start;
+    gap: 11px;
+    padding-right: 12px;
+    color: #767676;
+    font-size: 18px;
+    line-height: 24px;
+
+    time, .review-list-age { color: #a1a1a1; font-size: 16px; }
+  }
+
+  .review-list-content {
+    min-width: 0;
+  }
+
+  .review-list-rating {
+    display: flex;
+    min-height: 24px;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 11px;
+  }
+
+  .review-list-product {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 39px);
+    min-height: 74px;
+    padding: 11px 24px;
+    border-left: 3px solid #0e3324;
+    background: #fdfbf6;
+    color: #3a3b3e;
+    text-decoration: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 25px;
+      top: 0;
+      width: min(450.667px, calc(100% - 25px));
+      border-top: 1px solid #ddd;
+    }
+
+    > img { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 8px; object-fit: cover; }
+    div > span { color: #767676; font-size: 12px; line-height: 20px; }
+    h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 24px; overflow-wrap: anywhere; }
+    h2 span { margin-left: 5px; font-size: 18px; font-weight: 400; }
+  }
+
+  .review-list-product--highlighted {
+    background-color: #d7be91;
+  }
+
+  .review-list-body {
+    padding: 26px 0 0 10px;
+
+    p { margin: 0; font-size: 20px; line-height: 30px; white-space: pre-wrap; }
+  }
+
+  .review-pagination { margin-top: 80px; }
+}
+
+@media (max-width: 700px) {
+  .community-review .review-list {
+    .review-list-entry { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .review-list-author { display: flex; flex-wrap: wrap; }
+    .review-list-author:empty { display: none; }
+    .review-list-body p { font-size: 16px; line-height: 24px; }
+    .review-pagination { gap: 4px; }
+    .review-pagination button { width: 36px; height: 38px; }
+  }
+}
+

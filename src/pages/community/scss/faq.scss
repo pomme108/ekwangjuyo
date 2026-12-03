@@ -1,0 +1,126 @@
+.notice-page.faq-page {
+  --faq-category-width: 130px;
+  --faq-row-inset: 18px;
+
+  padding-top: 93px;
+  padding-bottom: 36px;
+
+  .notice-search {
+    margin-top: 20px;
+    margin-bottom: 56px;
+  }
+
+  .notice-search-form input {
+    font-size: 20px;
+
+    &::placeholder {
+      color: #767676;
+    }
+  }
+
+  .notice-search-form button[type='submit'] {
+    flex: 0 0 32px;
+  }
+
+  .faq-list {
+    border-top: 1px solid #ddd;
+  }
+
+  .faq-columns,
+  .faq-entry .faq-question {
+    display: grid;
+    grid-template-columns: var(--faq-category-width) minmax(0, 1fr) 24px;
+    align-items: center;
+    padding-inline: var(--faq-row-inset) 52px;
+    text-align: left;
+  }
+
+  .faq-columns {
+    min-height: 56px;
+    background: #fdfbf6;
+    color: #767676;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .faq-entry {
+    border-bottom: 1px solid #ddd;
+
+    .faq-question {
+      width: 100%;
+      min-height: 96px;
+      color: #54565a;
+      font-size: 18px;
+      line-height: 24px;
+
+      span:first-child {
+        color: #111;
+        font-weight: 500;
+      }
+
+      &[aria-expanded='true'] {
+        min-height: 72px;
+
+        img {
+          transform: rotate(180deg);
+        }
+      }
+    }
+  }
+
+  .faq-answer {
+    margin: 0;
+    padding: 14px var(--faq-row-inset) 22px calc(var(--faq-row-inset) + var(--faq-category-width));
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 30px;
+    white-space: pre-line;
+  }
+
+  .faq-empty {
+    display: grid;
+    min-height: 170px;
+    margin: 0;
+    place-items: center;
+    border-bottom: 1px solid #ddd;
+    color: #767676;
+  }
+
+  .notice-pagination {
+    margin-top: 56px;
+  }
+
+  @media (max-width: 767px) {
+    --faq-category-width: 76px;
+    --faq-row-inset: 10px;
+
+    padding-top: 24px;
+
+    .notice-search {
+      margin-bottom: 32px;
+    }
+
+    .notice-search-form input,
+    .faq-entry .faq-question {
+      font-size: 15px;
+    }
+
+    .faq-columns,
+    .faq-entry .faq-question {
+      padding-right: 10px;
+    }
+
+    .faq-entry .faq-question {
+      min-height: 68px;
+    }
+
+    .faq-answer {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .notice-pagination {
+      margin-top: 32px;
+    }
+  }
+}

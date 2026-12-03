@@ -7,6 +7,11 @@ import { MainLayout } from './components/layout/MainLayout';
 // 메인
 import { Home } from './pages/home/Home';
 
+//커뮤니티
+import { Notice } from './pages/community/Notice'
+import { Faq } from './pages/community/Faq'
+import { Review } from './pages/community/Review'
+
 // 제품
 import { Product } from './pages/product/Product';
 import { ProductList } from './pages/product/ProductList';
@@ -24,9 +29,6 @@ import {
   Partnership,
   PartnershipDetail
 } from './pages/partnership/Partnership';
-
-// 미구현 페이지
-import { UnavailablePage } from './pages/UnavailablePage';
 
 // 회원 관련
 import { AccountProvider } from './pages/account/AccountContext';
@@ -141,6 +143,15 @@ function App() {
             path="/brand/store"
             element={<Store />}
           />
+
+          {/* ==============================
+              커뮤니티
+          ============================== */}
+          <Route path="/community" element={<Notice key="notice-list" />} />
+          <Route path="/community/notice" element={<Notice key="notice-list" />} />
+          <Route path="/community/faq" element={<Faq />} />
+          <Route path="/community/notice/:noticeId" element={<Notice key="notice-detail" />} />
+          <Route path="/community/review" element={<Review />} />
 
           {/* ==============================
               파트너십
@@ -277,15 +288,6 @@ function App() {
             />
 
           </Route>
-
-          {/* ==============================
-              미구현 페이지
-          ============================== */}
-
-          <Route
-            path="*"
-            element={<UnavailablePage />}
-          />
 
         </Route>
       </Routes>

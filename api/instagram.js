@@ -125,8 +125,9 @@ export default async function handler(req, res) {
       return res.status(200).json(cachedPosts);
     }
 
-    return res.status(500).json({
-      error: '인스타그램 게시물을 불러오지 못했습니다.',
+    return res.status(200).json({
+      posts: [],
+      available: false,
     });
   }
 }
