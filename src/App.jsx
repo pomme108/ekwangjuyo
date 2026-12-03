@@ -49,10 +49,7 @@ function App() {
       <Routes>
 
         {/* 주문·결제 (공통 레이아웃 제외) */}
-        <Route
-          path="/purchase"
-          element={<PurchasePage />}
-        />
+        <Route path="/purchase" element={<PurchasePage />} />
 
         {/* 공통 레이아웃 */}
         <Route element={<MainLayout />}>
@@ -72,68 +69,35 @@ function App() {
           />
 
           {/* 제품 */}
-          <Route
-            path="/product"
-            element={<Product />}
-          />
+          <Route path="/product" element={<Product />} />
 
           {/* 브랜드 */}
-          <Route
-            path="/brand/about"
-            element={<About />}
-          />
+          <Route path="/brand/about" element={<About />} />
 
-          <Route
-            path="/brand/journal"
-            element={<Journal />}
-          />
+          <Route path="/brand/journal" element={<Journal />} />
 
           <Route
             path="/brand/journal/:id"
             element={<BrandDetail type="journal" />}
           />
 
-          <Route
-            path="/brand/news"
-            element={<News />}
-          />
+          <Route path="/brand/news" element={<News />} />
 
           <Route
             path="/brand/news/:id"
             element={<BrandDetail type="news" />}
           />
 
-          <Route
-            path="/brand/store"
-            element={<Store />}
-          />
+          <Route path="/brand/store" element={<Store />} />
 
           {/* 커뮤니티 */}
-          <Route
-            path="/community/notice"
-            element={<Notice />}
-          />
-
-          <Route
-            path="/community/review"
-            element={<Review />}
-          />
+          <Route path="/community/notice" element={<Notice />} />
+          <Route path="/community/review" element={<Review />} />
 
           {/* 로그인·회원가입·비회원 주문조회 */}
-          <Route
-            path="/login"
-            element={<LoginPage />}
-          />
-
-          <Route
-            path="/signup"
-            element={<SignupPage />}
-          />
-
-          <Route
-            path="/guest-order"
-            element={<GuestOrderPage />}
-          />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/guest-order" element={<GuestOrderPage />} />
 
           {/* 찜 상품·장바구니 */}
           <Route
@@ -145,10 +109,7 @@ function App() {
             }
           />
 
-          <Route
-            path="/cart"
-            element={<CartPage />}
-          />
+          <Route path="/cart" element={<CartPage />} />
 
           {/* 마이페이지 */}
           <Route
@@ -159,11 +120,7 @@ function App() {
               </RequireAccount>
             }
           >
-
-            <Route
-              index
-              element={<DashboardPage />}
-            />
+            <Route index element={<DashboardPage />} />
 
             {/* 주문·배송 조회 및 요청 */}
             <Route
@@ -176,63 +133,34 @@ function App() {
               element={<OrderDetailPage key="order" />}
             />
 
-            <Route
-              path="requests"
-              element={<RequestsPage />}
-            />
+            <Route path="requests" element={<RequestsPage />} />
 
             {/* 쿠폰·적립금 */}
-            <Route
-              path="benefits"
-              element={<BenefitsPage />}
-            />
+            <Route path="benefits" element={<BenefitsPage />} />
 
             {/* 최근 본 상품 */}
             <Route
               path="recent"
-              element={
-                <AccountActivity
-                  key="recent"
-                  kind="recent"
-                />
-              }
+              element={<AccountActivity key="recent" kind="recent" />}
             />
 
             {/* 나의 게시글 */}
             <Route
               path="posts"
-              element={
-                <AccountActivity
-                  key="posts"
-                  kind="posts"
-                />
-              }
+              element={<AccountActivity key="posts" kind="posts" />}
             />
 
             {/* 회원정보 관리 */}
-            <Route
-              path="profile"
-              element={<ProfilePage />}
-            />
+            <Route path="profile" element={<ProfilePage />} />
 
             {/* 배송지 관리 */}
-            <Route
-              path="addresses"
-              element={<AddressBook />}
-            />
-
-            <Route
-              path="addresses/new"
-              element={<AddressForm />}
-            />
+            <Route path="addresses" element={<AddressBook />} />
+            <Route path="addresses/new" element={<AddressForm />} />
 
           </Route>
 
           {/* 미구현 페이지 */}
-          <Route
-            path="*"
-            element={<UnavailablePage />}
-          />
+          <Route path="*" element={<UnavailablePage />} />
 
         </Route>
 
