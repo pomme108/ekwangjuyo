@@ -1,5 +1,4 @@
 import { Action, Page, OrderProduct, OrderHistoryTabs, orderCrumbs, requestOptions, requestLabels, requestsPath } from './ui'
-import { RequestActions } from './AccountPopup'
 import { useSearchParams, useOutletContext } from 'react-router-dom'
 import { orders } from '../../service/sampleData'
 
@@ -62,45 +61,32 @@ export function RequestsPage() {
   }
   return (
     <Page
-      title="반품·배송취소·교환 신청"
-      description="신청할 상품을 선택하거나 접수 내역을 확인하세요."
+      title="취소·교환·반품 요청 내역"
       crumbs={orderCrumbs}
+      revised
     >
       <OrderHistoryTabs requests />
-      <section className="account-inset account-detail">
-        <section className="account-request-entries" aria-label="신청 가능 주문">
-          <h2>신청 가능 주문</h2>
-          {orders
-            .filter((order) => requestOptions[order.status])
-            .map((order) => (
-              <OrderProduct key={order.id} order={order} summary>
-                <div className="account-actions">
-                  <RequestActions order={order} />
-                </div>
-              </OrderProduct>
-            ))}
-        </section>
+      <section className="account-inset account-detail account-request-list">
         <div className="account-section-heading account-section-heading--line">
           <h2>요청 내역</h2>
           <span className="account-description">전체 {requests.length}건</span>
         </div>
         {requests.map(({ id, order, type, status, reason }) => (
           <div key={id} className="account-panel account-request">
-            <OrderProduct order={order}>
-              <span className="account-tag">{status}</span>
+            <OrderProduct order={order} caption={id === 'sample' ? '접수일 2026.11.24' : undefined}>
+              <span className="request-status">{id === 'sample' ? '교환 검토 중' : status}</span>
             </OrderProduct>
             <div className="account-request__receipt">
-              <strong>{status}</strong>
+              <strong>{id === 'sample' ? '교환 요청 접수' : status}</strong>
               {reason && <p>신청 사유 · {reason}</p>}
-              <p>
-                {type === '교환'
-                  ? '상품을 확인한 뒤 교환 방법을 안내해 드립니다.'
-                  : '요청 내용을 확인한 뒤 안내해 드립니다.'}
-              </p>
+              <p>{type === '교환' ? '상품을 확인한 뒤 교환 방법을 안내해 드립니다.' : '요청 내용을 확인한 뒤 안내해 드립니다.'}</p>
             </div>
           </div>
         ))}
-        <Action to="/mypage/orders">주문·배송 조회로 돌아가기</Action>
+        {!requests.length && <p className="account-empty">접수된 요청이 없습니다.</p>}
+        {orders.filter(order => order.status === '배송 중').slice(0,1).map(order =>
+          <Action key={order.id} className="request-cancel-link" to={requestsPath + '?' + new URLSearchParams({order:order.id,type:'취소'})}>배송취소 신청</Action>
+        )}
       </section>
     </Page>
   )

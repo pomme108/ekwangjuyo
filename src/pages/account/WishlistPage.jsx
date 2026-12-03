@@ -2,6 +2,7 @@ import { AccountPopup } from './AccountPopup'
 import { Action, Check, FormMessage, Page, ProductPhoto, SelectAll, ProductInfo, toggle } from './ui'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useNavigate } from 'react-router-dom'
 import { useAccount } from './AccountContext'
 import { addToCart, money, products } from '../../service/sampleData'
 
@@ -23,6 +24,9 @@ function WishlistDetail({ product, onClose }) {
 
 export function WishlistPage() {
   const { setCart, wishlist, setWishlist, recordProductView } = useAccount()
+  const navigate = useNavigate()
+  const purchaseDialog = useRef(null)
+  const [purchaseIds, setPurchaseIds] = useState([])
   const [selection, setSelection] = useState(new Set())
   const [message, setMessage] = useState(null)
   const [detail, setDetail] = useState(null)
@@ -43,6 +47,11 @@ export function WishlistPage() {
     toastTimer.current = window.setTimeout(() => setCartToast(0), 2000)
   }
 
+  function orderProducts(ids) {
+    setPurchaseIds(ids)
+    purchaseDialog.current.showModal()
+  }
+
   function remove(product) {
     setWishlist((current) => current.filter((id) => id !== product.id))
     setSelection((current) => new Set([...current].filter((id) => id !== product.id)))
@@ -50,7 +59,7 @@ export function WishlistPage() {
   }
 
   return (
-    <Page title="찜한 상품" description={`저장한 상품 ${rows.length}개`}>
+    <Page title="위시리스트" revised>
       <div className="account-selection account-selection--wish">
         <div className="account-selection__top">
           <SelectAll ids={ids} selection={selection} onChange={setSelection} />
@@ -64,32 +73,15 @@ export function WishlistPage() {
                   checked={selection.has(product.id)}
                   onChange={() => setSelection((current) => toggle(current, product.id))}
                 />
-                <ProductInfo product={product} />
+                <button type="button" className="wish-product-detail" onClick={() => { recordProductView(product.id); setDetail(product) }} aria-label={product.name + ' 상세보기'}>
+                  <ProductInfo product={product} />
+                </button>
                 <strong>{money(product.price)}</strong>
                 <div className="account-wish-actions">
-                  <Action
-                    aria-haspopup="dialog"
-                    aria-label={product.name + ' 상세보기'}
-                    onClick={() => {
-                      recordProductView(product.id)
-                      setDetail(product)
-                    }}
-                  >
-                    상세보기
-                  </Action>
                   <Action onClick={() => add([product.id])}>장바구니 담기</Action>
-                  <Action
-                    kind="danger"
-                    aria-label={product.name + ' 찜 해제'}
-                    aria-haspopup="dialog"
-                    onClick={() => {
-                      setPendingRemoval(product)
-                      removeDialog.current.showModal()
-                    }}
-                  >
-                    찜 해제
-                  </Action>
+                  <Action kind="primary" onClick={() => orderProducts([product.id])}>주문하기</Action>
                 </div>
+                <button className="account-remove" type="button" aria-label={product.name + ' 찜 해제'} aria-haspopup="dialog" onClick={() => { setPendingRemoval(product); removeDialog.current.showModal() }}>×</button>
               </li>
             ))}
           </ul>
@@ -99,12 +91,7 @@ export function WishlistPage() {
         <div className="account-selection__bottom">
           <span>선택한 상품 {selection.size}개</span>
           <div className="account-actions">
-            <Action kind="soft" disabled={!selection.size} onClick={() => add([...selection])}>
-              선택 상품 담기
-            </Action>
-            <Action kind="soft" disabled={!ids.length} onClick={() => add(ids)}>
-              전체 담기
-            </Action>
+            <Action kind="primary" disabled={!selection.size} onClick={() => orderProducts([...selection])}>선택 상품 주문하기</Action>
           </div>
         </div>
         <FormMessage message={message} />
@@ -114,6 +101,8 @@ export function WishlistPage() {
           </div>,
           document.body,
         )}
+        <AccountPopup dialogRef={purchaseDialog} title="구매하시겠습니까?" description="선택한 상품의 구매 페이지로 이동합니다." confirmDisabled={!purchaseIds.length}
+          onConfirm={() => { setCart(cart => addToCart(cart, purchaseIds)); navigate('/purchase', { state: { productIds: purchaseIds } }) }} />
         {detail && <WishlistDetail product={detail} onClose={() => setDetail(null)} />}
         <AccountPopup
           dialogRef={removeDialog}

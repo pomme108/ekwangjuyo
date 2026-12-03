@@ -9,7 +9,7 @@ export function OrdersPage() {
   const cutoff = new Date(exampleNow.getFullYear(), exampleNow.getMonth() - months, exampleNow.getDate())
   const visible = orders.filter((order) => new Date(order.date.replaceAll('.', '-') + 'T00:00:00') >= cutoff)
   return (
-    <Page title="주문·배송 조회" description="주문한 상품과 배송 상태를 확인하세요." crumbs={myCrumbs}>
+    <Page title="주문·배송 조회" revised crumbs={myCrumbs}>
       <OrderHistoryTabs />
       <section className="account-inset account-order-history">
         <div className="account-section-heading">
@@ -35,14 +35,10 @@ export function OrdersPage() {
           {visible.map((order) => (
             <li key={order.id}>
               <p>
-                {order.date} · 주문번호 {order.id}
+                {order.date} · 주문번호 {order.id}<span className="order-status">{order.status}</span>
               </p>
-              <OrderProduct order={order}>
-                <span className="account-tag">{order.status}</span>
-                <div className="account-actions">
-                  <RequestActions order={order} />
-                  <Action to={`/mypage/orders/${order.id}`}>주문 상세</Action>
-                </div>
+              <OrderProduct order={order} links={<RequestActions order={order} />}>
+                <Action kind="primary" to={`/mypage/orders/${order.id}`}>주문상세</Action>
               </OrderProduct>
             </li>
           ))}

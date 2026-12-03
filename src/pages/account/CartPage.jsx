@@ -37,26 +37,15 @@ export function CartPage() {
   }
 
   return (
-    <Page title="장바구니" description={`선택한 상품 ${selection.size}개`}>
+    <Page title="장바구니" revised>
       <div className="account-cart">
         <div className="account-selection account-selection--cart">
-          <nav className="account-cart__shipping" aria-label="배송 유형">
-            <button type="button" aria-pressed={domestic} onClick={() => setShipment('domestic')}>
-              국내배송 {available.length}
-            </button>
-            <button type="button" aria-pressed={!domestic} onClick={() => setShipment('international')}>
-              해외배송 0
-            </button>
-          </nav>
           <div className="account-selection__top">
-            <SelectAll
-              ids={ids}
-              selection={selection}
-              onChange={(next) => setExcluded(new Set(ids.filter((id) => !next.has(id))))}
-            />
-            <span className="account-cart__product-heading">상품</span>
-            <span>수량</span>
-            <span>가격</span>
+            <SelectAll ids={ids} selection={selection} onChange={(next) => setExcluded(new Set(ids.filter(id => !next.has(id))))} />
+            <nav className="account-cart__shipping" aria-label="배송 유형">
+              <button type="button" aria-pressed={domestic} onClick={() => setShipment('domestic')}>국내배송 {available.length}</button>
+              <button type="button" aria-pressed={!domestic} onClick={() => setShipment('international')}>해외배송 0</button>
+            </nav>
           </div>
           {rows.length ? (
             <ul className="account-selection__rows">
@@ -69,6 +58,7 @@ export function CartPage() {
                   />
                   <ProductInfo product={product} />
                   <div className="account-cart__controls">
+                    <strong>{money(product.price * cart[product.id])}</strong>
                     <div className="account-quantity">
                       <button
                         type="button"
@@ -88,7 +78,6 @@ export function CartPage() {
                         +
                       </button>
                     </div>
-                    <strong>{money(product.price * cart[product.id])}</strong>
                     <button
                       type="button"
                       className="account-remove"

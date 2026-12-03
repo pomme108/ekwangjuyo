@@ -27,7 +27,7 @@ export function Action({ to, kind = '', className = '', type = 'button', childre
   )
 }
 
-export function AccountTabs() {
+export function AccountTabs({ revised = false }) {
   const { pathname } = useLocation()
   const current = pathname.startsWith('/mypage/addresses')
     ? '/mypage/profile'
@@ -51,35 +51,37 @@ export function AccountTabs() {
           to={to}
           aria-current={current === to || current.startsWith(to + '/') ? 'page' : undefined}
         >
-          {label}
+          {revised && to === '/wishlist' ? '위시리스트' : label}
         </Link>
       ))}
     </nav>
   )
 }
 
-export function Page({ title, description, actions, crumbs = [], dashboard = false, children }) {
+export function Page({ title, description, actions, crumbs = [], dashboard = false, revised = false, children }) {
   const { pathname } = useLocation()
+  const breadcrumb = (
+    <nav className="account-crumbs" aria-label="현재 위치">
+      <Link to="/">홈</Link>
+      {crumbs.map(([to, label]) => (
+        <Link key={to} to={to}>{label}</Link>
+      ))}
+      <span aria-current="page">{title}</span>
+    </nav>
+  )
   return (
-    <main className={'account-page' + (dashboard ? ' account-page--dashboard' : '')}>
-      <nav className="account-crumbs" aria-label="현재 위치">
-        <Link to="/">홈</Link>
-        {crumbs.map(([to, label]) => (
-          <Link key={to} to={to}>
-            {label}
-          </Link>
-        ))}
-        <span aria-current="page">{title}</span>
-      </nav>
+    <main className={'account-page' + (dashboard ? ' account-page--dashboard' : '') + (revised ? ' account-page--revised' : '')}>
+      {!revised && breadcrumb}
       <div className="account-shell">
         <aside className="account-shell__sidebar">
-          <AccountTabs />
+          <AccountTabs revised={revised} />
         </aside>
         <details className="account-shell__mobile-menu" key={pathname}>
           <summary>마이메뉴</summary>
-          <AccountTabs />
+          <AccountTabs revised={revised} />
         </details>
         <div className="account-shell__main">
+          {revised && breadcrumb}
           <div className="account-page__heading">
             <h1>{title}</h1>
             {actions && <div className="account-actions">{actions}</div>}
@@ -185,7 +187,7 @@ export function ProductInfo({ product }) {
 }
 
 // 주문 내역
-export function OrderProduct({ order, summary, children }) {
+export function OrderProduct({ order, summary, children, links, caption }) {
   return (
     <div className="account-order-product">
       <ProductPhoto product={order.product} />
@@ -194,6 +196,8 @@ export function OrderProduct({ order, summary, children }) {
         <p>
           {summary ? order.status : '수량 1'} · {money(order.product.price)}
         </p>
+        {caption && <small className="account-description">{caption}</small>}
+        {links && <div className="account-product-links">{links}</div>}
       </div>
       {children && <div className="account-order-product__actions">{children}</div>}
     </div>
