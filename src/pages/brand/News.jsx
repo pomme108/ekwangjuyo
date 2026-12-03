@@ -4,17 +4,18 @@ import './scss/brand.scss'
 
 // 시안에 표시된 9개 기사. 전용 이미지가 없으면 중립적인 이미지 자리만 표시합니다.
 const news = [
-  ['POP-UP / COLLABORATION', '2026.10.30', '결, 그리고 쓰임'],
-  ['STORE', '2026.10.02', '광주요 크래프트 판교점 오픈'],
-  ['FESTIVAL', '2026.03.30', '2026 광주요 도자 축제'],
-  ['POP-UP / COLLABORATION', '2026.04.20', '데우스와 광주요, 시작을 알리는 소리'],
-  ['STORE', '2025.05.22', "북촌 한옥마을 '아라리' 신규 오픈"],
-  ['COLLABORATION', '2024.11.01', '한결, 자연의 결을 담은 식탁'],
-  ['MEDIA', '2024.10.26', '흑백요리사 속 광주요 담 시리즈'],
-  ['FESTIVAL', '2022.04.30', '수광리 등요제'],
-  ['COLLABORATION', '2022.02.03', 'BTS 홍매화 시리즈'],
-].map(([category, date, title], i) => ({
+  ['POP-UP / COLLABORATION', '2026.10.30', '결, 그리고 쓰임', 'popup'],
+  ['STORE', '2026.10.02', '광주요 크래프트 판교점 오픈', 'pangyo'],
+  ['FESTIVAL', '2026.03.30', '2026 광주요 도자 축제', 'festival'],
+  ['POP-UP / COLLABORATION', '2026.04.20', '데우스와 광주요, 시작을 알리는 소리', 'deus'],
+  ['STORE', '2025.05.22', "북촌 한옥마을 '아라리' 신규 오픈", 'arari'],
+  ['COLLABORATION', '2024.11.01', '한결, 자연의 결을 담은 식탁', 'hangyeol'],
+  ['MEDIA', '2024.10.26', '흑백요리사 속 광주요 담 시리즈', 'blackwhite'],
+  ['FESTIVAL', '2022.04.30', '수광리 등요제', 'festival-2022'],
+  ['COLLABORATION', '2022.02.03', 'BTS 홍매화 시리즈', 'bts'],
+].map(([category, date, title, slug], i) => ({
   id: i + 1,
+  slug,
   category,
   date,
   title,

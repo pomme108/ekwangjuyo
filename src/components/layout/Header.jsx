@@ -1,10 +1,6 @@
+
 import { useEffect, useRef, useState } from 'react'
-import {
-  Link,
-  NavLink,
-  useLocation,
-  useNavigate
-} from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 
 import './scss/header-footer.scss'
 import { useAccount } from '../../pages/account/AccountContext'
@@ -98,6 +94,12 @@ const mainMenu = [
             path: '/products/object',
             image: '/images/header-footer/menu-object.png'
           },
+          {
+            id: 1023,
+            name: '커트러리',
+            path: '/products/cutlery',
+            image: '/images/header-footer/menu-cutlery.png'
+          },
         ],
       },
       {
@@ -120,26 +122,10 @@ const mainMenu = [
     path: '/brand',
     class: 'brand',
     children: [
-      {
-        id: 21,
-        name: '브랜드 소개',
-        path: '/brand/about'
-      },
-      {
-        id: 22,
-        name: '매거진',
-        path: '/brand/journal'
-      },
-      {
-        id: 23,
-        name: '뉴스',
-        path: '/brand/news'
-      },
-      {
-        id: 24,
-        name: '스토어',
-        path: '/brand/store'
-      },
+      { id: 21, name: '브랜드 소개', path: '/brand/about' },
+      { id: 22, name: '저널', path: '/brand/journal' },
+      { id: 23, name: '뉴스', path: '/brand/news' },
+      { id: 24, name: '매장 안내', path: '/brand/store' },
     ],
   },
   {
@@ -148,31 +134,11 @@ const mainMenu = [
     path: '/community',
     class: 'community',
     children: [
-      {
-        id: 31,
-        name: '공지사항',
-        path: '/community/notice'
-      },
-      {
-        id: 32,
-        name: 'FAQ',
-        path: '/community/faq'
-      },
-      {
-        id: 33,
-        name: '문의하기',
-        path: '/community/contact'
-      },
-      {
-        id: 34,
-        name: '상품리뷰',
-        path: '/community/review'
-      },
-      {
-        id: 35,
-        name: '프로모션',
-        path: '/community/promotion'
-      },
+      { id: 31, name: '공지사항', path: '/community/notice' },
+      { id: 32, name: 'FAQ', path: '/community/faq' },
+      { id: 33, name: '문의하기', path: '/community/contact' },
+      { id: 34, name: '상품리뷰', path: '/community/review' },
+      { id: 35, name: '프로모션', path: '/community/promotion' },
     ],
   },
   {
@@ -181,146 +147,52 @@ const mainMenu = [
     path: '/partnership',
     class: 'partnership',
     children: [
-      {
-        id: 41,
-        name: '다이닝 솔루션',
-        path: '/partnership/dining'
-      },
-      {
-        id: 42,
-        name: '협업 문의',
-        path: '/partnership/contact'
-      },
+      { id: 41, name: '다이닝 솔루션', path: '/partnership/dining' },
+      { id: 42, name: '협업 문의', path: '/partnership/contact' },
     ],
   },
 ]
 
-const englishMenu = [
-  'Products',
-  'About',
-  'Community',
-  'Partnership'
-]
-
-const menuSlideDuration = 380
+const englishMenu = ['Products', 'About', 'Community', 'Partnership']
 
 export const Header = () => {
   const [active, setActive] = useState(null)
-  const [menuClosing, setMenuClosing] = useState(false)
   const [previewImage, setPreviewImage] = useState(null)
   const [utility, setUtility] = useState(null)
   const [logoutError, setLogoutError] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
 
   const { pathname, key, state } = useLocation()
-
-  const {
-    user,
-    language,
-    setLanguage,
-    cart,
-    logout
-  } = useAccount()
+  const { user, language, setLanguage, cart, logout } = useAccount()
 
   const navigate = useNavigate()
   const header = useRef(null)
-  const closeTimer = useRef(null)
 
   // 메인 페이지에서만 헤더를 영상 위에 겹침
   const isOverlay = pathname === '/'
   const english = language === 'en'
 
-  // ==============================
-  // 스크롤 상태
-  // ==============================
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0)
-    }
-
-    handleScroll()
-
-    window.addEventListener('scroll', handleScroll, {
-      passive: true
-    })
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-    }
-  }, [pathname])
-
   // 활성화된 메뉴 및 제품 미리보기 이미지
   const activeMenu = mainMenu.find(menu => menu.id === active)
   const subImage = previewImage ?? activeMenu?.image
 
-  // ==============================
-  // 메인 메뉴 열기 및 닫기
-  // ==============================
-
-  // 기존 닫힘 타이머 취소
-  function keepMenu() {
-    clearTimeout(closeTimer.current)
-    closeTimer.current = null
-  }
-
   // 메뉴 열기 및 이미지 초기화
   function openMenu(id) {
-    keepMenu()
-    setMenuClosing(false)
     setActive(id)
     setPreviewImage(null)
   }
 
-  // 메뉴 닫기 지연
-  function closeMenu() {
-    if (!active || menuClosing) return
-    keepMenu()
-
-    closeTimer.current = setTimeout(() => {
-      setMenuClosing(true)
-      closeTimer.current = setTimeout(() => {
-        setActive(null)
-        setPreviewImage(null)
-        setMenuClosing(false)
-        closeTimer.current = null
-      }, menuSlideDuration)
-    }, 80)
-  }
-
-  // 컴포넌트 제거 시 타이머 정리
-  useEffect(() => {
-    return () => {
-      clearTimeout(closeTimer.current)
-    }
-  }, [])
-
-  // ==============================
   // 페이지 이동 시 메뉴 초기화
-  // ==============================
-
   useEffect(() => {
-    clearTimeout(closeTimer.current)
-    closeTimer.current = null
-
-    setActive(null)
-    setMenuClosing(false)
-    setPreviewImage(null)
+    openMenu(null)
     setUtility(state?.openSearch ? 'search' : null)
   }, [key, state])
 
-  // ==============================
   // 외부 클릭 및 ESC 키 처리
-  // ==============================
-
   useEffect(() => {
     if (!utility || utility === 'search') return
 
     function outside(event) {
-      if (
-        header.current &&
-        !header.current.contains(event.target)
-      ) {
+      if (!header.current.contains(event.target)) {
         setUtility(null)
       }
     }
@@ -329,9 +201,7 @@ export const Header = () => {
       if (event.key !== 'Escape') return
 
       header.current
-        ?.querySelector(
-          `[data-utility-trigger="${utility}"]`
-        )
+        .querySelector(`[data-utility-trigger="${utility}"]`)
         ?.focus()
 
       setUtility(null)
@@ -346,17 +216,10 @@ export const Header = () => {
     }
   }, [utility])
 
-  // ==============================
-  // 사용자 메뉴
-  // ==============================
-
   // 사용자 메뉴 열기 및 닫기
   function toggle(name) {
     openMenu(null)
-
-    setUtility(current =>
-      current === name ? null : name
-    )
+    setUtility(current => current === name ? null : name)
   }
 
   // 사용자 메뉴 마우스 진입
@@ -371,69 +234,47 @@ export const Header = () => {
   function leaveUtility(event, name) {
     if (event.pointerType !== 'mouse') return
 
-    setUtility(current =>
-      current === name ? null : current
-    )
+    setUtility(current => current === name ? null : current)
   }
 
-  // ==============================
   // 언어 선택
-  // ==============================
-
   function selectLanguage(value) {
     setLanguage(value)
 
     header.current
-      ?.querySelector('[data-utility-trigger="lang"]')
+      .querySelector('[data-utility-trigger="lang"]')
       ?.focus()
 
     setUtility(null)
   }
 
-  // ==============================
   // 로그아웃
-  // ==============================
-
   async function signOut() {
     setLogoutError(false)
 
     try {
       await logout()
-
       setUtility(null)
-
-      navigate('/login', {
-        replace: true
-      })
+      navigate('/login', { replace: true })
     } catch {
       setLogoutError(true)
     }
   }
 
-  const accountLabel = english
-    ? 'My account'
-    : '마이페이지'
+  const accountLabel = english ? 'My account' : '마이페이지'
+  const loginLabel = english ? 'Log in / Sign up' : '로그인/회원가입'
+  const logoutLabel = english ? 'Log out' : '로그아웃'
 
-  const loginLabel = english
-    ? 'Log in / Sign up'
-    : '로그인/회원가입'
-
-  const logoutLabel = english
-    ? 'Log out'
-    : '로그아웃'
-
-  const accountLink = user ? (
-    <Link to="/mypage">
-      {accountLabel}
-    </Link>
-  ) : (
-    <span
-      className="site-header__account-disabled"
-      aria-disabled="true"
-    >
-      {accountLabel}
-    </span>
-  )
+  const accountLink = user
+    ? <Link to="/mypage">{accountLabel}</Link>
+    : (
+      <span
+        className="site-header__account-disabled"
+        aria-disabled="true"
+      >
+        {accountLabel}
+      </span>
+    )
 
   const logoutButton = user && (
     <button
@@ -445,10 +286,7 @@ export const Header = () => {
     </button>
   )
 
-  // ==============================
   // 검색창 닫기
-  // ==============================
-
   function closeSearch() {
     setUtility(null)
   }
@@ -456,11 +294,9 @@ export const Header = () => {
   return (
     <header
       ref={header}
-      className={`site-header${isOverlay ? ' site-header--overlay' : ''}${isOverlay && isScrolled ? ' site-header--scrolled' : ''}`}
-      style={{ '--header-menu-slide-duration': `${menuSlideDuration}ms` }}
-      data-menu-open={activeMenu && !menuClosing ? 'true' : undefined}
+      className={`site-header${isOverlay ? ' site-header--overlay' : ''}`}
       data-utility={utility ?? undefined}
-      onMouseLeave={closeMenu}
+      onMouseLeave={() => openMenu(null)}
     >
       <div className="site-header__inner">
 
@@ -476,10 +312,7 @@ export const Header = () => {
           <span aria-hidden="true">☰</span>
         </button>
 
-        {/* ==============================
-            메인 메뉴
-        ============================== */}
-
+        {/* 메인 메뉴 */}
         <nav
           className="site-header__nav"
           aria-label={english ? 'Main navigation' : '주 메뉴'}
@@ -492,7 +325,6 @@ export const Header = () => {
               onMouseEnter={() => {
                 if (!utility) openMenu(id)
               }}
-              onMouseLeave={closeMenu}
               onFocus={() => {
                 if (!utility) openMenu(id)
               }}
@@ -502,10 +334,7 @@ export const Header = () => {
           ))}
         </nav>
 
-        {/* ==============================
-            로고
-        ============================== */}
-
+        {/* 로고 */}
         <Link
           className={`site-header__logo${isOverlay ? ' site-header__logo--home' : ''}`}
           to="/"
@@ -517,34 +346,22 @@ export const Header = () => {
           />
         </Link>
 
-        {/* ==============================
-            사용자 메뉴
-        ============================== */}
-
+        {/* 사용자 메뉴 */}
         <div className="site-header__utilities">
 
           {/* 언어 선택 */}
           <div
             className="site-header__lang"
-            onPointerEnter={event =>
-              hoverUtility(event, 'lang')
-            }
-            onPointerLeave={event =>
-              leaveUtility(event, 'lang')
-            }
+            onPointerEnter={event => hoverUtility(event, 'lang')}
+            onPointerLeave={event => leaveUtility(event, 'lang')}
           >
             <button
               type="button"
-              aria-label={
-                english
-                  ? 'Language: English'
-                  : '언어 선택: 한국어'
-              }
+              aria-label={english ? 'Language: English' : '언어 선택: 한국어'}
               data-utility-trigger="lang"
               aria-expanded={utility === 'lang'}
               onClick={event =>
-                event.detail &&
-                event.nativeEvent.pointerType === 'mouse'
+                event.detail && event.nativeEvent.pointerType === 'mouse'
                   ? hoverUtility(event.nativeEvent, 'lang')
                   : toggle('lang')
               }
@@ -564,14 +381,8 @@ export const Header = () => {
                     aria-pressed={language === value}
                     onClick={() => selectLanguage(value)}
                   >
-                    <span lang={value}>
-                      {name}
-                    </span>
-
-                    <span>
-                      {code}
-                    </span>
-
+                    <span lang={value}>{name}</span>
+                    <span>{code}</span>
                     <span aria-hidden="true">
                       {language === value ? '✓' : ''}
                     </span>
@@ -583,20 +394,14 @@ export const Header = () => {
 
           <nav
             className="site-header__shortcuts"
-            aria-label={
-              english ? 'Shortcuts' : '사용자 메뉴'
-            }
+            aria-label={english ? 'Shortcuts' : '사용자 메뉴'}
           >
 
             {/* 계정 메뉴 */}
             <div
               className="site-header__account"
-              onPointerEnter={event =>
-                hoverUtility(event, 'account')
-              }
-              onPointerLeave={event =>
-                leaveUtility(event, 'account')
-              }
+              onPointerEnter={event => hoverUtility(event, 'account')}
+              onPointerLeave={event => leaveUtility(event, 'account')}
             >
               <button
                 type="button"
@@ -604,8 +409,7 @@ export const Header = () => {
                 aria-expanded={utility === 'account'}
                 aria-label={english ? 'Account' : '계정'}
                 onClick={event =>
-                  event.detail &&
-                  event.nativeEvent.pointerType === 'mouse'
+                  event.detail && event.nativeEvent.pointerType === 'mouse'
                     ? hoverUtility(event.nativeEvent, 'account')
                     : toggle('account')
                 }
@@ -619,25 +423,17 @@ export const Header = () => {
 
               {utility === 'account' && (
                 <ul className="site-header__utility-popup site-header__account-menu">
-
                   {!user && (
                     <li>
-                      <Link to="/login">
-                        {loginLabel}
-                      </Link>
+                      <Link to="/login">{loginLabel}</Link>
                     </li>
                   )}
 
-                  <li>
-                    {accountLink}
-                  </li>
+                  <li>{accountLink}</li>
 
                   {logoutButton && (
-                    <li>
-                      {logoutButton}
-                    </li>
+                    <li>{logoutButton}</li>
                   )}
-
                 </ul>
               )}
             </div>
@@ -690,32 +486,23 @@ export const Header = () => {
         </div>
       </div>
 
-      {/* ==============================
-          모바일 메뉴
-      ============================== */}
-
+      {/* 모바일 메뉴 */}
       {utility === 'mobile' && (
         <nav
           className="site-header__mobile-panel"
           aria-label={english ? 'Menu' : '메뉴'}
         >
           {mainMenu.map(({ id, menu, path }, index) => (
-            <Link
-              key={id}
-              to={path}
-            >
+            <Link key={id} to={path}>
               {english ? englishMenu[index] : menu}
             </Link>
           ))}
 
           {!user && (
-            <Link to="/login">
-              {loginLabel}
-            </Link>
+            <Link to="/login">{loginLabel}</Link>
           )}
 
           {accountLink}
-
           {logoutButton}
 
           {user && (
@@ -728,17 +515,12 @@ export const Header = () => {
             type="button"
             onClick={() => toggle('lang')}
           >
-            {english
-              ? 'Language · EN'
-              : '언어 선택 · KR'}
+            {english ? 'Language · EN' : '언어 선택 · KR'}
           </button>
         </nav>
       )}
 
-      {/* ==============================
-          로그아웃 오류 메시지
-      ============================== */}
-
+      {/* 로그아웃 오류 메시지 */}
       {logoutError && (
         <p
           className="site-header__logout-error"
@@ -750,86 +532,64 @@ export const Header = () => {
         </p>
       )}
 
-      {/* ==============================
-          검색 패널
-      ============================== */}
-
+      {/* 검색 패널 */}
       <SearchPanel
         open={utility === 'search'}
         onClose={closeSearch}
         english={english}
+        navigation={mainMenu.map(({ path, menu }, index) => ({
+          path,
+          label: english ? englishMenu[index] : menu
+        }))}
       />
 
-      {/* ==============================
-          메인 메뉴 하위 메뉴
-      ============================== */}
-
+      {/* 메인 메뉴 하위 메뉴 */}
       {activeMenu && (
         <div
           className={`site-header__sub site-header__sub--${activeMenu.class}`}
-          inert={menuClosing}
-          onMouseEnter={keepMenu}
-          onMouseLeave={closeMenu}
         >
           {activeMenu.groups ? (
-            <div key={activeMenu.id} className="site-header__groups">
+            <div className="site-header__groups">
 
-              {activeMenu.groups.map(
-                ({ id, title, path, items }, index) => (
-                  <section
-                    key={id}
-                    className="site-header__group"
-                    style={{ '--header-item-order': index }}
-                  >
-                    <p className="site-header__group-title">
-                      <Link
-                        to={path}
-                        onMouseEnter={() =>
-                          setPreviewImage(null)
-                        }
-                        onFocus={() =>
-                          setPreviewImage(null)
-                        }
-                      >
-                        {title}
-                      </Link>
-                    </p>
+              {activeMenu.groups.map(({ id, title, path, items }) => (
+                <section
+                  key={id}
+                  className="site-header__group"
+                >
+                  <p className="site-header__group-title">
+                    <Link
+                      to={path}
+                      onMouseEnter={() => setPreviewImage(null)}
+                      onFocus={() => setPreviewImage(null)}
+                    >
+                      {title}
+                    </Link>
+                  </p>
 
-                    <ul className="site-header__group-list">
-                      {items.map(
-                        ({ id, name, path, image }) => (
-                          <li key={id}>
-                            <Link
-                              to={path}
-                              onMouseEnter={() =>
-                                setPreviewImage(image)
-                              }
-                              onFocus={() =>
-                                setPreviewImage(image)
-                              }
-                            >
-                              {name}
-                            </Link>
-                          </li>
-                        )
-                      )}
-                    </ul>
-                  </section>
-                )
-              )}
+                  <ul className="site-header__group-list">
+                    {items.map(({ id, name, path, image }) => (
+                      <li key={id}>
+                        <Link
+                          to={path}
+                          onMouseEnter={() => setPreviewImage(image)}
+                          onFocus={() => setPreviewImage(image)}
+                        >
+                          {name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
 
             </div>
           ) : (
-            <ul key={activeMenu.id} className="site-header__sub-list">
-              {activeMenu.children.map(
-                ({ id, name, path }, index) => (
-                  <li key={id} style={{ '--header-item-order': index }}>
-                    <Link to={path}>
-                      {name}
-                    </Link>
-                  </li>
-                )
-              )}
+            <ul className="site-header__sub-list">
+              {activeMenu.children.map(({ id, name, path }) => (
+                <li key={id}>
+                  <Link to={path}>{name}</Link>
+                </li>
+              ))}
             </ul>
           )}
 

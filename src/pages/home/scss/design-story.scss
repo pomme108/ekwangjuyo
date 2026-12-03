@@ -499,28 +499,3 @@
     transition: none;
   }
 }
-
-@media (min-width: 1201px) {
-  .design-story__description {
-    line-height: 40px;
-  }
-
-  .design-story__tab {
-    font-weight: 700;
-    line-height: 30px;
-  }
-
-  .design-story__series,
-  .design-story__summary {
-    line-height: 30px;
-  }
-
-  .design-story__subtitle {
-    font-weight: 500;
-    line-height: 40px;
-  }
-
-  .design-story__catalog-status {
-    line-height: 20px;
-  }
-}

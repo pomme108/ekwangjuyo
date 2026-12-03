@@ -80,7 +80,7 @@ export default function PromotionBanner() {
             />
           </div>
 
-          <div className="promotion-banner__content" data-promotion-id={currentItem.id}>
+          <div className="promotion-banner__content">
             <div className="promotion-banner__text">
               <h2 className="promotion-banner__title">
                 {currentItem.title.map((line, index) => (

@@ -486,25 +486,3 @@
     transition: none;
   }
 }
-
-@media (min-width: 1201px) {
-  .gift__banner-label,
-  .gift__heading {
-    font-weight: 600;
-  }
-
-  .gift__banner-heading {
-    line-height: 40px;
-  }
-
-  .gift__description {
-    font-size: 24px;
-    line-height: 40px;
-  }
-
-  .gift__more,
-  .gift__product-name,
-  .gift__service {
-    line-height: 30px;
-  }
-}
