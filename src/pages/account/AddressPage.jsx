@@ -1,10 +1,9 @@
+import { AccountPopup } from './AccountPopup'
+import { Action, Check, Field, FormMessage, Page, profileCrumbs } from './ui'
 import { useRef, useState } from 'react'
 import { useNavigate, useSearchParams, useOutletContext } from 'react-router-dom'
-import { AccountPopup } from './AccountPopup'
 import { blankAddress, saveAddress } from '../../service/sampleData'
-import { Action, Check, Field, FormMessage, Page } from './ui'
 import { ProfileTabs } from './ProfilePage'
-import { profileCrumbs } from './accountUtils'
 
 function AddressDeleteAction({ label = '삭제', onDelete }) {
   const dialogRef = useRef(null)

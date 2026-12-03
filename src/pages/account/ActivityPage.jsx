@@ -1,8 +1,7 @@
+import { Action, Field, Page, ProductPhoto, myCrumbs } from './ui'
 import { useState } from 'react'
 import { useAccount } from './AccountContext'
 import { money, products } from '../../service/sampleData'
-import { Action, Field, Page, ProductPhoto } from './ui'
-import { myCrumbs } from './accountUtils'
 
 export function AccountActivity({ kind }) {
   const { recentProducts, posts: postList, setPosts } = useAccount()

@@ -1,8 +1,7 @@
+import { Action, Page, OrderProduct, OrderHistoryTabs, orderCrumbs, requestOptions, requestLabels, requestsPath } from './ui'
+import { RequestActions } from './AccountPopup'
 import { useSearchParams, useOutletContext } from 'react-router-dom'
 import { orders } from '../../service/sampleData'
-import { Action, Page } from './ui'
-import { OrderProduct, RequestActions, OrderHistoryTabs } from './OrderComponents'
-import { orderCrumbs, requestOptions, requestLabels, requestsPath } from './accountUtils'
 
 function RequestForm({ order, type, onRequest }) {
   return (

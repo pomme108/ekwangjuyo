@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
+import { Outlet, useNavigate } from 'react-router-dom'
 import { auth } from '../../firebase/firebase'
-import { products, starterCart, starterAddresses } from '../../service/sampleData'
+import { products, starterCart, starterAddresses, starterRequests } from '../../service/sampleData'
 
 const AccountContext = createContext(null)
 const demoSessionKey = 'kwangjuyo-demo-login'
@@ -176,3 +177,27 @@ export function AccountProvider({ children }) {
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const useAccount = () => useContext(AccountContext)
+
+export function MemberLayout() {
+  const { user } = useAccount()
+  return <MemberSession key={user.uid} />
+}
+
+function MemberSession() {
+  const { addresses, setAddresses } = useAccount()
+  const [profile, setProfile] = useState({ phone: '', smsOptIn: false, emailOptIn: false })
+  const [requests, setRequests] = useState(starterRequests)
+  const navigate = useNavigate()
+
+  function onRequest(order, type, reason) {
+    setRequests((list) => {
+      const id = `${order.id}-${type}`
+      return list.some((entry) => entry.order.id === order.id && entry.type === type)
+        ? list
+        : [{ id, order, type, reason, status: `${type} 요청 접수 중` }, ...list]
+    })
+    navigate('/mypage/requests')
+  }
+
+  return <Outlet context={{ addresses, setAddresses, profile, setProfile, requests, onRequest }} />
+}

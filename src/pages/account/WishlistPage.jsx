@@ -1,11 +1,9 @@
+import { AccountPopup } from './AccountPopup'
+import { Action, Check, FormMessage, Page, ProductPhoto, SelectAll, ProductInfo, toggle } from './ui'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useAccount } from './AccountContext'
-import { AccountPopup } from './AccountPopup'
-import { Action, Check, FormMessage, Page, ProductPhoto } from './ui'
 import { addToCart, money, products } from '../../service/sampleData'
-import { SelectAll, ProductInfo } from './CartComponents'
-import { toggle } from './accountUtils'
 
 function WishlistDetail({ product, onClose }) {
   const dialog = useRef(null)

@@ -1,11 +1,9 @@
+import { AccountPopup } from './AccountPopup'
+import { Action, Check, Page, SelectAll, ProductInfo, toggle } from './ui'
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAccount } from './AccountContext'
-import { AccountPopup } from './AccountPopup'
-import { Action, Check, Page } from './ui'
 import { money, products } from '../../service/sampleData'
-import { SelectAll, ProductInfo } from './CartComponents'
-import { toggle } from './accountUtils'
 
 export function CartPage() {
   const { cart, setCart } = useAccount()

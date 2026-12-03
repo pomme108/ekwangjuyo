@@ -1,8 +1,7 @@
+import { Action, FormMessage, AuthPage } from './ui'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Action, FormMessage } from './ui'
 import { money, orders } from '../../service/sampleData'
-import { AuthPage } from './AuthLayout'
 
 export function GuestOrderPage() {
   const [result, setResult] = useState(null)

@@ -1,5 +1,6 @@
-import { useId } from 'react'
-import { Action } from './ui'
+import { useId, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Action, requestOptions, requestLabels, requestsPath } from './ui'
 import './scss/account-popup.scss'
 
 export function AccountPopup({
@@ -53,5 +54,35 @@ export function AccountPopup({
         )}
       </div>
     </dialog>
+  )
+}
+
+export function RequestActions({ order }) {
+  const [pending, setPending] = useState(null)
+  const dialog = useRef(null)
+  const navigate = useNavigate()
+  return (
+    <>
+      {(requestOptions[order.status] ?? []).map(([type, label]) => (
+        <Action
+          key={type}
+          aria-haspopup="dialog"
+          onClick={() => {
+            setPending(type)
+            dialog.current.showModal()
+          }}
+        >
+          {label}
+        </Action>
+      ))}
+      <AccountPopup
+        dialogRef={dialog}
+        title={pending && `${requestLabels[pending]} 화면으로 이동하시겠습니까?`}
+        description={order.product.name}
+        onConfirm={() =>
+          navigate(requestsPath + '?' + new URLSearchParams({ order: order.id, type: pending }))
+        }
+      />
+    </>
   )
 }

@@ -9,15 +9,14 @@ import { Product } from './pages/product/Product';
 import { UnavailablePage } from './pages/UnavailablePage';
 
 // 회원 관련
-import { AccountProvider } from './pages/account/AccountContext';
-import { RequireAccount } from './pages/account/AuthLayout';
+import { AccountProvider, MemberLayout } from './pages/account/AccountContext';
+import { RequireAccount } from './pages/account/ui';
 import { LoginPage } from './pages/account/LoginPage';
 import { SignupPage } from './pages/account/SignupPage';
 import { GuestOrderPage } from './pages/account/GuestOrderPage';
 import { CartPage } from './pages/account/CartPage';
 import { WishlistPage } from './pages/account/WishlistPage';
 import { PurchasePage } from './pages/account/PurchasePage';
-import { MemberLayout } from './pages/account/MemberLayout';
 import { DashboardPage } from './pages/account/DashboardPage';
 import { OrdersPage } from './pages/account/OrdersPage';
 import { OrderDetailPage } from './pages/account/OrderDetailPage';
@@ -28,6 +27,7 @@ import { ProfilePage } from './pages/account/ProfilePage';
 import { AddressBook, AddressForm } from './pages/account/AddressPage';
 
 import './pages/account/scss/account.scss';
+import './pages/account/scss/auth.scss';
 
 function App() {
   return (

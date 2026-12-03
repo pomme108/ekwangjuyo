@@ -1,8 +1,7 @@
+import { Action, Page, OrderProduct, orderCrumbs, requestsPath } from './ui'
+import { RequestActions } from './AccountPopup'
 import { useParams } from 'react-router-dom'
 import { money, orders } from '../../service/sampleData'
-import { Action, Page } from './ui'
-import { OrderProduct, RequestActions } from './OrderComponents'
-import { orderCrumbs, requestsPath } from './accountUtils'
 
 export function OrderDetailPage() {
   const { orderId } = useParams()

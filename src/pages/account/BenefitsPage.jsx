@@ -1,5 +1,4 @@
-import { Page } from './ui'
-import { myCrumbs } from './accountUtils'
+import { Page, myCrumbs } from './ui'
 
 export function BenefitsPage() {
   return (

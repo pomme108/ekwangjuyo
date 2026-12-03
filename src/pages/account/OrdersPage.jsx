@@ -1,8 +1,7 @@
+import { Action, Page, OrderProduct, OrderHistoryTabs, myCrumbs } from './ui'
+import { RequestActions } from './AccountPopup'
 import { useState } from 'react'
 import { orders } from '../../service/sampleData'
-import { Action, Page } from './ui'
-import { OrderProduct, RequestActions, OrderHistoryTabs } from './OrderComponents'
-import { myCrumbs } from './accountUtils'
 
 export function OrdersPage() {
   const [months, setMonths] = useState(3)

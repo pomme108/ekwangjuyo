@@ -1,10 +1,9 @@
+import { Action, FormMessage, Page, OrderProduct } from './ui'
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAccount } from './AccountContext'
 import { authError } from '../../service/authActions'
 import { orders } from '../../service/sampleData'
-import { Action, FormMessage, Page } from './ui'
-import { OrderProduct } from './OrderComponents'
 
 export function DashboardPage() {
   const order = orders[0]

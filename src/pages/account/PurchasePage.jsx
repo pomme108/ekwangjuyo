@@ -1,7 +1,7 @@
+import { Field, ProductPhoto } from './ui'
 import { useRef, useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAccount } from './AccountContext'
-import { Field, ProductPhoto } from './ui'
 import { money, products, saveAddress } from '../../service/sampleData'
 import './scss/purchase.scss'
 

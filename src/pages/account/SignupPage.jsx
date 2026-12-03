@@ -1,10 +1,8 @@
+import { Action, Check, Field, FormMessage, AuthPage, redirectTarget } from './ui'
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAccount } from './AccountContext'
 import { authError, register } from '../../service/authActions'
-import { Action, Check, Field, FormMessage } from './ui'
-import { AuthPage } from './AuthLayout'
-import { redirectTarget } from './accountUtils'
 
 const signupAgreements = [
   ['terms', '이용약관에 동의합니다. (필수)', '/terms'],

@@ -1,10 +1,8 @@
+import { Action, Field, FormMessage, AuthPage, redirectTarget } from './ui'
 import { useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAccount } from './AccountContext'
 import { authError, login, loginWithGoogle, resetPassword } from '../../service/authActions'
-import { Action, Field, FormMessage } from './ui'
-import { AuthPage } from './AuthLayout'
-import { redirectTarget } from './accountUtils'
 
 const demoEmail = 'demo@example.test'
 

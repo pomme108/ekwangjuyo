@@ -1,9 +1,8 @@
+import { Action, Check, Field, FormMessage, Page, myCrumbs } from './ui'
 import { useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { useAccount } from './AccountContext'
 import { authError, saveProfile, usesGoogleReauth } from '../../service/authActions'
-import { Action, Check, Field, FormMessage, Page } from './ui'
-import { myCrumbs } from './accountUtils'
 
 export function ProfileTabs({ addresses = false }) {
   return (
