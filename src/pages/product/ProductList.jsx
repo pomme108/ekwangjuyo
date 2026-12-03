@@ -18,7 +18,6 @@ const categoryNames = {
 
 export const ProductList = () => {
   const { category } = useParams()
-
   const categoryName = categoryNames[category]
 
   return (

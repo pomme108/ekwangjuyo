@@ -1,4 +1,3 @@
-
 import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
@@ -13,6 +12,8 @@ import { UnavailablePage } from './pages/UnavailablePage';
 // 제품
 import { Product } from './pages/product/Product';
 import { ProductList } from './pages/product/ProductList';
+import { ProductCollection } from './pages/product/ProductCollection';
+import { ProductGift } from './pages/product/ProductGift';
 
 // 브랜드
 import { About } from './pages/brand/About';
@@ -33,7 +34,11 @@ import {
 } from './pages/partnership/Partnership';
 
 // 회원 관련
-import { AccountProvider, MemberLayout } from './pages/account/AccountContext';
+import {
+  AccountProvider,
+  MemberLayout
+} from './pages/account/AccountContext';
+
 import { RequireAccount } from './pages/account/ui';
 import { LoginPage } from './pages/account/LoginPage';
 import { SignupPage } from './pages/account/SignupPage';
@@ -48,14 +53,19 @@ import { RequestsPage } from './pages/account/RequestsPage';
 import { BenefitsPage } from './pages/account/BenefitsPage';
 import { AccountActivity } from './pages/account/ActivityPage';
 import { ProfilePage } from './pages/account/ProfilePage';
-import { AddressBook, AddressForm } from './pages/account/AddressPage';
+import {
+  AddressBook,
+  AddressForm
+} from './pages/account/AddressPage';
 
 // 회원 관련 SCSS
 import './pages/account/scss/account.scss';
 import './pages/account/scss/auth.scss';
 
 // 상품 검색 결과 페이지
-const SearchResults = lazy(() => import('./pages/search/SearchResults'));
+const SearchResults = lazy(
+  () => import('./pages/search/SearchResults')
+);
 
 function App() {
   return (
@@ -63,7 +73,10 @@ function App() {
       <Routes>
 
         {/* 주문·결제 (공통 레이아웃 제외) */}
-        <Route path="/purchase" element={<PurchasePage />} />
+        <Route
+          path="/purchase"
+          element={<PurchasePage />}
+        />
 
         {/* 공통 레이아웃 */}
         <Route element={<MainLayout />}>
@@ -72,7 +85,10 @@ function App() {
               메인
           ============================== */}
 
-          <Route path="/" element={<Home />} />
+          <Route
+            path="/"
+            element={<Home />}
+          />
 
           {/* 상품 검색 */}
           <Route
@@ -94,11 +110,25 @@ function App() {
               제품
           ============================== */}
 
+          {/* 전체 제품 */}
           <Route
-            path="/product"
+            path="/products"
             element={<Product />}
           />
 
+          {/* 컬렉션별 */}
+          <Route
+            path="/products/collection"
+            element={<ProductCollection />}
+          />
+
+          {/* 선물 추천 */}
+          <Route
+            path="/products/gift"
+            element={<ProductGift />}
+          />
+
+          {/* 카테고리별 상품 목록 */}
           <Route
             path="/products/:category"
             element={<ProductList />}
