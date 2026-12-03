@@ -43,6 +43,7 @@ import {
 
 // 회원 관련 스타일
 import './pages/account/scss/account.scss';
+import { BrandDetail } from './pages/brand/BrandDetail';
 
 function App() {
   return (
@@ -107,10 +108,18 @@ function App() {
             path="/brand/journal"
             element={<Journal />}
           />
+          <Route
+            path="/brand/journal/:id"
+            element={<BrandDetail type="journal" />}
+          />
 
           <Route
             path="/brand/news"
             element={<News />}
+          />
+          <Route
+            path="/brand/news/:id"
+            element={<BrandDetail type="news" />}
           />
 
           <Route
