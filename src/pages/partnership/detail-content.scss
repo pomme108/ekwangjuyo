@@ -8,6 +8,8 @@
   color: #111;
   font-family: Pretendard, sans-serif;
   line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .pt-subpage :is(h2, h3, p, dl, dd) { margin: 0; }

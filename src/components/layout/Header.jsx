@@ -479,7 +479,7 @@ export const Header = () => {
           aria-expanded={utility === 'mobile'}
           onClick={() => toggle('mobile')}
         >
-          <span aria-hidden="true" />
+          <span aria-hidden="true">☰</span>
         </button>
 
         {/* ==============================
@@ -517,13 +517,10 @@ export const Header = () => {
           to="/"
           aria-label={english ? 'KWANGJUYO home' : '광주요 홈'}
         >
-          <picture>
-            <source media="(max-width: 800px)" srcSet="/images/header-footer/mobile-logo.png" />
-            <img
-              src="/images/header-footer/logo.png"
-              alt={english ? 'KWANGJUYO' : '광주요'}
-            />
-          </picture>
+          <img
+            src="/images/header-footer/logo.png"
+            alt={english ? 'KWANGJUYO' : '광주요'}
+          />
         </Link>
 
         {/* ==============================
@@ -767,6 +764,7 @@ export const Header = () => {
         open={utility === 'search'}
         onClose={closeSearch}
         english={english}
+        navigation={mainMenu.map(({ path, menu }, index) => ({ path, label: english ? englishMenu[index] : menu }))}
       />
 
       {/* ==============================
