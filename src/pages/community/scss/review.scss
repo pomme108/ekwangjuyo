@@ -315,6 +315,24 @@
       cursor: pointer;
     }
 
+    .review-video-trigger {
+      position: relative;
+
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      span {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #fff;
+      }
+    }
+
     .review-comment-photo img {
       display: block;
       width: 40px;

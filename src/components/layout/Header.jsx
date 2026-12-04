@@ -1,6 +1,6 @@
 
-import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation, useMatch, useNavigate } from 'react-router-dom'
 
 import './scss/header-footer.scss'
 import { useAccount } from '../../pages/account/AccountContext'
@@ -156,7 +156,7 @@ const mainMenu = [
 const englishMenu = ['Products', 'About', 'Community', 'Partnership']
 
 export const Header = () => {
-  const [active, setActive] = useState(null)
+  const [menu, setMenu] = useState({ id: null, open: false })
   const [previewImage, setPreviewImage] = useState(null)
   const [utility, setUtility] = useState(null)
   const [logoutError, setLogoutError] = useState(false)
@@ -169,16 +169,41 @@ export const Header = () => {
 
   // 메인 페이지에서만 헤더를 영상 위에 겹침
   const isOverlay = pathname === '/'
+  const isProductsPage = useMatch('/products') !== null
   const english = language === 'en'
 
   // 활성화된 메뉴 및 제품 미리보기 이미지
-  const activeMenu = mainMenu.find(menu => menu.id === active)
+  const active = menu.open ? menu.id : null
+  const activeMenu = mainMenu.find(item => item.id === menu.id)
   const subImage = previewImage ?? activeMenu?.image
+
+  useLayoutEffect(() => {
+    if (active === null) return
+
+    const element = header.current
+    const inner = element.querySelector('.site-header__inner')
+    const productsLink = inner.querySelector('.site-header__nav a[href="/products"]')
+
+    function alignSubmenu() {
+      const left = productsLink.getBoundingClientRect().left - element.getBoundingClientRect().left
+      element.style.setProperty('--submenu-left', left + 'px')
+    }
+
+    alignSubmenu()
+    const observer = new ResizeObserver(alignSubmenu)
+    observer.observe(inner)
+    observer.observe(productsLink)
+
+    return () => {
+      observer.disconnect()
+      element.style.removeProperty('--submenu-left')
+    }
+  }, [active, english])
 
   // 메뉴 열기 및 이미지 초기화
   function openMenu(id) {
-    setActive(id)
-    setPreviewImage(null)
+    setMenu(current => id === null ? { ...current, open: false } : { id, open: true })
+    if (id !== null) setPreviewImage(null)
   }
 
   // 페이지 이동 시 메뉴 초기화
@@ -294,8 +319,9 @@ export const Header = () => {
   return (
     <header
       ref={header}
-      className={`site-header${isOverlay ? ' site-header--overlay' : ''}`}
+      className={`site-header${isOverlay ? ' site-header--overlay' : ''}${isProductsPage ? ' site-header--products-page' : ''}`}
       data-utility={utility ?? undefined}
+      data-menu-open={menu.open || undefined}
       onMouseLeave={() => openMenu(null)}
     >
       <div className="site-header__inner">
@@ -547,14 +573,16 @@ export const Header = () => {
       {activeMenu && (
         <div
           className={`site-header__sub site-header__sub--${activeMenu.class}`}
+          inert={!menu.open}
         >
           {activeMenu.groups ? (
             <div className="site-header__groups">
 
-              {activeMenu.groups.map(({ id, title, path, items }) => (
+              {activeMenu.groups.map(({ id, title, path, items }, index) => (
                 <section
                   key={id}
                   className="site-header__group"
+                  style={{ '--header-item-order': index }}
                 >
                   <p className="site-header__group-title">
                     <Link
@@ -585,8 +613,8 @@ export const Header = () => {
             </div>
           ) : (
             <ul className="site-header__sub-list">
-              {activeMenu.children.map(({ id, name, path }) => (
-                <li key={id}>
+              {activeMenu.children.map(({ id, name, path }, index) => (
+                <li key={id} style={{ '--header-item-order': index }}>
                   <Link to={path}>{name}</Link>
                 </li>
               ))}

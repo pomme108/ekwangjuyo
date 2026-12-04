@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { BrandHeading, BrandSort, BrandCard, BrandPagination } from './BrandCommon'
+import { useState, useEffect } from 'react'
+import { BrandHeading, BrandSort, BrandCard, BrandPagination, useBrandPageSize } from './BrandCommon'
 import './scss/brand.scss'
 
 // 시안에 표시된 9개 기사. 전용 이미지가 없으면 중립적인 이미지 자리만 표시합니다.
@@ -22,11 +22,12 @@ const news = [
   image: `/images/brand/news/news-${String(i + 1).padStart(2, '0')}.png`,
   views: [1250, 980, 1820, 760, 1420, 620, 840, 1120, 540][i],
 }))
-const pageSize = 9
 export const News = () => {
   const [sort, setSort] = useState('latest')
 
   const [page, setPage] = useState(1)
+  const pageSize = useBrandPageSize()
+  useEffect(() => { setPage(1) }, [pageSize])
   const items = [...news].sort((a, b) => {
     switch (sort) {
       case 'views':
@@ -39,9 +40,10 @@ export const News = () => {
   })
 
   const pageCount = Math.ceil(items.length / pageSize)
+  const currentPage = Math.min(page, Math.max(1, pageCount))
   const visible = items.slice(
-    (page - 1) * pageSize,
-    page * pageSize
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
   )
 
   return <main className="brand-page brand-news">
@@ -69,7 +71,7 @@ export const News = () => {
         ))}
       </div>
       <BrandPagination
-        page={page}
+        page={currentPage}
         total={pageCount}
         onChange={setPage} />
     </section>

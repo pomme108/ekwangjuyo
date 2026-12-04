@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import './scss/brand.scss'
 
@@ -105,8 +104,6 @@ function Photo({ name, alt = '', className = '' }) {
   return <img className={`about-photo ${className}`} src={`/images/brand/about/${name}`} alt={alt} loading="lazy" />
 }
 export const About = () => {
-  const [historyIndex] = useState(0)
-  const ordered = history.map((_, i) => history[(historyIndex + i) % history.length])
   return (
     <main className="about-page">
       <section className="about-hero" aria-labelledby="about-title">
@@ -140,8 +137,8 @@ export const About = () => {
               <p>광주요의 연표를 살펴보세요.</p>
             </div>
           </div>
-          <div className="about-history__track">
-            {ordered.map(({ period, image, events }) => (
+          <div className="about-history__track" tabIndex={0} role="region" aria-label="광주요 연혁, 모바일에서 좌우로 스크롤">
+            {history.map(({ period, image, events }) => (
               <article
                 className="about-history__item"
                 key={period}
