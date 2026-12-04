@@ -584,19 +584,19 @@ body:has(.site-search[open]) { overflow: hidden; }
   .account-cart .account-quantity { width: 70px; }
 }
 
-.account-shell { display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 36px; align-items: start; }
+.account-shell { display: grid; grid-template-columns: 124px minmax(0, 1280px); gap: 35px; align-items: start; }
 .account-shell__main { min-width: 0; }
 .account-shell__mobile-menu { display: none; }
-.account-side-nav { display: grid; gap: 12px; padding-right: 14px; border-right: 1px solid var(--account-line); }
-.account-side-nav a, .account-side-nav > span { display: block; padding: 9px 10px; border-radius: 4px; font-size: 14px; }
-.account-side-nav .account-side-nav__home { font-weight: 700; margin-bottom: 10px; }
-.account-side-nav > :is(a, span) { position: relative; padding-inline-end: 28px; }
+.account-side-nav { display: grid; gap: 12px; padding: 0; border: 0; }
+.account-side-nav a, .account-side-nav > span { display: block; padding: 6.5px 8px; min-height: 37px; font-size: 14px; font-weight: 500; }
+.account-side-nav .account-side-nav__home { font-weight: 700; margin-bottom: 0; }
+.account-side-nav > :is(a, span) { position: relative; padding-inline-end: 22px; }
 .account-side-nav a:hover { text-decoration: none; }
 
 .account-side-nav > :is(a, span)::before {
   content: '';
   position: absolute;
-  inset-inline: 10px;
+  inset-inline: 8px;
   bottom: -4px;
   border-bottom: 1px solid var(--account-navy);
   transform-origin: left center;
@@ -620,7 +620,7 @@ body:has(.site-search[open]) { overflow: hidden; }
   top: 50%;
   transform: translate(-6px, -50%);
   opacity: 0;
-  color: var(--account-navy);
+  color: #111;
   transition: transform 180ms ease-out, opacity 180ms ease-out;
 }
 
@@ -636,54 +636,6 @@ body:has(.site-search[open]) { overflow: hidden; }
 
 .account-shell .account-inset { margin-inline: 0; }
 
-.account-order-tabs {
-  --account-tab-gap: 12px;
-  display: flex;
-  margin-bottom: 28px;
-}
-
-.account-order-tabs::after {
-  content: '';
-  flex: 1;
-  border-bottom: 1px solid var(--account-line);
-}
-
-.account-order-tabs a {
-  box-sizing: border-box;
-  flex: 0 1 200px;
-  min-width: 0;
-  min-height: 42px;
-  text-align: center;
-  padding: 9px 16px;
-  background: transparent;
-  border: 1px solid transparent;
-  border-bottom-color: var(--account-line);
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.account-order-tabs a + a {
-  position: relative;
-  margin-inline-start: var(--account-tab-gap);
-}
-
-.account-order-tabs a + a::before {
-  content: '';
-  position: absolute;
-  inset-inline-end: calc(100% + 1px);
-  bottom: -1px;
-  width: var(--account-tab-gap);
-  border-bottom: 1px solid var(--account-line);
-  pointer-events: none;
-}
-
-.account-order-tabs a[aria-current='page'] {
-  border-color: var(--account-navy);
-  border-bottom-color: transparent;
-  color: var(--account-navy);
-  font-weight: 600;
-}
-
 .account-request-form > .account-actions .account-action { min-width: 118px; }
 
 @media (max-width: 1100px) {
@@ -695,9 +647,7 @@ body:has(.site-search[open]) { overflow: hidden; }
   .account-shell__sidebar { display: none; }
   .account-shell__mobile-menu { display: block; margin-bottom: 18px; }
   .account-shell__mobile-menu summary { cursor: pointer; width: fit-content; padding: 8px 12px; border: 1px solid var(--account-line); border-radius: 4px; }
-  .account-shell__mobile-menu .account-side-nav { margin-top: 8px; border: 1px solid var(--account-line); padding: 8px; }
-  .account-order-tabs { --account-tab-gap: 8px; }
-  .account-order-tabs a { flex: 1; text-align: center; padding-inline: 4px; }
+  .account-shell__mobile-menu .account-side-nav { margin-top: 8px; padding: 8px; }
   .account-request-form > .account-actions .account-action { min-width: 90px; }
 }
 
@@ -744,31 +694,9 @@ body:has(.site-search[open]) { overflow: hidden; }
 
 // 마이페이지 최종 선택 시안
 .account-page--revised {
-  .account-shell {
-    grid-template-columns: 124px minmax(0, 1280px);
-    gap: 35px;
-  }
-
-  .account-crumbs { margin-bottom: 16px; }
+  .account-crumbs { margin-bottom: 16px; line-height: 24px; }
   h1 { font-size: 32px; font-weight: 700; line-height: 40px; }
-  .account-content { margin-top: 50px; }
-
-  .account-side-nav {
-    border: 0;
-    padding: 0;
-    color: #111;
-    gap: 12px;
-  }
-
-  .account-side-nav a, .account-side-nav > span {
-    padding: 6.5px 8px;
-    min-height: 37px;
-    font-weight: 500;
-  }
-
-  .account-side-nav .account-side-nav__home { font-weight: 700; margin-bottom: 0; }
-  .account-side-nav > :is(a, span)::before { border-color: #111; }
-  .account-side-nav > :is(a, span)::after { color: #111; }
+  .account-content { margin-top: 53px; }
   .account-panel { border-radius: 4px; }
 
   .account-dashboard {
@@ -799,6 +727,7 @@ body:has(.site-search[open]) { overflow: hidden; }
   }
 
   .account-recent {
+    border: 1px solid #edeef1;
     padding: 20px 28px 12px;
     margin: 0;
     min-width: 0;
@@ -937,17 +866,16 @@ body:has(.site-search[open]) { overflow: hidden; }
     > a { color: #111; margin-top: 24px; font-size: 16px; }
   }
 
-  .account-order-tabs {
-    --account-tab-gap: 4px;
-    margin-bottom: 30px;
-    &::after { border-color: #222; }
-    a { flex: 0 0 172px; min-height: 33px; padding: 6px 8px; font-size: 12px; text-align: left; border-bottom-color: #222; color: var(--account-muted); border-radius: 4px 4px 0 0; }
-    a + a::before { border-color: #222; }
-    a[aria-current='page'] { color: #111; border-color: #222; border-bottom-color: transparent; font-weight: 500; }
-  }
-
   .account-order-history { padding-top: 0; }
-  .account-order-history h2 { font-size: 18px; font-weight: 500; }
+  .account-order-history > .account-section-heading > h2,
+  .account-request-list > .account-section-heading > h2,
+  .account-profile > h2,
+  .account-profile > fieldset > legend,
+  .account-profile-tabs + .account-inset > .account-section-heading > h2,
+  .account-request-form > .account-panel > h2 {
+    font-size: 18px;
+    font-weight: 500;
+  }
   .account-period { margin: 16px 0 28px; gap: 8px; }
   .account-period .account-action { width: 104px; min-height: 34px; border-radius: 4px; color: #111; }
   .account-period .account-action--primary { color: white; }
@@ -999,9 +927,9 @@ body:has(.site-search[open]) { overflow: hidden; }
   .order-list-link { color: #111; font-size: 16px; font-weight: 600; justify-self: start; }
 
   .account-request-list .account-section-heading { justify-content: flex-start; gap: 12px; }
-  .account-request-list h2 { font-size: 20px; font-weight: 600; }
   .account-request-list .account-section-heading .account-description { font-size: 12px; }
-  .account-request-list .account-request { border: 1px solid var(--account-line); background: white; border-radius: 4px; padding: 20px; }
+  .account-request-list .account-request,
+  .account-request-form > .account-panel { border: 1px solid var(--account-line); background: white; border-radius: 4px; padding: 20px; }
   .account-request-list .account-order-product { display: flex; gap: 24px; min-height: 120px; }
   .account-request-list .account-order-product .account-product-photo { width: 100px; }
   .account-request-list .account-order-product p { margin-top: 14px; color: #111; font-size: 15px; }
@@ -1059,8 +987,6 @@ body:has(.site-search[open]) { overflow: hidden; }
     .account-selection--wish .account-selection__bottom .account-actions { margin-top: 32px; }
     .account-cart__summary { padding-top: 24px; }
     .account-cart__summary .account-panel { padding: 16px; min-height: 0; }
-    .account-order-tabs a { flex: 1; min-width: 0; }
-
     .account-orders .account-order-product,
     .account-detail .order-detail-product .account-order-product { padding: 12px; gap: 12px; flex-wrap: nowrap; }
 
@@ -1076,8 +1002,8 @@ body:has(.site-search[open]) { overflow: hidden; }
 
 @media (min-width: 801px) and (max-width: 1200px) {
   .account-page--revised {
-    width: calc(100% - 16px);
-    .account-shell { grid-template-columns: 104px minmax(0, calc(100% - 244px)); gap: 18px; }
+    width: calc(100% - 64px);
+    .account-shell { grid-template-columns: 112px minmax(0, 1fr); gap: 18px; }
     .account-side-nav > :is(a, span) { padding-inline: 8px 14px; white-space: nowrap; font-size: 13px; }
     .account-side-nav > :is(a, span)::after { inset-inline-end: 0; }
   }
@@ -1105,5 +1031,66 @@ body:has(.site-search[open]) { overflow: hidden; }
     .account-request-list .account-order-product { gap: 12px; }
     .account-request-list .account-order-product__actions { flex-shrink: 0; }
     .account-cart__shipping { flex-wrap: wrap; gap: 8px; }
+  }
+}
+
+// 회원정보·배송지·쿠폰·활동 공통 최종 그리드
+.account-page--revised {
+  .account-shell__sidebar { padding-top: 0; }
+  .account-side-nav > :is(a, span) { box-sizing: border-box; white-space: nowrap; }
+  .account-side-nav { color: #111; }
+  .account-profile { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
+  .account-profile > :is(h2, fieldset, .account-action, .account-message, .account-description) { grid-column: 1 / -1; }
+  .account-profile > h2 { margin-bottom: 20px; }
+  .account-profile .account-field, .account-address-form .account-field { gap: 8px; }
+  .account-profile fieldset { justify-content: flex-start; margin-top: 20px; padding-top: 24px; }
+  .account-profile legend { margin: 12px 0 20px; }
+  .account-profile > .account-action { margin-top: 36px; }
+  .account-profile > .account-action, .account-address-form__actions > .account-action, .account-address-book-actions > .account-action { width: min(208px, 100%); min-height: 58px; font-size: 16px; }
+  .account-address-form .account-columns { gap: 20px 28px; }
+  .account-address-form > .account-check { margin: 24px 0 60px; }
+  .account-address-form__actions, .account-address-book-actions { justify-content: center; gap: 20px; }
+  .account-address-book-actions { margin-top: 60px; }
+  .account-addresses > li,
+  .account-addresses__empty {
+    box-sizing: border-box;
+    border: 1px solid var(--account-line);
+    border-radius: 8px;
+    background: white;
+  }
+  .account-addresses > li { position: relative; min-height: 174px; padding: 24px 56px 24px 24px; }
+  .account-addresses h2 { font-size: 16px; font-weight: 400; }
+  .account-addresses li p { font-size: 20px; }
+  .account-addresses__actions { position: absolute; top: 16px; right: 16px; }
+  .account-addresses__actions .account-address-remove { min-width: 24px; min-height: 24px; padding: 0; border: 0; font-size: 24px; font-weight: 400; background: transparent; }
+  .account-addresses__empty { min-height: 174px; display: grid; place-items: center; background: white; }
+  .account-benefits { gap: 32px; }
+  .account-benefits > section, .account-benefits > .account-columns { background: var(--account-ivory); border-radius: 12px; padding: 20px 28px; }
+  .account-benefits > .account-columns { gap: 0; min-height: 124px; }
+  .account-benefit { padding: 0; border-radius: 0; }
+  .account-benefit + .account-benefit { border-left: 1px solid var(--account-line); padding-left: 28px; }
+  .account-benefit strong { color: var(--account-ink); }
+  .account-benefits h2 { font-size: 20px; }
+  .account-coupon { border: 0; border-radius: 0; padding: 16px 0; margin: 0; }
+  .account-coupon + .account-coupon { border-top: 1px solid var(--account-line); }
+  .account-points li { padding: 16px 0; }
+  .account-points li:first-child { border: 0; }
+  .account-coupon-register form { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+  .account-coupon-register input { width: min(468px, 100%); min-width: 0; border: 1px solid var(--account-line); border-radius: 4px; padding: 8px 12px; }
+  .account-coupon-register .account-action { flex: 0 0 156px; font-size: 16px; }
+  .account-coupon-register p { text-align: center; margin-top: 14px; font-size: 14px; color: var(--account-muted); }
+  .account-activity-list, .account-post-form { gap: 24px; }
+}
+@media (max-width: 800px) {
+  .account-page--revised {
+    .account-profile, .account-address-form .account-columns { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .account-benefits > section, .account-benefits > .account-columns { padding: 16px; }
+    .account-benefit + .account-benefit { padding-left: 12px; }
+    .account-coupon-register .account-action { flex-basis: 86px; font-size: 13px; }
+    .account-address-book-actions { margin-top: 32px; gap: 12px; }
+    .account-address-book-actions > .account-action { flex: 1; min-width: 0; }
+    .account-address-form > .account-check { margin-bottom: 32px; }
+    .account-addresses li p { font-size: 14px; overflow-wrap: anywhere; }
+    .account-activity-list, .account-post-form { gap: 16px; }
   }
 }

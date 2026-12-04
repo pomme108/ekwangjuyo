@@ -7,7 +7,7 @@ export function OrderDetailPage() {
   const { orderId } = useParams()
   const order = orders.find(entry => entry.id === orderId)
   return (
-    <Page title="주문 상세" crumbs={orderCrumbs} revised>
+    <Page title="주문 상세" crumbs={orderCrumbs}>
       <section className="account-inset account-detail account-order-detail">
         <div className="order-detail-heading">
           <h2>{order ? '주문 상품 · ' + order.id : '주문을 찾을 수 없습니다.'}</h2>
