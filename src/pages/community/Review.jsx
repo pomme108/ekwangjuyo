@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ReviewNav } from './ReviewNav'
 import { ReviewProduct } from './ReviewProduct'
+import { ReviewPhoto} from './ReviewPhoto'
 import { ReviewList } from './ReviewList'
 import './scss/review.scss'
 
@@ -31,9 +32,7 @@ export const Review = () => {
         setActiveTab={tab => { setSelectedReview(null); setActiveTab(tab) }}
       />
 
-      {activeTab === 'photo' && (
-        <div>사진 후기 준비 중입니다.</div>
-      )}
+      {activeTab === 'photo' && <ReviewPhoto/>}
 
       {activeTab === 'board' && <ReviewList selectedReview={selectedReview} />}
 

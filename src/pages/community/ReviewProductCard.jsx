@@ -40,7 +40,7 @@ export const ReviewProductCard = ({ product, giftProduct, onOpenReview }) => {
           </span>
 
           <span className="review-count">
-            리뷰 {product.reviewCount ?? product.reviews.length}개
+            리뷰 {product.reviews.length}개
           </span>
         </div>
       </div>
@@ -52,7 +52,12 @@ export const ReviewProductCard = ({ product, giftProduct, onOpenReview }) => {
             className="review-comment"
             key={`${product.productId}-${index}`}
           >
-            {review.image ? (
+            {review.videoUrl ? (
+              <button type="button" className="review-comment-photo review-video-trigger" aria-haspopup="dialog" aria-label="구매 후기 동영상 보기" onClick={() => setActiveReview(review)}>
+                <video src={review.videoThumbnailUrl ?? review.videoUrl} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" />
+                <span aria-hidden="true">▶</span>
+              </button>
+            ) : review.image ? (
               <button type="button" className="review-comment-photo" aria-haspopup="dialog" aria-label="구매 후기 사진 크게 보기" onClick={() => setActiveReview(review)}>
                 <img src={review.image} alt="" loading="lazy" />
               </button>
