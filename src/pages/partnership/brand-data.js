@@ -29,7 +29,7 @@ export const brandData = {
     "caption": "장",
     "collabTitle": "광주요 | 장",
     "collab": "월백, 화조문, 진사와 같은 다양한 광주요 라인을 경험해 볼 수 있습니다.",
-    "hero": "/images/partnership/detail/2/banner.png",
+    "hero": "/images/partnership/detail/2/banner.webp",
     "photos": [
       "/images/partnership/detail/2/original-1.png",
       "/images/partnership/detail/2/original-4.png",
@@ -48,7 +48,7 @@ export const brandData = {
     "caption": "창고43",
     "collabTitle": "광주요 | 창고43",
     "collab": "고기와 제철 식재료의 색감을 자연스럽게 살려, 질감, 형태를 특징으로 그릇의 크기, 깊이, 배열 방식까지 고려한 상차림을 경험해 볼 수 있습니다.",
-    "hero": "/images/partnership/detail/3/banner.png",
+    "hero": "/images/partnership/detail/3/banner.webp",
     "photos": [
       "/images/partnership/detail/3/original-2.png",
       "/images/partnership/detail/3/original-3.png",
@@ -67,7 +67,7 @@ export const brandData = {
     "caption": "시아",
     "collabTitle": "광주요 | 시아",
     "collab": "호박 만두부터 잣과 사과로 만든 냉수프, 밤 막걸리까지 다른 곳에서는 맛볼 수 없는 독특한 메뉴를 광주요의 미각, 접이, 연화를 더했습니다.",
-    "hero": "/images/partnership/detail/4/banner.png",
+    "hero": "/images/partnership/detail/4/banner.webp",
     "photos": [
       "/images/partnership/detail/4/original-1.png",
       "/images/partnership/detail/4/original-3.png",
@@ -86,7 +86,7 @@ export const brandData = {
     "caption": "내음",
     "collabTitle": "광주요 | 내음",
     "collab": "연화, 월백, 백합과 같은 다양한 광주요 라인을 경험해볼 수 있습니다.",
-    "hero": "/images/partnership/detail/5/banner.png",
+    "hero": "/images/partnership/detail/5/banner.webp",
     "photos": [
       "/images/partnership/detail/5/original-1.png",
       "/images/partnership/detail/5/original-3.png",
@@ -105,7 +105,7 @@ export const brandData = {
     "caption": "파인",
     "collabTitle": "광주요 | 파인",
     "collab": "연화, 월백, 먹빛과 같은 다양한 광주요 라인을 경험해볼 수 있습니다.",
-    "hero": "/images/partnership/detail/6/banner.png",
+    "hero": "/images/partnership/detail/6/banner.webp",
     "photos": [
       "/images/partnership/detail/6/original-1.png",
       "/images/partnership/detail/6/original-3.png",
@@ -124,7 +124,7 @@ export const brandData = {
     "caption": "테이블",
     "collabTitle": "광주요 | 테이블",
     "collab": "연화, 원백, 미각, 백합과 같은 다양한 광주요 라인을 경험해 볼 수 있습니다.",
-    "hero": "/images/partnership/detail/7/banner.png",
+    "hero": "/images/partnership/detail/7/banner.webp",
     "photos": [
       "/images/partnership/detail/7/original-1.png",
       "/images/partnership/detail/7/original-3.png",
@@ -143,7 +143,7 @@ export const brandData = {
     "caption": "리제",
     "collabTitle": "광주요 | 리제",
     "collab": "뉴욕 맨하탄에서 월백 연화 접시와 미각 참외형 접시를 통해 한국의 전통 문화와 현대적인 뉴욕 디자인이 조화를 이루어 완성을 더한 다양한 광주요의 라인을 경험해 볼 수 있습니다.",
-    "hero": "/images/partnership/detail/8/banner.png",
+    "hero": "/images/partnership/detail/8/banner.webp",
     "photos": [
       "/images/partnership/detail/8/original-1.png",
       "/images/partnership/detail/8/original-3.png",
@@ -162,7 +162,7 @@ export const brandData = {
     "caption": "도원스타일",
     "collabTitle": "광주요 | 도원스타일",
     "collab": "한결, 월백, 미각과 같은 다양한 광주요 라인을 경험해 볼 수 있습니다.",
-    "hero": "/images/partnership/detail/9/banner.png",
+    "hero": "/images/partnership/detail/9/banner.webp",
     "photos": [
       "/images/partnership/detail/9/original-1.png",
       "/images/partnership/detail/9/original-3.png",
@@ -181,7 +181,7 @@ export const brandData = {
     "caption": "비채나",
     "collabTitle": "광주요 | 비채나",
     "collab": "귀얄, 미각, 클래식의 다양한 광주요 라인을 경험해 볼 수 있습니다.",
-    "hero": "/images/partnership/detail/10/banner.png",
+    "hero": "/images/partnership/detail/10/banner.webp",
     "photos": [
       "/images/partnership/detail/10/original-1.png",
       "/images/partnership/detail/10/original-3.png",
@@ -200,7 +200,7 @@ export const brandData = {
     "caption": "정식당",
     "collabTitle": "광주요 | 정식당",
     "collab": "한결, 월백, 먹빛의 다양한 광주요 라인을 경험해 볼 수 있습니다.",
-    "hero": "/images/partnership/detail/11/banner.png",
+    "hero": "/images/partnership/detail/11/banner.webp",
     "photos": [
       "/images/partnership/detail/11/original-1.png",
       "/images/partnership/detail/11/original-3.png",
@@ -219,7 +219,7 @@ export const brandData = {
     "caption": "시그니엘",
     "collabTitle": "광주요 | 시그니엘",
     "collab": "시그니엘 웰컴티로 광주요 미각 복주머니형 다관, 찻잔에 제공되고 있으며 시그니처 제품으로서 한층 더 높은 품격을 즐길 수 있습니다.",
-    "hero": "/images/partnership/detail/12/banner.png",
+    "hero": "/images/partnership/detail/12/banner.webp",
     "photos": [
       "/images/partnership/detail/12/original-1.png",
       "/images/partnership/detail/12/original-3.png",
@@ -238,7 +238,7 @@ export const brandData = {
     "caption": "권숙수",
     "collabTitle": "광주요 | 권숙수",
     "collab": "한결, 월백, 먹빛, 클래식 합의 다양한 광주요 라인을 경험해 볼 수 있습니다.",
-    "hero": "/images/partnership/detail/13/banner.png",
+    "hero": "/images/partnership/detail/13/banner.webp",
     "photos": [
       "/images/partnership/detail/13/original-1.png",
       "/images/partnership/detail/13/original-3.png",
@@ -257,7 +257,7 @@ export const brandData = {
     "caption": "밍글스",
     "collabTitle": "광주요 | 밍글스",
     "collab": "월백, 먹빛, 미각, 소리잔의 다양한 광주요 라인을 경험해 볼 수 있습니다.",
-    "hero": "/images/partnership/detail/14/banner.png",
+    "hero": "/images/partnership/detail/14/banner.webp",
     "photos": [
       "/images/partnership/detail/14/original-1.png",
       "/images/partnership/detail/14/original-3.png",
@@ -276,7 +276,7 @@ export const brandData = {
     "caption": "가온",
     "collabTitle": "광주요 | 가온",
     "collab": "월백, 한결, 클래식의 다양한 광주요 라인과 더불어 맞춤형 세라믹 그릇도 경험해 볼 수 있습니다.",
-    "hero": "/images/partnership/detail/15/banner.png",
+    "hero": "/images/partnership/detail/15/banner.webp",
     "photos": [
       "/images/partnership/detail/15/original-1.png",
       "/images/partnership/detail/15/original-3.png",
@@ -295,7 +295,7 @@ export const brandData = {
     "caption": "베누",
     "collabTitle": "광주요 | 베누",
     "collab": "월백, 먹빛, 클래식의 다양한 광주요 라인을 경험해 볼 수 있습니다.",
-    "hero": "/images/partnership/detail/16/banner.png",
+    "hero": "/images/partnership/detail/16/banner.webp",
     "photos": [
       "/images/partnership/detail/16/original-1.png",
       "/images/partnership/detail/16/original-3.png",
@@ -314,7 +314,7 @@ export const brandData = {
     "caption": "더 프렌치 런드리",
     "collabTitle": "광주요 | 더 프렌치 런드리",
     "collab": "맞춤형 세라믹 그릇과 클래식의 다양한 광주요 라인을 경험해 볼 수 있습니다.",
-    "hero": "/images/partnership/detail/17/banner.png",
+    "hero": "/images/partnership/detail/17/banner.webp",
     "photos": [
       "/images/partnership/detail/17/original-1.png",
       "/images/partnership/detail/17/original-3.png",
@@ -333,7 +333,7 @@ export const brandData = {
     "caption": "이강소",
     "collabTitle": "광주요 | 이강소 작가",
     "collab": "롯데 뮤지엄과 광주요가 협업하여, 붓질의 기운과 호흡을 강조한 이강소 작가의 작품을 활용해 한정판 굿즈를 선보입니다.",
-    "hero": "/images/partnership/detail/18/banner.png",
+    "hero": "/images/partnership/detail/18/banner.webp",
     "photos": [
       "/images/partnership/detail/18/original-1.png",
       "/images/partnership/detail/18/original-3.png",
@@ -352,7 +352,7 @@ export const brandData = {
     "caption": "뮤지엄산",
     "collabTitle": "광주요 | 이배 작가",
     "collab": "뮤지엄산과 광주요가 협업하여, 동서양의 미학을 어우르는 이배 작가의 작품을 한정판 굿즈를 선보입니다.",
-    "hero": "/images/partnership/detail/19/banner.png",
+    "hero": "/images/partnership/detail/19/banner.webp",
     "photos": [
       "/images/partnership/detail/19/original-2.png",
       "/images/partnership/detail/19/original-3.png",
@@ -371,7 +371,7 @@ export const brandData = {
     "caption": "데우스",
     "collabTitle": "광주요 | 데우스 엑스 마키나",
     "collab": "호주 스트리트 감성의 ‘데우스 엑스 마키나’와 한국 대표 도자 브랜드 ‘광주요’가 만나, 데우스 특유의 아이코닉한 로고를 활용해 특별한 한정판 굿즈를 선보입니다.",
-    "hero": "/images/partnership/detail/20/banner.png",
+    "hero": "/images/partnership/detail/20/banner.webp",
     "photos": [
       "/images/partnership/detail/20/original-2.png",
       "/images/partnership/detail/20/original-3.png",
@@ -390,7 +390,7 @@ export const brandData = {
     "caption": "넥슨",
     "collabTitle": "광주요 | 넥슨",
     "collab": "넥슨 거래처 VIP 선물 세트 입니다. 구슬잔 연출로 제품에 특별한 느낌을 더했습니다.",
-    "hero": "/images/partnership/detail/21/banner.png",
+    "hero": "/images/partnership/detail/21/banner.webp",
     "photos": [
       "/images/partnership/detail/21/original-2.png",
       "/images/partnership/detail/21/original-3.png",
@@ -466,7 +466,7 @@ export const brandData = {
     "caption": "호호당",
     "collabTitle": "광주요 | 호호당",
     "collab": "호호당의 선물 세트를 위한 세라믹 그릇 연출로 제품에 특별한 느낌을 더했습니다.",
-    "hero": "/images/partnership/detail/25/banner.png",
+    "hero": "/images/partnership/detail/25/banner.webp",
     "photos": [
       "/images/partnership/detail/25/original-2.png",
       "/images/partnership/detail/25/original-3.png",
@@ -485,7 +485,7 @@ export const brandData = {
     "caption": "코알라컴퍼니",
     "collabTitle": "광주요 | 코알라컴퍼니",
     "collab": "손미나 전 KBS 아나운서의 스페인에서 발견한 올리브 오일과 함께 광주요 소리잔이 특별한 느낌을 더했습니다.",
-    "hero": "/images/partnership/detail/26/banner.png",
+    "hero": "/images/partnership/detail/26/banner.webp",
     "photos": [
       "/images/partnership/detail/26/original-1.png",
       "/images/partnership/detail/26/original-3.png",
@@ -504,7 +504,7 @@ export const brandData = {
     "caption": "화요",
     "collabTitle": "광주요 | 화요",
     "collab": "화요와 소리잔을 통해 완벽한 조화로움을 보여주는 선물세트 입니다.",
-    "hero": "/images/partnership/detail/27/banner.png",
+    "hero": "/images/partnership/detail/27/banner.webp",
     "photos": [
       "/images/partnership/detail/27/original-1.png",
       "/images/partnership/detail/27/original-3.png",
@@ -523,7 +523,7 @@ export const brandData = {
     "caption": "광동제약",
     "collabTitle": "광주요 | 광동제약",
     "collab": "광동 쌍화의 더 헤리티지 300세트 한정으로 출시한 선물 세트로 미각 다관을 통해 품격을 가치를 더욱 높였습니다.",
-    "hero": "/images/partnership/detail/28/banner.png",
+    "hero": "/images/partnership/detail/28/banner.webp",
     "photos": [
       "/images/partnership/detail/28/original-1.png",
       "/images/partnership/detail/28/original-3.png",
@@ -542,7 +542,7 @@ export const brandData = {
     "caption": "서울시_토마스 헤더윅",
     "collabTitle": "광주요 | 토마스 헤더윅",
     "collab": "2025 제 5회 서울도시건축비엔날레를 기념하여 한국 전통 음용 문화의 상징인 소주잔을 세계적인 디자이너 토마스 헤더윅만의 디자인 철학으로 녹여내고, 광주요의 장인정신과 도자 기술로 제작하였습니다. ‘사람을 위한 건축’을 주제로 열린 행사를 기념하며, 서울이라는 도시의 정체성을 세계인과 공유하는 상징적인 오브제입니다.",
-    "hero": "/images/partnership/detail/29/banner.png",
+    "hero": "/images/partnership/detail/29/banner.webp",
     "photos": [
       "/images/partnership/detail/29/original-2.png",
       "/images/partnership/detail/29/original-3.png",
@@ -580,7 +580,7 @@ export const brandData = {
     "caption": "박미란",
     "collabTitle": "광주요 | 박미란 작가",
     "collab": "도자기 표면에 천연 마감재 옻칠을 적용한 도태칠기, 박미란 작가는 자연이 주는 희망찬 메시지를 섬세한 끊음질 기법으로 광주요 달항아리에 담았습니다.",
-    "hero": "/images/partnership/detail/31/banner.png",
+    "hero": "/images/partnership/detail/31/banner.webp",
     "photos": [
       "/images/partnership/detail/31/original-2.png",
       "/images/partnership/detail/31/original-3.png",
@@ -599,7 +599,7 @@ export const brandData = {
     "caption": "국제갤러리_장미셀오토니엘",
     "collabTitle": "광주요 | Jean-Michel Othoniel",
     "collab": "Jean-Michel Othoniel 자두꽃, 자두꽃의 상징 생명력, 저항, 끈기, 부활의 메시지를 광주요 접시에 담았습니다.",
-    "hero": "/images/partnership/detail/32/banner.png",
+    "hero": "/images/partnership/detail/32/banner.webp",
     "photos": [
       "/images/partnership/detail/32/original-2.png",
       "/images/partnership/detail/32/original-3.png",
@@ -618,7 +618,7 @@ export const brandData = {
     "caption": "KREAM_김정기",
     "collabTitle": "광주요 | 김정기 작가",
     "collab": "빈 종이를 채우는 것에 두려움이 없던 김정기 작가와 고요한 품격을 유지해 온 광주요의 만남으로 빈 종이 대신 망설임 없이 도자기를 채워 김정기 작가의 섬세한 터치와 화풍으로 표현한 토끼와 호랑이를 선보입니다.",
-    "hero": "/images/partnership/detail/33/banner.png",
+    "hero": "/images/partnership/detail/33/banner.webp",
     "photos": [
       "/images/partnership/detail/33/original-1.png",
       "/images/partnership/detail/33/original-3.png",
@@ -637,7 +637,7 @@ export const brandData = {
     "caption": "국제갤러리_하종현",
     "collabTitle": "광주요 | 하종현 작가",
     "collab": "국제갤러리가 한국 대표 도자 브랜드 ‘광주요’와의 협업으로 단색화의 거장 하종현 작가와 콜라보 한 ‘포슬린 리미티드 에디션’을 선보입니다.",
-    "hero": "/images/partnership/detail/34/banner.png",
+    "hero": "/images/partnership/detail/34/banner.webp",
     "photos": [
       "/images/partnership/detail/34/original-1.png",
       "/images/partnership/detail/34/original-3.png",
@@ -656,7 +656,7 @@ export const brandData = {
     "caption": "메르세데스_벤츠 마이바흐",
     "collabTitle": "광주요 | 메르세데스-벤츠 마이바흐",
     "collab": "아름지기 사옥에서 ‘더 뉴 메르세데스-마이바흐S-클래스 국내 출시 및 마이바흐100주년 특별 전시를 개최하며 광주요의 전통 수공예 기술을 통해 마이바흐와 광주요, 두 브랜드의 장인정신과 인류예술문화 가치를 극대화한 작품 ‘달항아리’가 제작되었습니다.",
-    "hero": "/images/partnership/detail/35/banner.png",
+    "hero": "/images/partnership/detail/35/banner.webp",
     "photos": [
       "/images/partnership/detail/35/original-1.png",
       "/images/partnership/detail/35/original-3.png",
@@ -675,7 +675,7 @@ export const brandData = {
     "caption": "DDP_키타 토시유키",
     "collabTitle": "광주요 | 키타 토시유키",
     "collab": "DDP 브랜드 상품 개발을 위해 세계적인 디자이너 토시유키 키타와 5가지 디자인 원칙을 가지고 광주요와 함께 디자인을 개발하였으며, 20여종 디자인 중 4종 디자인 아이스크림 보울, 화병, 디저트 접시, 와인잔을 최종 선택하여 제작되었습니다.",
-    "hero": "/images/partnership/detail/36/banner.png",
+    "hero": "/images/partnership/detail/36/banner.webp",
     "photos": [
       "/images/partnership/detail/36/original-1.png",
       "/images/partnership/detail/36/original-3.png",
@@ -694,7 +694,7 @@ export const brandData = {
     "caption": "나난",
     "collabTitle": "광주요 | 나난",
     "collab": "‘롱롱 타임 플라워’로 많은 사랑을 받아온 나난과 함께 한 콜라보레이션 광주요는 새하얀 도자기에 나난의 국화와 잎사귀 일러스트가 담긴 15가지 제품을 선보이며, 접시 위에 오래도록 시들지 않는 꽃을 피웠습니다.",
-    "hero": "/images/partnership/detail/37/banner.png",
+    "hero": "/images/partnership/detail/37/banner.webp",
     "photos": [
       "/images/partnership/detail/37/original-1.png",
       "/images/partnership/detail/37/original-3.png",
@@ -713,7 +713,7 @@ export const brandData = {
     "caption": "라인프렌즈",
     "collabTitle": "광주요 | 라인프렌즈",
     "collab": "한국적인 청화백자에 브라운, 샐리 디자인된 브라운앤프렌즈 시리즈-첫번째. ‘목부용문이야기’는 오리지널 캐릭터인 브라운과 샐리가 광주요의 순백 도자기 속 이상세계에 찾아왔다는 콘셉트로 기획으로 제작되었습니다.",
-    "hero": "/images/partnership/detail/38/banner.png",
+    "hero": "/images/partnership/detail/38/banner.webp",
     "photos": [
       "/images/partnership/detail/38/original-1.png",
       "/images/partnership/detail/38/original-3.png",
@@ -732,7 +732,7 @@ export const brandData = {
     "caption": "BTS",
     "collabTitle": "광주요 | 방탄소년단",
     "collab": "방탄소년단 영감을 받아 BTS 시리즈 컬러를 새롭게 출시했으며, 앨범 MAP OF THE SOUL에서 영감을 받아 개발한 컬러와 패턴을 홍매화 상품에 적용한 디자인입니다.",
-    "hero": "/images/partnership/detail/39/banner.png",
+    "hero": "/images/partnership/detail/39/banner.webp",
     "photos": [
       "/images/partnership/detail/39/original-1.png",
       "/images/partnership/detail/39/original-3.png",
