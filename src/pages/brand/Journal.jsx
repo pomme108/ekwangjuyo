@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { BrandHeading, BrandPhoto, BrandSort, BrandCard, BrandPagination } from './BrandCommon'
+import { useState, useEffect, useRef } from 'react'
+import { BrandHeading, BrandPhoto, BrandSort, BrandCard, BrandPagination, useBrandPageSize } from './BrandCommon'
 import './scss/brand.scss'
 import { Link } from 'react-router-dom'
 
@@ -54,6 +54,28 @@ export const Journal = () => {
   const [category, setCategory] = useState(categories[0])
   const [sort, setSort] = useState('latest')
   const [page, setPage] = useState(1)
+  const pageSize = useBrandPageSize()
+  useEffect(() => { setPage(1) }, [pageSize])
+  const swipeStart = useRef(null)
+  const suppressClick = useRef(false)
+  const onTouchStart = e => {
+    if (e.touches.length !== 1) { swipeStart.current = null; return }
+    suppressClick.current = false
+    const { clientX, clientY } = e.touches[0]
+    swipeStart.current = { x: clientX, y: clientY }
+  }
+  const onTouchEnd = e => {
+    const start = swipeStart.current
+    swipeStart.current = null
+    if (!start || !e.changedTouches.length) return
+    const { clientX, clientY } = e.changedTouches[0]
+    const dx = clientX - start.x
+    const dy = clientY - start.y
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      suppressClick.current = true
+      move(dx < 0 ? 1 : -1)
+    }
+  }
   const move = delta => setSlide(i => (i + delta + featured.length) % featured.length)
   const filtered = stories.filter(item =>
     category === 'ALL STORIES' || item.category === category)
@@ -72,17 +94,26 @@ export const Journal = () => {
     }
   })
 
-  const pageSize = 9
-  const pageCount = Math.max(1, Math.ceil(sorted.length / pageSize))
+    const pageCount = Math.max(1, Math.ceil(sorted.length / pageSize))
+  const currentPage = Math.min(page, Math.max(1, pageCount))
   const visible = sorted.slice(
-    (page - 1) * pageSize,
-    page * pageSize
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
   )
 
   return <main className="brand-page brand-journal">
     <BrandHeading title="매거진" />
     <section className="brand-featured" aria-label="추천 매거진">
-      <div className="brand-featured__track">{[-1, 0, 1].map(offset => {
+      <div className="brand-featured__track"
+        onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
+        onTouchCancel={() => { swipeStart.current = null }}
+        onClickCapture={e => {
+          if (suppressClick.current) {
+            suppressClick.current = false
+            e.preventDefault()
+            e.stopPropagation()
+          }
+        }}>{[-1, 0, 1].map(offset => {
         const item = featured[(slide + offset + featured.length) % featured.length]
         return <article key={item.id} className="brand-featured__slide" aria-hidden={offset !== 0}>
           <div className="brand-featured__image">
@@ -113,6 +144,14 @@ export const Journal = () => {
         onClick={() => move(1)} aria-label="다음 추천 이야기">
         <img src="/images/icon/promotion-arrow.svg" alt="" />
       </button>
+      <nav className="brand-featured__pagination" aria-label="추천 이야기 선택">
+        {featured.map((item, i) => (
+          <button key={item.id} type="button"
+            aria-label={`${i + 1}번째 추천 이야기`}
+            aria-current={slide === i ? 'true' : undefined}
+            onClick={() => setSlide(i)} />
+        ))}
+      </nav>
     </section>
     <section className="brand-inner brand-list">
       <nav className="brand-tabs" aria-label="매거진 분류">{categories.map(c =>
@@ -139,7 +178,7 @@ export const Journal = () => {
         ))}
       </div>
       <BrandPagination
-        page={page}
+        page={currentPage}
         total={pageCount}
         onChange={setPage}
       />

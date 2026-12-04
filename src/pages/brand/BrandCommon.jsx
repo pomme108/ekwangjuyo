@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export function BrandHeading({ title }) {
   return <div className="brand-inner brand-heading">
@@ -113,4 +113,29 @@ export function BrandPreview({ item, onClose }) {
     </p>
   </section>
   </div>
+}
+
+// Mobile pagination follows the same breakpoint as brand.scss.
+export function useBrandPageSize() {
+  const getPageSize = () => {
+    if (window.innerWidth <= 767) return 3
+    if (window.innerWidth <= 1024) return 4
+    return 9
+  }
+
+  const [pageSize, setPageSize] = useState(getPageSize)
+
+  useEffect(() => {
+    const handleResize = () => {
+      setPageSize(getPageSize())
+    }
+
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
+  return pageSize
 }
