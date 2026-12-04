@@ -91,7 +91,8 @@ export function WishlistPage() {
         <div className="account-selection__bottom">
           <span>선택한 상품 {selection.size}개</span>
           <div className="account-actions">
-            <Action kind="primary" disabled={!selection.size} onClick={() => orderProducts([...selection])}>선택 상품 주문하기</Action>
+            <Action disabled={!selection.size} onClick={() => add(ids.filter(id => selection.has(id)))}>선택담기</Action>
+            <Action kind="primary" disabled={!ids.length} onClick={() => add(ids)}>전체담기</Action>
           </div>
         </div>
         <FormMessage message={message} />

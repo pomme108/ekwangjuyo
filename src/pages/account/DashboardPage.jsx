@@ -1,15 +1,17 @@
 import { Action, FormMessage, Page, OrderProduct } from './ui'
 import { Link, useLocation } from 'react-router-dom'
 import { useAccount } from './AccountContext'
-import { money, orders } from '../../service/sampleData'
+import { money } from '../../service/sampleData'
 
 export function DashboardPage() {
-  const order = orders[0]
   const { state } = useLocation()
-  const { wishlist } = useAccount()
-  const total = orders.reduce((sum, item) => sum + item.product.price, 0)
+  const { wishlist, orders } = useAccount()
+  const order = orders[0]
+  const availableCoupons = Math.max(0, 2 - orders.filter(o => o.demo && o.discount > 0).length)
+  const availablePoints = Math.max(0, 3200 - orders.reduce((sum, o) => sum + (o.points || 0), 0))
+  const total = orders.reduce((sum, item) => sum + (item.total ?? item.product.price), 0)
   const statuses = [
-    ['입금 전', 0], ['결제 완료', 0], ['배송 준비 중', 0],
+    ['입금 전', orders.filter(item => item.status === '입금 전').length], ['결제 완료', orders.filter(item => item.status === '결제 완료').length], ['배송 준비 중', 0],
     ['배송 중', orders.filter(item => item.status === '배송 중').length],
     ['배송 완료', orders.filter(item => item.status === '배송 완료').length],
   ]
@@ -18,8 +20,8 @@ export function DashboardPage() {
       <FormMessage message={state?.profileIncomplete ? { text: '가입되었습니다. 회원정보 수정에서 이름을 저장해 주세요.' } : null} />
       <div className="account-dashboard">
         <div className="account-dashboard__benefits">
-          <Link to="/mypage/benefits">쿠폰<strong>2장</strong></Link>
-          <Link to="/mypage/benefits">적립금<strong>3,200원</strong></Link>
+          <Link to="/mypage/benefits">쿠폰<strong>{availableCoupons}장</strong></Link>
+          <Link to="/mypage/benefits">적립금<strong>{money(availablePoints)}</strong></Link>
           <Link to="/wishlist">찜한 상품<strong>{wishlist.length}개</strong></Link>
         </div>
         <section className="account-dashboard__status">
@@ -41,7 +43,7 @@ export function DashboardPage() {
         <section className="account-recent dashboard-points">
           <h2>적립금 · 예치금</h2>
           <div className="dashboard-info-grid">
-            { [['가용 적립금','3,200원'], ['총적립금','— 원'], ['사용 적립금','— 원'], ['예치금 잔액','— 원']].map(([label,value]) => <Link key={label} to="/mypage/benefits"><span>{label}</span><strong>{value}</strong></Link>) }
+            { [['가용 적립금',money(availablePoints)], ['총적립금','— 원'], ['사용 적립금','— 원'], ['예치금 잔액','— 원']].map(([label,value]) => <Link key={label} to="/mypage/benefits"><span>{label}</span><strong>{value}</strong></Link>) }
           </div>
           <p>적립금은 상품 구매에 쓸 수 있으며 현금 환불은 제공되지 않습니다.</p>
           <p>주문 취소 등으로 생긴 환불금은 예치금으로 받을 수 있습니다.</p>
