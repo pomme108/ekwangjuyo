@@ -14,9 +14,14 @@ const rows = reviewData.products.flatMap(product => {
   }))
 })
 const byName = (a, b) => a.product.productName.localeCompare(b.product.productName, 'ko')
-const rowsByName = [...rows].sort(byName)
+const byNewest = (a, b) =>
+  (Date.parse(b.review.date ?? '') || 0) -
+  (Date.parse(a.review.date ?? '') || 0) ||
+  byName(a, b)
+
+const rowsByNewest = [...rows].sort(byNewest)
 const sorts = {
-  가나다순: byName,
+  최신순: byNewest,
   추천순: (a, b) => (b.review.rating ?? b.product.averageRating ?? 0) - (a.review.rating ?? a.product.averageRating ?? 0) || byName(a, b),
   리뷰순: (a, b) => (b.product.reviewCount ?? b.product.reviews.length) - (a.product.reviewCount ?? a.product.reviews.length) || byName(a, b),
 }
@@ -46,8 +51,8 @@ function reviewAge(review, today) {
 }
 
 export const ReviewList = ({ selectedReview }) => {
-  const targetIndex = selectedReview ? rowsByName.findIndex(row => row.id === selectedReview) : -1
-  const targetRow = targetIndex >= 0 ? rowsByName[targetIndex] : null
+  const targetIndex = selectedReview ? rowsByNewest.findIndex(row => row.id === selectedReview) : -1
+  const targetRow = targetIndex >= 0 ? rowsByNewest[targetIndex] : null
   const targetRef = useRef(null)
 
   useEffect(() => {
@@ -55,8 +60,8 @@ export const ReviewList = ({ selectedReview }) => {
     targetRef.current?.scrollIntoView({ block: 'start' })
   }, [])
   const [query, setQuery] = useState('')
-  const [searchOpen, setSearchOpen] = useState(true)
-  const [sort, setSort] = useState('가나다순')
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [sort, setSort] = useState('최신순')
   const [page, setPage] = useState(() => Math.max(1, Math.floor(targetIndex / pageSize) + 1))
 
   const today = Date.parse(seoulDate.format(new Date()))
@@ -126,10 +131,23 @@ export const ReviewList = ({ selectedReview }) => {
                     ))}
                   </div>
                 )}
-                <a className={id === targetRow?.id
-                    ? "review-list-product review-list-product--highlighted"
-                    : "review-list-product"} href={product.officialProductUrl}>
-                  {rowImage && <img src={rowImage} alt="" loading="lazy" />}
+                <a className="review-list-product" href={product.officialProductUrl}>
+                  {review.videoUrl ? (
+                    <span className="review-list-video-preview">
+                      <video
+                        src={review.videoThumbnailUrl ?? review.videoUrl}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        aria-hidden="true"
+                      />
+                      <span className="sr-only">동영상 후기</span>
+                      <span className="review-list-video-play" aria-hidden="true">▶</span>
+                    </span>
+                  ) : (
+                    rowImage && <img src={rowImage} alt="" loading="lazy" />
+                  )}
                   <div>
                     {series && <span>{series}</span>}
                     <h2>{product.productName} <span aria-hidden="true">›</span></h2>

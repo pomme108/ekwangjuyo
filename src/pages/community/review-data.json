@@ -31,10 +31,11 @@
       "reviews": [
         {
           "date": "2026-11-06",
+          "attributes": {"usage": "선물 포장", "tableSetting": "미확인", "colors": ["담백색"]},
           "summary": "이쁘고 패키지도 잘돼서 옵니다. 괜찮네요!",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
-          "image": "/images/community/review/customer-review-7263.webp",
+          "image": "/images/community/review/customer-review-7263-2x.webp",
           "author": "네이버 페이 구**"
         },
         {
@@ -57,6 +58,7 @@
         },
         {
           "date": "2026-09-25",
+          "attributes": {"usage": "선물 포장", "tableSetting": "미확인", "colors": []},
           "summary": "포장이 깔끔해서 좋았어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
@@ -65,6 +67,7 @@
         },
         {
           "date": "2026-09-08",
+          "attributes": {"usage": "선물 포장", "tableSetting": "미확인", "colors": []},
           "summary": "소리잔과 오동나무를 주문한 뒤 포장이 필요해 추가로 주문했어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
@@ -73,6 +76,7 @@
         },
         {
           "date": "2026-07-28",
+          "attributes": {"usage": "선물 포장", "tableSetting": "일상 한식", "colors": []},
           "summary": "집들이 선물로 건넸는데 받는 사람이 무척 기뻐해서 저도 좋았어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
@@ -81,6 +85,7 @@
         },
         {
           "date": "2026-04-10",
+          "attributes": {"usage": "선물 포장", "tableSetting": "미확인", "colors": []},
           "summary": "생각했던 것보다 작지만 귀여워요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
@@ -89,6 +94,7 @@
         },
         {
           "date": "2026-10-03",
+          "attributes": {"usage": "선물 포장", "tableSetting": "미확인", "colors": []},
           "summary": "상자에 맞추느라 쇼핑백이 구겨진 상태로 와서 선물용으로 쓰기 아쉬웠어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
@@ -97,6 +103,7 @@
         },
         {
           "date": "2026-09-24",
+          "attributes": {"usage": "선물 포장", "tableSetting": "티타임", "colors": []},
           "summary": "안전하게 꼼꼼히 포장해 빠르게 보내줘서 고마웠어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
@@ -236,6 +243,7 @@
     },
     {
       "productId": 8139,
+      "image": "/images/product/gift/dam-sori-cup-2p/damgray.png",
       "averageRating": 4.9,
       "productName": "담 시리즈 소리잔 2P",
       "localPriceKrw": 35000,
@@ -243,6 +251,7 @@
       "reviews": [
         {
           "date": null,
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": ["담백색"]},
           "summary": "선물용으로 자주 구입해요 고급스럽고 예뻐요",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-소리잔-2p/8139/#prd-review",
@@ -277,6 +286,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "고급스럽고 예뻐서 더 사고 싶어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-소리잔-2p/8139/#prd-review",
@@ -289,6 +299,7 @@
         },
         {
           "date": "2026-11-10",
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": ["담회색"]},
           "summary": "막걸리잔으로 골랐는데 마감이 좋고 무게와 크기가 적당해 사케를 담기에도 좋겠어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-소리잔-2p/8139/#prd-review",
@@ -297,6 +308,7 @@
         },
         {
           "date": "2026-09-21",
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": ["담회색"]},
           "summary": "집들이 선물로 골랐어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-소리잔-2p/8139/#prd-review",
@@ -305,6 +317,7 @@
         },
         {
           "date": "2026-09-14",
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "외국에서 온 손님에게 줄 선물이었어요. 잔은 파손되지 않았지만 배송 상자와 쇼핑백 일부가 젖어 있었어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-소리잔-2p/8139/#prd-review",
@@ -313,6 +326,7 @@
         },
         {
           "date": "2026-09-02",
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": ["담백색"]},
           "summary": "다니던 마사지숍에서 잔 소리를 듣고 구매했어요. 배송도 빨랐어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-소리잔-2p/8139/#prd-review",
@@ -321,6 +335,7 @@
         },
         {
           "date": "2026-08-31",
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "지인에게 줄 생일 선물로 준비했어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-소리잔-2p/8139/#prd-review",
@@ -401,6 +416,7 @@
     },
     {
       "productId": 8141,
+      "image": "/images/product/gift/dam-dinner-set-20p/mixed.png",
       "averageRating": 4.9,
       "productName": "담 시리즈 4인 그릇세트 20P",
       "localPriceKrw": 320800,
@@ -408,6 +424,7 @@
       "reviews": [
         {
           "date": "2026-11-29",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": ["담백색", "담녹색"]},
           "summary": "신혼집에서 쓰려고 구매했어요. 고급스러운 그릇이 하나씩 잘 포장돼 흠집 없이 도착했어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-4인-그릇세트-20p/8141/#prd-review",
@@ -434,6 +451,7 @@
         },
         {
           "date": "2026-11-27",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": ["담백색"]},
           "summary": "집에서 쓰던 식기를 바꿨어요. 면기는 따로 샀고, 새하얗지 않은 색이 차분하고 오래 써도 질리지 않을 것 같아요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-4인-그릇세트-20p/8141/#prd-review",
@@ -442,6 +460,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": ["담백색"]},
           "summary": "작은 흠집이 있었지만 사용하면서 생길 수 있는 정도예요. 단아한 디자인이 마음에 들어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-4인-그릇세트-20p/8141/#prd-review",
@@ -454,6 +473,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": ["담백색", "담회색", "담녹색"]},
           "summary": "회색과 녹색이 은은하고 담백색도 차분해요. 도자기라 아주 가볍지는 않아요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-4인-그릇세트-20p/8141/#prd-review",
@@ -466,6 +486,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": ["담백색", "담회색", "담녹색"]},
           "summary": "주문 다음 날 받았고, 한국적인 디자인과 여러 색을 섞은 구성이 마음에 들어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-4인-그릇세트-20p/8141/#prd-review",
@@ -478,6 +499,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": ["담백색"]},
           "summary": "구성이 알차고 가격도 괜찮아요. 여러 색이 섞여 더 고급스럽고 음식을 담으면 정갈해 보여요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-4인-그릇세트-20p/8141/#prd-review",
@@ -490,6 +512,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": ["담백색", "담회색", "담녹색"]},
           "summary": "식기가 단정하고 구성도 좋아요. 원형 턱 그릇이 예상보다 작아서 25cm를 추가로 사고 싶어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-4인-그릇세트-20p/8141/#prd-review",
@@ -513,6 +536,7 @@
       "reviews": [
         {
           "date": "2026-07-08",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "반찬·디저트", "colors": ["연홍색"]},
           "summary": "예뻐요 잘쓸게요..",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/단종-국화문-연홍색-타원-접시-25cm/8542/#prd-review",
@@ -535,6 +559,7 @@
         },
         {
           "date": "2026-06-26",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "반찬·디저트", "colors": ["연홍색"]},
           "summary": "배송이 빨랐고 접시도 예뻤어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/단종-국화문-연홍색-타원-접시-25cm/8542/#prd-review",
@@ -543,6 +568,7 @@
         },
         {
           "date": "2026-06-24",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "반찬·디저트", "colors": ["연홍색"]},
           "summary": "받아 보니 예상보다 작고 가벼웠어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/단종-국화문-연홍색-타원-접시-25cm/8542/#prd-review",
@@ -551,6 +577,7 @@
         },
         {
           "date": "2026-04-08",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "반찬·디저트", "colors": ["연홍색"]},
           "summary": "가벼운 분홍색 접시라 상차림에 포인트를 주고, 전이나 계란말이를 올리기 좋아요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/단종-국화문-연홍색-타원-접시-25cm/8542/#prd-review",
@@ -559,6 +586,7 @@
         },
         {
           "date": "2026-04-01",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "반찬·디저트", "colors": ["연홍색"]},
           "summary": "과일이나 작은 생선을 담아 내기 좋아요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/단종-국화문-연홍색-타원-접시-25cm/8542/#prd-review",
@@ -567,6 +595,7 @@
         },
         {
           "date": "2026-03-23",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "반찬·디저트", "colors": ["연홍색"]},
           "summary": "할인으로 샀는데 색과 크기가 마음에 들어요. 타원형이라 생선구이, 계란말이, 과일을 담을 때 자주 써요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/단종-국화문-연홍색-타원-접시-25cm/8542/#prd-review",
@@ -575,6 +604,7 @@
         },
         {
           "date": "2026-03-21",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "반찬·디저트", "colors": ["연홍색"]},
           "summary": "색과 디자인이 마음에 들고 가격도 저렴해서 잘 쓰고 있어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/단종-국화문-연홍색-타원-접시-25cm/8542/#prd-review",
@@ -752,6 +782,7 @@
     },
     {
       "productId": 7830,
+      "image": "/images/product/gift/16.png",
       "averageRating": 4.8,
       "productName": "[NEW] 미각 설백 복주머니형 2인 다관 세트 (6p)+패키지",
       "localPriceKrw": 145000,
@@ -759,6 +790,7 @@
       "reviews": [
         {
           "date": null,
+          "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": ["설백"]},
           "summary": "다도가 처음이라 디자인과 가격을 보고 골랐어요. 한 차례 교환했는데 새로 받은 상자에도 칼자국이 있어 선물용이었다면 반품했을 것 같아요. 구성은 아담하고 귀엽지만 유약과 검은 점 등 마감은 가격에 비해 아쉬웠어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/new-미각-설백-복주머니형-2인-다관-세트-6p패키지/7830/#prd-review",
@@ -785,6 +817,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": ["설백"]},
           "summary": "영국에 보낼 선물로 샀어요. 예상보다 많이 작지만 실물이 예쁘고 고급스러워요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/new-미각-설백-복주머니형-2인-다관-세트-6p패키지/7830/#prd-review",
@@ -797,6 +830,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": ["설백"]},
           "summary": "다기 세트가 여러 개 있지만 이 제품도 사고 싶었고, 실물이 더 예뻐요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/new-미각-설백-복주머니형-2인-다관-세트-6p패키지/7830/#prd-review",
@@ -809,6 +843,7 @@
         },
         {
           "date": "2026-10-29",
+          "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": ["설백"]},
           "summary": "다기가 예뻐서 차 마시는 시간이 즐거워요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/new-미각-설백-복주머니형-2인-다관-세트-6p패키지/7830/#prd-review",
@@ -817,6 +852,7 @@
         },
         {
           "date": "2026-10-23",
+          "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": ["설백"]},
           "summary": "파손 없이 잘 배송됐어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/new-미각-설백-복주머니형-2인-다관-세트-6p패키지/7830/#prd-review",
@@ -825,6 +861,7 @@
         },
         {
           "date": "2026-10-02",
+          "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": ["설백"]},
           "summary": "전용 상자에 예쁘게 담겨 왔고 색이 마음에 들며 쓰기도 편해요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/new-미각-설백-복주머니형-2인-다관-세트-6p패키지/7830/#prd-review",
@@ -833,6 +870,7 @@
         },
         {
           "date": "2026-09-16",
+          "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": []},
           "summary": "선물로 주기 좋은 다기지만 추가 비용을 낸 선물 포장은 기대에 못 미쳤어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/new-미각-설백-복주머니형-2인-다관-세트-6p패키지/7830/#prd-review",
@@ -916,7 +954,22 @@
       ],
       "reviews": [
         {
+          "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담백색", "담회색"]},
+          "sourceReviewId": 77499112,
+          "date": "2026-02-02",
+          "summary": "굉장히 심플하고 고급스러워요\n\n백합 쓰다 깨져서 구매했는데 다른 느낌의 컵이에요\n\n일상컵으로 손이 자주가는 스타일이에요",
+          "section": "동영상 후기",
+          "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-낮은-머그-300ml-2p/8608/#prd-review",
+          "videoUrl": "https://review-media.alphwidget.com/media/review/video/middle/2026/02/03/12fef5e963_2620ab.mp4",
+          "videoThumbnailUrl": "https://review-media.alphwidget.com/media/review/video/thumbnail/2026/02/03/12fef5e963_2620ab.mp4",
+          "images": ["https://kwangjuyo2012.cafe24.com/web/upload/appfiles/tgHZp6LCG5KuklqvIYgrtB/99342cd043df72fbbce7b2f18c4b7010.webp"],
+          "author": "전**",
+          "rating": 5,
+          "option": "머그1 담백색 / 머그2 담회색"
+        },
+        {
           "date": "2026-11-07",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담녹색", "담회색"]},
           "summary": "물 마실때 사용하기 좋은 컵입니다.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-낮은-머그-300ml-2p/8608/#prd-review",
@@ -943,6 +996,7 @@
         },
         {
           "date": "2026-11-01",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담회색", "담녹색"]},
           "summary": "광주요에서 처음 샀는데 가볍고 예뻐서 좋아요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-낮은-머그-300ml-2p/8608/#prd-review",
@@ -951,6 +1005,7 @@
         },
         {
           "date": "2026-10-30",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담회색", "담녹색"]},
           "summary": "사진으로 보고 골랐는데 원하던 스타일이고 색과 디자인 모두 만족스러워요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-낮은-머그-300ml-2p/8608/#prd-review",
@@ -959,6 +1014,7 @@
         },
         {
           "date": "2026-10-29",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담백색", "담회색", "담녹색"]},
           "summary": "큰 컵과 작은 컵을 함께 샀어요. 색이 마음에 들고 튼튼해요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-낮은-머그-300ml-2p/8608/#prd-review",
@@ -967,6 +1023,7 @@
         },
         {
           "date": "2026-10-06",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담백색", "담녹색"]},
           "summary": "컵이 조금 얇지만 손에 잡히는 느낌과 용량은 괜찮아요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-낮은-머그-300ml-2p/8608/#prd-review",
@@ -975,6 +1032,7 @@
         },
         {
           "date": "2026-10-02",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담회색", "담녹색"]},
           "summary": "낮은 컵이라 커피나 물 한 잔에 잘 맞아요. 손잡이를 잡는 느낌은 조금 아쉬워요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-낮은-머그-300ml-2p/8608/#prd-review",
@@ -983,6 +1041,7 @@
         },
         {
           "date": "2026-09-23",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담백색", "담회색"]},
           "summary": "선물로 받아 잘 쓰던 머그를 추석 선물로도 골랐어요. 상자와 쇼핑백이 잘 갖춰져 왔어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-낮은-머그-300ml-2p/8608/#prd-review",
@@ -1033,6 +1092,7 @@
       "reviews": [
         {
           "date": "2026-10-14",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": []},
           "summary": "배송이 빠르고 포장이 꼼꼼해 그릇이 깨지지 않고 도착했어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/공식몰-단독-미각-4인-그릇세트-18p/8691/#prd-review",
@@ -1142,6 +1202,7 @@
       "reviews": [
         {
           "date": "2026-11-28",
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "막걸리잔으로 쓰려고 샀고 맑은 소리와 디자인, 색감이 마음에 들어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/보자기-포장-미-시리즈-소리잔-2p/8812/#prd-review",
@@ -1164,6 +1225,7 @@
         },
         {
           "date": "2026-11-27",
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "외국에 있는 친구에게 선물했어요. 친구가 특별한 포장과 잔을 부딪칠 때 나는 맑은 소리를 좋아했어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/보자기-포장-미-시리즈-소리잔-2p/8812/#prd-review",
@@ -1172,6 +1234,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "집들이에 가져갈 선물로 골랐어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/보자기-포장-미-시리즈-소리잔-2p/8812/#prd-review",
@@ -1184,6 +1247,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "선물용으로 주문했는데 예쁘게 포장되어 왔어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/보자기-포장-미-시리즈-소리잔-2p/8812/#prd-review",
@@ -1196,6 +1260,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "집들이 일정이 급해 당일 발송 상품으로 주문했어요. 예쁜 포장으로 받았어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/보자기-포장-미-시리즈-소리잔-2p/8812/#prd-review",
@@ -1208,6 +1273,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "직접 보니 상품과 포장 모두 고급스러웠고 배송도 빨라 선물하기 좋았어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/보자기-포장-미-시리즈-소리잔-2p/8812/#prd-review",
@@ -1220,6 +1286,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "친구에게 선물했는데 아주 좋아했어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/보자기-포장-미-시리즈-소리잔-2p/8812/#prd-review",
@@ -1232,6 +1299,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "선물용으로 샀어요. 잔 소리가 예쁘고 포장도 고급스러워 마음에 들었어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/보자기-포장-미-시리즈-소리잔-2p/8812/#prd-review",
@@ -1244,6 +1312,7 @@
         },
         {
           "date": null,
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "잔과 포장이 예쁘고 잔을 부딪칠 때 나는 소리도 좋았어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/보자기-포장-미-시리즈-소리잔-2p/8812/#prd-review",
@@ -1256,6 +1325,7 @@
         },
         {
           "date": "2026-11-11",
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "예쁜 포장으로 잘 받았어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/보자기-포장-미-시리즈-소리잔-2p/8812/#prd-review",
@@ -1264,6 +1334,7 @@
         },
         {
           "date": "2026-11-10",
+          "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": []},
           "summary": "배송이 빠르고 포장이 예뻤어요. 선물할 거라 안은 열어보지 않았지만 만족해요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/보자기-포장-미-시리즈-소리잔-2p/8812/#prd-review",
@@ -1609,6 +1680,7 @@
       "reviews": [
         {
           "date": "2026-11-04",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "면·국물", "colors": ["담백색", "담회색"]},
           "summary": "쓰던 밥그릇이 깨져 면기와 국그릇도 함께 추가로 샀어요. 각각 꼼꼼하게 포장돼 깨진 것 없이 빠르게 받았어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-면기-17cm/8298/#prd-review",
@@ -1631,6 +1703,7 @@
         },
         {
           "date": "2026-11-03",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "면·국물", "colors": ["담회색"]},
           "summary": "광주요 제품이 유명해서 사 봤는데 마음에 들어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-면기-17cm/8298/#prd-review",
@@ -1639,6 +1712,7 @@
         },
         {
           "date": "2026-09-11",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "밥·국·반찬", "colors": ["담회색"]},
           "summary": "그릇이 아주 예뻐요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-면기-17cm/8298/#prd-review",
@@ -1647,6 +1721,7 @@
         },
         {
           "date": "2026-07-26",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "면·국물", "colors": ["담회색"]},
           "summary": "색상과 전체적인 모양은 마음에 드는데 조금 미끄러워요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-면기-17cm/8298/#prd-review",
@@ -1655,6 +1730,7 @@
         },
         {
           "date": "2026-07-10",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "면·국물", "colors": ["담백색"]},
           "summary": "깨지지 않고 도착해서 잘 사용하고 있어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-면기-17cm/8298/#prd-review",
@@ -1663,6 +1739,7 @@
         },
         {
           "date": "2026-06-25",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "면·국물", "colors": []},
           "summary": "꼼꼼하게 포장되어 잘 도착했어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-면기-17cm/8298/#prd-review",
@@ -1671,6 +1748,7 @@
         },
         {
           "date": "2026-03-14",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "국물 요리", "colors": ["담녹색"]},
           "summary": "쓰던 그릇이 깨져 다시 샀어요. 만족해요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-면기-17cm/8298/#prd-review",
@@ -1706,6 +1784,7 @@
       "reviews": [
         {
           "date": null,
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": ["담회색"]},
           "summary": "세트로 쓰던 밥그릇이 설거지 중 깨져 하나 더 샀어요. 배송 상태가 아주 좋았어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-밥그릇-12cm/8296/#prd-review",
@@ -1743,6 +1822,7 @@
           "summary": "고급스럽고 예뻐서 마음에 들어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-밥그릇-12cm/8296/#prd-review",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": ["담백색", "담회색"]},
           "image": "/images/community/review/customer-review-8296-58d850c66dabe4db7f88fc3e5084ddbf.webp",
           "author": "baby****",
           "observedAge": {
@@ -1752,6 +1832,7 @@
         },
         {
           "date": "2026-11-04",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": ["담백색", "담회색"]},
           "summary": "쓰던 밥그릇이 깨져 면기와 국그릇도 함께 추가 주문했어요. 모두 꼼꼼히 포장돼 빠르게 도착했어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-밥그릇-12cm/8296/#prd-review",
@@ -1760,6 +1841,7 @@
         },
         {
           "date": "2026-10-30",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": ["담회색", "담녹색"]},
           "summary": "담 시리즈 전체가 마음에 들어요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-밥그릇-12cm/8296/#prd-review",
@@ -1768,6 +1850,7 @@
         },
         {
           "date": "2026-10-30",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": ["담회색", "담녹색"]},
           "summary": "담회색과 담녹색 모두 마음에 들어서 담 시리즈에 만족해요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-밥그릇-12cm/8296/#prd-review",
@@ -1776,6 +1859,7 @@
         },
         {
           "date": "2026-10-17",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": []},
           "summary": "부모님이 마음에 들어 하세요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-밥그릇-12cm/8296/#prd-review",
@@ -1784,6 +1868,7 @@
         },
         {
           "date": "2026-10-01",
+          "attributes": {"usage": "데일리 식기", "tableSetting": "일상 한식", "colors": ["담백색"]},
           "summary": "식기를 맞추려고 밥그릇과 국그릇을 함께 샀어요. 밥그릇의 차분한 색과 모양이 일상에 잘 어울려요.",
           "section": "사진 후기",
           "sourceUrl": "https://ekwangjuyo.com/product/담-시리즈-밥그릇-12cm/8296/#prd-review",
