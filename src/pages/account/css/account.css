@@ -1798,11 +1798,8 @@ body:has(.site-search[open]) {
   justify-content: center;
   margin-top: 64px;
 }
-.account-page--revised .account-selection--wish .account-selection__bottom .account-action:disabled {
-  background: #111;
-  border-color: #111;
-  color: white;
-}
+.account-page--revised .account-selection--wish .account-selection__bottom .account-action:disabled,
+.account-page--revised .account-cart-order-actions .account-action:disabled { background: #f1f1f1; border-color: #d4d7dc; color: #888; cursor: default; }
 .account-page--revised .account-selection--wish .account-selection__bottom .account-action,
 .account-page--revised .account-cart__summary .account-action {
   min-width: 208px;
@@ -2133,7 +2130,7 @@ body:has(.site-search[open]) {
   .account-page--revised .account-cart .account-selection__row {
     grid-template-columns: 20px minmax(0, 1fr) 92px;
     gap: 8px;
-    padding: 20px 25px 12px 8px;
+    padding: 20px 40px 12px 8px;
     min-height: 142px;
   }
   .account-page--revised .account-selection__row .account-product-info {
@@ -2467,4 +2464,19 @@ body:has(.site-search[open]) {
   .account-page--revised .account-activity-list, .account-page--revised .account-post-form {
     gap: 16px;
   }
+}
+
+@media (max-width: 800px) { .account-page--revised .account-selection--wish .account-selection__bottom .account-action { width: auto; min-width: 0; flex: 1; } }
+
+.account-page--revised .account-cart-order-actions { display: flex; justify-content: center; gap: 16px; margin-top: 22px; }
+.account-page--revised .account-cart-order-actions .account-action { margin: 0; }
+@media (max-width: 800px) { .account-page--revised .account-cart-order-actions { gap: 8px; } .account-page--revised .account-cart-order-actions .account-action { min-width: 0; width: auto; flex: 1; font-size: 14px; padding-inline: 4px; } }
+
+@media (max-width: 390px) { .account-page--revised .account-cart-order-actions .account-action { font-size: 12px; } .account-page--revised .account-selection--wish .account-selection__bottom .account-action { font-size: 14px; } }
+
+/* Responsive: reserve an independent hit area for the delete control. */
+@media (max-width: 800px) {
+  .account-page--revised .account-selection__row .account-remove { width: 24px; min-width: 24px; padding: 0; border: 0; background: transparent; }
+  .account-page--revised .account-selection__row .account-product-info h2 { overflow-wrap: anywhere; word-break: keep-all; }
+  .account-page--revised .account-selection__row > strong, .account-page--revised .account-cart__controls > strong { justify-self: end; }
 }

@@ -1,7 +1,7 @@
 import { OrderHistoryTabs } from './AccountSubTabs'
 import { Action, Page, OrderProduct, orderCrumbs, requestOptions, requestLabels, requestsPath } from './ui'
 import { useSearchParams, useOutletContext } from 'react-router-dom'
-import { orders } from '../../service/sampleData'
+import { useAccount } from './AccountContext'
 
 function RequestForm({ order, type, onRequest }) {
   return (
@@ -53,6 +53,7 @@ function RequestForm({ order, type, onRequest }) {
 }
 
 export function RequestsPage() {
+  const { orders } = useAccount()
   const { requests, onRequest } = useOutletContext()
   const [query] = useSearchParams()
   const order = orders.find((x) => x.id === query.get('order'))
