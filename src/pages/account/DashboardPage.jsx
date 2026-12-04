@@ -14,7 +14,7 @@ export function DashboardPage() {
     ['배송 완료', orders.filter(item => item.status === '배송 완료').length],
   ]
   return (
-    <Page title="마이페이지" dashboard revised>
+    <Page title="마이페이지" dashboard>
       <FormMessage message={state?.profileIncomplete ? { text: '가입되었습니다. 회원정보 수정에서 이름을 저장해 주세요.' } : null} />
       <div className="account-dashboard">
         <div className="account-dashboard__benefits">

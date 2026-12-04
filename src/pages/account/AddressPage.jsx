@@ -3,22 +3,22 @@ import { Action, Check, Field, FormMessage, Page, profileCrumbs } from './ui'
 import { useRef, useState } from 'react'
 import { useNavigate, useSearchParams, useOutletContext } from 'react-router-dom'
 import { blankAddress, saveAddress } from '../../service/sampleData'
-import { ProfileTabs } from './ProfilePage'
+import { ProfileTabs } from './AccountSubTabs'
 
-function AddressDeleteAction({ label = '삭제', onDelete }) {
+function AddressDeleteAction({ onDelete }) {
   const dialogRef = useRef(null)
 
   return (
     <>
-      <Action kind="danger" onClick={() => dialogRef.current.showModal()}>
-        {label}
+      <Action className="account-address-remove" aria-label="배송지 삭제" onClick={() => dialogRef.current.showModal()}>
+        ×
       </Action>
       <AccountPopup
         dialogRef={dialogRef}
         title="배송지를 삭제하시겠습니까?"
         description="저장된 배송지가 목록에서 제거됩니다."
         confirmLabel="삭제"
-        confirmKind="danger-filled"
+        confirmKind="primary"
         onConfirm={onDelete}
       />
     </>
@@ -29,12 +29,11 @@ export function AddressBook() {
   const { addresses, setAddresses } = useOutletContext()
   const onDeleteAddress = (id) => setAddresses((list) => list.filter((address) => address.id !== id))
   return (
-    <Page title="배송지 관리" description="주문에 사용할 주소를 관리하세요." crumbs={profileCrumbs}>
+    <Page title="배송지 관리" crumbs={profileCrumbs}>
       <ProfileTabs addresses />
       <section className="account-inset">
         <div className="account-section-heading">
           <h2>저장된 배송지</h2>
-          <Action to="/mypage/addresses/new">배송지 추가</Action>
         </div>
         {addresses.length ? (
           <ul className="account-addresses">
@@ -53,7 +52,8 @@ export function AddressBook() {
                   </p>
                 </div>
                 <div className="account-actions account-addresses__actions">
-                  <Action to={`/mypage/addresses/new?edit=${encodeURIComponent(address.id)}`}>수정</Action>
+                  
+                  {addresses.length > 1 && <Action to={`/mypage/addresses/new?edit=${encodeURIComponent(address.id)}`}>수정</Action>}
                   <AddressDeleteAction onDelete={() => onDeleteAddress(address.id)} />
                 </div>
               </li>
@@ -64,6 +64,10 @@ export function AddressBook() {
             저장된 배송지가 없습니다.
           </p>
         )}
+        <div className="account-actions account-address-book-actions">
+          {addresses.length > 0 && <Action to={`/mypage/addresses/new?edit=${encodeURIComponent(addresses[0].id)}`}>수정하기</Action>}
+          <Action kind="primary" to="/mypage/addresses/new">배송지 추가</Action>
+        </div>
       </section>
     </Page>
   )
@@ -71,7 +75,6 @@ export function AddressBook() {
 
 export function AddressForm() {
   const { addresses, setAddresses } = useOutletContext()
-  const onDeleteAddress = (id) => setAddresses((list) => list.filter((address) => address.id !== id))
   const navigate = useNavigate()
   const [query] = useSearchParams()
   const current = addresses.find((address) => address.id === query.get('edit'))
@@ -100,8 +103,8 @@ export function AddressForm() {
 
   return (
     <Page
-      title={current ? '배송지 수정' : '배송지 추가'}
-      description="받는 분과 배송지 정보를 입력해 주세요."
+      title="배송지 관리"
+      
       crumbs={profileCrumbs}
     >
       <ProfileTabs addresses />
@@ -125,19 +128,10 @@ export function AddressForm() {
           기본 배송지로 설정
         </Check>
         <div className="account-actions account-address-form__actions">
-          <Action to="/mypage/addresses">취소</Action>
           <Action type="submit" kind="primary">
-            배송지 저장
+            변경사항 수정하기
           </Action>
-          {current && (
-            <AddressDeleteAction
-              label="배송지 삭제"
-              onDelete={() => {
-                onDeleteAddress(current.id)
-                navigate('/mypage/addresses', { replace: true })
-              }}
-            />
-          )}
+
         </div>
         <FormMessage message={message} />
       </form>

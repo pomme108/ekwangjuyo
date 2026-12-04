@@ -1,4 +1,5 @@
-import { Action, Page, OrderProduct, OrderHistoryTabs, myCrumbs } from './ui'
+import { OrderHistoryTabs } from './AccountSubTabs'
+import { Action, Page, OrderProduct, myCrumbs } from './ui'
 import { RequestActions } from './AccountPopup'
 import { useState } from 'react'
 import { orders } from '../../service/sampleData'
@@ -9,7 +10,7 @@ export function OrdersPage() {
   const cutoff = new Date(exampleNow.getFullYear(), exampleNow.getMonth() - months, exampleNow.getDate())
   const visible = orders.filter((order) => new Date(order.date.replaceAll('.', '-') + 'T00:00:00') >= cutoff)
   return (
-    <Page title="주문·배송 조회" revised crumbs={myCrumbs}>
+    <Page title="주문·배송 조회" crumbs={myCrumbs}>
       <OrderHistoryTabs />
       <section className="account-inset account-order-history">
         <div className="account-section-heading">

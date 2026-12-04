@@ -1,4 +1,5 @@
-import { Action, Page, OrderProduct, OrderHistoryTabs, orderCrumbs, requestOptions, requestLabels, requestsPath } from './ui'
+import { OrderHistoryTabs } from './AccountSubTabs'
+import { Action, Page, OrderProduct, orderCrumbs, requestOptions, requestLabels, requestsPath } from './ui'
 import { useSearchParams, useOutletContext } from 'react-router-dom'
 import { orders } from '../../service/sampleData'
 
@@ -63,7 +64,7 @@ export function RequestsPage() {
     <Page
       title="취소·교환·반품 요청 내역"
       crumbs={orderCrumbs}
-      revised
+     
     >
       <OrderHistoryTabs requests />
       <section className="account-inset account-detail account-request-list">

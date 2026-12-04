@@ -37,7 +37,7 @@ export function CartPage() {
   }
 
   return (
-    <Page title="장바구니" revised>
+    <Page title="장바구니">
       <div className="account-cart">
         <div className="account-selection account-selection--cart">
           <div className="account-selection__top">

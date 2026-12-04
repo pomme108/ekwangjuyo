@@ -59,7 +59,7 @@ export function WishlistPage() {
   }
 
   return (
-    <Page title="위시리스트" revised>
+    <Page title="위시리스트">
       <div className="account-selection account-selection--wish">
         <div className="account-selection__top">
           <SelectAll ids={ids} selection={selection} onChange={setSelection} />
