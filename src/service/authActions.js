@@ -26,19 +26,24 @@ export async function register({ name, email, password }) {
   const { user } = await createUserWithEmailAndPassword(getConfiguredAuth(), email, password)
   try {
     await updateProfile(user, { displayName: name })
-    return true
+    return { uid: user.uid, nameSaved: true }
   } catch {
-    return false
+    return { uid: user.uid, nameSaved: false }
   }
 }
 
+export const emailWillChange = (user, email) => Boolean(user?.email) && user.email.toLowerCase() !== email.toLowerCase()
+
+// 이름은 바로 변경, 이메일은 본인 재확인 후 확인 메일을 거쳐 변경
 export async function saveProfile({ name, email, password }) {
   const user = getConfiguredAuth().currentUser
   if (!user?.email) throw Object.assign(new Error('로그인 필요'), { code: 'auth/requires-recent-login' })
-  if (usesGoogleReauth(user)) await reauthenticateWithPopup(user, googleProvider())
-  else await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password))
-  const emailChanged = user.email.toLowerCase() !== email.toLowerCase()
-  if (emailChanged) await verifyBeforeUpdateEmail(user, email)
+  const emailChanged = emailWillChange(user, email)
+  if (emailChanged) {
+    if (usesGoogleReauth(user)) await reauthenticateWithPopup(user, googleProvider())
+    else await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password))
+    await verifyBeforeUpdateEmail(user, email)
+  }
   if (name !== user.displayName) await updateProfile(user, { displayName: name })
   return emailChanged
 }
@@ -62,6 +67,8 @@ const errors = {
   'auth/popup-closed-by-user': '로그인 창이 닫혔습니다.',
   'auth/account-exists-with-different-credential': '이미 등록된 이메일입니다. 기존 가입 방식으로 로그인해 주세요.',
   'auth/requires-recent-login': '다시 로그인해 주세요.',
+  'auth/missing-password': '이메일을 변경하려면 현재 비밀번호를 입력해 주세요.',
+  'permission-denied': '저장할 수 없는 값이 있습니다. 입력 내용을 확인해 주세요.',
 }
 
 export const authError = error => errors[error?.code] ?? '처리 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.'

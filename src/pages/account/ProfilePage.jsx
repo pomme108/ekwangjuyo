@@ -1,45 +1,105 @@
 import { ProfileTabs } from './AccountSubTabs'
-import { Action, Check, Field, FormMessage, Page, myCrumbs } from './ui'
-import { useState } from 'react'
-import { useOutletContext } from 'react-router-dom'
+import { Action, FormMessage, Page, myCrumbs } from './ui'
+import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { AccountPopup } from './AccountPopup'
 import { useAccount } from './AccountContext'
-import { authError, saveProfile, usesGoogleReauth } from '../../service/authActions'
+import { MemberExtraFields, PhoneField, readMemberExtra, readPhone } from './MemberFields'
+import { authError, emailWillChange, saveProfile, usesGoogleReauth } from '../../service/authActions'
+import { saveMemberProfile } from '../../service/memberProfile'
+import { emptyMemberExtra, saveMemberExtra } from '../../service/memberExtra'
+import './scss/member-profile.scss'
 
 export function ProfilePage() {
-  const { profile, setProfile } = useOutletContext()
-  const { user, refreshUser, isDemoUser } = useAccount()
+  const { user, member, setMember, refreshUser, isDemoUser, onboarding } = useAccount()
   const googleReauth = usesGoogleReauth(user)
+  const navigate = useNavigate()
+  const onboardingDialog = useRef(null)
+  const [editing, setEditing] = useState(false)
+  const [formVersion, setFormVersion] = useState(0)
   const [message, setMessage] = useState(null)
   const [busy, setBusy] = useState(false)
+  const nameInput = useRef(null)
+
+  useEffect(() => {
+    if (editing) nameInput.current?.focus()
+  }, [editing])
+
+  // 구글 가입 등 회원정보가 없는 경우: 안내 팝업 → 확인 시 수정 중 상태
+  useEffect(() => {
+    const dialog = onboardingDialog.current
+    if (onboarding === 'profile' && dialog && !dialog.open) dialog.showModal()
+  }, [onboarding])
+
+  const profile = member.profile ?? {}
+  const extra = { ...emptyMemberExtra, ...member.extra }
+  // 저장된 값이 있으면 그대로, 없으면 구글 계정에 연동된 값으로 채움
+  const name = profile.name || user.displayName || ''
+  const phone = profile.phone || (user.phoneNumber ?? '').replace(/^\+82/, '0').replace(/[^0-9]/g, '')
+  const email = isDemoUser ? member.email ?? '' : user.email ?? ''
+
+  function startEdit() {
+    setMessage(null)
+    setEditing(true)
+  }
+
+  function cancelEdit() {
+    setEditing(false)
+    setMessage(null)
+    setFormVersion(version => version + 1) // 입력값을 저장된 값으로 되돌림
+  }
 
   async function submit(event) {
     event.preventDefault()
-    const form = event.currentTarget
-    const values = new FormData(form)
-    const name = values.get('name').trim()
-    if (!name) return setMessage({ error: true, text: '이름을 입력해 주세요.' })
+    if (!editing) return
+    const element = event.currentTarget
+    // 회원가입과 같이 비어 있는 필수 칸 옆에 '입력해 주세요' 안내를 띄움
+    const flag = (name, text) => {
+      const field = element.elements.namedItem(name)
+      field.setCustomValidity(text)
+      field.reportValidity()
+      field.addEventListener('input', () => field.setCustomValidity(''), { once: true })
+    }
+    if (!element.reportValidity()) return
+    const form = new FormData(element)
+    const nextName = form.get('name').trim()
+    const nextEmail = form.get('email').trim()
+    const nextPhone = readPhone(form, 'mobile')
+    const extraInput = readMemberExtra(form)
+    if (!nextName) return flag('name', '이름을 입력해 주세요.')
+    if (!/^[0-9]{10,11}$/.test(nextPhone)) return flag('mobileMiddle', '휴대전화 번호를 확인해 주세요.')
+    if (extraInput.error) return setMessage({ error: true, text: extraInput.error })
+    const { landline } = extraInput.values
+    // 주소가 아직 없으면(구글 가입) Firestore 규칙상 users 문서를 저장할 수 없으므로
+    // 이름·전화번호는 임시로 들고 있다가 배송지 단계에서 주소와 함께 저장
+    const draftOnly = Boolean(onboarding)
+    const emailChanged = !isDemoUser && emailWillChange(user, nextEmail)
+    if (emailChanged && !googleReauth && !form.get('password'))
+      return setMessage({ error: true, text: '이메일을 변경하려면 현재 비밀번호를 입력해 주세요.' })
+
     setBusy(true)
     setMessage(null)
     try {
-      let emailChanged = false
-      if (!isDemoUser) {
-        emailChanged = await saveProfile({
-          name,
-          email: values.get('email').trim(),
-          password: values.get('password'),
-        })
+      const nextProfile = { ...profile, name: nextName, phone: nextPhone, landline }
+      if (isDemoUser) {
+        setMember({ profile: nextProfile, extra: extraInput.values, email: nextEmail })
+      } else {
+        await saveProfile({ name: nextName, email: nextEmail, password: form.get('password') })
+        const savedProfile = draftOnly ? nextProfile : await saveMemberProfile(user.uid, nextProfile)
+        const savedExtra = await saveMemberExtra(user.uid, extraInput.values)
+        setMember({ profile: savedProfile, extra: savedExtra })
         refreshUser()
       }
-      setProfile({
-        phone: values.get('phone'),
-        emailOptIn: values.has('emailOptIn'),
-        smsOptIn: values.has('smsOptIn'),
-      })
-      if (form.elements.password) form.elements.password.value = ''
+      if (draftOnly) {
+        navigate('/mypage/addresses/new', { state: { onboarding: true } })
+        return
+      }
+      setEditing(false)
+      setFormVersion(version => version + 1)
       setMessage({
         text: emailChanged
-          ? '새 이메일로 보낸 확인 링크를 열어 이메일 변경을 완료해 주세요.'
-          : '변경사항을 저장했습니다.',
+          ? '회원정보를 저장했습니다. 새 이메일로 보낸 확인 링크를 열면 이메일 변경이 완료됩니다.'
+          : '회원정보를 저장했습니다.',
       })
     } catch (error) {
       setMessage({ error: true, text: authError(error) })
@@ -48,59 +108,75 @@ export function ProfilePage() {
     }
   }
 
+  if (member.status === 'loading') {
+    return (
+      <Page title="회원정보 수정" crumbs={myCrumbs}>
+        <ProfileTabs />
+        <p className="member-profile__status" role="status">회원정보를 불러오는 중입니다.</p>
+      </Page>
+    )
+  }
+
   return (
     <Page title="회원정보 수정" crumbs={myCrumbs}>
       <ProfileTabs />
-      <form className="account-profile" onSubmit={submit}>
-        <h2>회원정보</h2>
-        <Field
-          className="account-field--wide"
-          label="이름"
-          name="name"
-          defaultValue={user.displayName ?? ''}
-          autoComplete="name"
-          required
-          maxLength={80}
-          readOnly={isDemoUser}
-        />
-        <Field
-          label="이메일"
-          name="email"
-          type="email"
-          defaultValue={user.email}
-          autoComplete="email"
-          required={!isDemoUser}
-          readOnly={isDemoUser}
-        />
-        <Field label="연락처" name="phone" type="tel" defaultValue={profile.phone} autoComplete="tel" />
-        {!isDemoUser && !googleReauth && (
-          <Field
-            className="account-field--wide"
-            label="현재 비밀번호"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            placeholder="변경 사항 저장 시 입력"
-            required
-          />
+      <form
+        key={formVersion}
+        className={'member-profile' + (editing ? ' is-editing' : '')}
+        onSubmit={submit}
+      >
+        {member.status === 'error' && (
+          <p className="account-message account-message--error" role="status">
+            저장된 회원정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.
+          </p>
         )}
-        {googleReauth && (
-          <p className="account-description">변경사항을 저장할 때 Google 계정을 다시 확인합니다.</p>
-        )}
-        <fieldset>
-          <legend>수신 설정</legend>
-          <Check name="emailOptIn" defaultChecked={profile.emailOptIn}>
-            이메일 혜택 안내 받기
-          </Check>
-          <Check name="smsOptIn" defaultChecked={profile.smsOptIn}>
-            문자 혜택 안내 받기
-          </Check>
+        <fieldset className="member-profile__body" disabled={!editing || busy}>
+          <section className="member-profile__section" aria-labelledby="member-basic">
+            <h2 id="member-basic">기본정보</h2>
+            <label className="signup-field member-field">
+              <span>이름 *</span>
+              <input ref={nameInput} name="name" defaultValue={name} autoComplete="name" maxLength={80} required />
+            </label>
+            <PhoneField name="mobile" label="휴대전화 *" mobile defaultValue={phone} />
+            <PhoneField name="landline" label="일반전화" defaultValue={profile.landline} />
+            <label className="signup-field member-field">
+              <span>이메일 *</span>
+              <input name="email" type="email" defaultValue={email} autoComplete="email" required />
+            </label>
+            {editing && !isDemoUser && !googleReauth && (
+              <label className="signup-field member-field">
+                <span>현재 비밀번호</span>
+                <input name="password" type="password" autoComplete="current-password" placeholder="이메일을 변경할 때만 입력해 주세요" />
+              </label>
+            )}
+            {editing && googleReauth && (
+              <p className="member-profile__hint">이메일을 변경하면 저장할 때 Google 계정을 다시 확인합니다.</p>
+            )}
+          </section>
+          <section className="member-profile__section" aria-labelledby="member-extra">
+            <h2 id="member-extra">추가정보 <span>(선택)</span></h2>
+            <MemberExtraFields extra={extra} />
+          </section>
         </fieldset>
-        <Action type="submit" kind="primary" disabled={busy}>
-          변경사항 수정하기
-        </Action>
         <FormMessage message={message} />
+        <div className="member-profile__actions">
+          {editing ? (
+            <>
+              {!onboarding && <Action key="cancel" onClick={cancelEdit} disabled={busy}>취소</Action>}
+              <Action key="save" type="submit" kind="primary" disabled={busy}>{busy ? '저장 중' : onboarding ? '저장하고 배송지 입력' : '저장하기'}</Action>
+            </>
+          ) : (
+            <Action key="edit" kind="primary" onClick={startEdit}>수정하기</Action>
+          )}
+        </div>
       </form>
+      <AccountPopup
+        dialogRef={onboardingDialog}
+        title="회원정보를 적어주세요"
+        description="주문과 배송에 필요한 회원정보를 입력한 뒤 저장해 주세요."
+        closeLabel="확인"
+        onClose={startEdit}
+      />
     </Page>
   )
 }

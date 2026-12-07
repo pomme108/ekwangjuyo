@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Field, ProductPhoto, Action } from './ui'
 import { AddressSearch } from './AddressSearch'
@@ -6,6 +6,7 @@ import { AccountPopup } from './AccountPopup'
 import { useAccount } from './AccountContext'
 import { money, products, saveAddress } from '../../service/sampleData'
 import { createOrder, saveGuestOrder, validGuestPassword } from '../../service/checkoutOrders'
+import { loadMemberProfile } from '../../service/memberProfile'
 import './scss/purchase.scss'
 
 const blank = { recipient: '', email: '', phone: '', landline: '', postcode: '', address: '', detail: '' }
@@ -53,12 +54,27 @@ function Fields({ contact, setContact, shipping = false, same = false }) {
 }
 
 export function PurchasePage() {
-  const { ready, user } = useAccount()
+  const { ready, user, isDemoUser } = useAccount()
+  const uid = ready && user && !isDemoUser ? user.uid : null
+  const [profileResult, setProfileResult] = useState(null)
+  useEffect(() => {
+    if (!uid) return
+    let active = true
+    loadMemberProfile(uid).then(
+      profile => { if (active) setProfileResult({ uid, profile }) },
+      () => { if (active) setProfileResult({ uid, error: true }) },
+    )
+    return () => { active = false }
+  }, [uid])
+
   if (!ready) return <main className="checkout checkout-loading">로그인 상태를 확인하고 있습니다.</main>
-  return <Checkout key={user?.uid || 'guest'} />
+  if (uid && profileResult?.uid !== uid)
+    return <main className="checkout checkout-loading" role="status">회원정보를 불러오는 중입니다.</main>
+  const result = uid ? profileResult : null
+  return <Checkout key={user?.uid || 'guest'} profile={result?.profile} profileError={result?.error} />
 }
 
-function Checkout() {
+function Checkout({ profile, profileError }) {
   const { addresses, setAddresses, cart, setCart, user, isDemoUser, orders, addOrder } = useAccount()
   const { state } = useLocation()
   const navigate = useNavigate()
@@ -66,11 +82,13 @@ function Checkout() {
   const digits = value => value?.includes('•') ? '' : (value || '').replace(/[^0-9]/g, '')
   const [buyer, setBuyer] = useState(() => ({
     ...blank, ...saved,
-    recipient: user?.displayName || saved?.recipient || '',
+    recipient: profile?.name || user?.displayName || saved?.recipient || '',
     email: isDemoUser ? 'checkout-test@example.com' : user?.email || saved?.email || '',
-    phone: isDemoUser ? '01000001234' : digits(user?.phoneNumber || saved?.phone),
-    landline: isDemoUser ? '020001234' : digits(saved?.landline),
-    postcode: saved?.postcode || (isDemoUser ? '00000' : ''),
+    phone: isDemoUser ? '01000001234' : digits(profile?.phone || user?.phoneNumber || saved?.phone),
+    landline: isDemoUser ? '020001234' : digits(profile?.landline ?? saved?.landline),
+    postcode: profile?.postcode || saved?.postcode || (isDemoUser ? '00000' : ''),
+    address: profile?.address || saved?.address || '',
+    detail: profile?.detail ?? saved?.detail ?? '',
   }))
   const [editingBuyer, setEditingBuyer] = useState(false)
   const [shipping, setShipping] = useState(() => ({ ...blank, ...saved, phone: digits(saved?.phone), landline: digits(saved?.landline) }))
@@ -164,6 +182,7 @@ function Checkout() {
       </Panel>
       <div className="checkout-main">
         <Panel title="주문자 정보" action={user && <button type="button" onClick={() => { if (editingBuyer && ![buyer.recipient, buyer.email, buyer.phone, buyer.postcode, buyer.address].every(v => String(v || '').trim())) { setMessage('필수 주문자 정보를 입력해 주세요.'); return } setEditingBuyer(v => !v); setMessage('') }}>{editingBuyer ? '완료' : '수정'}</button>}>
+          {profileError && <p role="status">회원정보를 불러오지 못했습니다. 수정 버튼으로 주문자 정보를 입력해 주세요.</p>}
           {!user || editingBuyer ? <Fields contact={buyer} setContact={setBuyer}/> : <dl className="checkout-buyer-summary">{[['주문자',buyer.recipient],['이메일',buyer.email],['휴대전화',buyer.phone],['일반전화',buyer.landline],['주소',[buyer.postcode && '(' + buyer.postcode + ')',buyer.address,buyer.detail].filter(Boolean).join(' ')]].map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value || '미등록'}</dd></div>)}</dl>}
         </Panel>
         <Panel title="배송지">

@@ -36,6 +36,7 @@ export function OrdersPage() {
             </Action>
           ))}
         </div>
+        {!visible.length && <p className="account-empty">조회 기간 내 주문 내역이 없습니다.</p>}
         <ul className="account-orders">
           {visible.map((order) => (
             <li key={order.id}>

@@ -109,8 +109,8 @@
   &--signup {
     padding-top: 58px;
     > h1 { margin: 0 auto 64px; text-align: center; font-size: 44px; font-weight: 600; line-height: 56px; }
-    .signup-social { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 40px; }
-    .signup-social .account-action { padding: 6px 8px; font-size: 16px; font-weight: 500; border-radius: 4px; }
+    .signup-social { grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0 0 40px; }
+    .signup-social .account-action { padding: 6px 8px; font-size: 16px; font-weight: 500; border-radius: 8px; }
     .signup-form { display: grid; gap: 40px; }
     .signup-section { display: grid; gap: 20px; }
     .signup-section h2 { font-size: 20px; font-weight: 600; line-height: 30px; margin: 0 0 0; }
@@ -194,7 +194,7 @@
   .account-auth__links > * { padding-inline: 14px; font-size: 14px; }
   .account-auth__links a { font-size: 16px; }
   .account-auth--signup {
-    .signup-social .account-action { font-size: 13px; padding-inline: 4px; gap: 4px; }
+    .signup-social .account-action { font-size: 14px; padding-inline: 8px; gap: 8px; }
     .signup-section { gap: 18px; }
     .signup-field, .signup-section .account-field { font-size: 14px; }
     .signup-field input:not([type='radio']):not([type='checkbox']), .signup-field select { padding-inline: 10px; }

@@ -1,9 +1,12 @@
-import { Action, Check, Field, FormMessage, AuthPage, redirectTarget } from './ui'
+import { Action, Check, Field, FormMessage, AuthPage, GoogleIcon, redirectTarget } from './ui'
 import { useRef, useState } from 'react'
 import { AddressSearch } from './AddressSearch'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAccount } from './AccountContext'
-import { authError, register } from '../../service/authActions'
+import { authError, loginWithGoogle, register } from '../../service/authActions'
+import { saveMemberProfile } from '../../service/memberProfile'
+import { saveMemberExtra } from '../../service/memberExtra'
+import { MemberExtraFields, PhoneField, readMemberExtra, readPhone } from './MemberFields'
 
 const signupAgreements = [
   ['terms', '이용약관에 동의합니다. (필수)', '/terms'],
@@ -54,103 +57,9 @@ function SignupPassword({ label, name, placeholder, children }) {
   )
 }
 
-function SignupPhone({ name, label, mobile = false }) {
-  return (
-    <div className="signup-field">
-      <span>{label}</span>
-      <div className="signup-triplet">
-        <select
-          name={name + 'Prefix'}
-          aria-label={label + ' 앞번호'}
-          defaultValue={mobile ? '010' : '02'}
-          required={mobile}
-        >
-          {(mobile
-            ? ['010', '011', '016', '017', '018', '019']
-            : [
-                '02',
-                '031',
-                '032',
-                '033',
-                '041',
-                '042',
-                '043',
-                '044',
-                '051',
-                '052',
-                '053',
-                '054',
-                '055',
-                '061',
-                '062',
-                '063',
-                '064',
-                '070',
-              ]
-          ).map((code) => (
-            <option key={code}>{code}</option>
-          ))}
-        </select>
-        <input
-          name={name + 'Middle'}
-          aria-label={label + ' 중간번호'}
-          type="tel"
-          inputMode="numeric"
-          pattern="[0-9]{3,4}"
-          maxLength={4}
-          onInput={event => { event.currentTarget.value = event.currentTarget.value.replace(/[^0-9]/g, '') }}
-          required={mobile}
-        />
-        <input
-          name={name + 'Last'}
-          aria-label={label + ' 끝번호'}
-          type="tel"
-          inputMode="numeric"
-          pattern="[0-9]{4}"
-          maxLength={4}
-          onInput={event => { event.currentTarget.value = event.currentTarget.value.replace(/[^0-9]/g, '') }}
-          required={mobile}
-        />
-      </div>
-    </div>
-  )
-}
-
-function SignupDate({ name, label, calendar = false }) {
-  return (
-    <div className="signup-field">
-      <span>{label}</span>
-      <div className="signup-triplet">
-        {[
-          ['년', Array.from({ length: 121 }, (_, i) => new Date().getFullYear() - i)],
-          ['월', Array.from({ length: 12 }, (_, i) => i + 1)],
-          ['일', Array.from({ length: 31 }, (_, i) => i + 1)],
-        ].map(([part, options], i) => (
-          <select key={part} name={name + i} aria-label={label + ' ' + part} defaultValue="">
-            <option value="">{part}</option>
-            {options.map(option => <option key={option} value={option}>{option}{part}</option>)}
-          </select>
-        ))}
-      </div>
-      {calendar && (
-        <div className="signup-radio">
-          <label>
-            <input type="radio" name="calendar" value="solar" defaultChecked />
-            양력
-          </label>
-          <label>
-            <input type="radio" name="calendar" value="lunar" />
-            음력
-          </label>
-        </div>
-      )}
-    </div>
-  )
-}
-
 export function SignupPage() {
   const { state } = useLocation()
-  const { user, ready, refreshUser } = useAccount()
+  const { user, ready, refreshUser, setMember, firebaseConfigured } = useAccount()
   const navigate = useNavigate()
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState(null)
@@ -159,12 +68,32 @@ export function SignupPage() {
   const [socialMessage, setSocialMessage] = useState(null)
   const [selectedAddress, setSelectedAddress] = useState({ postcode: '', address: '' })
   const addressDetail = useRef(null)
+  const createdAccount = useRef(null)
   const allAgreed = signupAgreements.every(([key]) => agreements[key])
-  if (ready && user && !busy) return <Navigate to={redirectTarget(state?.from)} replace />
+  if (ready && user && !busy && !createdAccount.current) return <Navigate to={redirectTarget(state?.from)} replace />
+
+  // 구글 가입: 로그인 후 마이페이지로 이동하면, 회원정보가 없는 경우 회원정보 → 배송지 입력 단계로 안내됨
+  async function googleSignup() {
+    if (!firebaseConfigured) return setSocialMessage({ text: 'Google 회원가입은 Firebase를 설정한 후 이용할 수 있습니다.' })
+    setBusy(true)
+    setSocialMessage(null)
+    try {
+      await loginWithGoogle()
+    } catch (error) {
+      setSocialMessage({ error: true, text: authError(error) })
+    } finally {
+      setBusy(false)
+    }
+  }
 
   async function submit(event) {
     event.preventDefault()
-    const { name, email, password, confirm } = Object.fromEntries(new FormData(event.currentTarget))
+    const formData = new FormData(event.currentTarget)
+    const form = Object.fromEntries(formData)
+    const { name, email, password, confirm } = form
+    const phone = readPhone(formData, 'mobile')
+    const extra = readMemberExtra(formData)
+    if (extra.error) return setMessage({ error: true, text: extra.error })
     if (!selectedAddress.postcode || !selectedAddress.address)
       return setMessage({ error: true, text: '주소 입력 버튼을 눌러 주소를 선택해 주세요.' })
     if (!name.trim()) return setMessage({ error: true, text: '이름을 입력해 주세요.' })
@@ -180,14 +109,23 @@ export function SignupPage() {
     setBusy(true)
     setMessage(null)
     try {
-      const profileSaved = await register({ name: name.trim(), email: email.trim(), password })
+      if (!createdAccount.current) {
+        createdAccount.current = await register({ name: name.trim(), email: email.trim(), password })
+      }
+      const { uid } = createdAccount.current
+      // 이름·휴대전화·일반전화·주소 → Firestore users/{uid}, 추가정보 → UID별 따로 저장
+      const profile = await saveMemberProfile(uid, {
+        name: name.trim(), phone, landline: extra.values.landline, ...selectedAddress, detail: form.detail.trim(),
+      })
+      const savedExtra = await saveMemberExtra(uid, extra.values)
+      setMember({ uid, profile, extra: savedExtra })
       refreshUser()
       navigate(redirectTarget(state?.from), {
         replace: true,
-        state: profileSaved ? null : { profileIncomplete: true },
+        state: createdAccount.current.nameSaved ? null : { profileIncomplete: true },
       })
     } catch (error) {
-      setMessage({ error: true, text: authError(error) })
+      setMessage({ error: true, text: createdAccount.current ? '계정은 생성됐지만 회원정보 저장에 실패했습니다. 다시 제출하면 회원정보 저장만 재시도합니다.' : authError(error) })
     } finally {
       setBusy(false)
     }
@@ -196,6 +134,10 @@ export function SignupPage() {
   return (
     <AuthPage title="회원가입" variant="signup">
       <div className="account-auth__social signup-social">
+        <Action className="account-auth__google" disabled={busy || !ready} onClick={googleSignup}>
+          <GoogleIcon />
+          Google 간편 회원가입
+        </Action>
         <Action
           className="account-auth__kakao"
           onClick={() =>
@@ -278,10 +220,10 @@ export function SignupPage() {
             <input name="address" aria-label="기본주소" placeholder="기본주소"
               autoComplete="address-line1" value={selectedAddress.address} disabled />
             <input ref={addressDetail} name="detail" aria-label="나머지 주소"
-              placeholder="나머지 주소" autoComplete="address-line2" />
+              placeholder="나머지 주소" autoComplete="address-line2" maxLength={200} />
           </div>
-          <SignupPhone name="mobile" label="휴대전화 *" mobile />
-          <SignupPhone name="landline" label="일반전화" />
+          <PhoneField name="mobile" label="휴대전화 *" mobile />
+          <PhoneField name="landline" label="일반전화" />
           <Field
             label="이메일 *"
             name="email"
@@ -294,23 +236,7 @@ export function SignupPage() {
         <details className="signup-section signup-extra">
           <summary><h2>추가정보 <span>(선택)</span></h2></summary>
           <div className="signup-extra__body">
-            <div className="signup-field">
-              <span>성별</span>
-              <div className="signup-radio">
-                <label>
-                  <input type="radio" name="gender" value="male" />
-                  남자
-                </label>
-                <label>
-                  <input type="radio" name="gender" value="female" />
-                  여자
-                </label>
-              </div>
-            </div>
-            <SignupDate name="birthday" label="생년월일" calendar />
-            <SignupDate name="anniversary" label="결혼기념일" />
-            <SignupDate name="spouseBirthday" label="배우자생일" />
-            <Field label="추천인 아이디" name="referrer" placeholder="추천인 아이디를 입력해 주세요" />
+            <MemberExtraFields />
           </div>
         </details>
         <section className="signup-agreements" aria-label="약관 동의">
