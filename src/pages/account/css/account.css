@@ -2480,3 +2480,161 @@ body:has(.site-search[open]) {
   .account-page--revised .account-selection__row .account-product-info h2 { overflow-wrap: anywhere; word-break: keep-all; }
   .account-page--revised .account-selection__row > strong, .account-page--revised .account-cart__controls > strong { justify-self: end; }
 }
+
+.account-page--revised .order-list-heading,
+.account-page--revised .order-detail-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.account-page--revised :is(.order-list-heading, .order-detail-heading) .order-status {
+  display: inline-block;
+  flex: none;
+  white-space: nowrap;
+  margin: 0;
+}
+.order-reference, .order-detail-heading h2 { min-width: 0; }
+.order-id { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+.account-order-product .account-order-items { margin-top: 16px; }
+.account-order-items summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 28px;
+  gap: 7px;
+  cursor: pointer;
+  list-style: none;
+}
+.account-order-items summary::-webkit-details-marker { display: none; }
+.account-order-items summary span {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.account-order-items[open] summary span { transform: translateY(2px) rotate(225deg); }
+.account-order-items > ul { display: grid; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
+.account-order-items li { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 800px) {
+  .account-page--revised :is(.order-list-heading, .order-detail-heading) .order-status {
+    border: 0;
+    padding: 0;
+    font-size: 12px;
+  }
+  .account-page--revised .order-detail-heading h2 { font-size: 16px; }
+  .account-order-product .account-order-items { margin-top: 12px; }
+  .account-page--revised .account-orders .account-order-product {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: start;
+  }
+  .account-page--revised .account-orders .account-order-product .account-product-photo { grid-row: auto; }
+  .account-page--revised .account-orders .account-order-product__actions {
+    grid-column: 2;
+    justify-self: end;
+  }
+  .account-page--revised .account-benefits .account-coupon p {
+    grid-column: 1 / -1;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .account-page--revised .account-addresses > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+  .account-page--revised .account-addresses__actions {
+    position: static;
+    justify-self: end;
+    margin: 0;
+  }
+}
+
+.account-page--revised .account-activity-list { gap: 0; border: 1px solid var(--account-line); border-radius: 4px; }
+.account-page--revised .account-activity-list > li { background: #fff; border-radius: 0; padding: 18px 48px; min-height: 152px; position: relative; }
+.account-page--revised .account-activity-list > li + li { border-top: 1px solid var(--account-line); }
+.account-page--revised .account-activity-list > .account-recent-item { display: flex; align-items: flex-start; padding-right: 92px; }
+.account-page--revised .account-recent-item .account-product-info { min-width: 0; gap: 43px; align-items: flex-start; }
+.account-recent-item .account-product-info > div:last-child { min-width: 0; padding-top: 12px; overflow-wrap: anywhere; word-break: keep-all; }
+.account-page--revised .account-recent-item__price { margin-top: 16px; color: inherit; font-weight: 600; }
+.account-page--revised .account-recent-item__wish {
+  position: absolute; top: 50%; right: 22px; transform: translateY(-50%);
+  width: 62px; height: 62px; display: grid; place-items: center;
+  border: 0; padding: 0; border-radius: 0; background: transparent; color: #c1c1c1; cursor: pointer;
+}
+.account-recent-item__wish svg { display: block; width: 26px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.account-page--revised .account-recent-item__wish[aria-pressed="true"] { color: #ff1e22; }
+.account-recent-item__wish[aria-pressed="true"] svg { fill: currentColor; }
+.account-page--revised .account-activity-list > .account-post { display: block; padding: 18px 72px 12px; }
+.account-post details { min-width: 0; }
+.account-page--revised .account-activity-list > .account-post:has(> details[open]) { padding-bottom: 43px; }
+.account-post details > summary { display: flex; align-items: center; min-height: 72px; justify-content: space-between; gap: 12px; padding: 0; list-style: none; }
+.account-post details > summary::-webkit-details-marker { display: none; }
+.account-post__product { gap: 43px; align-items: center; min-width: 0; margin-left: -24px; }
+.account-post__product > span:last-child { min-width: 0; overflow-wrap: anywhere; word-break: keep-all; }
+.account-post__product small { display: block; margin-top: 8px; color: var(--account-muted); }
+.account-post__actions { position: absolute; top: 12px; right: 72px; display: flex; gap: 8px; }
+.account-post__actions button { min-width: 56px; min-height: 36px; padding: 0 8px; border: 1px solid var(--account-line); border-radius: 4px; background: #fff; color: inherit; font-size: 14px; cursor: pointer; }
+.account-post__toggle-open, .account-post__toggle-close { display: inline-flex; gap: 6px; align-items: center; justify-content: flex-end; align-self: flex-start; min-width: 120px; margin: 40px 0 0; flex: none; font-size: 14px; }
+.account-post__toggle-open::after, .account-post__toggle-close::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); }
+.account-post__toggle-close::after { transform: translateY(2px) rotate(225deg); }
+.account-post details:not([open]) .account-post__toggle-close,
+.account-post details[open] .account-post__toggle-open { display: none; }
+.account-post__stars { color: #863e2c; }
+.account-post__verified { padding: 2px 8px; border-radius: 4px; background: #f4f4f4; }
+.account-post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; margin-top: 15px; }
+.account-post__meta:empty { display: none; }
+.account-activity-list .account-post__date { margin: 18px 0 0; color: var(--account-muted); }
+.account-post__body { margin-top: 30px; min-height: 81px; overflow-wrap: anywhere; font-size: 18px; }
+.account-activity-list .account-post__body p { margin: 0; }
+.account-activity-list .account-post__body strong + p { margin-top: 8px; }
+.account-post__tags, .account-post-form__tags { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.account-post__tags { margin: 30px 0 0; padding: 0; list-style: none; }
+.account-post-form__tags { margin: 0; padding: 0; border: 0; min-width: 0; }
+.account-post-form__tags legend { margin-bottom: 8px; }
+.account-post__tags > li, .account-post-form__tags button { display: inline-grid; align-items: center; min-height: 38px; padding: 6px 16px; border: 0; border-radius: 6px; background: #f4f4f4; color: #3a3b3e; font: inherit; word-break: keep-all; }
+.account-post-form__tags button { cursor: pointer; }
+.account-post-form__tags button[aria-pressed="true"] { background: var(--account-navy); color: #fff; }
+.account-post-form select { min-width: 0; height: 48px; padding: 8px 12px; border: 1px solid var(--account-line); border-radius: 4px; background: #fff; }
+.account-page--revised .account-activity-empty { min-height: 176px; }
+@media (max-width: 1200px) {
+  .account-page--revised .account-activity-empty { min-height: 140px; }
+  .account-page--revised .account-activity-list > .account-post { padding: 16px 24px 24px; }
+  .account-page--revised .account-activity-list > .account-post:has(> details[open]) { padding-bottom: 24px; }
+  .account-page--revised .account-activity-list > .account-recent-item { padding: 16px 80px 16px 24px; }
+  .account-page--revised .account-recent-item .account-product-info, .account-post__product { gap: 12px; margin-left: 0; }
+  .account-activity-list .account-product-photo { width: 100px; }
+  .account-post__product > span:last-child, .account-recent-item .account-product-info > div:last-child { margin-top: 0; padding-top: 0; }
+  .account-post__actions { right: 24px; }
+  .account-post__body { font-size: 16px; }
+  .account-activity-list .account-post__date { margin-top: 9px; }
+}
+@media (max-width: 800px) {
+  .account-page--revised .account-activity-list > .account-post {
+    min-height: 0;
+    padding: 16px 12px 12px;
+  }
+  .account-page--revised .account-activity-list > .account-post:has(> details[open]) { padding-bottom: 12px; }
+  .account-post details > summary { min-height: 64px; }
+  .account-page--revised .account-activity-list > .account-recent-item { min-height: 128px; padding: 16px 64px 16px 12px; }
+  .account-activity-list .account-product-photo { width: 64px; }
+  .account-page--revised .account-recent-item__wish { width: 44px; height: 44px; right: 12px; }
+  .account-recent-item__wish svg { width: 20px; height: 18px; }
+  .account-post__toggle-open, .account-post__toggle-close {
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+  }
+  .account-post__actions {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 12px;
+  }
+  .account-post__actions button { min-width: 0; }
+  .account-post__body, .account-post__toggle-open, .account-post__toggle-close { font-size: 14px; }
+  .account-post__tags > li, .account-post-form__tags button { font-size: 12px; }
+}
