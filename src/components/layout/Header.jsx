@@ -160,6 +160,7 @@ export const Header = () => {
   const [previewImage, setPreviewImage] = useState(null)
   const [utility, setUtility] = useState(null)
   const [logoutError, setLogoutError] = useState(false)
+  const [isHomeScrolled, setIsHomeScrolled] = useState(false)
 
   const { pathname, key, state } = useLocation()
   const { user, language, setLanguage, cart, logout } = useAccount()
@@ -170,12 +171,22 @@ export const Header = () => {
   // 메인 페이지에서만 헤더를 영상 위에 겹침
   const isOverlay = pathname === '/'
   const isProductsPage = useMatch('/products') !== null
+  const isSticky = /^\/(products|brand|community|partnership)(?:\/|$)/.test(pathname)
   const english = language === 'en'
 
   // 활성화된 메뉴 및 제품 미리보기 이미지
   const active = menu.open ? menu.id : null
   const activeMenu = mainMenu.find(item => item.id === menu.id)
   const subImage = previewImage ?? activeMenu?.image
+
+  useEffect(() => {
+    if (!isOverlay) return
+
+    const updateScroll = () => setIsHomeScrolled(window.scrollY > 0)
+    updateScroll()
+    window.addEventListener('scroll', updateScroll, { passive: true })
+    return () => window.removeEventListener('scroll', updateScroll)
+  }, [isOverlay])
 
   useLayoutEffect(() => {
     if (active === null) return
@@ -320,9 +331,10 @@ export const Header = () => {
   return (
     <header
       ref={header}
-      className={`site-header${isOverlay ? ' site-header--overlay' : ''}${isProductsPage ? ' site-header--products-page' : ''}`}
+      className={`site-header${isOverlay ? ' site-header--overlay' : ''}${isProductsPage ? ' site-header--products-page' : ''}${isSticky ? ' site-header--sticky' : ''}`}
       data-utility={utility ?? undefined}
       data-menu-open={menu.open || undefined}
+      data-home-scrolled={(isOverlay && isHomeScrolled) || undefined}
       onMouseLeave={() => openMenu(null)}
     >
       <div className="site-header__inner">
@@ -397,24 +409,14 @@ export const Header = () => {
             </button>
 
             {utility === 'lang' && (
-              <div className="site-header__utility-popup site-header__language-panel">
-                {[
-                  ['ko', '한국어', 'KR'],
-                  ['en', 'English', 'EN']
-                ].map(([value, name, code]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-pressed={language === value}
-                    onClick={() => selectLanguage(value)}
-                  >
-                    <span lang={value}>{name}</span>
-                    <span>{code}</span>
-                    <span aria-hidden="true">
-                      {language === value ? '✓' : ''}
-                    </span>
-                  </button>
-                ))}
+              <div className="site-header__language-panel">
+                <button
+                  type="button"
+                  aria-label={english ? '한국어로 전환' : 'Switch to English'}
+                  onClick={() => selectLanguage(english ? 'ko' : 'en')}
+                >
+                  {english ? 'KR' : 'EN'}
+                </button>
               </div>
             )}
           </div>
@@ -430,38 +432,18 @@ export const Header = () => {
               onPointerEnter={event => hoverUtility(event, 'account')}
               onPointerLeave={event => leaveUtility(event, 'account')}
             >
-              <button
-                type="button"
-                data-utility-trigger="account"
-                aria-expanded={utility === 'account'}
-                aria-label={english ? 'Account' : '계정'}
-                onClick={event =>
-                  event.detail && event.nativeEvent.pointerType === 'mouse'
-                    ? hoverUtility(event.nativeEvent, 'account')
-                    : toggle('account')
-                }
-              >
+              <Link to={user ? '/mypage' : '/login'} aria-label={user ? accountLabel : loginLabel}>
                 <img
                   src="/images/header-footer/account.svg"
                   alt=""
                   className="site-header__account-icon"
                 />
-              </button>
-
+              </Link>
               {utility === 'account' && (
-                <ul className="site-header__utility-popup site-header__account-menu">
-                  {!user && (
-                    <li>
-                      <Link to="/login">{loginLabel}</Link>
-                    </li>
-                  )}
-
-                  <li>{accountLink}</li>
-
-                  {logoutButton && (
-                    <li>{logoutButton}</li>
-                  )}
-                </ul>
+                <div className="site-header__account-panel">
+                  {user ? logoutButton : <Link to="/login">{loginLabel}</Link>}
+                  <Link to="/mypage">{accountLabel}</Link>
+                </div>
               )}
             </div>
 

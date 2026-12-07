@@ -48,7 +48,7 @@ const errors = {
   'auth/invalid-credential': '이메일 또는 비밀번호를 확인해 주세요.',
   'auth/wrong-password': '비밀번호를 확인해 주세요.',
   'auth/invalid-api-key': 'Firebase 웹 앱의 API 키를 확인해 주세요.',
-  'auth/configuration-not-found': 'Firebase 프로젝트에서 Authentication 설정을 확인해 주세요.',
+  'auth/configuration-not-found': 'Firebase 프로젝트에서  설정을 확인해 주세요.',
   'auth/invalid-email': '이메일 주소를 확인해 주세요.',
   'auth/user-not-found': '이메일 또는 비밀번호를 확인해 주세요.',
   'auth/email-already-in-use': '이미 가입된 이메일입니다.',
