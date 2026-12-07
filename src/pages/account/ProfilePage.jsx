@@ -1,21 +1,9 @@
+import { ProfileTabs } from './AccountSubTabs'
 import { Action, Check, Field, FormMessage, Page, myCrumbs } from './ui'
 import { useState } from 'react'
-import { Link, useOutletContext } from 'react-router-dom'
+import { useOutletContext } from 'react-router-dom'
 import { useAccount } from './AccountContext'
 import { authError, saveProfile, usesGoogleReauth } from '../../service/authActions'
-
-export function ProfileTabs({ addresses = false }) {
-  return (
-    <nav className="account-order-tabs" aria-label="회원정보 관리">
-      <Link to="/mypage/profile" aria-current={!addresses ? 'page' : undefined}>
-        회원정보 수정
-      </Link>
-      <Link to="/mypage/addresses" aria-current={addresses ? 'page' : undefined}>
-        배송지 관리
-      </Link>
-    </nav>
-  )
-}
 
 export function ProfilePage() {
   const { profile, setProfile } = useOutletContext()
@@ -61,11 +49,12 @@ export function ProfilePage() {
   }
 
   return (
-    <Page title="회원정보 수정" description="이메일과 연락처 등 기본 정보를 관리하세요." crumbs={myCrumbs}>
+    <Page title="회원정보 수정" crumbs={myCrumbs}>
       <ProfileTabs />
       <form className="account-profile" onSubmit={submit}>
         <h2>회원정보</h2>
         <Field
+          className="account-field--wide"
           label="이름"
           name="name"
           defaultValue={user.displayName ?? ''}
@@ -86,6 +75,7 @@ export function ProfilePage() {
         <Field label="연락처" name="phone" type="tel" defaultValue={profile.phone} autoComplete="tel" />
         {!isDemoUser && !googleReauth && (
           <Field
+            className="account-field--wide"
             label="현재 비밀번호"
             name="password"
             type="password"
@@ -107,7 +97,7 @@ export function ProfilePage() {
           </Check>
         </fieldset>
         <Action type="submit" kind="primary" disabled={busy}>
-          변경사항 저장
+          변경사항 수정하기
         </Action>
         <FormMessage message={message} />
       </form>

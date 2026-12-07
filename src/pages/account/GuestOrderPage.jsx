@@ -1,19 +1,23 @@
 import { Action, FormMessage, AuthPage } from './ui'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { money, orders } from '../../service/sampleData'
 
+import { findGuestOrder } from '../../service/checkoutOrders'
+
 export function GuestOrderPage() {
+  const { state } = useLocation()
   const [result, setResult] = useState(null)
   const [message, setMessage] = useState(null)
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault()
     const { name, number, password } = Object.fromEntries(new FormData(event.currentTarget))
-    const found =
-      name.trim() === '박민수' && number.trim() === orders[0].id && password === 'demo2026' ? orders[0] : null
+    let found = null
+    try { found = await findGuestOrder(name, number, password) } catch { /* lookup unavailable */ }
+    if (!found && name.trim() === '박민수' && number.trim() === orders[0].id && password === 'demo2026') found = orders[0]
     setResult(found)
-    setMessage(found ? null : { error: true, text: '일치하는 예시 주문이 없습니다. 입력값을 확인해 주세요.' })
+    setMessage(found ? null : { error: true, text: '일치하는 주문이 없습니다. 입력값을 확인해 주세요.' })
   }
 
   return (
@@ -26,7 +30,7 @@ export function GuestOrderPage() {
       </nav>
       <form onSubmit={submit}>
         <input aria-label="주문자명" name="name" placeholder="주문자명" required />
-        <input aria-label="주문번호" name="number" placeholder={'주문번호 (하이픈 "-" 포함)'} required />
+        <input aria-label="주문번호" name="number" defaultValue={state?.orderNumber || ""} placeholder={'주문번호 (하이픈 "-" 포함)'} required />
         <input
           aria-label="비회원주문 비밀번호"
           name="password"
@@ -47,8 +51,9 @@ export function GuestOrderPage() {
         <div className="account-panel account-guest-result" role="status">
           <strong>{result.status}</strong>
           <p>{result.id}</p>
+          {result.demo && <p>테스트 주문 · 실제 결제 없음</p>}
           <p>
-            {result.product.name} · {money(result.product.price)}
+            {result.product.name} · {money(result.total ?? result.product.price)}
           </p>
         </div>
       )}

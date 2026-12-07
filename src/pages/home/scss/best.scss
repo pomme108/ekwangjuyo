@@ -241,6 +241,8 @@
     img {
       height: 398.84%;
       top: -298.84%;
+      // Scale around the center of the visible crop.
+      transform-origin: center 87.46%;
     }
   }
 

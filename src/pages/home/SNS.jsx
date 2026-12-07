@@ -2,10 +2,25 @@ import { useEffect, useState } from 'react';
 import { getInstagramPosts } from '../../service/instagramService';
 
 import './scss/sns.scss';
+
+// Snapshot of the Instagram feed embedded on the official Kwangjuyo shop.
+const fallbackPosts = [
+  'Df3R1Zck12V',
+  'DfHMgaTGWBq',
+  'DfHNgYykXOE',
+  'DfEpQYTkV2W',
+  'De_fLMGkRn3',
+  'Dd1CPqmk_9c',
+  'DdV7GiOES94',
+  'DcN0UESJV8T',
+].map(id => ({
+  id,
+  image: `/images/main/instagram/${id}.webp`,
+  link: `https://www.instagram.com/p/${id}/`,
+}));
+
 function SNS() {
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [posts, setPosts] = useState(fallbackPosts);
 
   useEffect(() => {
     let cancelled = false;
@@ -13,23 +28,13 @@ function SNS() {
     async function loadPosts() {
       try {
         const data = await getInstagramPosts();
-
-        if (!cancelled) {
-          setPosts(data.slice(0, 8));
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setError('인스타그램 게시물을 불러오지 못했습니다.');
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
+        if (!cancelled && data.length > 0) setPosts(data.slice(0, 8));
+      } catch {
+        // Keep the local snapshot visible while the live feed is unavailable.
       }
     }
 
     loadPosts();
-
     return () => {
       cancelled = true;
     };
@@ -48,72 +53,52 @@ function SNS() {
           </p>
         </div>
 
-        {/* 로딩 */}
-        {loading && (
-          <div className="sns__grid">
-            {Array.from({ length: 8 }, (_, index) => (
-              <div
-                key={index}
-                className={`sns__item sns__item--${index + 1} sns__skeleton`}
+        <div className="sns__grid">
+          {posts.map((post, index) => (
+            <a
+              key={post.id}
+              href={post.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`sns__item sns__item--${index + 1}`}
+              aria-label={`광주요 인스타그램 게시물 ${index + 1}`}
+            >
+              <img
+                src={post.image}
+                alt={`광주요 인스타그램 ${index + 1}`}
+                loading="lazy"
               />
-            ))}
-          </div>
-        )}
 
-        {/* 에러 */}
-        {!loading && error && (
-          <p className="sns__message">{error}</p>
-        )}
-
-        {/* 인스타그램 게시물 */}
-        {!loading && !error && (
-          <div className="sns__grid">
-            {posts.map((post, index) => (
-              <a
-                key={post.id}
-                href={post.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`sns__item sns__item--${index + 1}`}
-                aria-label={`광주요 인스타그램 게시물 ${index + 1}`}
-              >
-                <img
-                  src={post.image}
-                  alt={`광주요 인스타그램 ${index + 1}`}
-                  loading="lazy"
-                />
-
-                <div className="sns__overlay">
-                  <svg
-                    width="32"
-                    height="32"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    aria-hidden="true"
-                  >
-                    <rect
-                      x="2"
-                      y="2"
-                      width="20"
-                      height="20"
-                      rx="5"
-                    />
-                    <circle cx="12" cy="12" r="4.5" />
-                    <circle
-                      cx="18"
-                      cy="6"
-                      r="1"
-                      fill="currentColor"
-                      stroke="none"
-                    />
-                  </svg>
-                </div>
-              </a>
-            ))}
-          </div>
-        )}
+              <div className="sns__overlay">
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="2"
+                    y="2"
+                    width="20"
+                    height="20"
+                    rx="5"
+                  />
+                  <circle cx="12" cy="12" r="4.5" />
+                  <circle
+                    cx="18"
+                    cy="6"
+                    r="1"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                </svg>
+              </div>
+            </a>
+          ))}
+        </div>
 
       </div>
     </section>

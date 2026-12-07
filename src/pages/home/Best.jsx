@@ -2,17 +2,20 @@
 import {
   useState,
   useEffect,
+  useLayoutEffect,
+  useCallback,
   useRef,
   Suspense,
 } from 'react'
 
-import { Canvas } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 
 import {
   OrbitControls,
   useGLTF,
   Center,
   Bounds,
+  useBounds,
   Environment,
 } from '@react-three/drei'
 
@@ -27,37 +30,37 @@ const bestItems = [
     id: 1,
     name: '청자 네 쪽 접이 접시 17cm',
     image: 'jeobi.jpg',
-    model: '청자_네_쪽_접이_접시_17cm.glb',
+    model: 'celadon-folded-plate-web.glb',
   },
   {
     id: 2,
     name: '연화 오목 접시 20cm',
     image: 'lotus.jpg',
-    model: '연화_오목_접시_20cm.glb',
+    model: 'lotus-plate-web.glb',
   },
   {
     id: 3,
     name: '한결 찬기 17cm',
     image: 'hangyeol.jpg',
-    model: '한결_찬기_17cm.glb',
+    model: 'hangyeol-side-dish-web.glb',
   },
   {
     id: 4,
     name: '미 시리즈 구슬잔',
     image: 'guseul.jpg',
-    model: '미_시리즈_구슬잔.glb',
+    model: 'mi-bead-cup-web.glb',
   },
   {
     id: 5,
     name: '미 시리즈 소리잔',
     image: 'sori.jpg',
-    model: '미_시리즈_소리잔.glb',
+    model: 'mi-sori-cup-web.glb',
   },
   {
     id: 6,
-    name: '청자 네 쪽 접이 접시 17cm',
+    name: '두 쪽 접이 밥그릇 11cm',
     image: 'jeobi.jpg',
-    model: '청자_네_쪽_접이_접시_17cm.glb',
+    model: 'folded-rice-bowl-web.glb',
   },
 ]
 
@@ -65,13 +68,65 @@ const bestItems = [
 // 3D 모델 불러오기
 // ==============================
 
-const ProductModel = ({ model }) => {
-  const { scene } = useGLTF(`/models/${model}`)
+const modelPath = model => '/models/' + model
+const previewModel = model => model.replace(/-web\.glb$/, '-preview.glb')
+const bestModels = bestItems.map(({ model }) => model)
+const lastModelKey = 'best-seller-last-model'
+
+function getInitialWarmModels() {
+  if (navigator.connection?.saveData) return []
+
+  try {
+    const model = sessionStorage.getItem(lastModelKey)
+    return bestItems.some(item => item.model === model) ? [model] : []
+  } catch {
+    return []
+  }
+}
+
+const ProductModel = ({ asset, fit = false, visible, onReady }) => {
+  const { scene } = useGLTF(modelPath(asset))
+  const centeredModel = useRef(null)
+  const bounds = useBounds()
+
+  useLayoutEffect(() => {
+    if (fit) bounds.refresh(centeredModel.current).reset().fit().clip()
+    onReady?.()
+  }, [bounds, fit, onReady])
 
   return (
-    <Center>
+    <Center ref={centeredModel} visible={visible}>
       <primitive object={scene} />
     </Center>
+  )
+}
+
+const ProgressiveProduct = ({ model, active }) => {
+  const [showDetail, setShowDetail] = useState(false)
+  const [previewReady, setPreviewReady] = useState(false)
+  const [loadDetail, setLoadDetail] = useState(false)
+  const previewFrames = useRef(0)
+  const showPreview = useCallback(() => setPreviewReady(true), [])
+  const showFullModel = useCallback(() => setShowDetail(true), [])
+
+  useFrame(() => {
+    if (!active || !previewReady || loadDetail) return
+
+    // Leave the first preview frame's work to the lightweight model.
+    if (++previewFrames.current >= 2) setLoadDetail(true)
+  })
+
+  return (
+    <Bounds maxDuration={0.01} margin={1.5}>
+      <Suspense fallback={null}>
+        <ProductModel asset={previewModel(model)} fit={active} visible={active && !showDetail} onReady={showPreview} />
+      </Suspense>
+      {((active && loadDetail) || showDetail) && (
+        <Suspense fallback={null}>
+          <ProductModel asset={model} visible={active && showDetail} onReady={showFullModel} />
+        </Suspense>
+      )}
+    </Bounds>
   )
 }
 
@@ -79,44 +134,80 @@ const ProductModel = ({ model }) => {
 // 3D 뷰어
 // ==============================
 
-const ProductViewer = ({ model }) => {
+const WarmProductModel = ({ model, defer }) => {
+  const { scene: modelScene } = useGLTF(modelPath(model))
+  const gl = useThree(state => state.gl)
+  const camera = useThree(state => state.camera)
+  const scene = useThree(state => state.scene)
+  const warmed = useRef(false)
+
+  useEffect(() => {
+    if (defer || warmed.current) return
+
+    let cancelled = false
+    const warmScene = modelScene.clone()
+
+    gl.compileAsync(warmScene, camera, scene).then(() => {
+      if (cancelled) return
+
+      const textures = new Set()
+      warmScene.traverse(node => {
+        if (!node.isMesh) return
+        for (const material of [node.material].flat()) {
+          for (const value of Object.values(material)) {
+            if (value?.isTexture) textures.add(value)
+          }
+        }
+      })
+      textures.forEach(texture => gl.initTexture(texture))
+      warmed.current = true
+    }).catch(() => {})
+
+    return () => { cancelled = true }
+  }, [camera, defer, gl, modelScene, scene])
+
+  return null
+}
+
+const ProductViewer = ({ model, warmModels }) => {
+  const models = model && !warmModels.includes(model) ? [...warmModels, model] : warmModels
   return (
     <Canvas
       camera={{
         position: [4, 3, 5],
         fov: 40,
       }}
-      dpr={[1, 2]}
+      dpr={[1, 1.5]}
+      frameloop={model ? 'always' : 'demand'}
     >
-      <ambientLight intensity={1.5} />
+      <ambientLight intensity={1.35} />
 
       <directionalLight
         position={[5, 5, 5]}
-        intensity={2}
+        intensity={1.8}
       />
 
+      {models.map(path => (
+        <ProgressiveProduct key={path} model={path} active={path === model} />
+      ))}
+
       <Suspense fallback={null}>
-
-        <Bounds
-          key={model}
-          fit
-          clip
-          observe
-          margin={1.5}
-        >
-          <ProductModel model={model} />
-        </Bounds>
-
-        <Environment preset="studio" />
-
+        <Environment files="/models/studio-small-03-1k.hdr" environmentIntensity={0.78} />
       </Suspense>
+
+      {warmModels.map(path => (
+        <Suspense key={path} fallback={null}>
+          <WarmProductModel model={previewModel(path)} defer={Boolean(model)} />
+        </Suspense>
+      ))}
 
       <OrbitControls
         makeDefault
+        enabled={Boolean(model)}
         enableZoom={true}
         enablePan={false}
         enableRotate={true}
-        autoRotate={true}
+        autoRotate={Boolean(model)}
         autoRotateSpeed={1}
       />
 
@@ -132,12 +223,48 @@ export const Best = () => {
 
   // 선택한 상품
   const [activeItem, setActiveItem] = useState(null)
+  const [isViewerReady, setIsViewerReady] = useState(false)
+  const [warmModels, setWarmModels] = useState(getInitialWarmModels)
+  const modelsToWarm = isViewerReady && !navigator.connection?.saveData
+    ? bestModels
+    : warmModels
 
   // 상품 이미지 펼침 상태
   const [isExpanded, setIsExpanded] = useState(false)
 
   // 스크롤 감지 영역
   const stageRef = useRef(null)
+
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+
+      setIsViewerReady(true)
+      observer.disconnect()
+    }, { rootMargin: '2400px 0px' })
+
+    observer.observe(stage)
+    return () => observer.disconnect()
+  }, [])
+
+  function prepareItem(item) {
+    if (isViewerReady || navigator.connection?.saveData) return
+    useGLTF.preload(modelPath(previewModel(item.model)))
+    setWarmModels(models => models.includes(item.model) ? models : [...models, item.model])
+  }
+
+  function selectItem(item) {
+    setActiveItem(item)
+
+    try {
+      sessionStorage.setItem(lastModelKey, item.model)
+    } catch {
+      // Storage can be unavailable in privacy modes.
+    }
+  }
 
   // ==============================
   // 스크롤 진입 애니메이션
@@ -217,16 +344,14 @@ export const Best = () => {
         {/* 가운데 3D 뷰어 */}
         <div className="best__viewer">
 
+          {(isViewerReady || warmModels.length > 0 || activeItem) && (
+            <div className="best__canvas" inert={!activeItem}>
+              <ProductViewer model={activeItem?.model} warmModels={modelsToWarm} />
+            </div>
+          )}
+
           {activeItem ? (
             <>
-
-              {/* 선택한 상품 3D 모델 */}
-              <div className="best__canvas">
-                <ProductViewer
-                  model={activeItem.model}
-                />
-              </div>
-
               {/* 선택한 상품 정보 */}
               <div className="best__viewer-info">
 
@@ -283,7 +408,9 @@ export const Best = () => {
                   : ''
               }
             `}
-            onClick={() => setActiveItem(item)}
+            onPointerEnter={() => prepareItem(item)}
+            onFocus={() => prepareItem(item)}
+            onClick={() => selectItem(item)}
             aria-pressed={activeItem?.id === item.id}
             aria-label={`${item.name} 3D 보기`}
             disabled={!isExpanded}

@@ -1,16 +1,21 @@
-import { Action, Page, OrderProduct, OrderHistoryTabs, myCrumbs } from './ui'
+import { OrderHistoryTabs } from './AccountSubTabs'
+import { Action, Page, OrderProduct, myCrumbs } from './ui'
 import { RequestActions } from './AccountPopup'
 import { useState } from 'react'
-import { orders } from '../../service/sampleData'
+import { useLocation } from 'react-router-dom'
+import { useAccount } from './AccountContext'
 
 export function OrdersPage() {
+  const { orders } = useAccount()
+  const { state } = useLocation()
   const [months, setMonths] = useState(3)
-  const exampleNow = new Date(2026, 10, 30)
+  const exampleNow = new Date()
   const cutoff = new Date(exampleNow.getFullYear(), exampleNow.getMonth() - months, exampleNow.getDate())
   const visible = orders.filter((order) => new Date(order.date.replaceAll('.', '-') + 'T00:00:00') >= cutoff)
   return (
-    <Page title="주문·배송 조회" revised crumbs={myCrumbs}>
+    <Page title="주문·배송 조회" crumbs={myCrumbs}>
       <OrderHistoryTabs />
+      {state?.orderCompleted && <p className="account-message" role="status">주문이 접수되었습니다. 주문번호 {state.orderCompleted} (테스트 주문)</p>}
       <section className="account-inset account-order-history">
         <div className="account-section-heading">
           <h2>최근 주문 {visible.length}건</h2>
