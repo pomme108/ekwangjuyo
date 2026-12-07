@@ -11,6 +11,8 @@ export function CartPage() {
   const [excluded, setExcluded] = useState(new Set())
   const navigate = useNavigate()
   const purchaseDialog = useRef(null)
+  const [purchaseIds, setPurchaseIds] = useState([])
+  function openPurchase(ids) { setPurchaseIds(ids); purchaseDialog.current.showModal() }
   const removeDialog = useRef(null)
   const [pendingRemoval, setPendingRemoval] = useState(null)
   const available = products.filter((product) => cart[product.id])
@@ -22,6 +24,8 @@ export function CartPage() {
     (sum, product) => (selection.has(product.id) ? sum + product.price * cart[product.id] : sum),
     0,
   )
+
+  const deliveryFee = total > 0 && total < 70000 ? 3000 : 0
 
   function changeQuantity(id, delta) {
     setCart((items) => (items[id] ? { ...items, [id]: Math.min(99, Math.max(1, items[id] + delta)) } : items))
@@ -37,7 +41,7 @@ export function CartPage() {
   }
 
   return (
-    <Page title="장바구니" revised>
+    <Page title="장바구니">
       <div className="account-cart">
         <div className="account-selection account-selection--cart">
           <div className="account-selection__top">
@@ -111,21 +115,23 @@ export function CartPage() {
               </div>
               <div>
                 <dt>배송비</dt>
-                <dd>무료</dd>
+                <dd>{deliveryFee ? money(deliveryFee) : "무료"}</dd>
               </div>
               <div className="account-cart__total">
                 <dt>결제 예정 금액</dt>
-                <dd>{money(total)}</dd>
+                <dd>{money(total + deliveryFee)}</dd>
               </div>
             </dl>
+            <div className="account-cart-order-actions">
             <Action
-              kind="primary"
               disabled={!selection.size}
               aria-haspopup="dialog"
-              onClick={() => purchaseDialog.current.showModal()}
+              onClick={() => openPurchase([...selection])}
             >
               선택 상품 주문하기
             </Action>
+            <Action kind="primary" disabled={!ids.length} aria-haspopup="dialog" onClick={() => openPurchase(ids)}>전체 상품 주문하기</Action>
+            </div>
           </div>
           <Link className="account-link" to="/">
             쇼핑 계속하기 →
@@ -148,8 +154,8 @@ export function CartPage() {
         dialogRef={purchaseDialog}
         title="구매하시겠습니까?"
         description="선택한 상품의 구매 페이지로 이동합니다."
-        confirmDisabled={!selection.size}
-        onConfirm={() => navigate('/purchase', { state: { productIds: [...selection] } })}
+        confirmDisabled={!purchaseIds.length}
+        onConfirm={() => navigate('/purchase', { state: { productIds: purchaseIds } })}
       />
     </Page>
   )

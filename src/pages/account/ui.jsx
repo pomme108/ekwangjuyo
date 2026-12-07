@@ -6,7 +6,7 @@ import { money } from '../../service/sampleData'
 
 const accountNav = [
   ['/mypage/orders', '주문·배송 조회'],
-  ['/wishlist', '찜한 상품'],
+  ['/wishlist', '위시리스트'],
   ['/cart', '장바구니'],
   ['/mypage/benefits', '쿠폰·적립금'],
   ['/mypage/profile', '회원정보 수정'],
@@ -27,7 +27,7 @@ export function Action({ to, kind = '', className = '', type = 'button', childre
   )
 }
 
-export function AccountTabs({ revised = false }) {
+export function AccountTabs() {
   const { pathname } = useLocation()
   const current = pathname.startsWith('/mypage/addresses')
     ? '/mypage/profile'
@@ -38,11 +38,11 @@ export function AccountTabs({ revised = false }) {
     <nav className="account-side-nav" aria-label="마이페이지 메뉴">
       {pathname === '/mypage' ? (
         <span className="account-side-nav__home" aria-current="page">
-          마이페이지 홈
+          마이페이지
         </span>
       ) : (
         <Link className="account-side-nav__home" to="/mypage">
-          마이페이지 홈
+          마이페이지
         </Link>
       )}
       {accountNav.map(([to, label]) => (
@@ -51,14 +51,14 @@ export function AccountTabs({ revised = false }) {
           to={to}
           aria-current={current === to || current.startsWith(to + '/') ? 'page' : undefined}
         >
-          {revised && to === '/wishlist' ? '위시리스트' : label}
+          {label}
         </Link>
       ))}
     </nav>
   )
 }
 
-export function Page({ title, description, actions, crumbs = [], dashboard = false, revised = false, children }) {
+export function Page({ title, description, actions, crumbs = [], dashboard = false, children }) {
   const { pathname } = useLocation()
   const breadcrumb = (
     <nav className="account-crumbs" aria-label="현재 위치">
@@ -70,18 +70,17 @@ export function Page({ title, description, actions, crumbs = [], dashboard = fal
     </nav>
   )
   return (
-    <main className={'account-page' + (dashboard ? ' account-page--dashboard' : '') + (revised ? ' account-page--revised' : '')}>
-      {!revised && breadcrumb}
+    <main className={'account-page' + (dashboard ? ' account-page--dashboard' : '') + ' account-page--revised'}>
       <div className="account-shell">
         <aside className="account-shell__sidebar">
-          <AccountTabs revised={revised} />
+          <AccountTabs />
         </aside>
         <details className="account-shell__mobile-menu" key={pathname}>
           <summary>마이메뉴</summary>
-          <AccountTabs revised={revised} />
+          <AccountTabs />
         </details>
         <div className="account-shell__main">
-          {revised && breadcrumb}
+          {breadcrumb}
           <div className="account-page__heading">
             <h1>{title}</h1>
             {actions && <div className="account-actions">{actions}</div>}
@@ -192,28 +191,17 @@ export function OrderProduct({ order, summary, children, links, caption }) {
     <div className="account-order-product">
       <ProductPhoto product={order.product} />
       <div>
-        <strong>{order.product.name}</strong>
+        <strong>{order.product.name}{order.items?.length > 1 ? " 외 " + (order.items.length - 1) + "종" : ""}</strong>
         <p>
-          {summary ? order.status : '수량 1'} · {money(order.product.price)}
+          {summary ? order.status : '수량 ' + (order.items?.reduce((sum, item) => sum + item.quantity, 0) ?? 1)} · {money(order.total ?? order.product.price)}
         </p>
+        {order.demo && !summary && <small>테스트 주문 · 실제 결제 없음</small>}
+        {order.items?.length > 1 && <ul>{order.items.map(({product, quantity}) => <li key={product.id}>{product.name} · {quantity}개</li>)}</ul>}
         {caption && <small className="account-description">{caption}</small>}
         {links && <div className="account-product-links">{links}</div>}
       </div>
       {children && <div className="account-order-product__actions">{children}</div>}
     </div>
-  )
-}
-
-export function OrderHistoryTabs({ requests = false }) {
-  return (
-    <nav className="account-order-tabs" aria-label="주문 내역 보기">
-      <Link to="/mypage/orders" aria-current={!requests ? 'page' : undefined}>
-        주문내역조회
-      </Link>
-      <Link to={requestsPath} aria-current={requests ? 'page' : undefined}>
-        취소·반품·교환 내역
-      </Link>
-    </nav>
   )
 }
 

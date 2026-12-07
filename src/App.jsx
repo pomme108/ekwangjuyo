@@ -72,14 +72,9 @@ function App() {
     <AccountProvider>
       <Routes>
 
-        {/* 주문·결제 (공통 레이아웃 제외) */}
-        <Route
-          path="/purchase"
-          element={<PurchasePage />}
-        />
-
         {/* 공통 레이아웃 */}
         <Route element={<MainLayout />}>
+          <Route path="/purchase" element={<PurchasePage />} />
 
           {/* ==============================
               메인

@@ -1,0 +1,43 @@
+// Shared account navigation tabs
+.account-page--revised .account-order-tabs {
+  --account-tab-line: #222;
+  display: flex;
+  gap: 4px;
+  align-items: stretch;
+  margin-bottom: 30px;
+  background: linear-gradient(var(--account-tab-line), var(--account-tab-line)) bottom / 100% 1px no-repeat;
+}
+
+.account-page--revised .account-order-tabs a {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 172px;
+  min-width: 0;
+  min-height: 33px;
+  padding: 6px 8px;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: center;
+  color: var(--account-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px 4px 0 0;
+}
+
+.account-page--revised .account-order-tabs a[aria-current='page'] {
+  color: #111;
+  border-color: var(--account-tab-line);
+  border-bottom-color: #fff;
+  background: #fff;
+  font-weight: 500;
+}
+
+@media (max-width: 800px) {
+  .account-page--revised .account-order-tabs a {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 4px;
+  }
+}

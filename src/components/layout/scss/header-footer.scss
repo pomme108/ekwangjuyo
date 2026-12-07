@@ -607,6 +607,34 @@ html[lang='en'] .site-header__logo--home {
   height: 40px;
 }
 
+@media (min-width: 801px) {
+  .site-header--overlay {
+    .site-header__inner {
+      padding-inline-end: clamp(20px, calc(100vw * 70 / 1920), 70px);
+    }
+
+    .site-header__utilities {
+      gap: 20px;
+    }
+
+    .site-header__shortcuts {
+      gap: 0;
+
+      > a,
+      > button,
+      > .site-header__account > button {
+        width: 44px;
+        height: 68px;
+      }
+    }
+
+    .site-header__cart span {
+      right: 10px;
+      bottom: 23px;
+    }
+  }
+}
+
 // 장바구니
 .site-header__cart {
   position: relative;

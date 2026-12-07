@@ -1,356 +1,187 @@
-import { Field, ProductPhoto } from './ui'
 import { useRef, useState } from 'react'
-import { Link, Navigate, useLocation } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Field, ProductPhoto, Action } from './ui'
+import { AccountPopup } from './AccountPopup'
 import { useAccount } from './AccountContext'
 import { money, products, saveAddress } from '../../service/sampleData'
+import { createOrder, saveGuestOrder, validGuestPassword } from '../../service/checkoutOrders'
 import './scss/purchase.scss'
 
-const emptyContact = { recipient: '', phone: '', landline: '', postcode: '', address: '', detail: '' }
-const methods = [
-  ['card', '카드 결제'],
-  ['escrow', '에스크로 (실시간 계좌이체)'],
-  ['deposit', '무통장 입금'],
-]
+const blank = { recipient: '', email: '', phone: '', landline: '', postcode: '', address: '', detail: '' }
+const methods = [['card', '카드 결제'], ['escrow', '에스크로 계좌이체'], ['deposit', '무통장 입금'], ['kakao', '카카오페이'], ['naver', '네이버페이']]
 
-function Panel({ title, caption, children }) {
-  return (
-    <details className="checkout-card" open>
-      <summary>
-        {title}
-        {caption && <span>{caption}</span>}
-        <svg className="checkout-card__chevron" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="m5 9 7 7 7-7"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </summary>
-      <div className="checkout-card__body">{children}</div>
-    </details>
-  )
+function Panel({ title, action, children, className = '' }) {
+  return <section className={'checkout-card ' + className}>
+    <div className="checkout-card__heading"><h2>{title}</h2>{action}</div>
+    <div className="checkout-card__body">{children}</div>
+  </section>
 }
 
-function ContactFields({ prefix, contact, change, same, shipping, children }) {
-  const address = useRef(null)
-  function field(key, label, props = {}) {
-    return (
-      <Field
-        name={prefix + '-' + key}
-        label={label}
-        value={contact[key]}
-        readOnly={same}
-        onChange={(event) => change(key, event.target.value)}
-        {...props}
-      />
-    )
-  }
-  return (
-    <div className="checkout-fields" ref={address}>
-      {field('recipient', shipping ? '받는 사람 *' : '주문자 *', {
-        required: true,
-        autoComplete: prefix + ' name',
-      })}
-      {children}
-      {field('phone', '휴대전화 *', { required: true, type: 'tel', autoComplete: prefix + ' tel' })}
-      {field('landline', '일반전화', { type: 'tel' })}
-      <div className="checkout-inline">
-        {field('postcode', '우편번호 *', {
-          required: true,
-          inputMode: 'numeric',
-          autoComplete: prefix + ' postal-code',
-        })}
-        <button
-          type="button"
-          onClick={() => address.current.querySelector('input[name="' + prefix + '-address"]').focus()}
-        >
-          주소 입력
-        </button>
-      </div>
-      {field('address', '기본주소 *', { required: true, autoComplete: prefix + ' address-line1' })}
-      {field('detail', '나머지 주소', { autoComplete: prefix + ' address-line2' })}
-    </div>
-  )
+function Fields({ contact, setContact, shipping = false, same = false }) {
+  const fieldsRef = useRef(null)
+  const fields = shipping
+    ? [['recipient', '받는 사람'], ['phone', '휴대전화', 'tel'], ['landline', '일반전화', 'tel'], ['postcode', '우편번호'], ['address', '기본주소'], ['detail', '나머지 주소']]
+    : [['recipient', '주문자'], ['email', '이메일', 'email'], ['phone', '휴대전화', 'tel'], ['landline', '일반전화', 'tel'], ['postcode', '우편번호'], ['address', '기본주소'], ['detail', '나머지 주소']]
+  return <div className="checkout-fields" ref={fieldsRef}>
+    {fields.map(([key, label, type]) => {
+      const field = <Field key={key} name={key} label={label} type={type || 'text'} value={contact[key] || ''}
+        required={!['detail', 'landline'].includes(key)} readOnly={same}
+        onChange={e => setContact(prev => ({ ...prev, [key]: e.target.value }))} placeholder={label + ' 입력'} />
+      return key === 'postcode' ? <div key={key} className="checkout-postcode">{field}<button type="button" disabled={same} onClick={() => fieldsRef.current.querySelector('input[name="address"]')?.focus()}>주소 입력</button></div> : field
+    })}
+  </div>
 }
 
 export function PurchasePage() {
-  const { addresses, setAddresses, cart, user } = useAccount()
+  const { ready, user } = useAccount()
+  if (!ready) return <main className="checkout checkout-loading">로그인 상태를 확인하고 있습니다.</main>
+  return <Checkout key={user?.uid || 'guest'} />
+}
+
+function Checkout() {
+  const { addresses, setAddresses, cart, setCart, user, orders, addOrder } = useAccount()
   const { state } = useLocation()
-  const [buyer, setBuyer] = useState({ ...emptyContact, recipient: user?.displayName ?? '' })
-  const [shipping, setShipping] = useState(emptyContact)
+  const navigate = useNavigate()
+  const saved = user ? addresses.find(a => a.primary) || addresses[0] : null
+  const [buyer, setBuyer] = useState({ ...blank, ...saved, recipient: user?.displayName || saved?.recipient || '', email: user?.email || saved?.email || '', phone: user?.phoneNumber || (saved?.phone?.includes('•') ? '' : saved?.phone || '') })
+  const [editingBuyer, setEditingBuyer] = useState(false)
+  const [shipping, setShipping] = useState({ ...blank, ...saved, phone: saved?.phone?.includes('•') ? '' : saved?.phone || '' })
   const [same, setSame] = useState(true)
   const [addressMode, setAddressMode] = useState('direct')
+  const [cardCompany, setCardCompany] = useState('')
+  const [installments, setInstallments] = useState('일시불')
+  const [saveDelivery, setSaveDelivery] = useState(false)
+  const [rememberMethod, setRememberMethod] = useState(false)
   const [method, setMethod] = useState(() => sessionStorage.getItem('checkout-method') || 'card')
   const [coupon, setCoupon] = useState(false)
-  const [code, setCode] = useState('')
-  const [codeStatus, setCodeStatus] = useState('')
+  const [points, setPoints] = useState(0)
+  const [password, setPassword] = useState('')
+  const [passwordConfirm, setPasswordConfirm] = useState('')
   const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [complete, setComplete] = useState(null)
+  const [pending, setPending] = useState(null)
+  const dialog = useRef(null)
+  const lock = useRef(false)
   const ids = Array.isArray(state?.productIds) ? state.productIds : []
-  const items = products.filter((product) => ids.includes(product.id) && cart[product.id])
-  const quantity = items.reduce((sum, product) => sum + cart[product.id], 0)
-  const subtotal = items.reduce((sum, product) => sum + product.price * cart[product.id], 0)
-  const eligible = Boolean(user) && subtotal >= 30000
-  const discount = coupon && eligible ? Math.floor(subtotal * 0.05) : 0
-  const total = subtotal - discount
+  const items = products.filter(p => ids.includes(p.id) && cart[p.id]).map(product => ({ product, quantity: cart[product.id] }))
+  const subtotal = items.reduce((sum, { product, quantity }) => sum + product.price * quantity, 0)
+  const deliveryFee = subtotal >= 70000 ? 0 : 3000
+  const usedCoupons = orders.filter(order => order.demo && order.discount > 0).length
+  const availableCoupons = Math.max(0, 2 - usedCoupons)
+  const availablePoints = Math.max(0, 3200 - orders.reduce((sum, order) => sum + (order.points || 0), 0))
+  const discount = user && coupon && availableCoupons && subtotal >= 30000 ? Math.floor(subtotal * .05) : 0
+  const maxPoints = user ? Math.min(availablePoints, subtotal - discount + deliveryFee) : 0
+  const appliedPoints = Math.min(maxPoints, Math.max(0, Math.floor(Number(points) || 0)))
+  const total = subtotal + deliveryFee - discount - appliedPoints
   const destination = same ? buyer : shipping
-
-  if (!items.length) return <Navigate to="/cart" replace />
 
   function submit(event) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    if (user && data.has('save-address')) {
-      const existing = addresses.find(
-        (entry) =>
-          entry.postcode === destination.postcode &&
-          entry.address === destination.address &&
-          entry.detail === destination.detail &&
-          entry.recipient === destination.recipient &&
-          entry.phone === destination.phone,
-      )
-      setAddresses((previous) =>
-        saveAddress(previous, {
-          ...destination,
-          id: existing?.id ?? crypto.randomUUID(),
-          label: existing?.label ?? '기본 배송지',
-          primary: true,
-        }),
-      )
+    if (lock.current) return
+    if (user && editingBuyer) { setMessage('주문자 정보 수정을 완료해 주세요.'); return }
+    if (![buyer.recipient, buyer.email, buyer.phone, buyer.postcode, buyer.address, destination.recipient, destination.phone, destination.postcode, destination.address].every(v => String(v || '').trim())) {
+      setMessage('주문자와 배송지 정보를 모두 입력해 주세요.'); return
     }
-    if (data.has('remember-method')) sessionStorage.setItem('checkout-method', method)
-    else sessionStorage.removeItem('checkout-method')
-    setMessage('주문 정보를 확인했습니다. 실제 결제는 연결 전입니다.')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyer.email) || buyer.phone.includes('•') || destination.phone.includes('•')) { setMessage('유효한 이메일과 연락처를 입력해 주세요.'); return }
+    if (!user && (!validGuestPassword(password) || password !== passwordConfirm)) {
+      setMessage('비회원 주문조회 비밀번호 조건과 확인 입력을 확인해 주세요.'); return
+    }
+    const form = new FormData(event.currentTarget)
+    const order = createOrder({ items, buyer: { ...buyer, recipient: buyer.recipient.trim() }, shipping: destination,
+      subtotal, deliveryFee, discount, points: appliedPoints, total, method, cardCompany: method === 'card' ? cardCompany : null, installments: method === 'card' ? installments : null, note: form.get('delivery-note') })
+    setPending(order); setMessage(''); dialog.current.showModal()
   }
 
-  return (
-    <main className="checkout">
-      <header className="checkout-top">
-        <div className="checkout-wrap checkout-top__links">
-          <Link to="/">광주요</Link>
-          <nav aria-label="쇼핑 링크">
-            <Link to="/cart">장바구니</Link>
-            <Link to={user ? '/mypage' : '/login'}>{user ? '내 계정' : '로그인'}</Link>
-          </nav>
-        </div>
-        <div className="checkout-wrap">
-          <h1>주문/결제</h1>
-        </div>
-      </header>
-      <form
-        className="checkout-wrap checkout-grid"
-        onSubmit={submit}
-        onInvalid={(event) => {
-          const panel = event.target.closest('details')
-          if (panel) panel.open = true
-        }}
-      >
-        <div className="checkout-main">
-          <Panel title="구매상품" caption={quantity + '개'}>
-            <ul className="checkout-items">
-              {items.map((product) => (
-                <li key={product.id}>
-                  <ProductPhoto product={product} />
-                  <div>
-                    <strong>{product.name}</strong>
-                    <p>
-                      {product.option} · {cart[product.id]}개
-                    </p>
-                  </div>
-                  <strong>{money(product.price * cart[product.id])}</strong>
-                </li>
-              ))}
-            </ul>
-          </Panel>
-          <Panel title="주문 정보">
-            <ContactFields
-              prefix="billing"
-              contact={buyer}
-              change={(key, value) => setBuyer((previous) => ({ ...previous, [key]: value }))}
-            >
-              <Field
-                name="email"
-                label="이메일 *"
-                type="email"
-                autoComplete="email"
-                defaultValue={user?.email ?? ''}
-                required
-              />
-            </ContactFields>
-          </Panel>
-          <Panel title="배송지">
-            <div className="checkout-delivery" aria-label="배송지 입력 방식">
-              <button
-                type="button"
-                aria-pressed={addressMode === 'recent'}
-                onClick={() => setAddressMode('recent')}
-              >
-                최근 배송지
-              </button>
-              <button
-                type="button"
-                aria-pressed={addressMode === 'direct'}
-                onClick={() => setAddressMode('direct')}
-              >
-                직접입력
-              </button>
-            </div>
-            {addressMode === 'recent' && (
-              <div className="checkout-note">
-                {user && addresses.length ? (
-                  addresses.map((entry) => (
-                    <button
-                      key={entry.id}
-                      type="button"
-                      onClick={() => {
-                        setShipping({ ...emptyContact, ...entry })
-                        setSame(false)
-                        setAddressMode('direct')
-                      }}
-                    >
-                      {entry.recipient} · {entry.address}
-                    </button>
-                  ))
-                ) : (
-                  <p>저장된 배송지가 없습니다.</p>
-                )}
-              </div>
-            )}
-            <label className="checkout-check">
-              <input
-                type="checkbox"
-                checked={same}
-                onChange={(event) => {
-                  if (!event.target.checked) setShipping(buyer)
-                  setSame(event.target.checked)
-                }}
-              />
-              주문자 정보와 동일
-            </label>
-            <ContactFields
-              prefix="shipping"
-              contact={destination}
-              same={same}
-              shipping
-              change={(key, value) => setShipping((previous) => ({ ...previous, [key]: value }))}
-            />
-            <label className="checkout-field">
-              배송 요청사항
-              <select name="delivery-note" defaultValue="">
-                <option value="">메시지 선택 (선택사항)</option>
-                <option>문 앞에 놓아주세요</option>
-                <option>배송 전에 연락해 주세요</option>
-                <option>경비실에 맡겨주세요</option>
-              </select>
-            </label>
-            <label className="checkout-check">
-              <input type="checkbox" name="save-address" disabled={!user} />
-              기본 배송지로 저장
-            </label>
-          </Panel>
-          <Panel title="할인/부가결제">
-            <div className="checkout-inline">
-              <Field
-                label="할인코드 적용"
-                name="discount-code"
-                value={code}
-                onChange={(event) => {
-                  setCode(event.target.value)
-                  setCodeStatus('')
-                }}
-              />
-              <button
-                type="button"
-                disabled={!code.trim()}
-                onClick={() => setCodeStatus('사용할 수 있는 할인코드를 찾지 못했습니다.')}
-              >
-                코드 적용
-              </button>
-            </div>
-            {codeStatus && (
-              <p role="status" className="checkout-note">
-                {codeStatus}
-              </p>
-            )}
-            <div className="checkout-inline">
-              <Field label="쿠폰 할인" value={money(discount)} readOnly />
-              <button type="button" disabled={!eligible} onClick={() => setCoupon(!coupon)}>
-                {coupon ? '쿠폰 해제' : '쿠폰 적용'}
-              </button>
-            </div>
-            <p className="checkout-note">보유쿠폰 {user ? '1개 · 3만원 이상 주문 시' : '0개'}</p>
-            <div className="checkout-total">
-              <span>적용금액</span>
-              <strong>−{money(discount)}</strong>
-            </div>
-          </Panel>
-          <Panel title="추가입력">
-            <Field name="gift" label="선물하기" placeholder="선물 메시지를 입력해 주세요" />
-          </Panel>
-          <Panel title="결제수단">
-            <fieldset className="checkout-methods" aria-label="결제수단 선택">
-              {methods.map(([value, label]) => (
-                <label key={value} className="checkout-method">
-                  <input
-                    type="radio"
-                    name="method"
-                    value={value}
-                    checked={method === value}
-                    onChange={() => setMethod(value)}
-                  />
-                  {label}
-                </label>
-              ))}
-            </fieldset>
-            <p className="checkout-note">결제수단에 따라 결제 가능 금액이 달라질 수 있습니다.</p>
-            <label className="checkout-check">
-              <input name="remember-method" type="checkbox" />
-              결제수단을 다음에도 사용
-            </label>
-          </Panel>
-        </div>
-        <aside className="checkout-card checkout-pay">
-          <h2>결제정보</h2>
-          <dl>
-            <div>
-              <dt>구매상품</dt>
-              <dd>{money(subtotal)}</dd>
-            </div>
-            <div>
-              <dt>배송비</dt>
-              <dd>{money(0)}</dd>
-            </div>
-            <div>
-              <dt>할인/부가결제</dt>
-              <dd>−{money(discount)}</dd>
-            </div>
-            <div className="checkout-total">
-              <dt>최종 결제 금액</dt>
-              <dd>{money(total)}</dd>
-            </div>
-          </dl>
-          <details className="checkout-rewards">
-            <summary>
-              적립 혜택 <strong>{money(user ? Math.floor(total / 100) : 0)}</strong>
-            </summary>
-            <p>
-              {user
-                ? '구매 확정 후 결제 금액의 1%가 적립됩니다.'
-                : '회원 주문 시 적립 혜택을 받을 수 있습니다.'}
-            </p>
-          </details>
-          <button type="submit" className="checkout-submit">
-            {money(total)} 결제하기
-          </button>
-          {message && (
-            <p role="status" className="checkout-note">
-              {message}
-            </p>
-          )}
-        </aside>
-      </form>
-    </main>
-  )
+  async function confirm() {
+    if (!pending || lock.current) return
+    lock.current = true; setBusy(true)
+    try {
+      if (user) {
+        addOrder(pending)
+        if (saveDelivery) {
+          const existing = addresses.find(a => a.address === pending.shipping.address && a.detail === pending.shipping.detail && a.recipient === pending.shipping.recipient)
+          setAddresses(previous => saveAddress(previous, { ...pending.shipping, id: existing?.id || crypto.randomUUID(), label: existing?.label || '기본 배송지', primary: true }))
+        }
+      } else await saveGuestOrder(pending, password)
+      try {
+        if (rememberMethod) sessionStorage.setItem('checkout-method', method)
+        else sessionStorage.removeItem('checkout-method')
+      } catch { /* optional preference */ }
+      setComplete(pending)
+      setCart(previous => Object.fromEntries(Object.entries(previous).filter(([id]) => !pending.items.some(item => item.product.id === id))))
+      if (user) navigate('/mypage/orders', { replace: true, state: { orderCompleted: pending.id } })
+    } catch {
+      setMessage('주문 저장에 실패했습니다. 다시 시도해 주세요.')
+      lock.current = false
+    } finally { setBusy(false) }
+  }
+
+  if (complete) return <main className="checkout checkout-complete">
+    <h1>주문이 접수되었습니다.</h1><p>주문번호 <strong>{complete.id}</strong></p>
+    <p>{money(complete.total)} · {complete.status} (테스트 주문)</p>
+    <p>비회원 주문조회 비밀번호와 주문번호로 배송조회를 할 수 있습니다.</p>
+    <div className="checkout-actions"><Action kind="primary" to="/guest-order" state={{ orderNumber: complete.id }}>비회원 배송조회</Action><Action to="/">쇼핑 계속하기</Action></div>
+  </main>
+  if (!items.length) return <Navigate to="/cart" replace />
+
+  return <main className="checkout">
+    <h1>{user ? "주문·결제" : "비회원 주문·결제"}</h1>
+    <p className="checkout-intro">주문 상품과 배송지를 확인하고 결제수단을 선택해 주세요.</p>
+    <form className="checkout-grid" onSubmit={submit}>
+      <Panel title="주문 상품" className="checkout-products">
+        <ul className="checkout-items">{items.map(({ product, quantity }) => <li key={product.id}>
+          <ProductPhoto product={product}/><div><strong>{product.name} · 수량 {quantity}</strong><p>{money(product.price * quantity)}</p></div>
+        </li>)}</ul>
+      </Panel>
+      <div className="checkout-main">
+        <Panel title="주문자 정보" action={user && <button type="button" onClick={() => { if (editingBuyer && ![buyer.recipient, buyer.email, buyer.phone, buyer.postcode, buyer.address].every(v => String(v || '').trim())) { setMessage('필수 주문자 정보를 입력해 주세요.'); return } setEditingBuyer(v => !v); setMessage('') }}>{editingBuyer ? '완료' : '수정'}</button>}>
+          {!user || editingBuyer ? <Fields contact={buyer} setContact={setBuyer}/> : <dl className="checkout-buyer-summary">{[['주문자',buyer.recipient],['이메일',buyer.email],['휴대전화',buyer.phone],['일반전화',buyer.landline],['주소',[buyer.postcode && '(' + buyer.postcode + ')',buyer.address,buyer.detail].filter(Boolean).join(' ')]].map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value || '미등록'}</dd></div>)}</dl>}
+        </Panel>
+        <Panel title="배송지">
+          <div className="checkout-delivery">
+            <button type="button" aria-pressed={addressMode === 'recent'} disabled={!user} onClick={() => { setAddressMode('recent') }}>최근 배송지</button>
+            <button type="button" aria-pressed={addressMode === 'direct'} onClick={() => { setAddressMode('direct') }}>직접입력</button>
+          </div>
+          {addressMode === 'recent' && user && <select aria-label="저장 배송지 선택" value="" onChange={e => { const a = addresses.find(a => a.id === e.target.value); if (a) { setShipping({ ...blank, ...a, phone: a.phone?.includes('•') ? '' : a.phone }); setSame(false); setAddressMode('direct') } }}><option value="">저장 배송지 선택</option>{addresses.map(a => <option value={a.id} key={a.id}>{a.label} · {a.address}</option>)}</select>}
+          <label className="checkout-check"><input type="checkbox" checked={same} onChange={e => { if (!e.target.checked) setShipping({ ...buyer }); setSame(e.target.checked) }}/>주문자 정보와 동일</label>
+          <Fields contact={destination} setContact={setShipping} shipping same={same}/>
+          <select name="delivery-note" aria-label="배송 요청사항" defaultValue=""><option value="">배송 요청사항을 선택해 주세요</option><option>문 앞에 놓아주세요</option><option>배송 전에 연락해 주세요</option><option>경비실에 맡겨주세요</option></select>
+          <label className="checkout-check"><input type="checkbox" checked={saveDelivery} disabled={!user} onChange={e => setSaveDelivery(e.target.checked)}/>기본 배송지로 저장</label>
+        </Panel>
+        <Panel title="할인/부가결제">
+          <div className="checkout-discount-line"><select aria-label="할인 및 부가결제 선택" disabled={!user} value={coupon ? (appliedPoints ? 'both' : 'coupon') : appliedPoints ? 'points' : 'none'} onChange={e => { const value = e.target.value; setCoupon(value === 'coupon' || value === 'both'); setPoints(value === 'points' || value === 'both' ? availablePoints : 0) }}>
+            <option value="none">할인 및 적립금 사용 안 함</option>
+            <option value="coupon" disabled={!availableCoupons || subtotal < 30000}>5% 쿠폰 사용</option>
+            <option value="points" disabled={!availablePoints}>적립금 전액 사용</option>
+            <option value="both" disabled={!availableCoupons || subtotal < 30000 || !availablePoints}>쿠폰 + 적립금 사용</option>
+          </select><strong>−{money(discount + appliedPoints)}</strong></div>
+        </Panel>
+        {!user && <Panel title="비회원 주문조회 비밀번호">
+          <p className="checkout-note">주문번호와 함께 주문·배송 조회에 사용됩니다.</p>
+          <Field label="비밀번호" type="password" autoComplete="new-password" required minLength={10} maxLength={16} value={password} onChange={e => setPassword(e.target.value)}/>
+          <Field label="비밀번호 확인" type="password" autoComplete="new-password" required value={passwordConfirm} onChange={e => setPasswordConfirm(e.target.value)}/>
+          <p className="checkout-note">영문·숫자·특수문자 중 2가지 이상 조합, 10~16자</p>
+        </Panel>}
+        <Panel title="결제수단">
+          <fieldset className="checkout-methods" aria-label="결제수단 선택">{methods.map(([value, label]) => <label key={value} className={'checkout-method checkout-method--' + value}><input type="radio" name="method" value={value} checked={method === value} onChange={() => setMethod(value)}/>{value === 'kakao' && <svg className="checkout-kakao-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C5.9 2 1 5.8 1 10.5c0 3.1 2.1 5.8 5.2 7.3l-1 3.6c-.1.4.3.7.6.5l4.3-2.9c.6.1 1.2.1 1.9.1 6.1 0 11-3.8 11-8.6S18.1 2 12 2Z"/></svg>}{value === 'naver' && <b className="checkout-naver-icon" aria-hidden="true">N</b>}{label}</label>)}</fieldset>
+          {method === 'card' && <div className="checkout-card-select"><select aria-label="카드사 선택" required value={cardCompany} onChange={e => setCardCompany(e.target.value)}><option value="">카드사 선택</option>{['신한카드','삼성카드','현대카드','KB국민카드','롯데카드','우리카드','하나카드','NH농협카드','BC카드'].map(name => <option key={name}>{name}</option>)}</select><select aria-label="할부 선택" value={installments} onChange={e => setInstallments(e.target.value)}>{['일시불','2개월','3개월','4개월','5개월','6개월'].map(value => <option key={value}>{value}</option>)}</select></div>}
+          <p className="checkout-note">결제수단에 따라 결제 가능 금액이 달라질 수 있습니다.</p>
+          <label className="checkout-check"><input type="checkbox" checked={rememberMethod} onChange={e => setRememberMethod(e.target.checked)}/>결제수단을 다음에도 사용</label>
+        </Panel>
+        <Panel title="약관 동의">
+          {!user && <><label className="checkout-check"><input type="checkbox" required/>[필수] 쇼핑몰 이용약관 동의</label><label className="checkout-check"><input type="checkbox" required/>[필수] 개인정보 수집 및 이용 동의</label></>}
+          <label className="checkout-check"><input type="checkbox" required/>[필수] 구매조건 확인 및 결제진행 동의</label>
+        </Panel>
+        <Link className="checkout-back" to="/cart">장바구니로 돌아가기</Link>
+      </div>
+      <aside className="checkout-card checkout-pay"><h2>결제 금액</h2>
+        <dl><div><dt>상품 금액</dt><dd>{money(subtotal)}</dd></div><div><dt>배송비</dt><dd>{money(deliveryFee)}</dd></div><div><dt>할인 금액</dt><dd>{money(discount + appliedPoints)}</dd></div><div className="checkout-total"><dt>총 결제 금액</dt><dd>{money(total)}</dd></div></dl>
+        <button type="submit" className="checkout-submit" disabled={busy}>{money(total)} 결제하기</button>
+        <div className="checkout-applied"><span>적립 혜택</span><strong>{money(user ? Math.floor(total / 100) : 0)}</strong></div><p className="checkout-note">{user ? "구매 확정 후 적립 예정" : "회원 주문 시 적립 혜택을 받을 수 있습니다."}</p><p className="checkout-note">7만원 이상 구매 시 무료배송</p><p className="checkout-note">테스트 주문 · 실제 결제되지 않습니다.</p>
+        {message && <p className="checkout-error" role="alert">{message}</p>}
+      </aside>
+    </form>
+    <AccountPopup dialogRef={dialog} title="결제하시겠습니까?" description={money(total) + ' 테스트 주문을 진행합니다.'} onConfirm={confirm} confirmDisabled={busy}/>
+  </main>
 }

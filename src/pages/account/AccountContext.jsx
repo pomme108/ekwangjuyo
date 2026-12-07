@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { auth } from '../../firebase/firebase'
-import { products, starterCart, starterAddresses, starterRequests } from '../../service/sampleData'
+import { products, starterCart, starterAddresses, starterRequests, orders as starterOrders } from '../../service/sampleData'
 
 const AccountContext = createContext(null)
 const demoSessionKey = 'kwangjuyo-demo-login'
@@ -57,7 +57,7 @@ function readLanguage() {
   }
 }
 
-function useAccountActivity(key, initial = []) {
+function useAccountActivity(key, initial = [], strict = false) {
   const [fallback, setFallback] = useState({})
   let entries = fallback[key] ?? initial
   if (key && !(key in fallback)) {
@@ -74,6 +74,7 @@ function useAccountActivity(key, initial = []) {
     try {
       localStorage.setItem(key, JSON.stringify(next))
     } catch {
+      if (strict) throw new Error("주문을 저장하지 못했습니다.")
       /* 현재 내역 유지 */
     }
     setFallback((previous) => ({ ...previous, [key]: next }))
@@ -143,6 +144,11 @@ export function AccountProvider({ children }) {
     user && 'kwangjuyo-addresses-' + user.uid,
     starterAddresses,
   )
+  const [orders, setOrders] = useAccountActivity(user && 'kwangjuyo-orders-' + user.uid, starterOrders, true)
+  function addOrder(order) {
+    if (!user) throw new Error('로그인 상태를 확인해 주세요.')
+    setOrders(items => [order, ...items.filter(item => item.id !== order.id)])
+  }
   const recordProductView = (id) =>
     setRecentProducts((items) => [id, ...items.filter((item) => item !== id)].slice(0, 20))
 
@@ -155,6 +161,8 @@ export function AccountProvider({ children }) {
         isDemoUser,
         loginDemo,
         logout,
+        orders,
+        addOrder,
         addresses,
         setAddresses,
         cart,
