@@ -156,7 +156,7 @@ export const Gift = () => {
                 alt=""
               />
 
-              <span>{service.name}</span>
+              <RollingText>{service.name}</RollingText>
 
             </Link>
           ))}

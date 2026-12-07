@@ -13,6 +13,7 @@ export function AccountPopup({
   confirmLabel = '확인',
   confirmKind = 'primary',
   confirmDisabled = false,
+  closeLabel,
 }) {
   const titleId = useId()
   const descriptionId = useId()
@@ -45,7 +46,7 @@ export function AccountPopup({
       {children && <div className="account-popup__body">{children}</div>}
       <div className="account-popup__actions">
         <Action autoFocus onClick={close}>
-          {onConfirm ? '취소' : '닫기'}
+          {closeLabel ?? (onConfirm ? '취소' : '닫기')}
         </Action>
         {onConfirm && (
           <Action kind={confirmKind} disabled={confirmDisabled} onClick={confirm}>

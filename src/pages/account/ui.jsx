@@ -1,7 +1,8 @@
 /* eslint-disable react-refresh/only-export-components */
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
-import { useAccount } from './AccountContext'
+import { onboardingRedirect, useAccount } from './AccountContext'
+import './scss/member-profile.scss'
 import { money } from '../../service/sampleData'
 
 const accountNav = [
@@ -27,8 +28,41 @@ export function Action({ to, kind = '', className = '', type = 'button', childre
   )
 }
 
+export function GoogleIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.42h11a9.4 9.4 0 0 1-4.08 6.17v5.13h6.61c3.87-3.56 6.08-8.79 6.08-14.8z"
+      />
+      <path
+        fill="#34A853"
+        d="M24 44c5.51 0 10.13-1.83 13.53-4.74l-6.61-5.13c-1.83 1.23-4.17 1.96-6.92 1.96-5.32 0-9.84-3.59-11.45-8.42H5.73v5.29A20 20 0 0 0 24 44z"
+      />
+      <path fill="#FBBC05" d="M12.55 27.67a12 12 0 0 1 0-7.34v-5.29H5.73a20 20 0 0 0 0 17.92z" />
+      <path
+        fill="#EA4335"
+        d="M24 11.91c3 0 5.69 1.03 7.81 3.05l5.85-5.85C34.12 5.8 29.5 4 24 4A20 20 0 0 0 5.73 15.04l6.82 5.29c1.61-4.83 6.13-8.42 11.45-8.42z"
+      />
+    </svg>
+  )
+}
+
+// 회원정보·배송지 입력 단계에서는 메뉴를 눌러도 이동하지 않도록 링크 대신 비활성 글자로 표시
+export function MenuLink({ to, locked, children, ...props }) {
+  return locked ? (
+    <span {...props} className={[props.className, 'is-locked'].filter(Boolean).join(' ')} aria-disabled="true">
+      {children}
+    </span>
+  ) : (
+    <Link to={to} {...props}>{children}</Link>
+  )
+}
+
 export function AccountTabs() {
   const { pathname } = useLocation()
+  const { onboarding } = useAccount()
+  const locked = Boolean(onboarding)
   const current = pathname.startsWith('/mypage/addresses')
     ? '/mypage/profile'
     : pathname.startsWith('/mypage/requests')
@@ -41,18 +75,19 @@ export function AccountTabs() {
           마이페이지
         </span>
       ) : (
-        <Link className="account-side-nav__home" to="/mypage">
+        <MenuLink className="account-side-nav__home" to="/mypage" locked={locked}>
           마이페이지
-        </Link>
+        </MenuLink>
       )}
       {accountNav.map(([to, label]) => (
-        <Link
+        <MenuLink
           key={to}
           to={to}
+          locked={locked}
           aria-current={current === to || current.startsWith(to + '/') ? 'page' : undefined}
         >
           {label}
-        </Link>
+        </MenuLink>
       ))}
     </nav>
   )
@@ -60,11 +95,15 @@ export function AccountTabs() {
 
 export function Page({ title, description, actions, crumbs = [], dashboard = false, children }) {
   const { pathname } = useLocation()
+  const { onboarding } = useAccount()
+  const locked = Boolean(onboarding)
+  const redirect = onboardingRedirect(onboarding, pathname)
+  if (redirect) return <Navigate to={redirect} replace />
   const breadcrumb = (
     <nav className="account-crumbs" aria-label="현재 위치">
-      <Link to="/">홈</Link>
+      <MenuLink to="/" locked={locked}>홈</MenuLink>
       {crumbs.map(([to, label]) => (
-        <Link key={to} to={to}>{label}</Link>
+        <MenuLink key={to} to={to} locked={locked}>{label}</MenuLink>
       ))}
       <span aria-current="page">{title}</span>
     </nav>
@@ -75,8 +114,13 @@ export function Page({ title, description, actions, crumbs = [], dashboard = fal
         <aside className="account-shell__sidebar">
           <AccountTabs />
         </aside>
-        <details className="account-shell__mobile-menu" key={pathname}>
-          <summary>마이메뉴</summary>
+        <details className={'account-shell__mobile-menu' + (locked ? ' is-locked' : '')} key={pathname}>
+          <summary
+            aria-disabled={locked || undefined}
+            onClick={locked ? event => event.preventDefault() : undefined}
+          >
+            마이메뉴
+          </summary>
           <AccountTabs />
         </details>
         <div className="account-shell__main">
@@ -111,12 +155,13 @@ export function Check({ children, inputRef, ...props }) {
   )
 }
 
-export function ProductPhoto({ product }) {
+export function ProductPhoto({ product, inline = false }) {
   const [missing, setMissing] = useState(false)
+  const Wrapper = inline ? 'span' : 'div'
   return (
-    <div className="account-product-photo">
+    <Wrapper className="account-product-photo">
       {!missing && <img src={product.image} alt="" onError={() => setMissing(true)} />}
-    </div>
+    </Wrapper>
   )
 }
 
@@ -196,7 +241,16 @@ export function OrderProduct({ order, summary, children, links, caption }) {
           {summary ? order.status : '수량 ' + (order.items?.reduce((sum, item) => sum + item.quantity, 0) ?? 1)} · {money(order.total ?? order.product.price)}
         </p>
         {order.demo && !summary && <small>테스트 주문 · 실제 결제 없음</small>}
-        {order.items?.length > 1 && <ul>{order.items.map(({product, quantity}) => <li key={product.id}>{product.name} · {quantity}개</li>)}</ul>}
+        {order.items?.length > 1 && (
+          <details className="account-order-items">
+            <summary>구매상품 <span aria-hidden="true" /></summary>
+            <ul>
+              {order.items.map(({ product, quantity }) => (
+                <li key={product.id}>{product.name} · {quantity}개</li>
+              ))}
+            </ul>
+          </details>
+        )}
         {caption && <small className="account-description">{caption}</small>}
         {links && <div className="account-product-links">{links}</div>}
       </div>

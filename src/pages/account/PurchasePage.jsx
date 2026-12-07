@@ -1,14 +1,31 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Field, ProductPhoto, Action } from './ui'
+import { AddressSearch } from './AddressSearch'
 import { AccountPopup } from './AccountPopup'
 import { useAccount } from './AccountContext'
 import { money, products, saveAddress } from '../../service/sampleData'
 import { createOrder, saveGuestOrder, validGuestPassword } from '../../service/checkoutOrders'
+import { loadMemberProfile } from '../../service/memberProfile'
 import './scss/purchase.scss'
 
 const blank = { recipient: '', email: '', phone: '', landline: '', postcode: '', address: '', detail: '' }
-const methods = [['card', '카드 결제'], ['escrow', '에스크로 계좌이체'], ['deposit', '무통장 입금'], ['kakao', '카카오페이'], ['naver', '네이버페이']]
+const methods = [['card', '카드 결제'], ['escrow', '에스크로 계좌이체'], ['deposit', '무통장 입금'], ['kakao', '카카오페이'], ['naver', '네이버페이'], ['toss', '토스페이']]
+
+const payIcons = {
+  card: 'card_icon',
+  escrow: 'ascro_icon',
+  deposit: 'bank_icon',
+  kakao: 'KakaoPay_CI_combination_with_BG',
+  naver: 'symbol_cr_npaygr_large',
+  toss: 'Toss_Logo_Simple',
+}
+function PayIcon({ method }) {
+  const extensions = ['svg', 'png', 'webp', 'jpg', 'jpeg']
+  const [index, setIndex] = useState(0)
+  if (!payIcons[method] || index >= extensions.length) return null
+  return <img className="checkout-brand-icon" src={`/images/icon/${payIcons[method]}.${extensions[index]}`} alt="" onError={() => setIndex(i => i + 1)} />
+}
 
 function Panel({ title, action, children, className = '' }) {
   return <section className={'checkout-card ' + className}>
@@ -25,27 +42,56 @@ function Fields({ contact, setContact, shipping = false, same = false }) {
   return <div className="checkout-fields" ref={fieldsRef}>
     {fields.map(([key, label, type]) => {
       const field = <Field key={key} name={key} label={label} type={type || 'text'} value={contact[key] || ''}
-        required={!['detail', 'landline'].includes(key)} readOnly={same}
-        onChange={e => setContact(prev => ({ ...prev, [key]: e.target.value }))} placeholder={label + ' 입력'} />
-      return key === 'postcode' ? <div key={key} className="checkout-postcode">{field}<button type="button" disabled={same} onClick={() => fieldsRef.current.querySelector('input[name="address"]')?.focus()}>주소 입력</button></div> : field
+        required={!['detail', 'landline'].includes(key)} disabled={same || key === 'postcode' || key === 'address'} inputMode={type === 'tel' ? 'numeric' : undefined}
+        onChange={e => setContact(prev => ({ ...prev, [key]: type === 'tel' ? e.target.value.replace(/[^0-9]/g, '') : e.target.value }))} placeholder={label + ' 입력'} />
+      return key === 'postcode' ? <div key={key} className="checkout-postcode">{field}<AddressSearch disabled={same} onSelect={({ postcode, address }) => {
+        setContact(previous => ({ ...previous, postcode, address, detail: previous.postcode === postcode && previous.address === address ? previous.detail : '' }))
+        fieldsRef.current?.querySelector('input[name="detail"]')?.focus()
+      }} /></div> : field
     })}
+
   </div>
 }
 
 export function PurchasePage() {
-  const { ready, user } = useAccount()
+  const { ready, user, isDemoUser } = useAccount()
+  const uid = ready && user && !isDemoUser ? user.uid : null
+  const [profileResult, setProfileResult] = useState(null)
+  useEffect(() => {
+    if (!uid) return
+    let active = true
+    loadMemberProfile(uid).then(
+      profile => { if (active) setProfileResult({ uid, profile }) },
+      () => { if (active) setProfileResult({ uid, error: true }) },
+    )
+    return () => { active = false }
+  }, [uid])
+
   if (!ready) return <main className="checkout checkout-loading">로그인 상태를 확인하고 있습니다.</main>
-  return <Checkout key={user?.uid || 'guest'} />
+  if (uid && profileResult?.uid !== uid)
+    return <main className="checkout checkout-loading" role="status">회원정보를 불러오는 중입니다.</main>
+  const result = uid ? profileResult : null
+  return <Checkout key={user?.uid || 'guest'} profile={result?.profile} profileError={result?.error} />
 }
 
-function Checkout() {
-  const { addresses, setAddresses, cart, setCart, user, orders, addOrder } = useAccount()
+function Checkout({ profile, profileError }) {
+  const { addresses, setAddresses, cart, setCart, user, isDemoUser, orders, addOrder } = useAccount()
   const { state } = useLocation()
   const navigate = useNavigate()
   const saved = user ? addresses.find(a => a.primary) || addresses[0] : null
-  const [buyer, setBuyer] = useState({ ...blank, ...saved, recipient: user?.displayName || saved?.recipient || '', email: user?.email || saved?.email || '', phone: user?.phoneNumber || (saved?.phone?.includes('•') ? '' : saved?.phone || '') })
+  const digits = value => value?.includes('•') ? '' : (value || '').replace(/[^0-9]/g, '')
+  const [buyer, setBuyer] = useState(() => ({
+    ...blank, ...saved,
+    recipient: profile?.name || user?.displayName || saved?.recipient || '',
+    email: isDemoUser ? 'checkout-test@example.com' : user?.email || saved?.email || '',
+    phone: isDemoUser ? '01000001234' : digits(profile?.phone || user?.phoneNumber || saved?.phone),
+    landline: isDemoUser ? '020001234' : digits(profile?.landline ?? saved?.landline),
+    postcode: profile?.postcode || saved?.postcode || (isDemoUser ? '00000' : ''),
+    address: profile?.address || saved?.address || '',
+    detail: profile?.detail ?? saved?.detail ?? '',
+  }))
   const [editingBuyer, setEditingBuyer] = useState(false)
-  const [shipping, setShipping] = useState({ ...blank, ...saved, phone: saved?.phone?.includes('•') ? '' : saved?.phone || '' })
+  const [shipping, setShipping] = useState(() => ({ ...blank, ...saved, phone: digits(saved?.phone), landline: digits(saved?.landline) }))
   const [same, setSame] = useState(true)
   const [addressMode, setAddressMode] = useState('direct')
   const [cardCompany, setCardCompany] = useState('')
@@ -136,14 +182,15 @@ function Checkout() {
       </Panel>
       <div className="checkout-main">
         <Panel title="주문자 정보" action={user && <button type="button" onClick={() => { if (editingBuyer && ![buyer.recipient, buyer.email, buyer.phone, buyer.postcode, buyer.address].every(v => String(v || '').trim())) { setMessage('필수 주문자 정보를 입력해 주세요.'); return } setEditingBuyer(v => !v); setMessage('') }}>{editingBuyer ? '완료' : '수정'}</button>}>
+          {profileError && <p role="status">회원정보를 불러오지 못했습니다. 수정 버튼으로 주문자 정보를 입력해 주세요.</p>}
           {!user || editingBuyer ? <Fields contact={buyer} setContact={setBuyer}/> : <dl className="checkout-buyer-summary">{[['주문자',buyer.recipient],['이메일',buyer.email],['휴대전화',buyer.phone],['일반전화',buyer.landline],['주소',[buyer.postcode && '(' + buyer.postcode + ')',buyer.address,buyer.detail].filter(Boolean).join(' ')]].map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value || '미등록'}</dd></div>)}</dl>}
         </Panel>
         <Panel title="배송지">
           <div className="checkout-delivery">
-            <button type="button" aria-pressed={addressMode === 'recent'} disabled={!user} onClick={() => { setAddressMode('recent') }}>최근 배송지</button>
             <button type="button" aria-pressed={addressMode === 'direct'} onClick={() => { setAddressMode('direct') }}>직접입력</button>
+            <button type="button" aria-pressed={addressMode === 'recent'} disabled={!user} onClick={() => { setAddressMode('recent') }}>최근 배송지</button>
           </div>
-          {addressMode === 'recent' && user && <select aria-label="저장 배송지 선택" value="" onChange={e => { const a = addresses.find(a => a.id === e.target.value); if (a) { setShipping({ ...blank, ...a, phone: a.phone?.includes('•') ? '' : a.phone }); setSame(false); setAddressMode('direct') } }}><option value="">저장 배송지 선택</option>{addresses.map(a => <option value={a.id} key={a.id}>{a.label} · {a.address}</option>)}</select>}
+          {addressMode === 'recent' && user && <select aria-label="저장 배송지 선택" value="" onChange={e => { const a = addresses.find(a => a.id === e.target.value); if (a) { setShipping({ ...blank, ...a, phone: digits(a.phone), landline: digits(a.landline) }); setSame(false); setAddressMode('direct') } }}><option value="">저장 배송지 선택</option>{addresses.map(a => <option value={a.id} key={a.id}>{a.label} · {a.address}</option>)}</select>}
           <label className="checkout-check"><input type="checkbox" checked={same} onChange={e => { if (!e.target.checked) setShipping({ ...buyer }); setSame(e.target.checked) }}/>주문자 정보와 동일</label>
           <Fields contact={destination} setContact={setShipping} shipping same={same}/>
           <select name="delivery-note" aria-label="배송 요청사항" defaultValue=""><option value="">배송 요청사항을 선택해 주세요</option><option>문 앞에 놓아주세요</option><option>배송 전에 연락해 주세요</option><option>경비실에 맡겨주세요</option></select>
@@ -164,7 +211,7 @@ function Checkout() {
           <p className="checkout-note">영문·숫자·특수문자 중 2가지 이상 조합, 10~16자</p>
         </Panel>}
         <Panel title="결제수단">
-          <fieldset className="checkout-methods" aria-label="결제수단 선택">{methods.map(([value, label]) => <label key={value} className={'checkout-method checkout-method--' + value}><input type="radio" name="method" value={value} checked={method === value} onChange={() => setMethod(value)}/>{value === 'kakao' && <svg className="checkout-kakao-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C5.9 2 1 5.8 1 10.5c0 3.1 2.1 5.8 5.2 7.3l-1 3.6c-.1.4.3.7.6.5l4.3-2.9c.6.1 1.2.1 1.9.1 6.1 0 11-3.8 11-8.6S18.1 2 12 2Z"/></svg>}{value === 'naver' && <b className="checkout-naver-icon" aria-hidden="true">N</b>}{label}</label>)}</fieldset>
+          <fieldset className="checkout-methods" aria-label="결제수단 선택">{methods.map(([value, label]) => <label key={value} className={'checkout-method checkout-method--' + value}><input type="radio" name="method" value={value} checked={method === value} onChange={() => setMethod(value)}/><PayIcon method={value}/><span className="checkout-method-label">{label}</span></label>)}</fieldset>
           {method === 'card' && <div className="checkout-card-select"><select aria-label="카드사 선택" required value={cardCompany} onChange={e => setCardCompany(e.target.value)}><option value="">카드사 선택</option>{['신한카드','삼성카드','현대카드','KB국민카드','롯데카드','우리카드','하나카드','NH농협카드','BC카드'].map(name => <option key={name}>{name}</option>)}</select><select aria-label="할부 선택" value={installments} onChange={e => setInstallments(e.target.value)}>{['일시불','2개월','3개월','4개월','5개월','6개월'].map(value => <option key={value}>{value}</option>)}</select></div>}
           <p className="checkout-note">결제수단에 따라 결제 가능 금액이 달라질 수 있습니다.</p>
           <label className="checkout-check"><input type="checkbox" checked={rememberMethod} onChange={e => setRememberMethod(e.target.checked)}/>결제수단을 다음에도 사용</label>

@@ -198,10 +198,8 @@ export const About = () => {
               </div>
 
               <div className="about-process__copy">
-                <div className="about-process__heading">
-                  <span>{processOrder[i]} 과정</span>
-                  <h3>{String(i + 1).padStart(2, '0')}. {title}</h3>
-                </div>
+                <span>{processOrder[i]} 과정</span>
+                <h3>{String(i + 1).padStart(2, '0')}. {title}</h3>
                 <p>{description}</p>
               </div>
             </article>
@@ -213,7 +211,7 @@ export const About = () => {
           <h2>전통을 연구하고 오늘의 쓰임을 빚다.</h2>
           <p>흙의 물성부터 유약의 색감, 섬세한 표면의 질감까지. 전통 제작 기법에 현대 기술을 더해 오늘의 쓰임에 어울리는 도자기를 연구합니다.</p>
 
-          <div className="about-design__grid" tabIndex={0} role="region" aria-label="광주요 디자인 컬렉션, 모바일에서 좌우로 스크롤">
+          <div className="about-design__grid">
             {assets.design.map(({ image, title, description, link }, i) => (
               <article
                 className={`about-design__card ${i === 0 ? 'about-design__card--featured' : ''}`}

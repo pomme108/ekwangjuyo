@@ -1,8 +1,13 @@
 import { AccountPopup } from './AccountPopup'
 import { Action, Check, Field, FormMessage, Page, profileCrumbs } from './ui'
-import { useRef, useState } from 'react'
-import { useNavigate, useSearchParams, useOutletContext } from 'react-router-dom'
-import { blankAddress, saveAddress } from '../../service/sampleData'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate, useSearchParams, useOutletContext } from 'react-router-dom'
+import { blankAddress, formatPhone, saveAddress } from '../../service/sampleData'
+import { saveMemberProfile } from '../../service/memberProfile'
+import { authError } from '../../service/authActions'
+import { useAccount } from './AccountContext'
+import { AddressSearch } from './AddressSearch'
+import './scss/member-profile.scss'
 import { ProfileTabs } from './AccountSubTabs'
 
 function AddressDeleteAction({ onDelete }) {
@@ -27,10 +32,14 @@ function AddressDeleteAction({ onDelete }) {
 
 export function AddressBook() {
   const { addresses, setAddresses } = useOutletContext()
+  const { state } = useLocation()
   const onDeleteAddress = (id) => setAddresses((list) => list.filter((address) => address.id !== id))
   return (
     <Page title="배송지 관리" crumbs={profileCrumbs}>
       <ProfileTabs addresses />
+      {state?.setupComplete && (
+        <p className="account-message account-inset" role="status">회원정보와 기본 배송지를 저장했습니다.</p>
+      )}
       <section className="account-inset">
         <div className="account-section-heading">
           <h2>저장된 배송지</h2>
@@ -54,7 +63,8 @@ export function AddressBook() {
                 <div className="account-actions account-addresses__actions">
                   
                   {addresses.length > 1 && <Action to={`/mypage/addresses/new?edit=${encodeURIComponent(address.id)}`}>수정</Action>}
-                  <AddressDeleteAction onDelete={() => onDeleteAddress(address.id)} />
+                  {/* 기본 배송지는 삭제할 수 없음 */}
+                  {!address.primary && <AddressDeleteAction onDelete={() => onDeleteAddress(address.id)} />}
                 </div>
               </li>
             ))}
@@ -74,41 +84,78 @@ export function AddressBook() {
 }
 
 export function AddressForm() {
-  const { addresses, setAddresses } = useOutletContext()
-  const navigate = useNavigate()
+  const { addresses } = useOutletContext()
+  const { onboarding, member } = useAccount()
   const [query] = useSearchParams()
   const current = addresses.find((address) => address.id === query.get('edit'))
-  const values = current ?? blankAddress
+  const settingUp = onboarding === 'address'
+  // 회원정보 입력 직후에는 저장한 이름·휴대전화로 집 / 기본 배송지를 미리 채움
+  const values = current ?? (settingUp
+    ? { ...blankAddress, label: '집', recipient: member.profile?.name ?? '', phone: formatPhone(member.profile?.phone), primary: true }
+    : blankAddress)
+  return <AddressFormBody key={current?.id ?? (settingUp ? 'setup' : 'new')} current={current} values={values} settingUp={settingUp} />
+}
+
+function AddressFormBody({ current, values, settingUp }) {
+  const { setAddresses } = useOutletContext()
+  const { user, member, setMember } = useAccount()
+  const navigate = useNavigate()
   const [message, setMessage] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [place, setPlace] = useState({ postcode: values.postcode ?? '', address: values.address ?? '' })
+  const setupDialog = useRef(null)
+  const formRef = useRef(null)
+  const detailInput = useRef(null)
   const fields = [
     ['label', '배송지 이름', '예: 집'],
     ['recipient', '받는 분', '이름을 입력해 주세요.'],
     ['phone', '연락처', '010-0000-0000', 'tel'],
-    ['postcode', '우편번호', '우편번호 입력'],
-    ['address', '주소', '도로명 주소를 입력해 주세요.'],
-    ['detail', '상세주소', '동·호수 등 상세주소'],
   ]
 
-  function submit(event) {
+  useEffect(() => {
+    const dialog = setupDialog.current
+    if (settingUp && dialog && !dialog.open) dialog.showModal()
+  }, [settingUp])
+
+  async function submit(event) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
-    const entry = { id: current?.id ?? crypto.randomUUID(), primary: form.has('primary') }
+    const entry = {
+      id: settingUp ? 'home' : current?.id ?? crypto.randomUUID(),
+      // 기본 배송지는 다른 배송지를 기본으로 지정할 때만 바뀜
+      primary: settingUp || Boolean(current?.primary) || form.has('primary'),
+      ...place,
+      detail: form.get('detail').trim(),
+    }
     for (const [name] of fields) entry[name] = form.get(name).trim()
-    if (!entry.label || !entry.recipient || !entry.phone || !entry.postcode || !entry.address) {
+    if (!entry.label || !entry.recipient || !entry.phone) {
       return setMessage({ error: true, text: '필수 배송지 정보를 입력해 주세요.' })
     }
-    setAddresses((previous) => saveAddress(previous, entry))
-    navigate('/mypage/addresses')
+    if (!entry.postcode || !entry.address) {
+      return setMessage({ error: true, text: '주소 입력 버튼을 눌러 주소를 선택해 주세요.' })
+    }
+    setBusy(true)
+    setMessage(null)
+    try {
+      if (settingUp) {
+        // 회원정보(이름·휴대전화·일반전화) + 주소를 Firestore users/{uid}에 함께 저장
+        const profile = await saveMemberProfile(user.uid, {
+          ...member.profile, postcode: entry.postcode, address: entry.address, detail: entry.detail,
+        })
+        setMember({ profile })
+      }
+      setAddresses((previous) => saveAddress(previous, entry))
+      navigate('/mypage/addresses', settingUp ? { state: { setupComplete: true } } : undefined)
+    } catch (error) {
+      setMessage({ error: true, text: authError(error) })
+      setBusy(false)
+    }
   }
 
   return (
-    <Page
-      title="배송지 관리"
-      
-      crumbs={profileCrumbs}
-    >
+    <Page title="배송지 관리" crumbs={profileCrumbs}>
       <ProfileTabs addresses />
-      <form className="account-inset account-address-form" onSubmit={submit} key={current?.id ?? 'new'}>
+      <form ref={formRef} className="account-inset account-address-form" onSubmit={submit}>
         <div className="account-columns">
           {fields.map(([name, label, placeholder, type]) => (
             <Field
@@ -118,23 +165,52 @@ export function AddressForm() {
               placeholder={placeholder}
               type={type}
               defaultValue={values[name]}
-              required={name !== 'detail'}
-              inputMode={name === 'postcode' ? 'numeric' : undefined}
-              className={name === 'address' || name === 'detail' ? 'account-field--wide' : ''}
+              required
             />
           ))}
+          <div className="account-field account-field--wide account-address-field">
+            <span>주소</span>
+            <div className="account-address-search">
+              <input name="postcode" aria-label="우편번호" placeholder="우편번호" value={place.postcode} disabled />
+              <AddressSearch
+                className="account-action"
+                disabled={busy}
+                onSelect={(next) => {
+                  if (next.address !== place.address && detailInput.current) detailInput.current.value = ''
+                  setPlace(next)
+                  detailInput.current?.focus()
+                }}
+              />
+            </div>
+            <input name="address" aria-label="기본주소" placeholder="주소 입력 버튼을 눌러 주소를 선택해 주세요" value={place.address} disabled />
+            <input ref={detailInput} name="detail" aria-label="상세주소" placeholder="동·호수 등 상세주소" defaultValue={values.detail} maxLength={200} />
+          </div>
         </div>
-        <Check name="primary" defaultChecked={values.primary}>
-          기본 배송지로 설정
-        </Check>
+        {!settingUp && (
+          <Check name="primary" defaultChecked={values.primary} disabled={Boolean(current?.primary)}>
+            기본 배송지로 설정
+          </Check>
+        )}
         <div className="account-actions account-address-form__actions">
-          <Action type="submit" kind="primary">
-            변경사항 수정하기
+          {/* 구글 가입 후 필수 입력 단계에서는 취소 없이 저장만 가능 */}
+          {!settingUp && (
+            <Action disabled={busy} onClick={() => navigate('/mypage/addresses')}>
+              취소
+            </Action>
+          )}
+          <Action type="submit" kind="primary" disabled={busy}>
+            {busy ? '저장 중' : settingUp ? '배송지 저장하기' : '변경사항 수정하기'}
           </Action>
-
         </div>
         <FormMessage message={message} />
       </form>
+      <AccountPopup
+        dialogRef={setupDialog}
+        title="배송지 정보를 적어주세요"
+        description="입력한 주소는 집 / 기본 배송지로 저장됩니다."
+        closeLabel="확인"
+        onClose={() => formRef.current?.elements.namedItem('label')?.focus()}
+      />
     </Page>
   )
 }

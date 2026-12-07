@@ -1,4 +1,4 @@
-import { Action, Field, FormMessage, AuthPage, redirectTarget } from './ui'
+import { Action, Field, FormMessage, AuthPage, GoogleIcon, redirectTarget } from './ui'
 import { useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAccount } from './AccountContext'
@@ -120,21 +120,7 @@ export function LoginPage() {
       {!isReset ? (
         <div className="account-auth__social">
           <Action className="account-auth__google" disabled={busy || !ready} onClick={googleLogin}>
-            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
-              <path
-                fill="#4285F4"
-                d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.42h11a9.4 9.4 0 0 1-4.08 6.17v5.13h6.61c3.87-3.56 6.08-8.79 6.08-14.8z"
-              />
-              <path
-                fill="#34A853"
-                d="M24 44c5.51 0 10.13-1.83 13.53-4.74l-6.61-5.13c-1.83 1.23-4.17 1.96-6.92 1.96-5.32 0-9.84-3.59-11.45-8.42H5.73v5.29A20 20 0 0 0 24 44z"
-              />
-              <path fill="#FBBC05" d="M12.55 27.67a12 12 0 0 1 0-7.34v-5.29H5.73a20 20 0 0 0 0 17.92z" />
-              <path
-                fill="#EA4335"
-                d="M24 11.91c3 0 5.69 1.03 7.81 3.05l5.85-5.85C34.12 5.8 29.5 4 24 4A20 20 0 0 0 5.73 15.04l6.82 5.29c1.61-4.83 6.13-8.42 11.45-8.42z"
-              />
-            </svg>
+            <GoogleIcon />
             Google 로그인
           </Action>
           <Action
