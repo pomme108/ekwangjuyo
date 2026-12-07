@@ -1112,3 +1112,105 @@ body:has(.site-search[open]) { overflow: hidden; }
   .account-page--revised .account-selection__row .account-product-info h2 { overflow-wrap: anywhere; word-break: keep-all; }
   .account-page--revised .account-selection__row > strong, .account-page--revised .account-cart__controls > strong { justify-self: end; }
 }
+
+// 최근 본 상품 / 나의 게시글: PC 수정 시안과 반응형 공통 행 스타일
+.account-page--revised {
+  .account-activity-list { gap: 0; border: 1px solid var(--account-line); border-radius: 4px; }
+  .account-activity-list > li { background: #fff; border-radius: 0; padding: 18px 48px; min-height: 152px; position: relative; }
+  .account-activity-list > li + li { border-top: 1px solid var(--account-line); }
+  .account-recent-item { display: flex; align-items: center; gap: 24px; }
+  .account-recent-item .account-product-info { flex: 1; min-width: 0; gap: 40px; }
+  .account-recent-item .account-product-photo { width: 116px; flex: none; }
+  .account-recent-item__price { margin-top: 8px; font-weight: 600; }
+  .account-recent-item__cart { width: 48px; height: 48px; display: grid; place-items: center; flex: none; border: 1px solid var(--account-line); border-radius: 50%; background: transparent; }
+  .account-activity-list .account-post__remove { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; }
+  .account-post { display: block; padding-right: 48px; }
+  .account-post details { min-width: 0; }
+  .account-post details p { background: var(--account-ivory); padding: 16px; border-radius: 4px; }
+  .account-empty { min-height: 174px; border-radius: 8px; }
+}
+@media (min-width: 801px) and (max-width: 1200px) {
+  .account-page--revised { font-size: 14px; --account-footer-gap: 80px; }
+  .account-page--revised h1 { font-size: 28px; }
+  .account-page--revised .account-activity-list > li { padding: 16px 24px; }
+}
+@media (max-width: 800px) {
+  .account-page--revised { font-size: 12px; --account-footer-gap: 60px; }
+  .account-page--revised .account-activity-list > li { min-height: 128px; padding: 16px 36px 16px 12px; }
+  .account-page--revised .account-recent-item { gap: 8px; }
+  .account-page--revised .account-recent-item .account-product-info { gap: 12px; }
+  .account-page--revised .account-recent-item .account-product-photo { width: 64px; }
+  .account-page--revised .account-recent-item__cart { width: 36px; height: 36px; }
+  .account-page--revised .account-recent-item__cart svg { width: 18px; height: 18px; }
+  .account-page--revised .account-empty { min-height: 140px; }
+}
+.account-post__product { gap: 24px; margin-bottom: 12px; }
+.account-post__product .account-product-photo { width: 116px; }
+.account-post__stars { color: #863e2c; margin-right: 12px; }
+.account-post__verified { display: inline-block; margin-right: 12px; padding: 2px 8px; border-radius: 4px; background: #f1f1f1; }
+.account-post-form select { min-width: 0; height: 48px; padding: 8px 12px; border: 1px solid var(--account-line); border-radius: 4px; background: #fff; }
+@media(max-width:800px) {
+  .account-post__product { gap: 12px; }
+  .account-post__product .account-product-photo { width: 64px; }
+  .account-post__stars { font-size: 14px; }
+}
+
+/* Tablet/mobile spacing audit: stable product text widths, no overlapping details. */
+.account-page--revised .dashboard-points { min-height: 0; }
+.account-page--revised .dashboard-points > p { line-height: 1.65; overflow-wrap: break-word; word-break: keep-all; margin: 0 0 12px; }
+.account-page--revised .dashboard-more { margin-top: 0; }
+.account-page--revised .dashboard-info-grid a { min-width: 0; }
+.account-page--revised .dashboard-info-grid a span { line-height: 1.5; overflow-wrap: break-word; word-break: keep-all; }
+@media (min-width: 801px) and (max-width: 1200px) {
+  .account-page--revised .account-selection__row .account-product-info h2 { line-height: 1.4; word-break: keep-all; }
+  .account-page--revised .account-selection__row .account-product-info p { margin-top: 4px; }
+}
+@media (max-width: 800px) {
+  .account-page--revised .account-selection--wish .account-selection__row,
+  .account-page--revised .account-cart .account-selection__row { grid-template-columns: 20px 56px minmax(0,1fr); grid-template-rows: auto auto; gap: 6px 7px; padding: 12px 22px 12px 8px; min-height: 142px; align-items: start; }
+  .account-page--revised .account-selection__row > .account-check { grid-column: 1; grid-row: 1 / 3; align-self: center; }
+  .account-page--revised .account-selection__row .wish-product-detail,
+  .account-page--revised .account-cart .account-selection__row > .account-product-info { grid-column: 2 / 4; grid-row: 1; }
+  .account-page--revised .account-selection__row .account-product-info { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 7px; align-items: start; }
+  .account-page--revised .account-selection__row .account-product-photo { grid-row: 1; align-self: center; }
+  .account-page--revised .account-selection__row .account-product-info h2 { font-size: 12px; line-height: 18px; word-break: keep-all; overflow-wrap: break-word; margin: 0; padding-right: 6px; }
+  .account-page--revised .account-selection__row .account-product-info p { font-size: 12px; line-height: 18px; margin-top: 4px; }
+  .account-page--revised .account-selection__row > strong,
+  .account-page--revised .account-cart__controls > strong { grid-column: 2; grid-row: 2; align-self: start; justify-self: start; font-size: 12px; padding-top: 5px; }
+  .account-page--revised .account-wish-actions { grid-column: 3; grid-row: 2; justify-self: end; align-self: start; gap: 6px; width: min(100%, 112px); padding-top: 0; }
+  .account-page--revised .account-wish-actions .account-action { font-size: 12px; min-height: 30px; height: 30px; }
+  .account-page--revised .account-cart .account-quantity { grid-column: 3; grid-row: 2; justify-self: end; align-self: start; }
+  .account-page--revised .dashboard-points { padding-bottom: 16px; }
+  .account-page--revised .dashboard-points > p { font-size: 12px; margin-bottom: 8px; }
+  .account-page--revised .dashboard-info-grid.two { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .account-page--revised .dashboard-info-grid.two a { gap: 4px; }
+  .account-page--revised .dashboard-info-grid { margin: 16px 0; }
+  .account-page--revised .dashboard-more .account-recent { min-height: 0; }
+}
+
+/* Product rows: vertically center all independent columns at every breakpoint. */
+.account-page--revised .account-selection__row .account-product-info { align-items: center; }
+.account-page--revised .account-selection__row .account-product-info > div:last-child { min-width: 0; }
+.account-page--revised .account-selection__row .account-product-info h2 { line-height: 1.4; margin: 0; }
+.account-page--revised .account-selection__row .account-product-info p { line-height: 1.4; margin: 4px 0 0; }
+@media (min-width: 801px) and (max-width: 1200px) {
+ .account-page--revised .account-selection__rows { gap: 24px; }
+ .account-page--revised .account-selection__row .account-product-photo { width: 96px; }
+}
+@media (max-width: 800px) {
+ .account-page--revised .account-selection__rows { gap: 16px; }
+ .account-page--revised .account-selection--wish .account-selection__row,
+ .account-page--revised .account-cart .account-selection__row { grid-template-columns: 24px minmax(0,1fr) 92px; grid-template-rows: 1fr; gap: 3px; padding: 12px 25px 12px 8px; min-height: 144px; align-items: center; }
+ .account-page--revised .account-selection__row > .account-check { grid-column: 1; grid-row: 1; align-self: center; }
+ .account-page--revised .account-selection__row .wish-product-detail,
+ .account-page--revised .account-cart .account-selection__row > .account-product-info { grid-column: 2; grid-row: 1; align-self: center; }
+ .account-page--revised .account-selection__row .account-product-info { grid-template-columns: 48px minmax(0,1fr); gap: 7px; align-items: center; }
+ .account-page--revised .account-selection__row .account-product-photo { width: 48px; }
+ .account-page--revised .account-selection__row .account-product-info h2 { font-size: 12px; line-height: 18px; padding-right: 0; word-break: keep-all; overflow-wrap: break-word; }
+ .account-page--revised .account-selection__row .account-product-info p { font-size: 12px; line-height: 18px; margin-top: 4px; }
+ .account-page--revised .account-selection--wish .account-selection__row > strong { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; transform: translateY(-39px); padding: 0; }
+ .account-page--revised .account-wish-actions { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; transform: translateY(15px); width: 92px; padding: 0; gap: 6px; }
+ .account-page--revised .account-cart__controls { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; grid-column: 3; grid-row: 1; }
+ .account-page--revised .account-cart__controls > strong { padding: 0; align-self: end; }
+ .account-page--revised .account-cart .account-quantity { align-self: end; }
+}

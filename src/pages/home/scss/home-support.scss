@@ -113,3 +113,17 @@
   .home-support__welcome, .home-support__conversation { padding-inline: 18px; }
   .home-support__compose, .home-support__caption { padding-inline: 18px; }
 }
+
+.home-support__dialog { background: #f8f2e4; height: min(800px, calc(100dvh - var(--support-bottom) - 72px)); }
+.home-support__header { background: transparent; padding: 24px; }
+.home-support__header h2 { font-size: 24px; }
+.home-support__header button { min-width: 34px; min-height: 34px; background: transparent; font-size: 28px; line-height: 1; }
+.home-support__conversation { padding: 8px 23px 12px; color: #0f452f; }
+.home-support__bubble { background: #fdfbf6; max-width: 100%; border-radius: 12px; font-size: 18px; }
+.home-support__bubble--mine { background: #0f452f; color: white; max-width: 85%; }
+.home-support__topics { display: flex; flex-wrap: wrap; gap: 12px 8px; }
+.home-support__topics button { flex: 1 1 29%; padding: 8px; background: white; border: 0; border-radius: 8px; font-size: 14px; color: #0f452f; }
+.home-support__topics button:hover, .home-support__topics button:focus-visible { background: #e8f0ec; }
+.home-support__compose button { background: #0f452f; }
+@media (max-width: 1024px) { .home-support__bubble { font-size: 16px; } .home-support__header h2 { font-size: 22px; } }
+@media (max-width: 600px) { .home-support__dialog { height: min(680px, calc(100dvh - var(--support-bottom) - 72px)); } .home-support__header { padding: 16px; } .home-support__header h2 { font-size: 20px; } .home-support__conversation { padding: 8px 16px; } .home-support__bubble { font-size: 14px; } .home-support__topics button { flex-basis: 44%; font-size: 12px; } }

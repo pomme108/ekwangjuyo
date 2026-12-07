@@ -46,7 +46,7 @@ export function DashboardPage() {
             { [['가용 적립금',money(availablePoints)], ['총적립금','— 원'], ['사용 적립금','— 원'], ['예치금 잔액','— 원']].map(([label,value]) => <Link key={label} to="/mypage/benefits"><span>{label}</span><strong>{value}</strong></Link>) }
           </div>
           <p>적립금은 상품 구매에 쓸 수 있으며 현금 환불은 제공되지 않습니다.</p>
-          <p>주문 취소 등으로 생긴 환불금은 예치금으로 받을 수 있습니다.</p>
+          <p>주문 취소 등으로 생긴 환불금은 예치금으로 받을 수 있습니다. 예치금은 구매에 사용하거나 현금으로 환불받을 수 있습니다.</p>
         </section>
         <div className="dashboard-more">
           <section className="account-recent">
