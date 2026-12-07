@@ -4450,3 +4450,22 @@ $brand-mobile: 767px;
     }
   }
 }
+
+.brand-page.brand-detail {
+  .brand-detail__gallery--original {
+    align-items: start;
+
+    .brand-detail__photo {
+      width: $width;
+      height: auto;
+      aspect-ratio: auto;
+
+      img {
+        display: block;
+        width: $width;
+        height: auto;
+        object-fit: contain;
+      }
+    }
+  }
+}
