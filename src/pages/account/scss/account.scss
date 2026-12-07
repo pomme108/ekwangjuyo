@@ -1302,3 +1302,13 @@ body:has(.site-search[open]) { overflow: hidden; }
   user-select: none;
   -webkit-text-fill-color: currentColor;
 }
+
+// 제목 옆 버튼(나의 게시글 '게시글 작성')이 제목 높이를 키워 제목이 아래로 밀리지 않도록
+// 버튼을 제목 줄 오른쪽에 겹쳐 배치해 다른 페이지와 제목 위치를 맞춤
+.account-page__heading:has(> .account-actions) { position: relative; }
+.account-page__heading > .account-actions {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}

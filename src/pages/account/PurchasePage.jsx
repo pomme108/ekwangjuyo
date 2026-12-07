@@ -187,8 +187,8 @@ function Checkout({ profile, profileError }) {
         </Panel>
         <Panel title="배송지">
           <div className="checkout-delivery">
-            <button type="button" aria-pressed={addressMode === 'recent'} disabled={!user} onClick={() => { setAddressMode('recent') }}>최근 배송지</button>
             <button type="button" aria-pressed={addressMode === 'direct'} onClick={() => { setAddressMode('direct') }}>직접입력</button>
+            <button type="button" aria-pressed={addressMode === 'recent'} disabled={!user} onClick={() => { setAddressMode('recent') }}>최근 배송지</button>
           </div>
           {addressMode === 'recent' && user && <select aria-label="저장 배송지 선택" value="" onChange={e => { const a = addresses.find(a => a.id === e.target.value); if (a) { setShipping({ ...blank, ...a, phone: digits(a.phone), landline: digits(a.landline) }); setSame(false); setAddressMode('direct') } }}><option value="">저장 배송지 선택</option>{addresses.map(a => <option value={a.id} key={a.id}>{a.label} · {a.address}</option>)}</select>}
           <label className="checkout-check"><input type="checkbox" checked={same} onChange={e => { if (!e.target.checked) setShipping({ ...buyer }); setSame(e.target.checked) }}/>주문자 정보와 동일</label>
