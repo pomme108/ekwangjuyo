@@ -124,6 +124,47 @@
       border-radius: 8px; background: white; color: var(--account-ink); font: inherit; font-weight: 400;
       &::placeholder { color: var(--account-muted); }
     }
+    .signup-field input:not([type='radio']):not([type='checkbox']):disabled {
+      background: #f7f7f7;
+      border-color: #e6e6e6;
+      color: #646972;
+      opacity: 1;
+      cursor: default;
+      user-select: none;
+      -webkit-text-fill-color: currentColor;
+    }
+    .signup-extra {
+      display: block;
+      border: 1px solid var(--account-line);
+      border-radius: 8px;
+    }
+    .signup-extra > summary {
+      display: flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px clamp(16px, 4vw, 24px);
+      cursor: pointer;
+      list-style: none;
+    }
+    .signup-extra > summary::-webkit-details-marker { display: none; }
+    .signup-extra > summary::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      flex: none;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    .signup-extra[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+    .signup-extra__body {
+      display: grid;
+      gap: 20px;
+      padding: 20px clamp(16px, 4vw, 24px) 24px;
+      border-top: 1px solid var(--account-line);
+    }
     .signup-password { position: relative; }
     .signup-password input { padding-right: 48px !important; }
     .signup-password button { position: absolute; right: 12px; top: 0; height: 56px; display: grid; place-items: center; color: var(--account-muted); }

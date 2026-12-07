@@ -1,5 +1,6 @@
 import { Action, Check, Field, FormMessage, AuthPage, redirectTarget } from './ui'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { AddressSearch } from './AddressSearch'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAccount } from './AccountContext'
 import { authError, register } from '../../service/authActions'
@@ -62,7 +63,7 @@ function SignupPhone({ name, label, mobile = false }) {
           name={name + 'Prefix'}
           aria-label={label + ' 앞번호'}
           defaultValue={mobile ? '010' : '02'}
-          required
+          required={mobile}
         >
           {(mobile
             ? ['010', '011', '016', '017', '018', '019']
@@ -97,7 +98,8 @@ function SignupPhone({ name, label, mobile = false }) {
           inputMode="numeric"
           pattern="[0-9]{3,4}"
           maxLength={4}
-          required
+          onInput={event => { event.currentTarget.value = event.currentTarget.value.replace(/[^0-9]/g, '') }}
+          required={mobile}
         />
         <input
           name={name + 'Last'}
@@ -106,7 +108,8 @@ function SignupPhone({ name, label, mobile = false }) {
           inputMode="numeric"
           pattern="[0-9]{4}"
           maxLength={4}
-          required
+          onInput={event => { event.currentTarget.value = event.currentTarget.value.replace(/[^0-9]/g, '') }}
+          required={mobile}
         />
       </div>
     </div>
@@ -118,16 +121,15 @@ function SignupDate({ name, label, calendar = false }) {
     <div className="signup-field">
       <span>{label}</span>
       <div className="signup-triplet">
-        {['년', '월', '일'].map((part, i) => (
-          <input
-            key={part}
-            name={name + i}
-            aria-label={label + ' ' + part}
-            placeholder={part}
-            inputMode="numeric"
-            pattern={i === 0 ? '[0-9]{4}' : '[0-9]{1,2}'}
-            maxLength={i === 0 ? 4 : 2}
-          />
+        {[
+          ['년', Array.from({ length: 121 }, (_, i) => new Date().getFullYear() - i)],
+          ['월', Array.from({ length: 12 }, (_, i) => i + 1)],
+          ['일', Array.from({ length: 31 }, (_, i) => i + 1)],
+        ].map(([part, options], i) => (
+          <select key={part} name={name + i} aria-label={label + ' ' + part} defaultValue="">
+            <option value="">{part}</option>
+            {options.map(option => <option key={option} value={option}>{option}{part}</option>)}
+          </select>
         ))}
       </div>
       {calendar && (
@@ -155,13 +157,16 @@ export function SignupPage() {
   const [agreements, setAgreements] = useState({})
   const [agreementDetail, setAgreementDetail] = useState(null)
   const [socialMessage, setSocialMessage] = useState(null)
-  const [addressMessage, setAddressMessage] = useState(false)
+  const [selectedAddress, setSelectedAddress] = useState({ postcode: '', address: '' })
+  const addressDetail = useRef(null)
   const allAgreed = signupAgreements.every(([key]) => agreements[key])
   if (ready && user && !busy) return <Navigate to={redirectTarget(state?.from)} replace />
 
   async function submit(event) {
     event.preventDefault()
     const { name, email, password, confirm } = Object.fromEntries(new FormData(event.currentTarget))
+    if (!selectedAddress.postcode || !selectedAddress.address)
+      return setMessage({ error: true, text: '주소 입력 버튼을 눌러 주소를 선택해 주세요.' })
     if (!name.trim()) return setMessage({ error: true, text: '이름을 입력해 주세요.' })
     if (password !== confirm) return setMessage({ error: true, text: '비밀번호가 일치하지 않습니다.' })
     const groups = [/[a-zA-Z]/, /[0-9]/, /[^a-zA-Z0-9]/].filter((pattern) => pattern.test(password)).length
@@ -235,8 +240,9 @@ export function SignupPage() {
             placeholder="비밀번호를 다시 입력해 주세요"
           />
           <label className="signup-field">
-            비밀번호 확인 질문 *
-            <select name="securityQuestion" required>
+            비밀번호 확인 질문
+            <select name="securityQuestion" defaultValue="">
+              <option value="">선택</option>
               {['기억에 남는 추억의 장소는?', '가장 좋아하는 음식은?', '가장 기억에 남는 선물은?'].map(
                 (q) => (
                   <option key={q}>{q}</option>
@@ -245,11 +251,10 @@ export function SignupPage() {
             </select>
           </label>
           <Field
-            label="비밀번호 확인 답변 *"
+            label="비밀번호 확인 답변"
             name="securityAnswer"
             placeholder="답변을 입력해 주세요"
             autoComplete="off"
-            required
           />
           <Field
             label="이름 *"
@@ -262,49 +267,21 @@ export function SignupPage() {
           <div className="signup-field">
             <span>주소 *</span>
             <div className="signup-address">
-              <input
-                id="signup-postcode"
-                name="postcode"
-                aria-label="우편번호"
-                placeholder="우편번호"
-                autoComplete="postal-code"
-                inputMode="numeric"
-                pattern="[0-9]{5}"
-                maxLength={5}
-                required
-              />
-              <Action
-                kind="primary"
-                onClick={() => {
-                  setAddressMessage(true)
-                  document.getElementById('signup-postcode')?.focus()
-                }}
-              >
-                주소검색
-              </Action>
+              <input name="postcode" aria-label="우편번호" placeholder="우편번호"
+                autoComplete="postal-code" value={selectedAddress.postcode} disabled />
+              <AddressSearch className="account-action account-action--primary" onSelect={address => {
+                if (address.address !== selectedAddress.address && addressDetail.current) addressDetail.current.value = ''
+                setSelectedAddress(address)
+                addressDetail.current?.focus()
+              }} />
             </div>
-            {addressMessage && (
-              <small role="status">
-                주소 검색 서비스가 연결되지 않았습니다. 우편번호와 주소를 직접 입력해 주세요.
-              </small>
-            )}
-            <input
-              id="signup-address"
-              name="address"
-              aria-label="기본주소"
-              placeholder="기본주소"
-              autoComplete="address-line1"
-              required
-            />
-            <input
-              name="detail"
-              aria-label="나머지 주소"
-              placeholder="나머지 주소"
-              autoComplete="address-line2"
-            />
+            <input name="address" aria-label="기본주소" placeholder="기본주소"
+              autoComplete="address-line1" value={selectedAddress.address} disabled />
+            <input ref={addressDetail} name="detail" aria-label="나머지 주소"
+              placeholder="나머지 주소" autoComplete="address-line2" />
           </div>
-          <SignupPhone name="landline" label="일반전화 *" />
           <SignupPhone name="mobile" label="휴대전화 *" mobile />
+          <SignupPhone name="landline" label="일반전화" />
           <Field
             label="이메일 *"
             name="email"
@@ -314,56 +291,28 @@ export function SignupPage() {
             required
           />
         </section>
-        <section className="signup-section" aria-labelledby="signup-extra">
-          <h2 id="signup-extra">
-            추가정보 <span>(선택)</span>
-          </h2>
-          <div className="signup-field">
-            <span>성별</span>
-            <div className="signup-radio">
-              <label>
-                <input type="radio" name="gender" value="male" />
-                남자
-              </label>
-              <label>
-                <input type="radio" name="gender" value="female" />
-                여자
-              </label>
+        <details className="signup-section signup-extra">
+          <summary><h2>추가정보 <span>(선택)</span></h2></summary>
+          <div className="signup-extra__body">
+            <div className="signup-field">
+              <span>성별</span>
+              <div className="signup-radio">
+                <label>
+                  <input type="radio" name="gender" value="male" />
+                  남자
+                </label>
+                <label>
+                  <input type="radio" name="gender" value="female" />
+                  여자
+                </label>
+              </div>
             </div>
+            <SignupDate name="birthday" label="생년월일" calendar />
+            <SignupDate name="anniversary" label="결혼기념일" />
+            <SignupDate name="spouseBirthday" label="배우자생일" />
+            <Field label="추천인 아이디" name="referrer" placeholder="추천인 아이디를 입력해 주세요" />
           </div>
-          <SignupDate name="birthday" label="생년월일" calendar />
-          <SignupDate name="anniversary" label="결혼기념일" />
-          <SignupDate name="spouseBirthday" label="배우자생일" />
-          <label className="signup-field">
-            지역
-            <select name="region" defaultValue="">
-              <option value="">선택</option>
-              {[
-                '서울',
-                '경기',
-                '인천',
-                '강원',
-                '충북',
-                '충남',
-                '대전',
-                '세종',
-                '전북',
-                '전남',
-                '광주',
-                '경북',
-                '경남',
-                '대구',
-                '울산',
-                '부산',
-                '제주',
-                '기타',
-              ].map((region) => (
-                <option key={region}>{region}</option>
-              ))}
-            </select>
-          </label>
-          <Field label="추천인 아이디" name="referrer" placeholder="추천인 아이디를 입력해 주세요" />
-        </section>
+        </details>
         <section className="signup-agreements" aria-label="약관 동의">
           <Check
             checked={allAgreed}

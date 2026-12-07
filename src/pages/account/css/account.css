@@ -2613,12 +2613,28 @@ body:has(.site-search[open]) {
   .account-activity-list .account-post__date { margin-top: 9px; }
 }
 @media (max-width: 800px) {
-  .account-page--revised .account-activity-list > .account-post { padding-inline: 12px; }
+  .account-page--revised .account-activity-list > .account-post {
+    min-height: 0;
+    padding: 16px 12px 12px;
+  }
+  .account-page--revised .account-activity-list > .account-post:has(> details[open]) { padding-bottom: 12px; }
+  .account-post details > summary { min-height: 64px; }
   .account-page--revised .account-activity-list > .account-recent-item { min-height: 128px; padding: 16px 64px 16px 12px; }
   .account-activity-list .account-product-photo { width: 64px; }
   .account-page--revised .account-recent-item__wish { width: 44px; height: 44px; right: 12px; }
   .account-recent-item__wish svg { width: 20px; height: 18px; }
-  .account-post__actions { right: 12px; }
+  .account-post__toggle-open, .account-post__toggle-close {
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+  }
+  .account-post__actions {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 12px;
+  }
+  .account-post__actions button { min-width: 0; }
   .account-post__body, .account-post__toggle-open, .account-post__toggle-close { font-size: 14px; }
   .account-post__tags > li, .account-post-form__tags button { font-size: 12px; }
 }

@@ -125,24 +125,6 @@
       object-fit: contain;
     }
 
-    // 제품이 보이는 너비를 진사 접시에 맞춥니다.
-    img[src$="/hangyeol-products/boat-bowl.png"] {
-      transform: scale(0.480);
-    }
-
-    img[src$="/migak-products/seolbit-melon-plate.png"] {
-      transform: scale(0.624);
-    }
-
-    // 제품이 보이는 너비를 진사 접시에 맞춥니다.
-    img[src$="/seon-products/round-plate.png"] {
-      transform: scale(0.543);
-    }
-
-    img[src$="/hwajomun-products/flower-bowl.png"] {
-      transform: scale(0.602);
-    }
-
     // 헤리티지 시리즈 피그마 크롭
     &--heritage img {
       position: absolute;
@@ -353,10 +335,6 @@
       aspect-ratio: 1;
       object-fit: cover;
     }
-  }
-
-  &__catalog-item img[data-color-swatches] {
-    clip-path: inset(0 0 18%);
   }
 
   &__catalog-name {
