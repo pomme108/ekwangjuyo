@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { RollingText } from './RollingText'
+import { RollingText } from '../../components/layout/RollingText'
 import { StoryTitle } from './StoryTitle'
 import './scss/design-story.scss'
 
