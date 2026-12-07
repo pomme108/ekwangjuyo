@@ -214,7 +214,7 @@ export const Header = () => {
 
   // 외부 클릭 및 ESC 키 처리
   useEffect(() => {
-    if (!utility || utility === 'search') return
+    if (!utility) return
 
     function outside(event) {
       if (!header.current.contains(event.target)) {
@@ -314,6 +314,7 @@ export const Header = () => {
   // 검색창 닫기
   function closeSearch() {
     setUtility(null)
+    header.current?.querySelector('[data-utility-trigger="search"]')?.focus({ preventScroll: true })
   }
 
   return (
@@ -335,7 +336,7 @@ export const Header = () => {
           aria-expanded={utility === 'mobile'}
           onClick={() => toggle('mobile')}
         >
-          <span aria-hidden="true">☰</span>
+          <span aria-hidden="true" />
         </button>
 
         {/* 메인 메뉴 */}
@@ -468,7 +469,8 @@ export const Header = () => {
             <button
               type="button"
               aria-label={english ? 'Search' : '검색'}
-              aria-haspopup="dialog"
+              aria-expanded={utility === 'search'}
+              aria-controls={utility === 'search' ? 'site-search-panel' : undefined}
               data-utility-trigger="search"
               onClick={() => toggle('search')}
             >
@@ -479,8 +481,7 @@ export const Header = () => {
             </button>
 
             {/* 찜 상품 */}
-            {(user || isOverlay) && (
-              <Link
+            <Link
                 className="site-header__wish"
                 to="/wishlist"
                 aria-label={english ? 'Wishlist' : '찜하기'}
@@ -490,7 +491,6 @@ export const Header = () => {
                   alt=""
                 />
               </Link>
-            )}
 
             {/* 장바구니 */}
             <Link
@@ -531,11 +531,9 @@ export const Header = () => {
           {accountLink}
           {logoutButton}
 
-          {user && (
-            <Link to="/wishlist">
-              {english ? 'Wishlist' : '찜한 상품'}
-            </Link>
-          )}
+          <Link to="/wishlist">
+            {english ? 'Wishlist' : '찜한 상품'}
+          </Link>
 
           <button
             type="button"
@@ -563,10 +561,6 @@ export const Header = () => {
         open={utility === 'search'}
         onClose={closeSearch}
         english={english}
-        navigation={mainMenu.map(({ path, menu }, index) => ({
-          path,
-          label: english ? englishMenu[index] : menu
-        }))}
       />
 
       {/* 메인 메뉴 하위 메뉴 */}

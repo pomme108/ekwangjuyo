@@ -48,7 +48,7 @@ export function AddressBook() {
                     {address.recipient} · {address.phone}
                   </p>
                   <p className="account-description">
-                    {[address.address, address.detail].filter(Boolean).join(' · ')}
+                    {address.address} · {address.detail}
                   </p>
                 </div>
                 <div className="account-actions account-addresses__actions">

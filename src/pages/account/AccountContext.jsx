@@ -170,7 +170,6 @@ export function AccountProvider({ children }) {
         wishlist,
         setWishlist,
         recentProducts,
-        setRecentProducts,
         recordProductView,
         posts,
         setPosts,

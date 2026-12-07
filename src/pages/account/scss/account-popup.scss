@@ -68,22 +68,3 @@
     }
   }
 }
-
-// 공통 확인 모달: 폭을 화면에 맞추고 버튼은 한 줄로 유지
-.account-popup { width: min(628px, calc(100% - 40px)); padding: 48px 36px; }
-.account-popup > .account-popup__title { font-size: 28px; }
-.account-popup__description { max-width: 100%; font-size: 16px; }
-.account-popup__actions { flex-wrap: nowrap; gap: 16px; }
-.account-popup__actions > .account-action { width: min(208px, 50%); min-width: 0; height: 58px; }
-@media (max-width: 1024px) {
-  .account-popup { width: min(540px, calc(100% - 40px)); padding: 36px 24px; }
-  .account-popup > .account-popup__title { font-size: 24px; }
-  .account-popup__actions > .account-action { height: 48px; font-size: 16px; }
-}
-@media (max-width: 600px) {
-  .account-popup { width: min(350px, calc(100% - 32px)); padding: 28px 20px; }
-  .account-popup > .account-popup__title { font-size: 20px; }
-  .account-popup__description { font-size: 12px; }
-  .account-popup__actions { gap: 8px; }
-  .account-popup__actions > .account-action { flex: 1; font-size: 14px; }
-}

@@ -78,7 +78,7 @@ export function RequestActions({ order }) {
       <AccountPopup
         dialogRef={dialog}
         title={pending && `${requestLabels[pending]} 화면으로 이동하시겠습니까?`}
-        description="대상 주문과 신청 사유를 확인할 수 있습니다."
+        description={order.product.name}
         onConfirm={() =>
           navigate(requestsPath + '?' + new URLSearchParams({ order: order.id, type: pending }))
         }
