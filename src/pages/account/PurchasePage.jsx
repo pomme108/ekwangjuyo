@@ -8,7 +8,22 @@ import { createOrder, saveGuestOrder, validGuestPassword } from '../../service/c
 import './scss/purchase.scss'
 
 const blank = { recipient: '', email: '', phone: '', landline: '', postcode: '', address: '', detail: '' }
-const methods = [['card', '카드 결제'], ['escrow', '에스크로 계좌이체'], ['deposit', '무통장 입금'], ['kakao', '카카오페이'], ['naver', '네이버페이']]
+const methods = [['card', '카드 결제'], ['escrow', '에스크로 계좌이체'], ['deposit', '무통장 입금'], ['kakao', '카카오페이'], ['naver', '네이버페이'], ['toss', '토스페이']]
+
+const payIcons = {
+  card: 'card_icon',
+  escrow: 'ascro_icon',
+  deposit: 'bank_icon',
+  kakao: 'KakaoPay_CI_combination_with_BG',
+  naver: 'symbol_cr_npaygr_large',
+  toss: 'Toss_Logo_Simple',
+}
+function PayIcon({ method }) {
+  const extensions = ['svg', 'png', 'webp', 'jpg', 'jpeg']
+  const [index, setIndex] = useState(0)
+  if (!payIcons[method] || index >= extensions.length) return null
+  return <img className="checkout-brand-icon" src={`/images/icon/${payIcons[method]}.${extensions[index]}`} alt="" onError={() => setIndex(i => i + 1)} />
+}
 
 function Panel({ title, action, children, className = '' }) {
   return <section className={'checkout-card ' + className}>
@@ -164,7 +179,7 @@ function Checkout() {
           <p className="checkout-note">영문·숫자·특수문자 중 2가지 이상 조합, 10~16자</p>
         </Panel>}
         <Panel title="결제수단">
-          <fieldset className="checkout-methods" aria-label="결제수단 선택">{methods.map(([value, label]) => <label key={value} className={'checkout-method checkout-method--' + value}><input type="radio" name="method" value={value} checked={method === value} onChange={() => setMethod(value)}/>{value === 'kakao' && <svg className="checkout-kakao-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C5.9 2 1 5.8 1 10.5c0 3.1 2.1 5.8 5.2 7.3l-1 3.6c-.1.4.3.7.6.5l4.3-2.9c.6.1 1.2.1 1.9.1 6.1 0 11-3.8 11-8.6S18.1 2 12 2Z"/></svg>}{value === 'naver' && <b className="checkout-naver-icon" aria-hidden="true">N</b>}{label}</label>)}</fieldset>
+          <fieldset className="checkout-methods" aria-label="결제수단 선택">{methods.map(([value, label]) => <label key={value} className={'checkout-method checkout-method--' + value}><input type="radio" name="method" value={value} checked={method === value} onChange={() => setMethod(value)}/><PayIcon method={value}/><span className="checkout-method-label">{label}</span></label>)}</fieldset>
           {method === 'card' && <div className="checkout-card-select"><select aria-label="카드사 선택" required value={cardCompany} onChange={e => setCardCompany(e.target.value)}><option value="">카드사 선택</option>{['신한카드','삼성카드','현대카드','KB국민카드','롯데카드','우리카드','하나카드','NH농협카드','BC카드'].map(name => <option key={name}>{name}</option>)}</select><select aria-label="할부 선택" value={installments} onChange={e => setInstallments(e.target.value)}>{['일시불','2개월','3개월','4개월','5개월','6개월'].map(value => <option key={value}>{value}</option>)}</select></div>}
           <p className="checkout-note">결제수단에 따라 결제 가능 금액이 달라질 수 있습니다.</p>
           <label className="checkout-check"><input type="checkbox" checked={rememberMethod} onChange={e => setRememberMethod(e.target.checked)}/>결제수단을 다음에도 사용</label>

@@ -111,12 +111,13 @@ export function Check({ children, inputRef, ...props }) {
   )
 }
 
-export function ProductPhoto({ product }) {
+export function ProductPhoto({ product, inline = false }) {
   const [missing, setMissing] = useState(false)
+  const Wrapper = inline ? 'span' : 'div'
   return (
-    <div className="account-product-photo">
+    <Wrapper className="account-product-photo">
       {!missing && <img src={product.image} alt="" onError={() => setMissing(true)} />}
-    </div>
+    </Wrapper>
   )
 }
 
@@ -196,7 +197,16 @@ export function OrderProduct({ order, summary, children, links, caption }) {
           {summary ? order.status : '수량 ' + (order.items?.reduce((sum, item) => sum + item.quantity, 0) ?? 1)} · {money(order.total ?? order.product.price)}
         </p>
         {order.demo && !summary && <small>테스트 주문 · 실제 결제 없음</small>}
-        {order.items?.length > 1 && <ul>{order.items.map(({product, quantity}) => <li key={product.id}>{product.name} · {quantity}개</li>)}</ul>}
+        {order.items?.length > 1 && (
+          <details className="account-order-items">
+            <summary>구매상품 <span aria-hidden="true" /></summary>
+            <ul>
+              {order.items.map(({ product, quantity }) => (
+                <li key={product.id}>{product.name} · {quantity}개</li>
+              ))}
+            </ul>
+          </details>
+        )}
         {caption && <small className="account-description">{caption}</small>}
         {links && <div className="account-product-links">{links}</div>}
       </div>

@@ -62,3 +62,17 @@
   font-size: 18px;
   font-weight: 600;
 }
+@media (max-width: 800px) {
+  dialog.account-popup { width: min(100% - 32px, 400px); max-width: none; padding: 24px 20px; }
+  dialog.account-popup .account-popup__actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  dialog.account-popup .account-popup__actions > .account-action {
+    width: 100%;
+    min-width: 0;
+    font-size: 14px;
+  }
+}

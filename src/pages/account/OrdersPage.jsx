@@ -39,8 +39,8 @@ export function OrdersPage() {
         <ul className="account-orders">
           {visible.map((order) => (
             <li key={order.id}>
-              <p>
-                {order.date} · 주문번호 {order.id}<span className="order-status">{order.status}</span>
+              <p className="order-list-heading">
+                <span className="order-reference">{order.date} · 주문번호 <span className="order-id">{order.id}</span></span><span className="order-status">{order.status}</span>
               </p>
               <OrderProduct order={order} links={<RequestActions order={order} />}>
                 <Action kind="primary" to={`/mypage/orders/${order.id}`}>주문상세</Action>
