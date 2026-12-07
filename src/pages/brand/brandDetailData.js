@@ -690,7 +690,7 @@ newsDetails.push(...[
           news + 'festival-03.png',
           news + 'festival-04.png',
         ],
-        size: 'original',
+        size: 'square',
         title: '특별한 혜택과 다채로운 경험',
         paragraphs: [
           '다가오는 가정의 달을 맞아 광주요의 인기 시리즈와 선물용 세트, 단종 예정 제품을 특별한 혜택으로 선보입니다.',
@@ -734,7 +734,7 @@ newsDetails.push(...[
           news + "arari-04.png",
           news + "arari-05.png"
         ],
-        "size": "original",
+        "size": "square",
         "title": "계절의 맛을 담은 한식 디저트",
         "paragraphs": [
           "아라리는 작은 일에서 기쁨을 느끼는 마음을 뜻하는 이름입니다. 홍시, 유자, 오미자 등 계절 식재료를 활용한 차와 디저트를 통해 한식의 감각을 일상으로 전합니다."
@@ -745,7 +745,7 @@ newsDetails.push(...[
           news + "arari-06.png",
           news + "arari-07.png"
         ],
-        "size": "original",
+        "size": "square",
         "title": "도자와 취향을 만나는 북촌점",
         "paragraphs": [
           "광주요 북촌점은 대표 도자기와 전통주잔 컬렉션, 북촌 한정 패키지를 소개합니다. 전용 상품과 맞춤형 포장 서비스도 만나볼 수 있습니다."

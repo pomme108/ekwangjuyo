@@ -35,10 +35,16 @@ export function DashboardPage() {
         </section>
         <section className="account-recent">
           <h2>최근 주문</h2>
-          <p className="account-description">{order.date} · 주문번호 {order.id}</p>
-          <OrderProduct order={order} summary>
-            <Action to={`/mypage/orders/${order.id}`}>주문 상세</Action>
-          </OrderProduct>
+          {order ? (
+            <>
+              <p className="account-description">{order.date} · 주문번호 {order.id}</p>
+              <OrderProduct order={order} summary>
+                <Action to={`/mypage/orders/${order.id}`}>주문 상세</Action>
+              </OrderProduct>
+            </>
+          ) : (
+            <p className="account-empty">최근 주문 내역이 없습니다.</p>
+          )}
         </section>
         <section className="account-recent dashboard-points">
           <h2>적립금 · 예치금</h2>

@@ -130,6 +130,20 @@
     }
   }
 
+  &__loading-photo {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+
+    img {
+      width: 65%;
+      height: 60%;
+      object-fit: contain;
+    }
+  }
+
   // 선택한 상품 정보
   &__viewer-info {
     position: absolute;

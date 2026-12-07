@@ -41,3 +41,11 @@
     padding-inline: 4px;
   }
 }
+
+@media (min-width: 801px) and (max-width: 1200px) {
+  .account-page--revised .account-profile-tabs {
+    background: none;
+    border-bottom: 1px solid var(--account-tab-line);
+  }
+  .account-page--revised .account-profile-tabs a { margin-bottom: -1px; }
+}
