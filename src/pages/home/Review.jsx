@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { RollingText } from './RollingText';
+import { RollingText } from '../../components/layout/RollingText';
 import './scss/review.scss';
 
 const reviewItems = [

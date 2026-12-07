@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { StoryTitle } from './StoryTitle'
-import { RollingText } from './RollingText'
+import { RollingText } from '../../components/layout/RollingText'
 import './scss/brand-story.scss'
 
 export const BrandStory = () => {
