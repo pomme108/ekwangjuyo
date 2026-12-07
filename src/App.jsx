@@ -26,6 +26,8 @@ import { BrandDetail } from './pages/brand/BrandDetail';
 import { Notice } from './pages/community/Notice';
 import { Faq } from './pages/community/Faq';
 import { Review } from './pages/community/Review';
+import { Promotion } from './pages/community/Promotion';
+import { PromotionDetail} from './pages/community/PromotionDetail'
 
 // 파트너십
 import {
@@ -195,6 +197,16 @@ function App() {
           <Route
             path="/community/review"
             element={<Review />}
+          />
+
+          <Route
+            path="/community/promotion"
+            element={<Promotion />}
+          />
+
+          <Route
+            path="/community/promotion/:promotionId"
+            element={<PromotionDetail />}
           />
 
           {/* ==============================

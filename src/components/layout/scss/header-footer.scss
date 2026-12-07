@@ -1,6 +1,7 @@
 
 .site-header {
   --menu-panel-background: #f5f5f5;
+  --header-hover-background: rgb(255 255 255 / 90%);
   position: relative;
   color: $color-text-pri;
   font-family: $font-main;
@@ -19,9 +20,16 @@
   background-color: var(--menu-panel-background);
 }
 
+.site-header--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-neutral-white, #fff);
+}
+
 // 메인 페이지: 헤더를 영상 위에 겹치기
 .site-header--overlay {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
@@ -588,63 +596,49 @@
   height: 40px;
 }
 
-// 공통 사용자 메뉴 팝업
-.site-header__utility-popup {
+// 헤더 언어 바로 아래에 대체 언어 표시
+.site-header__language-panel {
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translateX(-50%);
-  width: 176px;
-  box-sizing: border-box;
-  display: grid;
-  grid-auto-rows: 36px;
-  padding: 12px 16px;
   z-index: 2;
-  background: var(--color-neutral-white);
-  color: var(--color-neutral-black);
-  font-size: 14px;
-  line-height: 17px;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 9%);
+  transform: translateX(-50%);
+  background-color: var(--header-hover-background);
+  border: 0.5px solid var(--color-neutral-lighter-gray, #e4e6ea);
+  color: var(--color-neutral-black, #111);
 
-  &::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-inline: 8px solid transparent;
-    border-bottom: 8px solid var(--color-neutral-white);
-    pointer-events: none;
-  }
-
-  > * + * {
-    border-top: 1px solid var(--color-neutral-lighter-gray);
+  > button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
   }
 }
 
-// 언어 선택 팝업
-.site-header__language-panel > button {
+.site-header__account-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 2;
+  width: 144px;
+  transform: translateX(-50%);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 24px 14px;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  padding: 0;
+  gap: 10px;
+  padding: 14px 20px 13px;
+  background-color: var(--header-hover-background);
+  border: 0.5px solid var(--color-neutral-lighter-gray, #e4e6ea);
+  color: var(--color-neutral-black, #111);
+  font-size: 14px;
+  font-weight: 500;
   text-align: left;
-  font-weight: 400;
+  white-space: nowrap;
 
-  &[aria-pressed='true'] {
-    font-weight: 600;
+  > :first-child {
+    line-height: 24px;
   }
-}
-
-// 계정 메뉴
-.site-header__account-menu > li > * {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  text-align: left;
 }
 
 // 모바일 푸터 메뉴 기본 숨김
@@ -707,7 +701,6 @@
     top: 62px;
     left: 16px;
     transform: none;
-    width: min(176px, calc(100vw - 40px));
   }
 
   .site-header .site-header__logo,
@@ -907,6 +900,20 @@
 .site-header .site-header__inner :is(.site-header__logo, .site-header__utilities) img { filter: brightness(0); }
 .site-header--overlay .site-header__inner { color: #fff; }
 .site-header--overlay .site-header__inner :is(.site-header__logo, .site-header__utilities) img { filter: brightness(0) invert(1); }
+@mixin home-header-light {
+  background-color: var(--header-hover-background);
+
+  .site-header__inner { color: #111; }
+  .site-header__inner :is(.site-header__logo, .site-header__utilities) img { filter: brightness(0); }
+}
+.site-header--overlay[data-home-scrolled='true'] {
+  @include home-header-light;
+}
+@media (hover: hover) {
+  .site-header--overlay:hover {
+    @include home-header-light;
+  }
+}
 .site-header .site-header__inner :is(.site-header__nav a, .site-header__lang > button, .site-header__mobile-menu) { color: inherit; }
 .site-header .site-header__nav a:hover, .site-header .site-header__nav a[data-active='true'] { color: inherit; }
 .site-header[data-menu-open='true'], .site-header[data-utility='mobile'], .site-header[data-utility='search'] { background: #fff; color: #111; }

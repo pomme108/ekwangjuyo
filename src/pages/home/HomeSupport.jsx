@@ -43,13 +43,13 @@ export function HomeSupport() {
   }
 
   return <div className="home-support">
-    <button className="home-support__top" type="button" aria-label="맨 위로"
-      onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>
-      <span aria-hidden="true" />
-    </button>
     <button className="home-support__launcher" type="button" aria-label="광주요 상담 열기" aria-haspopup="dialog"
       onClick={() => dialog.current.showModal()}>
       <span aria-hidden="true">?</span>
+    </button>
+    <button className="home-support__top" type="button" aria-label="맨 위로"
+      onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>
+      <span aria-hidden="true" />
     </button>
     <dialog ref={dialog} className="home-support__dialog" aria-labelledby={titleId}>
       <header className="home-support__header">

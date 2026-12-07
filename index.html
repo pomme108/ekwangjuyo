@@ -9,13 +9,14 @@
       #site-intro { position: fixed; inset: 0; z-index: 2147483647; display: grid;
         place-items: center; background: #B4A086; transition: opacity 230ms ease; }
       #site-intro svg { display: block; width: clamp(104px, 9.375vw, 180px); height: auto; }
+      #site-intro[hidden] { display: none; }
       #site-intro.is-finished { opacity: 0; pointer-events: none; }
       @media (prefers-reduced-motion: reduce) { #site-intro { display: none; } }
     </style>
     <noscript><style>#site-intro { display: none; }</style></noscript>
   </head>
   <body>
-    <div id="site-intro" aria-hidden="true">
+    <div id="site-intro" aria-hidden="true" hidden>
 <svg viewBox="0 0 180 138" role="img" aria-label="흙덩이가 빚은 항아리를 거쳐 아이보리 항아리로 완성되는 모습">
   <defs><clipPath id="site-intro-silhouette"><path id="site-intro-mask"/></clipPath></defs>
   <path id="site-intro-body" fill="#a79985"/>
@@ -38,6 +39,11 @@
 <script>
 (() => {
 const overlay = document.getElementById("site-intro");
+if (/^\/community\/promotion(?:\/|$)/.test(location.pathname)) {
+  overlay.remove();
+  return;
+}
+overlay.hidden = false;
 const root = document.getElementById("root");
 let animationComplete = false;
 let revealed = false;
