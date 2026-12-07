@@ -95,6 +95,138 @@ const heritageProducts = [
   },
 ]
 
+const seriesCatalogs = {
+  1: { slug: 'heritage', products: heritageProducts },
+  2: {
+    slug: 'mokbuyong',
+    products: [
+      {
+        name: '분청 목부용문 커피포트',
+        image: '6734.webp',
+        price: '312,000원',
+      },
+      {
+        name: '분청 목부용문 쟁첩 1조',
+        image: '6790.webp',
+        price: '170,000원',
+      },
+      {
+        name: '분청 목부용문 국그릇',
+        image: '6791.webp',
+        price: '117,000원',
+      },
+      {
+        name: '분청 목부용문 원형접시 17',
+        image: '7070.webp',
+        price: '123,000원',
+      },
+    ],
+  },
+  3: {
+    slug: 'mokdan',
+    products: [
+      {
+        name: '백자 음각 목단문 소리잔',
+        image: '8016.webp',
+        price: '150,000원',
+      },
+      {
+        name: '백자 음각 목단문 완형 밥그릇 1조',
+        image: '6788.webp',
+        price: '235,000원',
+      },
+      {
+        name: '백자 음각 목단문 완형 국그릇',
+        image: '6796.webp',
+        price: '134,000원',
+      },
+      {
+        name: '백자 음각 목단문 원형접시 22',
+        image: '6793.webp',
+        price: '201,000원',
+      },
+    ],
+  },
+  4: {
+    slug: 'zodiac',
+    products: [
+      {
+        name: '청자 음각 목단문 십이지신 양 합 1조',
+        image: '8010.webp',
+        price: '490,000원',
+      },
+      {
+        name: '청자 음각 목단문 십이지신 토끼 합 1조',
+        image: '7791.webp',
+        price: '490,000원',
+      },
+      {
+        name: '청자 음각 목단문 십이지신 용 합 1조',
+        image: '7996.webp',
+        price: '490,000원',
+      },
+      {
+        name: '청자 음각 목단문 십이지신 호랑이 합 1조',
+        image: '8002.webp',
+        price: '490,000원',
+      },
+    ],
+  },
+  5: {
+    slug: 'wonho',
+    products: [
+      {
+        name: "월백 원호 20cm",
+        image: '8477.webp',
+        price: '450,000원',
+      },
+      {
+        name: "월백 원호 30cm",
+        image: '8478.webp',
+        price: '1,400,000원',
+      },
+      {
+        name: "작은 원호 (+목부용 담화 종이꽃)",
+        image: '8814.webp',
+        price: '45,000원',
+        soldOut: true,
+      },
+      {
+        name: "박미란 작가 컬래버 옻칠 미니 원호_나무",
+        image: '8012.webp',
+        price: '가격 문의',
+        soldOut: true,
+      },
+    ],
+  },
+  6: {
+    slug: 'jinsa',
+    products: [
+      {
+        name: '진사 반달 접시 16cm (안녕인사동점 단독 스페셜 에디션)',
+        image: '8485.webp',
+        price: '79,000원',
+      },
+      {
+        name: '진사 한 쪽 접이 물잔 (안녕인사동점 단독 스페셜 에디션)',
+        image: '8486.webp',
+        price: '49,000원',
+      },
+    ],
+  },
+  7: {
+    slug: 'sipjangsaeng',
+    products: [
+      {
+        name: '십장생문 3단 합',
+        image: '8677.webp',
+        price: '800,000원',
+        soldOut: true,
+      },
+    ],
+  },
+}
+
 const THUMBNAILS_PER_PAGE = 2
 
 export const DesignStory = () => {
@@ -108,7 +240,7 @@ export const DesignStory = () => {
 
   const items = designData[activeTab]
   const activeItem = items[activeIndex]
-  const hasHeritageCatalog = activeItem?.id === 1
+  const catalog = seriesCatalogs[activeItem?.id]
   const photoCount = activeItem?.photos?.length ?? 0
   const activePhoto = activeItem?.photos?.[photoIndex] ?? activeItem?.image
 
@@ -351,11 +483,11 @@ export const DesignStory = () => {
           </div>
         )}
 
-        {/* 헤리티지 상품 더보기 버튼 */}
-        {hasHeritageCatalog && (
+        {/* 선택한 시리즈 상품 더보기 버튼 */}
+        {catalog && (
           <a
             className="design-story__more"
-            href="#design-story-heritage-catalog"
+            href={`#design-story-${catalog.slug}-catalog`}
           >
             <RollingText>더보기</RollingText>
 
@@ -370,20 +502,20 @@ export const DesignStory = () => {
 
       </div>
 
-      {/* 헤리티지 상품 목록 */}
-      {hasHeritageCatalog && (
+      {/* 선택한 시리즈 상품 목록 */}
+      {catalog && (
         <ul
-          id="design-story-heritage-catalog"
+          id={`design-story-${catalog.slug}-catalog`}
           className="design-story__heritage-catalog"
-          aria-label="헤리티지 상품"
+          aria-label={`${activeItem.name} 상품`}
         >
-          {heritageProducts.map(({ name, image, price, soldOut }) => (
+          {catalog.products.map(({ name, image, price, soldOut }) => (
             <li
               key={image}
               className="design-story__catalog-item"
             >
               <img
-                src={`/images/main/heritage-products/${image}`}
+                src={`/images/main/${catalog.slug}-products/${image}`}
                 alt=""
                 width={500}
                 height={500}

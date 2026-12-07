@@ -19,7 +19,9 @@ function PartnerCard({ partner }) {
       to={`/partnership/${partner.id}`}
       draggable={false}
     >
-      <img src={`/images/partnership/cards/${partner.id}.png`} alt="" loading="lazy" draggable={false} />
+      <div className="pt-card-image">
+        <img src={`/images/partnership/cards/${partner.id}.png`} alt="" loading="lazy" draggable={false} />
+      </div>
       <strong>{title}</strong>
       {partner.year && <span>{partner.year}</span>}
     </Link>

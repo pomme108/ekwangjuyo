@@ -479,7 +479,7 @@ export const Header = () => {
             </button>
 
             {/* 찜 상품 */}
-            {user && (
+            {(user || isOverlay) && (
               <Link
                 className="site-header__wish"
                 to="/wishlist"
