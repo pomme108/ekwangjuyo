@@ -58,6 +58,11 @@ export function RequestsPage() {
   const [query] = useSearchParams()
   const order = orders.find((x) => x.id === query.get('order'))
   const type = query.get('type')
+  // 주문취소한 주문도 요청 내역에 '주문취소 중'으로 함께 표시
+  const entries = [
+    ...orders.filter(entry => entry.cancelled).map(entry => ({ id: entry.id + '-주문취소', order: entry, type: '주문취소', status: '주문취소 중', reason: null, date: entry.cancelledAt })),
+    ...requests,
+  ]
   if (order && requestOptions[order.status]?.some(([option]) => option === type)) {
     return <RequestForm key={order.id + type} order={order} type={type} onRequest={onRequest} />
   }
@@ -71,24 +76,21 @@ export function RequestsPage() {
       <section className="account-inset account-detail account-request-list">
         <div className="account-section-heading account-section-heading--line">
           <h2>요청 내역</h2>
-          <span className="account-description">전체 {requests.length}건</span>
+          <span className="account-description">전체 {entries.length}건</span>
         </div>
-        {requests.map(({ id, order, type, status, reason }) => (
+        {entries.map(({ id, order, type, status, reason, date }) => (
           <div key={id} className="account-panel account-request">
-            <OrderProduct order={order} caption={id === 'sample' ? '접수일 2026.11.24' : undefined}>
-              <span className="request-status">{id === 'sample' ? '교환 검토 중' : status}</span>
+            <OrderProduct order={order} caption={id === 'sample' ? '접수일 2026.11.24' : date ? '접수일 ' + date : undefined}>
+              <span className={'request-status' + (type === '주문취소' ? ' request-status--cancel' : '')}>{id === 'sample' ? '교환 검토 중' : status}</span>
             </OrderProduct>
             <div className="account-request__receipt">
               <strong>{id === 'sample' ? '교환 요청 접수' : status}</strong>
               {reason && <p>신청 사유 · {reason}</p>}
-              <p>{type === '교환' ? '상품을 확인한 뒤 교환 방법을 안내해 드립니다.' : '요청 내용을 확인한 뒤 안내해 드립니다.'}</p>
+              <p>{type === '교환' ? '상품을 확인한 뒤 교환 방법을 안내해 드립니다.' : type === '주문취소' ? '취소가 완료되면 결제 금액이 환불됩니다.' : '요청 내용을 확인한 뒤 안내해 드립니다.'}</p>
             </div>
           </div>
         ))}
-        {!requests.length && <p className="account-empty">접수된 요청이 없습니다.</p>}
-        {orders.filter(order => order.status === '배송 중').slice(0,1).map(order =>
-          <Action key={order.id} className="request-cancel-link" to={requestsPath + '?' + new URLSearchParams({order:order.id,type:'취소'})}>배송취소 신청</Action>
-        )}
+        {!entries.length && <p className="account-empty">접수된 요청이 없습니다.</p>}
       </section>
     </Page>
   )

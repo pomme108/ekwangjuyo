@@ -1,0 +1,17 @@
+<svg width="41" height="36" viewBox="0 0 41 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_g_3797_53360)">
+<path d="M27.0957 1.28037C28.1144 0.565699 28.6238 1.28037 28.1144 2.70971L24.549 13.668C29.1331 14.6209 35.2452 17.2413 39.32 19.3853C40.5933 20.1 39.8293 20.5764 38.5559 20.3382L24.549 19.8618C25.0584 23.9116 27.3504 29.6289 28.3691 34.1552C28.6238 35.1081 27.8597 35.3463 27.0957 34.3934C24.0397 30.82 21.493 26.532 19.2009 23.1969C14.6168 25.8174 9.77806 29.8671 5.95799 31.5347C4.68463 32.2494 4.42996 31.5347 5.19398 30.3436C7.48602 26.2938 10.2874 22.244 13.0888 18.4324C9.01405 16.0502 4.9393 13.9062 1.62857 12.7151C0.609889 12.2386 0.86456 11.524 2.13792 11.524C7.23135 11.2857 12.5795 12.0004 17.6729 12.7151C20.7289 8.42706 23.785 4.13905 27.0957 1.28037Z" fill="#752719"/>
+</g>
+<defs>
+<filter id="filter0_g_3797_53360" x="0" y="0" width="40.9746" height="36" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="2329" />
+<feDisplacementMap in="shape" scale="2" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_3797_53360">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>
+

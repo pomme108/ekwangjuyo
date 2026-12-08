@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Field, ProductPhoto, Action } from './ui'
 import { AddressSearch } from './AddressSearch'
+import { PhoneInput, displayPhone } from './MemberFields'
 import { AccountPopup } from './AccountPopup'
 import { useAccount } from './AccountContext'
 import { money, products, saveAddress } from '../../service/sampleData'
 import { createOrder, saveGuestOrder, validGuestPassword } from '../../service/checkoutOrders'
 import { loadMemberProfile } from '../../service/memberProfile'
+import { availableRegisteredCoupons, welcomeCouponsLeft } from '../../service/coupons'
 import './scss/purchase.scss'
 
 const blank = { recipient: '', email: '', phone: '', landline: '', postcode: '', address: '', detail: '' }
@@ -41,9 +43,12 @@ function Fields({ contact, setContact, shipping = false, same = false }) {
     : [['recipient', '주문자'], ['email', '이메일', 'email'], ['phone', '휴대전화', 'tel'], ['landline', '일반전화', 'tel'], ['postcode', '우편번호'], ['address', '기본주소'], ['detail', '나머지 주소']]
   return <div className="checkout-fields" ref={fieldsRef}>
     {fields.map(([key, label, type]) => {
+      // 휴대전화·일반전화: 앞번호 선택 + 중간번호 + 끝번호 (숫자만)
+      if (type === 'tel') return <PhoneInput key={key} label={label} kind={key === 'phone' ? 'mobile' : 'landline'} value={contact[key] || ''}
+        required={key === 'phone'} disabled={same} onChange={digits => setContact(prev => ({ ...prev, [key]: digits }))} />
       const field = <Field key={key} name={key} label={label} type={type || 'text'} value={contact[key] || ''}
-        required={!['detail', 'landline'].includes(key)} disabled={same || key === 'postcode' || key === 'address'} inputMode={type === 'tel' ? 'numeric' : undefined}
-        onChange={e => setContact(prev => ({ ...prev, [key]: type === 'tel' ? e.target.value.replace(/[^0-9]/g, '') : e.target.value }))} placeholder={label + ' 입력'} />
+        required={!['detail', 'landline'].includes(key)} disabled={same || key === 'postcode' || key === 'address'} inputMode={type === 'tel' ? 'numeric' : undefined} maxLength={type === 'tel' ? 11 : undefined} pattern={type === 'tel' ? '0[0-9]{8,10}' : undefined} title={type === 'tel' ? '숫자만 입력해 주세요. 예: 01012345678' : undefined}
+        onChange={e => setContact(prev => ({ ...prev, [key]: type === 'tel' ? e.target.value.replace(/[^0-9]/g, '').slice(0, 11) : e.target.value }))} placeholder={label + ' 입력'} />
       return key === 'postcode' ? <div key={key} className="checkout-postcode">{field}<AddressSearch disabled={same} onSelect={({ postcode, address }) => {
         setContact(previous => ({ ...previous, postcode, address, detail: previous.postcode === postcode && previous.address === address ? previous.detail : '' }))
         fieldsRef.current?.querySelector('input[name="detail"]')?.focus()
@@ -99,7 +104,7 @@ function Checkout({ profile, profileError }) {
   const [saveDelivery, setSaveDelivery] = useState(false)
   const [rememberMethod, setRememberMethod] = useState(false)
   const [method, setMethod] = useState(() => sessionStorage.getItem('checkout-method') || 'card')
-  const [coupon, setCoupon] = useState(false)
+  const [coupon, setCoupon] = useState('')
   const [points, setPoints] = useState(0)
   const [password, setPassword] = useState('')
   const [passwordConfirm, setPasswordConfirm] = useState('')
@@ -113,10 +118,14 @@ function Checkout({ profile, profileError }) {
   const items = products.filter(p => ids.includes(p.id) && cart[p.id]).map(product => ({ product, quantity: cart[product.id] }))
   const subtotal = items.reduce((sum, { product, quantity }) => sum + product.price * quantity, 0)
   const deliveryFee = subtotal >= 70000 ? 0 : 3000
-  const usedCoupons = orders.filter(order => order.demo && order.discount > 0).length
-  const availableCoupons = Math.max(0, 2 - usedCoupons)
-  const availablePoints = Math.max(0, 3200 - orders.reduce((sum, order) => sum + (order.points || 0), 0))
-  const discount = user && coupon && availableCoupons && subtotal >= 30000 ? Math.floor(subtotal * .05) : 0
+  // 사용할 수 있는 쿠폰: 신규 회원 5%(기본 지급) + 쿠폰번호로 등록한 쿠폰
+  const couponOptions = user ? [
+    ...(welcomeCouponsLeft(orders) ? [{ key: 'welcome', label: '5% 쿠폰', rate: .05, minimum: 30000 }] : []),
+    ...availableRegisteredCoupons(user.uid, orders).map(c => ({ key: c.id, couponId: c.id, label: Math.round(c.rate * 100) + '% 쿠폰', rate: c.rate, minimum: c.minimum })),
+  ] : []
+  const selectedCoupon = couponOptions.find(option => option.key === coupon && subtotal >= option.minimum)
+  const availablePoints = Math.max(0, 3200 - orders.reduce((sum, order) => sum + (order.cancelled ? 0 : order.points || 0), 0))
+  const discount = selectedCoupon ? Math.floor(subtotal * selectedCoupon.rate) : 0
   const maxPoints = user ? Math.min(availablePoints, subtotal - discount + deliveryFee) : 0
   const appliedPoints = Math.min(maxPoints, Math.max(0, Math.floor(Number(points) || 0)))
   const total = subtotal + deliveryFee - discount - appliedPoints
@@ -130,12 +139,13 @@ function Checkout({ profile, profileError }) {
       setMessage('주문자와 배송지 정보를 모두 입력해 주세요.'); return
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyer.email) || buyer.phone.includes('•') || destination.phone.includes('•')) { setMessage('유효한 이메일과 연락처를 입력해 주세요.'); return }
+    if (![buyer.phone, destination.phone].every(v => /^0[0-9]{8,10}$/.test(v)) || ![buyer.landline, destination.landline].every(v => !v || /^0[0-9]{8,10}$/.test(v))) { setMessage('휴대전화·일반전화는 숫자로 된 전화번호만 입력해 주세요.'); return }
     if (!user && (!validGuestPassword(password) || password !== passwordConfirm)) {
       setMessage('비회원 주문조회 비밀번호 조건과 확인 입력을 확인해 주세요.'); return
     }
     const form = new FormData(event.currentTarget)
     const order = createOrder({ items, buyer: { ...buyer, recipient: buyer.recipient.trim() }, shipping: destination,
-      subtotal, deliveryFee, discount, points: appliedPoints, total, method, cardCompany: method === 'card' ? cardCompany : null, installments: method === 'card' ? installments : null, note: form.get('delivery-note') })
+      subtotal, deliveryFee, discount, couponId: discount ? selectedCoupon.couponId : undefined, points: appliedPoints, total, method, cardCompany: method === 'card' ? cardCompany : null, installments: method === 'card' ? installments : null, note: form.get('delivery-note') })
     setPending(order); setMessage(''); dialog.current.showModal()
   }
 
@@ -165,7 +175,7 @@ function Checkout({ profile, profileError }) {
 
   if (complete) return <main className="checkout checkout-complete">
     <h1>주문이 접수되었습니다.</h1><p>주문번호 <strong>{complete.id}</strong></p>
-    <p>{money(complete.total)} · {complete.status} (테스트 주문)</p>
+    <p>{money(complete.total)} · {complete.status}</p>
     <p>비회원 주문조회 비밀번호와 주문번호로 배송조회를 할 수 있습니다.</p>
     <div className="checkout-actions"><Action kind="primary" to="/guest-order" state={{ orderNumber: complete.id }}>비회원 배송조회</Action><Action to="/">쇼핑 계속하기</Action></div>
   </main>
@@ -183,7 +193,7 @@ function Checkout({ profile, profileError }) {
       <div className="checkout-main">
         <Panel title="주문자 정보" action={user && <button type="button" onClick={() => { if (editingBuyer && ![buyer.recipient, buyer.email, buyer.phone, buyer.postcode, buyer.address].every(v => String(v || '').trim())) { setMessage('필수 주문자 정보를 입력해 주세요.'); return } setEditingBuyer(v => !v); setMessage('') }}>{editingBuyer ? '완료' : '수정'}</button>}>
           {profileError && <p role="status">회원정보를 불러오지 못했습니다. 수정 버튼으로 주문자 정보를 입력해 주세요.</p>}
-          {!user || editingBuyer ? <Fields contact={buyer} setContact={setBuyer}/> : <dl className="checkout-buyer-summary">{[['주문자',buyer.recipient],['이메일',buyer.email],['휴대전화',buyer.phone],['일반전화',buyer.landline],['주소',[buyer.postcode && '(' + buyer.postcode + ')',buyer.address,buyer.detail].filter(Boolean).join(' ')]].map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value || '미등록'}</dd></div>)}</dl>}
+          {!user || editingBuyer ? <Fields contact={buyer} setContact={setBuyer}/> : <dl className="checkout-buyer-summary">{[['주문자',buyer.recipient],['이메일',buyer.email],['휴대전화',displayPhone(buyer.phone)],['일반전화',displayPhone(buyer.landline)],['주소',[buyer.postcode && '(' + buyer.postcode + ')',buyer.address,buyer.detail].filter(Boolean).join(' ')]].map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value || '미등록'}</dd></div>)}</dl>}
         </Panel>
         <Panel title="배송지">
           <div className="checkout-delivery">
@@ -197,11 +207,11 @@ function Checkout({ profile, profileError }) {
           <label className="checkout-check"><input type="checkbox" checked={saveDelivery} disabled={!user} onChange={e => setSaveDelivery(e.target.checked)}/>기본 배송지로 저장</label>
         </Panel>
         <Panel title="할인/부가결제">
-          <div className="checkout-discount-line"><select aria-label="할인 및 부가결제 선택" disabled={!user} value={coupon ? (appliedPoints ? 'both' : 'coupon') : appliedPoints ? 'points' : 'none'} onChange={e => { const value = e.target.value; setCoupon(value === 'coupon' || value === 'both'); setPoints(value === 'points' || value === 'both' ? availablePoints : 0) }}>
+          <div className="checkout-discount-line"><select aria-label="할인 및 부가결제 선택" disabled={!user} value={selectedCoupon ? selectedCoupon.key + (appliedPoints ? '+points' : '') : appliedPoints ? 'points' : 'none'} onChange={e => { const [key, extra] = e.target.value.split('+'); const usePoints = key === 'points' || extra === 'points'; setCoupon(key === 'none' || key === 'points' ? '' : key); setPoints(usePoints ? availablePoints : 0) }}>
             <option value="none">할인 및 적립금 사용 안 함</option>
-            <option value="coupon" disabled={!availableCoupons || subtotal < 30000}>5% 쿠폰 사용</option>
+            {couponOptions.map(option => <option key={option.key} value={option.key} disabled={subtotal < option.minimum}>{option.label} 사용</option>)}
             <option value="points" disabled={!availablePoints}>적립금 전액 사용</option>
-            <option value="both" disabled={!availableCoupons || subtotal < 30000 || !availablePoints}>쿠폰 + 적립금 사용</option>
+            {couponOptions.map(option => <option key={option.key + '+points'} value={option.key + '+points'} disabled={subtotal < option.minimum || !availablePoints}>{option.label} + 적립금 사용</option>)}
           </select><strong>−{money(discount + appliedPoints)}</strong></div>
         </Panel>
         {!user && <Panel title="비회원 주문조회 비밀번호">
@@ -225,10 +235,10 @@ function Checkout({ profile, profileError }) {
       <aside className="checkout-card checkout-pay"><h2>결제 금액</h2>
         <dl><div><dt>상품 금액</dt><dd>{money(subtotal)}</dd></div><div><dt>배송비</dt><dd>{money(deliveryFee)}</dd></div><div><dt>할인 금액</dt><dd>{money(discount + appliedPoints)}</dd></div><div className="checkout-total"><dt>총 결제 금액</dt><dd>{money(total)}</dd></div></dl>
         <button type="submit" className="checkout-submit" disabled={busy}>{money(total)} 결제하기</button>
-        <div className="checkout-applied"><span>적립 혜택</span><strong>{money(user ? Math.floor(total / 100) : 0)}</strong></div><p className="checkout-note">{user ? "구매 확정 후 적립 예정" : "회원 주문 시 적립 혜택을 받을 수 있습니다."}</p><p className="checkout-note">7만원 이상 구매 시 무료배송</p><p className="checkout-note">테스트 주문 · 실제 결제되지 않습니다.</p>
+        <div className="checkout-applied"><span>적립 혜택</span><strong>{money(user ? Math.floor(total / 100) : 0)}</strong></div><p className="checkout-note">{user ? "구매 확정 후 적립 예정" : "회원 주문 시 적립 혜택을 받을 수 있습니다."}</p><p className="checkout-note">7만원 이상 구매 시 무료배송</p>
         {message && <p className="checkout-error" role="alert">{message}</p>}
       </aside>
     </form>
-    <AccountPopup dialogRef={dialog} title="결제하시겠습니까?" description={money(total) + ' 테스트 주문을 진행합니다.'} onConfirm={confirm} confirmDisabled={busy}/>
+    <AccountPopup dialogRef={dialog} title="결제하시겠습니까?" description={money(total) + ' 결제를 진행합니다.'} onConfirm={confirm} confirmDisabled={busy}/>
   </main>
 }
