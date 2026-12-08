@@ -92,16 +92,11 @@
 
   &-swatches {
     display: flex;
-    gap: 12px;
-    margin: 24px 0;
-
     button {
-      width: clamp(20px, 1.65vw, 32px);
       aspect-ratio: 1;
       border-radius: 50%;
       padding: 0;
     }
-
     button[aria-pressed=true] {
       outline: 1px solid #444;
       outline-offset: 3px;
@@ -109,20 +104,14 @@
   }
 
   &-buy {
-    font-size: clamp(13px, .83vw, 16px);
     display: flex;
     flex-direction: column;
-    gap: 14px;
-
     del {
       color: #999;
     }
-
     select {
       width: 100%;
-      padding: 14px;
       border: 1px solid #ddd;
-      background: white;
     }
   }
 
@@ -134,12 +123,9 @@
     display: flex;
     align-items: center;
     gap: 8px;
-
     h1 {
-      font-size: clamp(20px, 1.25vw, 24px);
       flex: 1;
     }
-
     button {
       border: 0;
       font-size: 24px;
@@ -149,13 +135,9 @@
   &-price {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: clamp(20px, 1.3vw, 25px);
-
     b {
       color: #d33;
     }
-
     span {
       margin-left: auto;
       background: #333;
@@ -167,20 +149,12 @@
 
   &-quantity {
     background: #f5f5f5;
-    padding: 16px;
-
     div {
       display: flex;
       align-items: center;
       gap: 12px;
       margin-top: 14px;
     }
-
-    button {
-      width: 32px;
-      height: 30px;
-    }
-
     strong {
       margin-left: auto;
     }
@@ -188,11 +162,8 @@
 
   &-shipping {
     display: grid;
-    grid-template-columns: 64px 1fr;
-    gap: 8px;
     margin: 12px 0;
     color: #777;
-
     dd {
       margin: 0;
     }
@@ -200,18 +171,13 @@
 
   &-extras {
     border: 1px solid #ddd;
-    padding: 14px;
-
     summary {
       cursor: pointer;
     }
-
     label {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 12px;
-
       span {
         margin-left: auto;
       }
@@ -222,22 +188,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 16px;
-
     strong {
-      font-size: clamp(24px, 2vw, 38px);
     }
   }
 
   &-actions {
     display: grid;
-    grid-template-columns: .7fr 1fr 1fr;
-    gap: 8px;
-
-    button {
-      padding: 16px 4px;
-    }
-
     button:last-child {
       background: #111;
       color: #fff;
@@ -690,9 +646,4 @@
       flex-wrap: wrap;
     }
   }
-}
-
-.pd-main-image img.hide-color-chip,
-.pd-thumbs img.hide-color-chip {
-  clip-path: inset(0 0 20% 0);
 }

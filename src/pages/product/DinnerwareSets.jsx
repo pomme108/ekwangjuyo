@@ -4,9 +4,7 @@ import reviewData from '../community/review-data.json'
 import cupSeries from './cup-series-data.json'
 import riceBowlSets from './rice-bowl-set-data.json'
 import { giftProducts } from './product-gift-data'
-import { ProductGiftCard } from './ProductGiftCard'
-import { ProductGiftSort } from './ProductGiftSort'
-import './scss/product-gift.scss'
+import { ProductGiftCard, ProductGiftSort } from './ProductGiftCard'
 import './scss/dinnerware-sets.scss'
 
 const reviewsByProductId = new Map(reviewData.products.map(product => [product.productId, product]))

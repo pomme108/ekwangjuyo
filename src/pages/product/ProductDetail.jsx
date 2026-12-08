@@ -1,41 +1,12 @@
+import { catalog, swatchColor, optionImage, shouldHideColorChip } from './product-catalog-data'
 import { useState, useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { catalog } from './product-catalog-data'
 import { ProductCatalogCard } from './ProductCatalogCard'
 import { categoryItems } from './product-categories'
 import './scss/product-detail.scss'
 import './scss/product-list.scss'
 
 const money = n => `${Number(n || 0).toLocaleString('ko-KR')}원`
-const swatchColor = c => {
-  const name = c.value || c.label || ""
-  const exact = { '믹스': 'linear-gradient(90deg, #ded8c8 50%, #f2f1ed 50%)', '백색': '#f2f1ed', '유백색': '#ded8c8', '연백색': '#eeeee7', '연하늘색': '#e2e8e8', '회청색': '#bfc5c1' }
-  if (exact[name]) return exact[name]
-  if (/녹|청자|green/i.test(name)) return "#bfc5ba"
-  if (/회|gray|grey/i.test(name)) return "#b5b5b2"
-  if (/백|white|아이보리/i.test(name)) return "#e9e8e4"
-  if (/흑|검|black/i.test(name)) return "#333"
-  return "#ded8cc"
-}
-// Screenshot-confirmed gallery mapping for product 8260.
-const galleryColorImages = {
-  8260: {
-    '백색': '6e42bdb61f30e365f5b3034ff572c955.jpg',
-    '유백색': '794dd083b27340f4ed44c19ef67d01ec.jpg'
-  },
-  8811: {
-    '담녹색': '147d68eb60bc0e557c5560fcdcb37048.jpg'
-  }
-}
-const optionImage = (p, c) => {
-  if (!c) return null
-  if (c.image) return c.image
-  const filename = galleryColorImages[p.id]?.[c.value]
-  const mapped = filename && [p.main_image, ...(p.gallery_images || [])].find(url => url?.endsWith(filename))
-  if (mapped) return mapped
-  const variant = p.variants?.find(v => v.color === c.value)
-  return variant?.images?.find(url => url && url !== p.main_image && url !== p.listing_image) || null
-}
 const unique = a => [...new Set(a.filter(Boolean))]
 export function ProductDetail() {
   const { id } = useParams()
@@ -65,12 +36,13 @@ function Detail({ p }) {
     let cancelled = false
 
     const removeDuplicates = async () => {
+      const protectedImages = new Set(colors.map(c => optionImage(p, c)).filter(Boolean))
       const candidates = unique([
         p.main_image,
         ...(p.gallery_images || []),
         ...colors.map(c => optionImage(p, c))
-      ]).filter(url => !url.includes('/small/') || url.includes('/extra/small/'))
-      const preferred = candidates.filter(url => !url.includes('/extra/small/') || !candidates.some(other => other === url.replace('/extra/small/', '/extra/big/')))
+      ]).filter(url => protectedImages.has(url) || !url.includes('/small/') || url.includes('/extra/small/'))
+      const preferred = candidates.filter(url => protectedImages.has(url) || !url.includes('/extra/small/') || !candidates.some(other => other === url.replace('/extra/small/', '/extra/big/')))
 
       const result = []
       const signatures = []
@@ -78,7 +50,7 @@ function Detail({ p }) {
       for (const url of preferred) {
         const signature = await getImageSignature(url)
 
-        const duplicated = signatures.some(
+        const duplicated = !protectedImages.has(url) && signatures.some(
           prev => isSameImage(prev, signature)
         )
 
@@ -145,8 +117,10 @@ function Detail({ p }) {
   const addOns = [{ name: '쇼핑백', price: 1000 }, { name: '선물포장 (쇼핑백+종이 패키지+리본)', price: 5000 }]
   const total = (price + addOns.filter(x => extras.includes(x.name)).reduce((s, x) => s + x.price, 0)) * qty
   const choose = c => {
+    const nextImage = optionImage(p, c)
+
     setColor(c.value)
-    setImage(optionImage(p, c) || p.main_image)
+    setImage(nextImage || p.main_image)
   }
   const selectedColor = colors.find(c => c.value === color)
   const parseReviewNumber = value => {
@@ -171,7 +145,7 @@ function Detail({ p }) {
                 src={url}
                 alt="상품 이미지 선택"
                 className={
-                  colors.length > 1 && url === p.main_image
+                  shouldHideColorChip(p, url)
                     ? 'hide-color-chip'
                     : ''
                 }
@@ -185,19 +159,11 @@ function Detail({ p }) {
             src={image || gallery[0]}
             alt={p.name}
             className={
-              colors.length > 1 && (image || gallery[0]) === p.main_image
+              shouldHideColorChip(p, image || gallery[0])
                 ? 'hide-color-chip'
                 : ''
             }
           />
-
-          {selectedColor &&
-            !optionImage(p, selectedColor) &&
-            image === p.main_image && (
-              <small>
-                선택 색상의 이미지가 연결되지 않아 대표 이미지를 표시합니다.
-              </small>
-            )}
         </div>
       </section>
       <section className="pd-buy">
