@@ -145,7 +145,7 @@ export const ReviewPhotoModal = ({ product, productImage, initialReview, onClose
               <div>
                 <h2>{product.productName}</h2>
                 {review.option && <p>{review.option}</p>}
-                <p>{product.localPriceKrw.toLocaleString()}원 <span>리뷰 {product.reviewCount ?? product.reviews.length}</span></p>
+                <p>{product.localPriceKrw.toLocaleString()}원 <span>리뷰 {product.reviews.length}</span></p>
               </div>
             </header>
             {(review.rating != null || review.author || review.date) && (

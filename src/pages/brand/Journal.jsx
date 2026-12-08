@@ -1,6 +1,5 @@
-import { useState, useEffect, useRef } from 'react'
-import { BrandHeading, BrandPhoto, BrandSort, BrandCard, BrandPagination, useBrandPageSize } from './BrandCommon'
-import './scss/brand.scss'
+import { useState, useRef } from 'react'
+import { BrandHeading, BrandPhoto, BrandListing } from './BrandCommon'
 import { Link } from 'react-router-dom'
 
 const journal = '/images/brand/journal/'
@@ -54,8 +53,6 @@ export const Journal = () => {
   const [category, setCategory] = useState(categories[0])
   const [sort, setSort] = useState('latest')
   const [page, setPage] = useState(1)
-  const pageSize = useBrandPageSize()
-  useEffect(() => { setPage(1) }, [pageSize])
   const swipeStart = useRef(null)
   const suppressClick = useRef(false)
   const onTouchStart = e => {
@@ -94,12 +91,6 @@ export const Journal = () => {
     }
   })
 
-    const pageCount = Math.max(1, Math.ceil(sorted.length / pageSize))
-  const currentPage = Math.min(page, Math.max(1, pageCount))
-  const visible = sorted.slice(
-    (currentPage - 1) * pageSize,
-    currentPage * pageSize
-  )
 
   return <main className="brand-page brand-journal">
     <BrandHeading title="매거진" />
@@ -153,35 +144,13 @@ export const Journal = () => {
         ))}
       </nav>
     </section>
-    <section className="brand-inner brand-list">
+    <BrandListing items={sorted} page={page} setPage={setPage}
+      sort={sort} setSort={setSort} options={[['latest', '최신순'], ['popular', '인기순'], ['views', '조회순']]} unit="stories">
       <nav className="brand-tabs" aria-label="매거진 분류">{categories.map(c =>
         <button
           type="button" key={c} aria-pressed={c === category}
           onClick={() => { setCategory(c); setPage(1) }}>{c}</button>)}
       </nav>
-      <BrandSort
-        options={[
-          ['latest', '최신순'],
-          ['popular', '인기순'],
-          ['views', '조회순']
-        ]}
-        value={sort}
-        onChange={v => {
-          setSort(v)
-          setPage(1)
-        }}
-        count={sorted.length}
-        unit="stories" />
-      <div className="brand-grid">
-        {visible.map(item => (
-          <BrandCard key={item.id} item={item} />
-        ))}
-      </div>
-      <BrandPagination
-        page={currentPage}
-        total={pageCount}
-        onChange={setPage}
-      />
-    </section>
+    </BrandListing>
   </main>
 }
