@@ -12,6 +12,34 @@
     box-sizing: border-box;
   }
 
+  &__viewport {
+    --slide-enter: 100%;
+    --slide-exit: -100%;
+    display: grid;
+    overflow: hidden;
+
+    &[data-direction='previous'] {
+      --slide-enter: -100%;
+      --slide-exit: 100%;
+    }
+
+    > .promotion-banner__inner {
+      grid-area: 1 / 1;
+    }
+
+    .is-entering {
+      animation: promotion-banner-enter 450ms ease-in-out both;
+    }
+
+    .is-exiting {
+      animation: promotion-banner-exit 450ms ease-in-out both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .is-entering, .is-exiting { animation-duration: 1ms; }
+    }
+  }
+
   &__inner {
     display: flex;
     width: 100%;
@@ -116,6 +144,7 @@
   // 좌우 화살표
   &__arrow {
     position: absolute;
+    z-index: 1;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
@@ -263,4 +292,13 @@
       height: 10px;
     }
   }
+}
+@keyframes promotion-banner-enter {
+  from { transform: translateX(var(--slide-enter)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes promotion-banner-exit {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--slide-exit)); }
 }

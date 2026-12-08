@@ -7,7 +7,7 @@ const categories = [
     id: 'all',
     name: '전체상품',
     image: '/images/product/category-all.svg',
-    activeImage: '/images/product/category-all-active.svg',
+    activeImage: '/images/product/category-all-figma-active.svg',
     path: '/products'
   },
   {
