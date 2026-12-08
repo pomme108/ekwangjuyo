@@ -3,21 +3,149 @@
   "scope": "링크된 갤러리 첫 페이지의 상단 리뷰와 리뷰 목록",
   "catalog": "로컬 상품 JSON 및 선물세트 데이터",
   "priceBasis": "선물세트 로컬 표시가 우선, 그 외 로컬 상품 JSON 판매가",
-  "reviewCount": 160,
-  "productCount": 38,
+  "reviewCount": 347,
+  "productCount": 78,
   "products": [
     {
       "productId": 8654,
+      "reviewCount": 24,
       "averageRating": 4.9,
       "productName": "미 시리즈 여울잔 2P",
       "localPriceKrw": 45900,
       "officialProductUrl": "https://ekwangjuyo.com/product/미-시리즈-여울잔-2p/8654/",
       "reviews": [
         {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "받아보니까 기대했던 것보더 더 예뻐서 맘에 들어요!!\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-07-28 02:33:16 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26812/"
+        },
+        {
+          "date": "2026-10-09",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27085/"
+        },
+        {
+          "date": "2026-09-11",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😍 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26988/"
+        },
+        {
+          "date": "2026-09-07",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🌈 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26974/"
+        },
+        {
+          "date": "2026-07-30",
+          "rating": 5,
+          "summary": "고급스러워보여요~소리도 즐겁고..세일해서 저렴하게 구매해서 더 만족합니다.\n\n(2026-07-29 23:56:07 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26871/"
+        },
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🍀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26838/"
+        },
+        {
           "date": "2026-07-28",
-          "summary": "실물이 기대 이상이었다는 평가.",
-          "section": "상단 리뷰",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😍😍",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26734/"
+        },
+        {
+          "date": "2026-07-27",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😍😍",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26714/"
+        },
+        {
+          "date": "2026-07-27",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26680/"
+        },
+        {
+          "date": "2026-07-24",
+          "rating": 3,
+          "summary": "무난무난 하네요 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26641/"
+        },
+        {
+          "date": "2026-07-22",
+          "rating": 5,
+          "summary": "생각보다\n크고 조아요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26555/"
+        },
+        {
+          "date": "2026-07-22",
+          "rating": 5,
+          "summary": "생각보다 크네요 뚱뚱한게 너무 귀여워요\n잔 크기는 손바닥만해요\n막걸리잔으로도 디저트볼로도 좋을것같아요\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-07-21 17:22:41 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26547/"
+        },
+        {
+          "date": "2026-06-11",
+          "rating": 5,
+          "summary": "디자인이 맘에  들어요~ 찬기나 잔으로 다양하게 사용할거 같아요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26475/"
+        },
+        {
+          "date": "2026-05-16",
+          "rating": 5,
+          "summary": "소리도 좋고 잔도 너무 예뻐요~\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-05-15 19:55:36 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26445/"
+        },
+        {
+          "date": "2026-05-10",
+          "rating": 5,
+          "summary": "너무예쁘고  아이스크림.소스 담기 좋아요.\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-05-09 13:22:59 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26436/"
+        },
+        {
+          "date": "2026-04-30",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🙂 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26426/"
+        },
+        {
+          "date": "2026-04-28",
+          "rating": 4,
+          "summary": "만족할 만큼 좋은 상품이에요😆 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26417/"
+        },
+        {
+          "date": "2026-04-27",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26416/"
+        },
+        {
+          "date": "2026-04-22",
+          "rating": 5,
+          "summary": "실물이 더 예쁘고 사이즈도 적당해서 활용도가 높을 것 같아요!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26408/"
         }
       ]
     },
@@ -30,92 +158,187 @@
       "officialProductUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/",
       "reviews": [
         {
-          "date": "2026-11-06",
-          "attributes": {"usage": "선물 포장", "tableSetting": "미확인", "colors": ["담백색"]},
-          "summary": "이쁘고 패키지도 잘돼서 옵니다. 괜찮네요!",
-          "section": "사진 후기",
-          "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
-          "image": "/images/community/review/customer-review-7263-2x.webp",
-          "author": "네이버 페이 구**"
+          "date": "2026-12-08",
+          "rating": 5,
+          "summary": "쇼핑백 아주 좋습니다\n\n(2026-12-07 09:08:43 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27170/"
+        },
+        {
+          "date": "2026-12-04",
+          "rating": 5,
+          "summary": "한참 고민하다 골랐는데 지금은 하나도 후회 없어요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27164/"
         },
         {
           "date": "2026-11-29",
+          "rating": 5,
           "summary": "생각보다 훨씬 좋네요🙂 이 정도일 줄은 정말 몰랐어요",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
-          "author": "비회원"
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27152/"
         },
         {
-          "date": null,
-          "summary": "포장이 단정해서 선물하기 좋았어요",
+          "date": "2026-11-24",
+          "rating": 5,
+          "summary": "여기서 사길 잘한 것 같아요. 다음에도 이용할게요",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
-          "author": "이**",
-          "observedAge": {
-            "weeks": 1,
-            "date": "2026-12-03"
-          }
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27146/"
         },
         {
-          "date": "2026-09-25",
-          "attributes": {"usage": "선물 포장", "tableSetting": "미확인", "colors": []},
-          "summary": "포장이 깔끔해서 좋았어요.",
-          "section": "사진 후기",
-          "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
-          "image": "/images/community/review/customer-review-7263-a9b16044d6fbc4e179002dc3477bfb1f.webp",
-          "author": "네이버 페이 구**"
+          "date": "2026-11-20",
+          "rating": 5,
+          "summary": "포장이 단정해서 선물하기 좋았어요\n\n(2026-11-19 12:23:48 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27141/"
         },
         {
-          "date": "2026-09-08",
-          "attributes": {"usage": "선물 포장", "tableSetting": "미확인", "colors": []},
-          "summary": "소리잔과 오동나무를 주문한 뒤 포장이 필요해 추가로 주문했어요.",
-          "section": "사진 후기",
-          "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
-          "image": "/images/community/review/customer-review-7263-38399f1f8898ae3d920d6d2887e73635.webp",
-          "author": "네이버 페이 구**"
+          "date": "2026-11-06",
+          "rating": 5,
+          "summary": "이쁘고 패키지도 잘돼서 옵니다. 괜찮네요!\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-11-05 09:47:23 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27129/"
         },
         {
-          "date": "2026-07-28",
-          "attributes": {"usage": "선물 포장", "tableSetting": "일상 한식", "colors": []},
-          "summary": "집들이 선물로 건넸는데 받는 사람이 무척 기뻐해서 저도 좋았어요.",
-          "section": "사진 후기",
-          "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
-          "image": "/images/community/review/customer-review-7263-153e39f1a8adf654f4cdd27e03b50057.webp",
-          "author": "네이버 페이 구**"
+          "date": "2026-10-31",
+          "rating": 1,
+          "summary": "고객센터에 글을 남겨도 전화를 해도 연락이 하나도 안됨",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27122/"
         },
         {
-          "date": "2026-04-10",
-          "attributes": {"usage": "선물 포장", "tableSetting": "미확인", "colors": []},
-          "summary": "생각했던 것보다 작지만 귀여워요.",
-          "section": "사진 후기",
-          "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
-          "image": "/images/community/review/customer-review-7263-ea0251144c937176a28f352c1614f5aa.webp",
-          "author": "네이버 페이 구**"
+          "date": "2026-10-10",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🙂 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27090/"
+        },
+        {
+          "date": "2026-10-10",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😆 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27088/"
         },
         {
           "date": "2026-10-03",
-          "attributes": {"usage": "선물 포장", "tableSetting": "미확인", "colors": []},
-          "summary": "상자에 맞추느라 쇼핑백이 구겨진 상태로 와서 선물용으로 쓰기 아쉬웠어요.",
-          "section": "사진 후기",
-          "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
-          "image": "/images/community/review/customer-review-7263-cd45daa8b3ac1c577baf088b4717e54c.webp",
-          "author": "이**"
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 👍👍",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27064/"
+        },
+        {
+          "date": "2026-10-03",
+          "rating": 1,
+          "summary": "쇼핑백 박스에 맞게 구겨서 주시면 어쩌시나요...ㅜ\n선물용인데 구겨진 쇼핑백은 좀 그렇네요...",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27062/"
+        },
+        {
+          "date": "2026-09-28",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.👍 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27054/"
+        },
+        {
+          "date": "2026-09-25",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😃 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27043/"
+        },
+        {
+          "date": "2026-09-25",
+          "rating": 4,
+          "summary": "깔끔한 포장 좋았습니다.\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-09-24 17:01:28 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27040/"
         },
         {
           "date": "2026-09-24",
-          "attributes": {"usage": "선물 포장", "tableSetting": "티타임", "colors": []},
-          "summary": "안전하게 꼼꼼히 포장해 빠르게 보내줘서 고마웠어요.",
-          "section": "사진 후기",
-          "sourceUrl": "https://ekwangjuyo.com/product/선물-포장-배송메세지에-선물-포장-원하는-품목-기재-필수-미기재시-품목-임의-포장/7263/#prd-review",
-          "image": "/images/community/review/customer-review-7263-1fd918423d246960ed5d6c7689146581.webp",
-          "author": "이**"
+          "rating": 5,
+          "summary": "포장과 배송이 정확했어요.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27038/"
+        },
+        {
+          "date": "2026-09-24",
+          "rating": 5,
+          "summary": "포장과 배송이 좋았는데 결과적으로 500 원 더 냈어요.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27037/"
+        },
+        {
+          "date": "2026-09-24",
+          "rating": 5,
+          "summary": "꼼쏨히 안전하게 신경써서 포장하여 빠른 베송에\n감사힙니다",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27036/"
+        },
+        {
+          "date": "2026-09-22",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😆 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27029/"
+        },
+        {
+          "date": "2026-09-20",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27017/"
+        },
+        {
+          "date": "2026-09-18",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😍 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27016/"
+        },
+        {
+          "date": "2026-09-16",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 👍👍",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27007/"
+        },
+        {
+          "date": "2026-09-16",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😆 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27002/"
+        },
+        {
+          "date": "2026-09-14",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.👍 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26997/"
+        },
+        {
+          "date": "2026-09-11",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🌈 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26989/"
+        },
+        {
+          "date": "2026-09-09",
+          "rating": 5,
+          "summary": "잔 너무 이쁘고 소리도 너무 좋아요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26983/"
         }
       ],
-      "reviewCount": 251
+      "reviewCount": 258
     },
     {
       "productId": 8803,
-      "averageRating": 4.8,
+      "reviewCount": 13,
+      "averageRating": 4.6,
       "colorVariants": [
         {
           "name": "백색&회색",
@@ -138,27 +361,101 @@
       "officialProductUrl": "https://ekwangjuyo.com/product/목부용-담화-원형-턱-접시-2p-15cm-20cm/8803/",
       "reviews": [
         {
+          "date": "2026-11-18",
+          "rating": 5,
+          "summary": "재구매 의사 있어요😃 다음에도 망설임 없이 또 살 거예요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27140/"
+        },
+        {
+          "date": "2026-10-21",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😃 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27115/"
+        },
+        {
+          "date": "2026-10-13",
+          "rating": 3,
+          "summary": "무난한 상품이에요 😶 감사합니다",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27097/"
+        },
+        {
+          "date": "2026-10-10",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🌈 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27089/"
+        },
+        {
+          "date": "2026-10-09",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😀😀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27084/"
+        },
+        {
+          "date": "2026-10-08",
+          "rating": 5,
+          "summary": "아주아주 좋아요~~~\n\n(2026-10-07 07:12:16 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27081/"
+        },
+        {
+          "date": "2026-10-03",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😍😍",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27063/"
+        },
+        {
+          "date": "2026-09-17",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27009/"
+        },
+        {
+          "date": "2026-09-11",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26987/"
+        },
+        {
+          "date": "2026-09-11",
+          "rating": 1,
+          "summary": "만족하지는 못했어요 노코멘트 할게요.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26986/"
+        },
+        {
+          "date": "2026-09-09",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26981/"
+        },
+        {
+          "date": "2026-09-08",
+          "rating": 5,
+          "summary": "아주아주 좋아요~~~\n\n(2026-09-07 20:28:52 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26978/"
+        },
+        {
           "date": "2026-08-30",
-          "summary": "안전한 포장과 선물용 크기, 협업 디자인을 긍정 평가.",
-          "section": "상단 리뷰",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
-        },
-        {
-          "date": "2026-10-07",
-          "summary": "구매 만족.",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.👍 감사합니다!",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
-        },
-        {
-          "date": null,
-          "summary": "구매 만족.",
-          "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26954/"
         }
       ]
     },
     {
       "productId": 8118,
+      "reviewCount": 10,
       "averageRating": 5,
       "productName": "월백 4인 그릇세트 20P",
       "localPriceKrw": 507450,
@@ -174,7 +471,8 @@
     },
     {
       "productId": 8288,
-      "averageRating": 4.8,
+      "reviewCount": 16,
+      "averageRating": 4.5,
       "colorVariants": [
         {
           "name": "담백색",
@@ -197,15 +495,129 @@
       "officialProductUrl": "https://ekwangjuyo.com/product/담-시리즈-찬기-17cm/8288/",
       "reviews": [
         {
-          "date": "2026-03-04",
-          "summary": "고급스럽고 우아한 인상.",
-          "section": "상단 리뷰",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
+          "date": "2026-03-05",
+          "rating": 5,
+          "summary": "고급스럽고 우아합니다\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-03-04 19:32:44 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26292/"
+        },
+        {
+          "date": "2026-09-22",
+          "rating": 5,
+          "summary": "사용할수록 실용적이예요\n일단 넘 가벼워서 제일조아요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27027/"
+        },
+        {
+          "date": "2026-09-14",
+          "rating": 4,
+          "summary": "꼼꼼하게 포장되어 도착했어요~\n가볍고 사용하기 조아요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26991/"
+        },
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😀😀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26855/"
+        },
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요👍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26761/"
+        },
+        {
+          "date": "2026-04-04",
+          "rating": 4,
+          "summary": "적당한사이즈 좋아요 색감도 이뻐요\n\n(2026-04-03 13:19:33 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26341/"
+        },
+        {
+          "date": "2026-03-16",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😀😀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26314/"
+        },
+        {
+          "date": "2026-03-12",
+          "rating": 4,
+          "summary": "선물했는데 맘에들어합니다\n\n(2026-03-11 09:08:51 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26305/"
+        },
+        {
+          "date": "2026-03-12",
+          "rating": 4,
+          "summary": "선물했는데 맘에들어합니다\n\n(2026-03-11 09:08:45 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26304/"
+        },
+        {
+          "date": "2026-03-05",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26295/"
+        },
+        {
+          "date": "2025-09-27",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🌈🌈",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25948/"
+        },
+        {
+          "date": "2025-08-14",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25815/"
+        },
+        {
+          "date": "2025-07-18",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🍀🍀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25539/"
+        },
+        {
+          "date": "2025-07-18",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😃 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25512/"
+        },
+        {
+          "date": "2025-07-12",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😆 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25277/"
+        },
+        {
+          "date": "2025-05-22",
+          "rating": 1,
+          "summary": "흠..😐",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25093/"
+        },
+        {
+          "date": "2024-09-27",
+          "rating": 5,
+          "summary": "색이 곱고 반찬 담기 좋은 크기이에요. 하얀 식탁과 잘 어울려요.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/24543/"
         }
       ]
     },
     {
       "productId": 8569,
+      "reviewCount": 2,
       "averageRating": 5,
       "image": "/images/community/review/hangyeol-irregular-bowl-22cm.png",
       "productName": "한결 비정형 볼 22cm",
@@ -228,7 +640,8 @@
     },
     {
       "productId": 8621,
-      "averageRating": 4.8,
+      "reviewCount": 8,
+      "averageRating": 3.9,
       "productName": "매듭잔 2P",
       "localPriceKrw": 39500,
       "officialProductUrl": "https://ekwangjuyo.com/product/매듭잔-2p/8621/",
@@ -343,81 +756,378 @@
           "author": "b-ro*****"
         }
       ],
-      "reviewCount": 264
+      "reviewCount": 43
     },
     {
       "productId": 8133,
+      "reviewCount": 138,
       "averageRating": 4.9,
       "productName": "미 시리즈 소리잔 2P",
       "localPriceKrw": 35000,
       "officialProductUrl": "https://ekwangjuyo.com/product/미-시리즈-소리잔-2p/8133/",
       "reviews": [
         {
-          "date": null,
-          "summary": "고급스러운 외관과 포장·배송에 만족.",
+          "date": "2026-12-05",
+          "rating": 5,
+          "summary": "받자마자 기분이 좋아졌어요 ㅎㅎ 이걸로 정착할게요",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27165/"
         },
         {
-          "date": null,
-          "summary": "제품 품질에 만족.",
+          "date": "2026-12-04",
+          "rating": 5,
+          "summary": "딱 제가 원하던 거예요! 보는 순간 마음에 쏙 들었어요",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27162/"
         },
         {
-          "date": null,
-          "summary": "구매 만족.",
+          "date": "2026-11-04",
+          "rating": 5,
+          "summary": "너무 좋아서 주변 사람들한테도 추천하고 싶어요😍",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27125/"
         },
         {
-          "date": null,
-          "summary": "구매 만족.",
+          "date": "2026-11-04",
+          "rating": 5,
+          "summary": "딱 제가 원하던 거예요! 보는 순간 마음에 쏙 들었어요",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27124/"
+        },
+        {
+          "date": "2026-10-07",
+          "rating": 5,
+          "summary": "너무 예쁘고 고급진 그릇들 사랑스러워요 \n포장과 배송도 아주 만족해요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27080/"
+        },
+        {
+          "date": "2026-10-07",
+          "rating": 5,
+          "summary": "만족할만큼 좋은 제품입니다",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27079/"
+        },
+        {
+          "date": "2026-10-01",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🌈🌈",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27059/"
+        },
+        {
+          "date": "2026-09-28",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🌈 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27052/"
+        },
+        {
+          "date": "2026-09-15",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🙂🙂",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27001/"
+        },
+        {
+          "date": "2026-09-09",
+          "rating": 5,
+          "summary": "이쁘고 소리도 너무 좋아요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26982/"
+        },
+        {
+          "date": "2026-09-01",
+          "rating": 5,
+          "summary": "선물용으로 이것 저것 고민하다 구매했어요.\n막상 받아 보니 색이 은은하니 정말 예쁘고 귀엽더라구요.\n친구가 좋아 할 거 같아요~",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26960/"
+        },
+        {
+          "date": "2026-08-25",
+          "rating": 5,
+          "summary": "고급진 찻잔입니다 \n명상이나 분위기 타고 싶을때 술이나 차 한모금하면\n좋을듯 합니다.\n\n(2026-08-24 08:23:22 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26943/"
+        },
+        {
+          "date": "2026-08-17",
+          "rating": 5,
+          "summary": "디자인이나 품질도 만족합니다",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26918/"
+        },
+        {
+          "date": "2026-07-30",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🍀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26870/"
+        },
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😀 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26822/"
+        },
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26798/"
+        },
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😃 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26782/"
+        },
+        {
+          "date": "2026-07-27",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🙂 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26702/"
+        },
+        {
+          "date": "2026-07-27",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🌈🌈",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26701/"
         }
       ]
     },
     {
       "productId": 8169,
+      "reviewCount": 53,
       "averageRating": 4.8,
       "productName": "미 시리즈 구슬잔 2P",
       "localPriceKrw": 34000,
       "officialProductUrl": "https://ekwangjuyo.com/product/미-시리즈-구슬잔-2p/8169/",
       "reviews": [
         {
-          "date": "2026-10-06",
-          "summary": "외관과 잔에서 나는 소리가 마음에 들고 자주 쓸 예정.",
+          "date": "2026-10-21",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😆😆",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27114/"
         },
         {
-          "date": null,
-          "summary": "고급스러운 외관과 부드러운 질감에 만족.",
+          "date": "2026-10-07",
+          "rating": 5,
+          "summary": "진짜 너무 이뻐요. 소리도 너무 좋고 자주 사용할 것 같애요.\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-10-06 22:07:04 에 등록된 네이버 페이 구매평)",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27078/"
+        },
+        {
+          "date": "2026-10-05",
+          "rating": 5,
+          "summary": "고급스러운 디자인 부드러운 질감",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27068/"
+        },
+        {
+          "date": "2026-09-21",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😍 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27018/"
+        },
+        {
+          "date": "2026-07-23",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🙂 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26596/"
+        },
+        {
+          "date": "2026-05-20",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🌈 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26455/"
+        },
+        {
+          "date": "2026-04-25",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🌈 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26415/"
+        },
+        {
+          "date": "2026-04-21",
+          "rating": 5,
+          "summary": "짤랑짤랑 소리도 이쁘고 잔도 이쁘네여\n\n(2026-04-20 17:09:52 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26403/"
+        },
+        {
+          "date": "2026-04-20",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😆 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26401/"
+        },
+        {
+          "date": "2026-04-14",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26370/"
+        },
+        {
+          "date": "2026-04-10",
+          "rating": 5,
+          "summary": "샹각보다 작은데 귀여워요 ㅎㅎ\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-04-09 22:31:10 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26359/"
+        },
+        {
+          "date": "2026-03-13",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🌈🌈",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26310/"
+        },
+        {
+          "date": "2026-03-02",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26286/"
+        },
+        {
+          "date": "2026-02-06",
+          "rating": 1,
+          "summary": "흠..😐",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26221/"
+        },
+        {
+          "date": "2026-01-20",
+          "rating": 1,
+          "summary": "운이 안 좋았던 건가..😨 다음 번엔 더 좋은 상품으로 준비해주세요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26164/"
+        },
+        {
+          "date": "2025-12-20",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🌈 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26085/"
+        },
+        {
+          "date": "2025-11-03",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🍀🍀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26036/"
+        },
+        {
+          "date": "2025-10-07",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 👍👍",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25985/"
+        },
+        {
+          "date": "2025-10-07",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🙂🙂",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25983/"
         }
       ]
     },
     {
       "productId": 8119,
+      "reviewCount": 10,
       "averageRating": 4.8,
       "productName": "월백 2인 그릇세트 12P",
       "localPriceKrw": 294100,
       "officialProductUrl": "https://ekwangjuyo.com/product/월백-2인-그릇세트-12p/8119/",
       "reviews": [
         {
-          "date": "2026-10-06",
-          "summary": "유행을 타지 않는 형태와 색상에 만족.",
+          "date": "2026-10-14",
+          "rating": 3,
+          "summary": "무난무난 하네요 감사합니다!",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27100/"
+        },
+        {
+          "date": "2026-10-07",
+          "rating": 5,
+          "summary": "유행을 안타고  모양이나 색이 너무이쁩니다\n\n(2026-10-06 18:17:42 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27077/"
+        },
+        {
+          "date": "2026-09-17",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27011/"
+        },
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🌈 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26770/"
+        },
+        {
+          "date": "2026-07-22",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😍 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26587/"
+        },
+        {
+          "date": "2026-07-22",
+          "rating": 5,
+          "summary": "월백 2인, 4인 세트 구매하였는데 무광 화이트 색이 너무 마음에 들고, 아껴서 예쁘게 잘 쓰도록 하겠습니다🥰",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26581/"
+        },
+        {
+          "date": "2026-07-22",
+          "rating": 5,
+          "summary": "그릇이 너무 이쁘고 고풍스럽습니다. 사이즈도 딱 갠찮고 너무좋아요 잘사용해보겠습니다. 감사합니다\n\n(2026-07-21 18:36:58 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26545/"
+        },
+        {
+          "date": "2025-10-09",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🌈🌈",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25989/"
+        },
+        {
+          "date": "2025-07-20",
+          "rating": 5,
+          "summary": "달항아리처럼 묵직한 아래부분과 잘 여며진 윗부분의 곡선이 절묘합니다. 매끼니마다 기분이 좋아져요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25708/"
+        },
+        {
+          "date": "2025-07-12",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😍 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25208/"
         }
       ]
     },
     {
       "productId": 8141,
       "image": "/images/product/gift/dam-dinner-set-20p/mixed.png",
-      "averageRating": 4.9,
+      "averageRating": 5,
       "productName": "담 시리즈 4인 그릇세트 20P",
       "localPriceKrw": 320800,
       "officialProductUrl": "https://ekwangjuyo.com/product/담-시리즈-4인-그릇세트-20p/8141/",
@@ -524,7 +1234,7 @@
           }
         }
       ],
-      "reviewCount": 354
+      "reviewCount": 43
     },
     {
       "productId": 8542,
@@ -612,11 +1322,11 @@
           "author": "dltj*******"
         }
       ],
-      "reviewCount": 66
+      "reviewCount": 10
     },
     {
       "productId": 8666,
-      "averageRating": 5,
+      "averageRating": null,
       "productName": "선 시리즈 수저받침",
       "localPriceKrw": 11000,
       "officialProductUrl": "https://ekwangjuyo.com/product/선-시리즈-수저받침/8666/",
@@ -637,7 +1347,7 @@
           "image": "/images/community/review/seon-spoon-rest/gray-blue.png"
         }
       ],
-      "reviewCount": 16,
+      "reviewCount": 0,
       "reviews": [
         {
           "summary": "깔끔하고 단아합니다! 아주 맘에 듭니다~~",
@@ -658,6 +1368,7 @@
     },
     {
       "productId": 8434,
+      "reviewCount": 3,
       "averageRating": 5,
       "productName": "수 시리즈 수저받침",
       "localPriceKrw": 8000,
@@ -678,7 +1389,7 @@
       "productName": "선 시리즈 2인 공기대접 세트 4P",
       "localPriceKrw": 94000,
       "officialProductUrl": "https://ekwangjuyo.com/product/선-시리즈-2인-공기대접-세트-4p/8663/",
-      "reviewCount": 12,
+      "reviewCount": 2,
       "reviews": [
         {
           "date": null,
@@ -750,6 +1461,7 @@
     },
     {
       "productId": 8662,
+      "reviewCount": 4,
       "averageRating": 5,
       "colorVariants": [
         {
@@ -878,7 +1590,7 @@
           "author": "juli*******"
         }
       ],
-      "reviewCount": 162
+      "reviewCount": 19
     },
     {
       "productId": 8695,
@@ -892,14 +1604,14 @@
           "date": "2026-10-06",
           "summary": "잘 산 것 같아 기분이 좋아요 😆😆",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/product/단종-국화문-운백색-찬기-17cm/8695/#prd-review",
+          "sourceUrl": "https://ekwangjuyo.com/article/상품-리뷰/4/27070/",
           "author": "오**"
         },
         {
           "date": "2026-07-29",
           "summary": "만족할 만큼 좋은 상품이에요😍 감사합니다.",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/product/단종-국화문-운백색-찬기-17cm/8695/#prd-review",
+          "sourceUrl": "https://ekwangjuyo.com/article/상품-리뷰/4/26845/",
           "author": "비회원"
         }
       ],
@@ -917,7 +1629,7 @@
           "date": "2026-10-06",
           "summary": "잘 산 것 같아 기분이 좋아요 😍😍",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/product/단종-국화문-유백색-찬기-17cm/8719/#prd-review",
+          "sourceUrl": "https://ekwangjuyo.com/article/상품-리뷰/4/27069/",
           "author": "오**"
         }
       ],
@@ -925,8 +1637,8 @@
     },
     {
       "productId": 8608,
-      "averageRating": 4.9,
-      "reviewCount": 102,
+      "averageRating": 4.4,
+      "reviewCount": 8,
       "productName": "담 시리즈 낮은 머그 300ML 2P",
       "localPriceKrw": 44000,
       "officialProductUrl": "https://ekwangjuyo.com/product/담-시리즈-낮은-머그-300ml-2p/8608/",
@@ -1052,6 +1764,7 @@
     },
     {
       "productId": 8802,
+      "reviewCount": 10,
       "averageRating": 4,
       "productName": "목부용 담화 소리잔 2P",
       "localPriceKrw": 57000,
@@ -1122,25 +1835,105 @@
           }
         }
       ],
-      "reviewCount": 20
+      "reviewCount": 21
     },
     {
       "productId": 8409,
+      "reviewCount": 13,
       "averageRating": 5,
       "productName": "돋을문 2인 다기 세트 6P",
       "localPriceKrw": 130000,
       "officialProductUrl": "https://ekwangjuyo.com/product/돋을문-2인-다기-세트-6p/8409/",
       "reviews": [
         {
-          "date": "2026-10-01",
-          "summary": "배송이 빨랐다는 평가.",
+          "date": "2026-12-08",
+          "rating": 5,
+          "summary": "선물용으로 아주 좋습니다 :)\n\n(2026-12-07 09:08:33 에 등록된 네이버 페이 구매평)",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27169/"
+        },
+        {
+          "date": "2026-10-02",
+          "rating": 5,
+          "summary": "빠른 배송 감사합니다.\n\n(2026-10-01 18:47:45 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27060/"
+        },
+        {
+          "date": "2026-05-15",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🍀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26439/"
+        },
+        {
+          "date": "2025-12-08",
+          "rating": 5,
+          "summary": "너무 마음에 들었는데 품절이라서 재입고 되기를 기다렸다가 주문했어요 주문하길 잘했다는 생각이 들어요 화면보다가 실물이 훨씬 이뻐요!!!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26074/"
+        },
+        {
+          "date": "2025-10-09",
+          "rating": 5,
+          "summary": "선물로 너무 좋고, 만족합니다🤗",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25991/"
+        },
+        {
+          "date": "2025-10-07",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25982/"
+        },
+        {
+          "date": "2025-09-26",
+          "rating": 5,
+          "summary": "빠른 배송이 좋습니다.\n\n(2025-09-25 11:01:51 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25937/"
+        },
+        {
+          "date": "2025-09-25",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😃😃",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25931/"
+        },
+        {
+          "date": "2025-08-14",
+          "rating": 5,
+          "summary": "고급스럽고 품질이 좋네요\n\n(2025-08-13 18:29:06 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25807/"
+        },
+        {
+          "date": "2025-08-11",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😃 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25806/"
+        },
+        {
+          "date": "2025-07-18",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😆😆",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25568/"
+        },
+        {
+          "date": "2025-07-14",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🌈 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25413/"
         }
       ]
     },
     {
       "productId": 8516,
+      "reviewCount": 14,
       "averageRating": 5,
       "productName": "백합 4인 그릇세트 20P",
       "localPriceKrw": 499000,
@@ -1164,10 +1957,102 @@
       ],
       "reviews": [
         {
-          "date": null,
-          "summary": "구매 만족.",
+          "date": "2026-10-01",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요👍 감사합니다.",
           "section": "리뷰 목록",
-          "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27058/"
+        },
+        {
+          "date": "2026-09-16",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🌈 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27006/"
+        },
+        {
+          "date": "2026-09-08",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🍀 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26979/"
+        },
+        {
+          "date": "2026-08-01",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🍀 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26896/"
+        },
+        {
+          "date": "2026-07-23",
+          "rating": 5,
+          "summary": "꼼꼼히 포장돼서 왔어요. 아직 사용은 안해봤지만 만족스럽습니다",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26614/"
+        },
+        {
+          "date": "2026-04-02",
+          "rating": 5,
+          "summary": "손님 접대용으로도 너무좋고 일상생활에서 써도 안질리고 고급지고 좋습니다\n\n(2026-04-01 20:25:54 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26338/"
+        },
+        {
+          "date": "2026-02-12",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🍀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26248/"
+        },
+        {
+          "date": "2026-02-07",
+          "rating": 5,
+          "summary": "너무 이쁘고 고급스럽습니다.\n선물용으로 산건데 너무이뻐서 제가쓰려고 하나 더샀습니다. 지금사야합니다.\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-02-06 15:55:01 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26225/"
+        },
+        {
+          "date": "2026-02-06",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요👍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26223/"
+        },
+        {
+          "date": "2026-02-03",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😆😆",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26214/"
+        },
+        {
+          "date": "2026-02-03",
+          "rating": 5,
+          "summary": "집들이에 소중한 손님에게 대접할 수 있는 예쁜그릇이었습니다. 플레이팅에 아쉬움이 남지만 사길 잘했습니다ㅠㅠ\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-02-02 22:58:29 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26212/"
+        },
+        {
+          "date": "2025-08-22",
+          "rating": 5,
+          "summary": "포장 진짜 꼼꼼하게 보내주셨어요. 색상도 믹스되어있어서 더 이뻐요. 1개씩만 있는 그릇은 추가로 사서 짝 맞췄어요~! 신혼 식기로 딱이에요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25827/"
+        },
+        {
+          "date": "2025-08-01",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😆 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25786/"
+        },
+        {
+          "date": "2025-07-20",
+          "rating": 5,
+          "summary": "예쁘고 생각보다 너무 가벼워서 놀랐어요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25676/"
         }
       ]
     },
@@ -1342,10 +2227,11 @@
           "author": "euns********"
         }
       ],
-      "reviewCount": 76
+      "reviewCount": 3
     },
     {
       "productId": 8161,
+      "reviewCount": 1,
       "averageRating": 1,
       "productName": "청자 네 쪽 접이 면기 19cm",
       "localPriceKrw": 108000,
@@ -1362,7 +2248,7 @@
     },
     {
       "productId": 8643,
-      "averageRating": 4.9,
+      "averageRating": 4.3,
       "productName": "미각 색 면기 17cm",
       "localPriceKrw": 34400,
       "officialProductUrl": "https://ekwangjuyo.com/product/미각-색-면기-17cm/8643/",
@@ -1378,7 +2264,7 @@
           "image": "/images/community/review/migak-color-noodle-bowl-17cm/light-sand.png"
         }
       ],
-      "reviewCount": 14,
+      "reviewCount": 3,
       "reviews": [
         {
           "date": "2026-11-06",
@@ -1455,7 +2341,7 @@
       "localPriceKrw": 19000,
       "officialProductUrl": "https://ekwangjuyo.com/product/분홍색-다용도-볼/8708/",
       "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202610/ae4219d5504b06325e914f1fc57c4ee7.jpg",
-      "reviewCount": 8,
+      "reviewCount": 9,
       "reviews": [
         {
           "date": null,
@@ -1479,7 +2365,7 @@
     },
     {
       "productId": 8287,
-      "averageRating": 4.9,
+      "averageRating": 5,
       "productName": "담 시리즈 원형 볼 24cm",
       "localPriceKrw": 44000,
       "officialProductUrl": "https://ekwangjuyo.com/product/담-시리즈-원형-볼-24cm/8287/",
@@ -1500,7 +2386,7 @@
           "image": "/images/community/review/dam-round-bowl-24cm/green.png"
         }
       ],
-      "reviewCount": 76,
+      "reviewCount": 3,
       "reviews": [
         {
           "date": null,
@@ -1518,12 +2404,12 @@
     },
     {
       "productId": 8397,
-      "averageRating": 4.9,
+      "averageRating": 4.5,
       "productName": "한결 삼단 나눔접시 30cm",
       "localPriceKrw": 46000,
       "officialProductUrl": "https://ekwangjuyo.com/product/한결-삼단-나눔접시-30cm/8397/",
       "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202610/f547d08074026f5d4105d0491d826695.jpg",
-      "reviewCount": 128,
+      "reviewCount": 11,
       "reviews": [
         {
           "date": null,
@@ -1568,7 +2454,7 @@
           "image": "/images/community/review/dam-spoon-rest/green.png"
         }
       ],
-      "reviewCount": 146,
+      "reviewCount": 12,
       "reviews": [
         {
           "date": null,
@@ -1615,7 +2501,7 @@
     },
     {
       "productId": 8393,
-      "averageRating": 4.9,
+      "averageRating": 4.6,
       "productName": "한결 면기 17cm 2P",
       "localPriceKrw": 102000,
       "officialProductUrl": "https://ekwangjuyo.com/product/한결-면기-17cm-2p/8393/",
@@ -1631,7 +2517,7 @@
           "image": "/images/community/review/hangyeol-noodle-bowl-17cm-2p/blue-white.png"
         }
       ],
-      "reviewCount": 51,
+      "reviewCount": 8,
       "reviews": [
         {
           "date": null,
@@ -1655,7 +2541,7 @@
     },
     {
       "productId": 8298,
-      "averageRating": 5,
+      "averageRating": 4.9,
       "productName": "담 시리즈 면기 17cm",
       "localPriceKrw": 36000,
       "officialProductUrl": "https://ekwangjuyo.com/product/담-시리즈-면기-17cm/8298/",
@@ -1676,7 +2562,7 @@
           "image": "/images/community/review/dam-noodle-bowl-17cm/green.png"
         }
       ],
-      "reviewCount": 55,
+      "reviewCount": 9,
       "reviews": [
         {
           "date": "2026-11-04",
@@ -1759,7 +2645,7 @@
     },
     {
       "productId": 8296,
-      "averageRating": 4.9,
+      "averageRating": 5,
       "productName": "담 시리즈 밥그릇 12cm",
       "localPriceKrw": 19000,
       "officialProductUrl": "https://ekwangjuyo.com/product/담-시리즈-밥그릇-12cm/8296/",
@@ -1780,7 +2666,7 @@
           "image": "/images/community/review/dam-rice-bowl-12cm/green.png"
         }
       ],
-      "reviewCount": 127,
+      "reviewCount": 13,
       "reviews": [
         {
           "date": null,
@@ -1895,7 +2781,7 @@
           "image": "/images/community/review/baekhap-round-plate-19cm/ivory.png"
         }
       ],
-      "reviewCount": 25,
+      "reviewCount": 2,
       "reviews": [
         {
           "date": null,
@@ -1935,7 +2821,7 @@
           "image": "/images/community/review/baekhap-round-plate-23cm/ivory.png"
         }
       ],
-      "reviewCount": 24,
+      "reviewCount": 2,
       "reviews": [
         {
           "date": null,
@@ -1954,6 +2840,881 @@
           "summary": "예상보다 큰 접시라 음식을 넉넉히 담기 좋았다고 합니다.",
           "section": "상품별 리뷰",
           "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
+        }
+      ]
+    },
+    {
+      "productId": 8142,
+      "productName": "담 시리즈 2인 그릇세트 12P",
+      "localPriceKrw": 179200,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8142",
+      "averageRating": 5,
+      "reviewCount": 22,
+      "image": "/images/product/gift/catalog-8142.jpg",
+      "reviews": [
+        {
+          "date": "2026-09-05",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😃 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26968/"
+        },
+        {
+          "date": "2026-08-14",
+          "rating": 5,
+          "summary": "디자인, 색깔, 촉감 모두 마음에 듭니다\n\n(2026-08-13 13:12:01 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26914/"
+        }
+      ]
+    },
+    {
+      "productId": 8659,
+      "productName": "선 시리즈 2인 그릇세트 12P",
+      "localPriceKrw": 210000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8659",
+      "averageRating": 5,
+      "reviewCount": 3,
+      "image": "/images/product/gift/catalog-8659.jpg",
+      "reviews": [
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "6인세트가 없어 2인, 4인으로 주문했는데 너무 만족합니다 :-) \n그릇도 가볍고 어느 음식을 담아도 너무 예뻐요!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26795/"
+        },
+        {
+          "date": "2026-06-29",
+          "rating": 5,
+          "summary": "너무 정갈하고 이뻐요~~\n지금 세일할때 얼른 사길 잘했어요~~\n포장도 너무 꼼꼼하게 잘 왔네요~~\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-06-28 18:31:22 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26488/"
+        }
+      ]
+    },
+    {
+      "productId": 8658,
+      "productName": "선 시리즈 4인 그릇세트 20P",
+      "localPriceKrw": 364500,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8658",
+      "averageRating": 4.9,
+      "reviewCount": 9,
+      "image": "/images/product/gift/catalog-8658.jpg",
+      "reviews": [
+        {
+          "date": "2026-07-30",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 👍👍",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26876/"
+        },
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "6인세트가 없어 2인, 4인으로 주문했는데 너무 만족합니다 :-) \n그릇도 가볍고 어느 음식을 담아도 너무 예뻐요!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26793/"
+        }
+      ]
+    },
+    {
+      "productId": 8131,
+      "productName": "미각 2인 그릇세트 12P",
+      "localPriceKrw": 288000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8131",
+      "averageRating": 5,
+      "reviewCount": 6,
+      "image": "/images/product/gift/catalog-8131.jpg",
+      "reviews": [
+        {
+          "date": "2026-05-19",
+          "rating": 5,
+          "summary": "집들이 선물로 구매했는데 받는분도 좋아하셔서 저도 만족스러웠습니다~",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26454/"
+        },
+        {
+          "date": "2026-05-05",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😃 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26434/"
+        }
+      ]
+    },
+    {
+      "productId": 8130,
+      "productName": "미각 4인 그릇세트 20P",
+      "localPriceKrw": 504000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8130",
+      "averageRating": 4.9,
+      "reviewCount": 9,
+      "image": "/images/product/gift/catalog-8130.jpg",
+      "reviews": [
+        {
+          "date": "2026-09-08",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요👍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26980/"
+        },
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🍀🍀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26758/"
+        }
+      ]
+    },
+    {
+      "productId": 8635,
+      "productName": "미각 색 2인 그릇세트 12P",
+      "localPriceKrw": 288000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8635",
+      "averageRating": 5,
+      "reviewCount": 1,
+      "image": "/images/product/migak-color-2in-12p-white.jpg",
+      "reviews": [
+        {
+          "date": "2026-04-18",
+          "rating": 5,
+          "summary": "친구의 결혼선물로 보냈어요. \n주는 사람도 받는 사람도 만족 스러웠던거 같아요.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26397/"
+        }
+      ]
+    },
+    {
+      "productId": 8634,
+      "productName": "미각 색 4인 그릇세트 20P",
+      "localPriceKrw": 471000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8634",
+      "averageRating": 5,
+      "reviewCount": 1,
+      "image": "/images/product/migak-color-4in-20p-mix.jpg",
+      "reviews": [
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26866/"
+        }
+      ]
+    },
+    {
+      "productId": 8396,
+      "productName": "한결 2인 그릇세트 12P",
+      "localPriceKrw": 343000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8396",
+      "averageRating": 5,
+      "reviewCount": 3,
+      "image": "/images/product/gift/catalog-8396.jpg",
+      "reviews": [
+        {
+          "date": "2026-05-19",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😆😆",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26451/"
+        },
+        {
+          "date": "2025-12-30",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🌈 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26109/"
+        }
+      ]
+    },
+    {
+      "productId": 8407,
+      "productName": "한결 4인 그릇세트 21P",
+      "localPriceKrw": 585000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8407",
+      "averageRating": 4.5,
+      "reviewCount": 11,
+      "image": "/images/product/gift/catalog-8407.jpg",
+      "reviews": [
+        {
+          "date": "2026-08-04",
+          "rating": 1,
+          "summary": "솔직히 조금 실망했어요. 다음 번엔 더 좋은 상품 부탁드려요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26902/"
+        },
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🙂 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26856/"
+        }
+      ]
+    },
+    {
+      "productId": 8127,
+      "productName": "백합 2인 그릇세트 12P",
+      "localPriceKrw": 291000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8127",
+      "averageRating": 4.9,
+      "reviewCount": 7,
+      "image": "/images/product/baekhap-2in-12p-white.jpg",
+      "reviews": [
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😆 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26748/"
+        },
+        {
+          "date": "2026-04-25",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26414/"
+        }
+      ]
+    },
+    {
+      "productId": 8123,
+      "productName": "수 시리즈 2인 그릇세트 12P",
+      "localPriceKrw": 184000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8123",
+      "averageRating": 5,
+      "reviewCount": 1,
+      "image": "/images/product/soo-2in-12p-products.jpg",
+      "reviews": [
+        {
+          "date": "2026-01-12",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😀 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26143/"
+        }
+      ]
+    },
+    {
+      "productId": 8518,
+      "productName": "수 시리즈 4인 그릇세트 19P",
+      "localPriceKrw": 316000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8518",
+      "averageRating": 4.7,
+      "reviewCount": 3,
+      "image": "/images/product/soo-4in-19p-products.jpg",
+      "reviews": [
+        {
+          "date": "2026-01-12",
+          "rating": 5,
+          "summary": "너무 정갈하고 이뻐요 강추강추합니다 \n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-01-11 15:51:19 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26142/"
+        }
+      ]
+    },
+    {
+      "productId": 8168,
+      "averageRating": 4.8,
+      "productName": "미 시리즈 구슬잔 4P",
+      "localPriceKrw": 68000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8168",
+      "image": "/images/product/cup-series/8168-products.jpg",
+      "reviewCount": 22,
+      "reviews": [
+        {
+          "date": "2026-07-30",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😀😀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26880/"
+        },
+        {
+          "date": "2026-06-23",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😆 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26483/"
+        }
+      ]
+    },
+    {
+      "productId": 8132,
+      "averageRating": 4.8,
+      "productName": "미 시리즈 소리잔 4P",
+      "localPriceKrw": 70000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8132",
+      "image": "/images/product/cup-series/8132-products.jpg",
+      "reviewCount": 44,
+      "reviews": [
+        {
+          "date": "2026-10-14",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😆😆",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27101/"
+        },
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😃 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26821/"
+        }
+      ]
+    },
+    {
+      "productId": 8308,
+      "averageRating": 5,
+      "productName": "귀얄 소리잔 2P",
+      "localPriceKrw": 76000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8308",
+      "image": "/images/product/cup-series/8308-products.jpg",
+      "reviewCount": 3,
+      "reviews": [
+        {
+          "date": "2026-11-24",
+          "rating": 5,
+          "summary": "생각보다 훨씬 좋네요😀 이 정도일 줄은 정말 몰랐어요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27147/"
+        },
+        {
+          "date": "2026-06-10",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😃 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26474/"
+        }
+      ]
+    },
+    {
+      "productId": 8480,
+      "averageRating": 4.4,
+      "productName": "미각 소리잔 2P",
+      "localPriceKrw": 70000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8480",
+      "image": "/images/product/cup-series/8480-products.jpg",
+      "reviewCount": 13,
+      "reviews": [
+        {
+          "date": "2026-11-30",
+          "rating": 5,
+          "summary": "지인 선물햇어요 예뻐요\n\n(2026-11-29 18:20:02 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27155/"
+        }
+      ]
+    },
+    {
+      "productId": 8058,
+      "averageRating": 4.4,
+      "productName": "월백 소리잔 2P",
+      "localPriceKrw": 70000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8058",
+      "image": "/images/product/cup-series/8058-products.jpg",
+      "reviewCount": 14,
+      "reviews": [
+        {
+          "date": "2026-10-08",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😆 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27083/"
+        }
+      ]
+    },
+    {
+      "productId": 8020,
+      "averageRating": 5,
+      "productName": "헤리티지 목단(현) 소리잔",
+      "localPriceKrw": 200000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8020",
+      "image": "/images/product/cup-series/8020-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-04-17",
+          "rating": 5,
+          "summary": "예뻐서 외국인 선물에 좋아요\n\n(2026-04-16 18:01:39 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26388/"
+        }
+      ]
+    },
+    {
+      "productId": 8019,
+      "averageRating": 5,
+      "productName": "헤리티지 목단(백) 소리잔",
+      "localPriceKrw": 200000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8019",
+      "image": "/images/product/cup-series/8019-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-04-17",
+          "rating": 5,
+          "summary": "예뻐서 외국인 선물에 좋아요\n\n(2026-04-16 18:01:27 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26386/"
+        }
+      ]
+    },
+    {
+      "productId": 8021,
+      "averageRating": null,
+      "productName": "백자 도라지문 소리잔",
+      "localPriceKrw": 200000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8021",
+      "image": "/images/product/cup-series/8021-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8016,
+      "averageRating": 5,
+      "productName": "백자 음각 목단문 소리잔",
+      "localPriceKrw": 150000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8016",
+      "image": "/images/product/cup-series/8016-products.jpg",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2026-01-25",
+          "rating": 5,
+          "summary": "소리가나니너무좋고활용도가좋아강추합니다",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26185/"
+        }
+      ]
+    },
+    {
+      "productId": 8017,
+      "averageRating": 5,
+      "productName": "청자 음각 목단문 소리잔",
+      "localPriceKrw": 150000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8017",
+      "image": "/images/product/cup-series/8017-products.jpg",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2026-01-25",
+          "rating": 5,
+          "summary": "생각보다소리잔색상이너무좋고실용적입니다",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26187/"
+        }
+      ]
+    },
+    {
+      "productId": 8134,
+      "averageRating": 5,
+      "productName": "미 시리즈 소리잔",
+      "localPriceKrw": 23000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8134",
+      "image": "/images/product/cup-series/8134-products.jpg",
+      "reviewCount": 10,
+      "reviews": [
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🙂 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26843/"
+        }
+      ]
+    },
+    {
+      "productId": 8140,
+      "averageRating": 5,
+      "productName": "담 시리즈 소리잔",
+      "localPriceKrw": 19550,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8140",
+      "image": "/images/product/cup-series/8140-products.jpg",
+      "reviewCount": 4,
+      "reviews": [
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "선물 받은친구가 너무 마음에 들어해요\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-07-27 23:11:55 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26730/"
+        }
+      ]
+    },
+    {
+      "productId": 8023,
+      "averageRating": null,
+      "productName": "분청 목부용문 소리잔",
+      "localPriceKrw": 200000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8023",
+      "image": "/images/product/cup-series/8023-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8309,
+      "averageRating": null,
+      "productName": "귀얄 소리잔",
+      "localPriceKrw": 38000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8309",
+      "image": "/images/product/cup-series/8309-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8481,
+      "averageRating": 4.5,
+      "productName": "미각 소리잔",
+      "localPriceKrw": 35000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8481",
+      "image": "/images/product/cup-series/8481-products.jpg",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2025-10-05",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😆 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25979/"
+        }
+      ]
+    },
+    {
+      "productId": 8059,
+      "averageRating": 5,
+      "productName": "월백 소리잔",
+      "localPriceKrw": 31500,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8059",
+      "image": "/images/product/cup-series/8059-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2025-10-23",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26017/"
+        }
+      ]
+    },
+    {
+      "productId": 5392,
+      "averageRating": 4.8,
+      "productName": "[소리잔] 오동나무 케이스",
+      "localPriceKrw": 8000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=5392",
+      "image": "/images/product/cup-series/5392-products.jpg",
+      "reviewCount": 20,
+      "reviews": [
+        {
+          "date": "2026-03-12",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😃 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26306/"
+        }
+      ]
+    },
+    {
+      "productId": 8811,
+      "averageRating": null,
+      "productName": "[보자기 포장] 담 시리즈 소리잔 2P",
+      "localPriceKrw": 43000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8811",
+      "image": "/images/product/cup-series/8811-products.jpg",
+      "colorVariants": [
+        {
+          "name": "담회색",
+          "swatch": "#B9B5B1",
+          "image": "/images/product/cup-series/8811-products.jpg"
+        },
+        {
+          "name": "담녹색",
+          "swatch": "#C5CBBC",
+          "image": "/images/product/cup-series/8811-damgreen.jpg"
+        }
+      ],
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8809,
+      "averageRating": 5,
+      "productName": "[보자기 포장] 월백 소리잔 2P",
+      "localPriceKrw": 78000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8809",
+      "image": "/images/product/cup-series/8809-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-11-28",
+          "rating": 5,
+          "summary": "너무 좋아서 주변 사람들한테도 추천하고 싶어요😃",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27151/"
+        }
+      ]
+    },
+    {
+      "productId": 8808,
+      "averageRating": 5,
+      "productName": "[보자기 포장] 미각 소리잔 2P",
+      "localPriceKrw": 78000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8808",
+      "image": "/images/product/cup-series/8808-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-09-10",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.👍 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26984/"
+        }
+      ]
+    },
+    {
+      "productId": 8807,
+      "averageRating": 5,
+      "productName": "[보자기 포장] 귀얄 소리잔 2P",
+      "localPriceKrw": 86000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8807",
+      "image": "/images/product/cup-series/8807-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-12-03",
+          "rating": 5,
+          "summary": "완전 만족이에요! 왜 진작 안 샀나 싶을 정도예요🍀🍀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27161/"
+        }
+      ]
+    },
+    {
+      "productId": 8066,
+      "averageRating": 5,
+      "productName": "월백 2인 공기대접 세트 6P (뚜껑 포함)",
+      "localPriceKrw": 138600,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8066",
+      "image": "/images/product/rice-bowl-set/8066-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-02-07",
+          "rating": 5,
+          "summary": "“이번 월백이 가장 맘에 듭니다!! 아름다우면서도 무겁지 않고 촉감도 좋습니다!”",
+          "section": "리뷰 원문 발췌",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26228/"
+        }
+      ]
+    },
+    {
+      "productId": 8067,
+      "averageRating": 4.6,
+      "productName": "월백 2인 공기대접 세트 4P",
+      "localPriceKrw": 102600,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8067",
+      "image": "/images/product/rice-bowl-set/8067-products.jpg",
+      "reviewCount": 14,
+      "reviews": [
+        {
+          "date": "2026-09-17",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요👍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27012/"
+        },
+        {
+          "date": "2026-08-15",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😃 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26915/"
+        },
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🍀🍀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26863/"
+        },
+        {
+          "date": "2026-07-28",
+          "rating": 4,
+          "summary": "넘 마음에드는 디자인입니다\n다만 사용해보니 광주요 다른 그릇처럼 그릇끼리 닿으면 줄 생겨서 금이 갔나 했어요\n이건 다른 접시 에도 비슷하게 생겨요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26792/"
+        }
+      ]
+    },
+    {
+      "productId": 8394,
+      "averageRating": 5,
+      "productName": "한결 2인 공기대접 세트 4P",
+      "localPriceKrw": 124000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8394",
+      "image": "/images/product/rice-bowl-set/8394-products.jpg",
+      "reviewCount": 3,
+      "reviews": [
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🌈 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26790/"
+        },
+        {
+          "date": "2025-12-06",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😆 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26072/"
+        },
+        {
+          "date": "2025-07-18",
+          "rating": 5,
+          "summary": "사이즈 색상 모두만족합니다!\n너무 예쁘요!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25496/"
+        }
+      ]
+    },
+    {
+      "productId": 8264,
+      "averageRating": 4.8,
+      "productName": "백합 2인 공기대접 세트 4P",
+      "localPriceKrw": 102000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8264",
+      "image": "/images/product/rice-bowl-set/8264-products.jpg",
+      "reviewCount": 5,
+      "reviews": [
+        {
+          "date": "2026-10-12",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🌈 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27096/"
+        },
+        {
+          "date": "2026-05-29",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😃😃",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26465/"
+        },
+        {
+          "date": "2025-09-27",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😆 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25946/"
+        },
+        {
+          "date": "2025-08-01",
+          "rating": 4,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.👍 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25789/"
+        }
+      ]
+    },
+    {
+      "productId": 8645,
+      "averageRating": 4,
+      "productName": "미각 색 2인 공기대접세트 4P",
+      "localPriceKrw": 102000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8645",
+      "image": "/images/product/rice-bowl-set/8645-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-07-23",
+          "rating": 4,
+          "summary": "국대접 하나가 안쪽 표면이 전체적으로 약간 거칠어서 별 하나 뺐습니다. 뭔가 처리가 덜 된건지, 잘 모르겠으나 광주요 그릇을 좋아하니까 그냥 씁니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26628/"
+        }
+      ]
+    },
+    {
+      "productId": 7823,
+      "averageRating": 5,
+      "productName": "[NEW] 미각 설빛 2인 단반 세트 (4p)",
+      "localPriceKrw": 91800,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=7823",
+      "image": "/images/product/rice-bowl-set/7823-products.jpg",
+      "reviewCount": 10,
+      "reviews": [
+        {
+          "date": "2026-09-01",
+          "rating": 5,
+          "summary": "가족들과 잘 쓰고 있어요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26961/"
+        },
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😃😃",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26830/"
+        },
+        {
+          "date": "2026-01-15",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😆😆",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26159/"
+        },
+        {
+          "date": "2025-09-21",
+          "rating": 5,
+          "summary": "영롱하고 이쁜 그 자체입니다\n\n(2025-09-20 10:53:49 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25907/"
+        }
+      ]
+    },
+    {
+      "productId": 8300,
+      "averageRating": 4.6,
+      "productName": "담 시리즈 2인 공기대접 세트 4P",
+      "localPriceKrw": 82000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8300",
+      "image": "/images/product/rice-bowl-set/8300-products.jpg",
+      "reviewCount": 22,
+      "reviews": [
+        {
+          "date": "2026-09-25",
+          "rating": 3,
+          "summary": "무난무난 하네요 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27042/"
+        },
+        {
+          "date": "2026-09-17",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😍😍",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27013/"
+        },
+        {
+          "date": "2026-08-31",
+          "rating": 5,
+          "summary": "이쁘고 좋아요~~ 신혼 그릇으로 구매했어요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26957/"
+        },
+        {
+          "date": "2026-08-16",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🙂 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26916/"
         }
       ]
     }

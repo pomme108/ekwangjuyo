@@ -115,6 +115,23 @@
     }
   }
 
+  // 스크롤 진입 시 사진 전체가 한 번에 천천히 스르륵 올라오는 효과
+  // (그리드 하나만 움직여서 렌더링 부담을 줄임)
+  &__grid--animate {
+    opacity: 0;
+    transform: translate3d(0, 60px, 0);
+    transition:
+      opacity 1.4s ease,
+      transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  &__grid--animate.is-revealed {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
   // 마우스 호버
   &__overlay {
     position: absolute;
@@ -248,5 +265,13 @@
 
   .sns__skeleton {
     animation: none;
+  }
+
+  // 움직임 줄이기 설정 시 애니메이션 없이 바로 표시
+  .sns__grid--animate,
+  .sns__grid--animate.is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

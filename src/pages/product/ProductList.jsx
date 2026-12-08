@@ -1,10 +1,8 @@
 import { useParams } from 'react-router-dom'
+import { DinnerwareSets } from './DinnerwareSets'
 import './scss/product-list.scss'
 
 const categoryNames = {
-  'dinnerware-set': '그릇세트',
-  'cup-series': '잔 시리즈',
-  'rice-soup-bowl-set': '공기대접 세트',
   'bowl': '볼',
   'sauce-dish': '종지',
   'side-dish': '찬기',
@@ -18,6 +16,10 @@ const categoryNames = {
 
 export const ProductList = () => {
   const { category } = useParams()
+  if (category === 'rice-bowl-set' || category === 'rice-soup-bowl-set') return <DinnerwareSets key={category} isRiceBowlSet />
+  if (category === 'cup-series') return <DinnerwareSets key={category} isCupSeries />
+  if (category === 'dinnerware-set' || category === 'bowl-set') return <DinnerwareSets key={category} />
+
   const categoryName = categoryNames[category]
 
   return (

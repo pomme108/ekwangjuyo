@@ -1,0 +1,147 @@
+[
+  {
+    "id": 8066,
+    "name": "월백 2인 공기대접 세트 6P (뚜껑 포함)",
+    "price": 138600,
+    "image": "/images/product/rice-bowl-set/8066-products.jpg",
+    "originalPrice": 154000,
+    "discount": 10,
+    "reviewCount": 1,
+    "averageRating": 5
+  },
+  {
+    "id": 8067,
+    "name": "월백 2인 공기대접 세트 4P",
+    "price": 102600,
+    "image": "/images/product/rice-bowl-set/8067-products.jpg",
+    "originalPrice": 114000,
+    "discount": 10,
+    "reviewCount": 14,
+    "averageRating": 4.6
+  },
+  {
+    "id": 8394,
+    "name": "한결 2인 공기대접 세트 4P",
+    "price": 124000,
+    "image": "/images/product/rice-bowl-set/8394-products.jpg",
+    "colorVariants": [
+      {
+        "name": "설백",
+        "swatch": "#EBEBE0",
+        "image": "/images/product/gift/hangyeol-bowl-set-4p/seolbaek.png"
+      },
+      {
+        "name": "청백",
+        "swatch": "#D2D8D4",
+        "image": "/images/product/gift/hangyeol-bowl-set-4p/cheongbaek.png"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 3,
+    "averageRating": 5
+  },
+  {
+    "id": 8264,
+    "name": "백합 2인 공기대접 세트 4P",
+    "price": 102000,
+    "image": "/images/product/rice-bowl-set/8264-products.jpg",
+    "colorVariants": [
+      {
+        "name": "백색",
+        "swatch": "#ECECEA",
+        "image": "/images/product/gift/baekhap-bowl-set-4p/white.png"
+      },
+      {
+        "name": "유백색",
+        "swatch": "#EAE4D4",
+        "image": "/images/product/gift/baekhap-bowl-set-4p/ivory.png"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 5,
+    "averageRating": 4.8
+  },
+  {
+    "id": 8645,
+    "name": "미각 색 2인 공기대접세트 4P",
+    "price": 102000,
+    "image": "/images/product/rice-bowl-set/8645-products.jpg",
+    "colorVariants": [
+      {
+        "name": "백색",
+        "swatch": "#ebeae5",
+        "image": "/images/product/rice-bowl-set/8645-products.jpg"
+      },
+      {
+        "name": "연모래색",
+        "swatch": "#eadeca",
+        "image": "/images/product/rice-bowl-set/8645-1.jpg"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 1,
+    "averageRating": 4
+  },
+  {
+    "id": 7823,
+    "name": "[NEW] 미각 설빛 2인 단반 세트 (4p)",
+    "price": 91800,
+    "image": "/images/product/rice-bowl-set/7823-products.jpg",
+    "originalPrice": 102000,
+    "discount": 10,
+    "reviewCount": 10,
+    "averageRating": 5
+  },
+  {
+    "id": 8300,
+    "name": "담 시리즈 2인 공기대접 세트 4P",
+    "price": 82000,
+    "image": "/images/product/rice-bowl-set/8300-products.jpg",
+    "colorVariants": [
+      {
+        "name": "담백색",
+        "swatch": "#e9e8e2",
+        "image": "/images/product/rice-bowl-set/8300-products.jpg"
+      },
+      {
+        "name": "담회색",
+        "swatch": "#b9b5b1",
+        "image": "/images/product/rice-bowl-set/8300-1.jpg"
+      },
+      {
+        "name": "담녹색",
+        "swatch": "#c5cbbc",
+        "image": "/images/product/rice-bowl-set/8300-2.jpg"
+      }
+    ],
+    "colors": 3,
+    "reviewCount": 22,
+    "averageRating": 4.6
+  },
+  {
+    "id": 8663,
+    "name": "선 시리즈 2인 공기대접 세트 4P",
+    "price": 94000,
+    "image": "/images/product/gift/catalog-8663.jpg",
+    "colorVariants": [
+      {
+        "name": "연백색",
+        "swatch": "#F3F2ED",
+        "image": "/images/product/gift/seon-bowl-set-4p/ivory.png"
+      },
+      {
+        "name": "연하늘색",
+        "swatch": "#E6EBE6",
+        "image": "/images/product/gift/seon-bowl-set-4p/sky-blue.png"
+      },
+      {
+        "name": "회청색",
+        "swatch": "#CECEC4",
+        "image": "/images/product/gift/seon-bowl-set-4p/gray-blue.png"
+      }
+    ],
+    "colors": 3,
+    "reviewCount": 2,
+    "averageRating": 5
+  }
+]

@@ -64,12 +64,7 @@ export const MainHero = () => {
           Korean ceramics for everyday rituals
         </h1>
       ) : (
-        <h1 className="main-hero__logo">
-          <img
-            src="/images/header-footer/logo.png"
-            alt="광주요"
-          />
-        </h1>
+        <h1 className="main-hero__sr-title">광주요</h1>
       )}
 
       {/* 영상 위 컨트롤 */}

@@ -208,6 +208,8 @@ export const newsDetails = [
       description: '음식의 색과 형태를 살리는 절제된 디자인.',
       to: '/products/collection/dam',
     },
+
+    source: '월간도예 2024.11.04',
   },
 ]
 

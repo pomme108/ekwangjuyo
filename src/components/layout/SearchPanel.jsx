@@ -1,32 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { useAccount } from '../../pages/account/AccountContext'
+import { useNavigate } from 'react-router-dom'
 import './scss/search-panel.scss'
 
 const suggestions = ['소리잔', '세트', '홈세트', '4인세트', '접시', '선물', '보자기 포장']
 
 const icon = name => <img src={`/images/header-footer/${name}.svg`} alt="" />
 
-export function SearchPanel({ open, onClose, english, navigation }) {
-  const dialog = useRef(null)
-  const panel = useRef(null)
+export function SearchPanel({ open, onClose, english }) {
   const field = useRef(null)
   const navigate = useNavigate()
-  const { user, cart, setLanguage } = useAccount()
   const [keyword, setKeyword] = useState('')
   const [recent, setRecent] = useState([])
   const searchLabel = english ? 'Search' : '검색'
   const closeLabel = english ? 'Close search' : '검색 닫기'
-  const account = user ? '/mypage' : '/login'
 
   useEffect(() => {
-    const element = dialog.current
-    if (open) {
-      if (!element.open) element.showModal()
-      panel.current.focus({ preventScroll: true })
-    } else if (element.open) {
-      element.close()
-    }
+    if (open) field.current?.focus({ preventScroll: true })
   }, [open])
 
   function search(value) {
@@ -39,37 +28,11 @@ export function SearchPanel({ open, onClose, english, navigation }) {
     navigate({ pathname: '/search', search: new URLSearchParams({ q: term }).toString() })
   }
 
-  const languageButton = (
-    <button type="button" className="site-search__language" onClick={() => setLanguage(english ? 'ko' : 'en')}
-      aria-label={english ? 'Switch to Korean' : '영어로 전환'}>{english ? 'EN' : 'KR'}</button>
-  )
-  const accountLink = (
-    <Link to={account} onClick={onClose} aria-label={english ? 'Account' : '계정'}>{icon('account')}</Link>
-  )
+  if (!open) return null
 
   return (
-    <dialog className="site-search" ref={dialog} aria-label={english ? 'Search' : '전체 검색'}
-      onCancel={event => { event.preventDefault(); onClose() }}
-      onClick={event => { if (event.target === event.currentTarget) onClose() }}>
-      <div className="site-search__panel" ref={panel} tabIndex={-1}>
-        <div className="site-search__top">
-          <nav className="site-search__nav" aria-label={english ? 'Main menu' : '주 메뉴'}>
-            {navigation.map(({ path, label }) => <Link to={path} key={path} onClick={onClose}>{label}</Link>)}
-          </nav>
-          <Link className="site-search__logo" to="/" onClick={onClose} aria-label={english ? 'KWANGJUYO home' : '광주요 홈'}>
-            <img src="/images/header-footer/logo.png" alt="" />
-          </Link>
-          <div className="site-search__tools">
-            <div className="site-search__desktop-tools">{languageButton}{accountLink}</div>
-            <button className="site-search__mobile-submit" type="submit" form="site-search-form" aria-label={searchLabel}>{icon('search')}</button>
-            <Link className="site-search__wish" to="/wishlist" onClick={onClose} aria-label={english ? 'Wishlist' : '찜한 상품'}>{icon('wishlist')}</Link>
-            <Link className="site-search__cart" to="/cart" onClick={onClose} aria-label={english ? 'Cart' : '장바구니'}>
-              {icon('cart')}
-              {Object.keys(cart).length > 0 && <span aria-hidden="true" />}
-            </Link>
-          </div>
-        </div>
-
+    <section id="site-search-panel" className="site-search-dropdown" aria-label={english ? 'Search' : '전체 검색'}>
+      <div className="site-search__panel">
         <div className="site-search__inner">
           <div className="site-search__bar">
             <form id="site-search-form" role="search" onSubmit={event => { event.preventDefault(); search(keyword) }}>
@@ -80,8 +43,8 @@ export function SearchPanel({ open, onClose, english, navigation }) {
             <ul className="site-search__tags" aria-label={english ? 'Suggested searches' : '추천 검색어'}>
               {suggestions.map(term => <li key={term}><button type="button" onClick={() => search(term)}>{term}</button></li>)}
             </ul>
-            <button className="site-search__close" type="button" onClick={onClose} aria-label={closeLabel}>
-              <span aria-hidden="true" />
+            <button className="site-search__dismiss" type="button" onClick={onClose} aria-label={closeLabel}>
+              {icon('search-close')}
             </button>
           </div>
 
@@ -105,8 +68,7 @@ export function SearchPanel({ open, onClose, english, navigation }) {
           )}
         </div>
 
-        <div className="site-search__mobile-tools">{accountLink}{languageButton}</div>
       </div>
-    </dialog>
+    </section>
   )
 }

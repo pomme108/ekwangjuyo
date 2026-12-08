@@ -37,20 +37,14 @@
 // 한국어 광주요 로고
 // ==============================
 
-.main-hero__logo {
+.main-hero__sr-title {
   position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 101;
-  width: 130px;
-  margin: 0;
-  transform: translateX(-50%);
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 // ==============================
@@ -80,12 +74,4 @@
   font-size: clamp(24px, 3vw, 56px);
   font-weight: 600;
   text-align: center;
-}
-@media (max-width: 800px) {
-  .main-hero__logo {
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
 }

@@ -2,13 +2,13 @@
 import {
   useState,
   useEffect,
-  useLayoutEffect,
   useCallback,
   useRef,
   Suspense,
 } from 'react'
 
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Canvas, useThree } from '@react-three/fiber'
+import { WebGLRenderTarget } from 'three'
 
 import {
   OrbitControls,
@@ -70,7 +70,7 @@ const bestItems = [
 
 const modelPath = model => '/models/' + model
 const previewModel = model => model.replace(/-web\.glb$/, '-preview.glb')
-const bestModels = bestItems.map(({ model }) => model)
+const previewModels = bestItems.map(({ model }) => previewModel(model))
 const lastModelKey = 'best-seller-last-model'
 
 function getInitialWarmModels() {
@@ -84,15 +84,18 @@ function getInitialWarmModels() {
   }
 }
 
-const ProductModel = ({ asset, fit = false, visible, onReady }) => {
+const ProductModel = ({ asset, fitted, visible = true, onReady }) => {
   const { scene } = useGLTF(modelPath(asset))
   const centeredModel = useRef(null)
   const bounds = useBounds()
 
-  useLayoutEffect(() => {
-    if (fit) bounds.refresh(centeredModel.current).reset().fit().clip()
+  useEffect(() => {
+    if (!fitted.current) {
+      fitted.current = true
+      bounds.refresh(centeredModel.current).reset().fit().clip()
+    }
     onReady?.()
-  }, [bounds, fit, onReady])
+  }, [bounds, fitted, onReady])
 
   return (
     <Center ref={centeredModel} visible={visible}>
@@ -101,31 +104,24 @@ const ProductModel = ({ asset, fit = false, visible, onReady }) => {
   )
 }
 
-const ProgressiveProduct = ({ model, active }) => {
+const ProgressiveProduct = ({ model, onModelReady }) => {
   const [showDetail, setShowDetail] = useState(false)
-  const [previewReady, setPreviewReady] = useState(false)
-  const [loadDetail, setLoadDetail] = useState(false)
-  const previewFrames = useRef(0)
-  const showPreview = useCallback(() => setPreviewReady(true), [])
-  const showFullModel = useCallback(() => setShowDetail(true), [])
-
-  useFrame(() => {
-    if (!active || !previewReady || loadDetail) return
-
-    // Leave the first preview frame's work to the lightweight model.
-    if (++previewFrames.current >= 2) setLoadDetail(true)
-  })
+  const fitted = useRef(false)
+  const showFullModel = useCallback(() => {
+    setShowDetail(true)
+    onModelReady(model)
+  }, [model, onModelReady])
 
   return (
     <Bounds maxDuration={0.01} margin={1.5}>
-      <Suspense fallback={null}>
-        <ProductModel asset={previewModel(model)} fit={active} visible={active && !showDetail} onReady={showPreview} />
-      </Suspense>
-      {((active && loadDetail) || showDetail) && (
+      {!showDetail && (
         <Suspense fallback={null}>
-          <ProductModel asset={model} visible={active && showDetail} onReady={showFullModel} />
+          <ProductModel asset={previewModel(model)} fitted={fitted} />
         </Suspense>
       )}
+      <Suspense fallback={null}>
+        <ProductModel asset={model} fitted={fitted} visible={showDetail} onReady={showFullModel} />
+      </Suspense>
     </Bounds>
   )
 }
@@ -145,22 +141,27 @@ const WarmProductModel = ({ model, defer }) => {
     if (defer || warmed.current) return
 
     let cancelled = false
-    const warmScene = modelScene.clone()
+    const warmScene = scene.clone(false)
+    scene.children.filter(child => child.isLight).forEach(light => warmScene.add(light.clone()))
+    const clone = modelScene.clone()
+    clone.traverse(node => {
+      if (node.isMesh) node.frustumCulled = false
+    })
+    warmScene.add(clone)
 
-    gl.compileAsync(warmScene, camera, scene).then(() => {
+    gl.compileAsync(warmScene, camera).then(() => {
       if (cancelled) return
 
-      const textures = new Set()
-      warmScene.traverse(node => {
-        if (!node.isMesh) return
-        for (const material of [node.material].flat()) {
-          for (const value of Object.values(material)) {
-            if (value?.isTexture) textures.add(value)
-          }
-        }
-      })
-      textures.forEach(texture => gl.initTexture(texture))
-      warmed.current = true
+      const target = new WebGLRenderTarget(1, 1)
+      const previousTarget = gl.getRenderTarget()
+      try {
+        gl.setRenderTarget(target)
+        gl.render(warmScene, camera)
+        warmed.current = true
+      } finally {
+        gl.setRenderTarget(previousTarget)
+        target.dispose()
+      }
     }).catch(() => {})
 
     return () => { cancelled = true }
@@ -169,15 +170,14 @@ const WarmProductModel = ({ model, defer }) => {
   return null
 }
 
-const ProductViewer = ({ model, warmModels }) => {
-  const models = model && !warmModels.includes(model) ? [...warmModels, model] : warmModels
+const ProductViewer = ({ model, warmModels, readyModel, onModelReady }) => {
   return (
     <Canvas
       camera={{
         position: [4, 3, 5],
         fov: 40,
       }}
-      dpr={[1, 1.5]}
+      dpr={[1, 2]}
       frameloop={model ? 'always' : 'demand'}
     >
       <ambientLight intensity={1.35} />
@@ -187,9 +187,9 @@ const ProductViewer = ({ model, warmModels }) => {
         intensity={1.8}
       />
 
-      {models.map(path => (
-        <ProgressiveProduct key={path} model={path} active={path === model} />
-      ))}
+      {model && (
+        <ProgressiveProduct key={model} model={model} onModelReady={onModelReady} />
+      )}
 
       <Suspense fallback={null}>
         <Environment files="/models/studio-small-03-1k.hdr" environmentIntensity={0.78} />
@@ -197,7 +197,7 @@ const ProductViewer = ({ model, warmModels }) => {
 
       {warmModels.map(path => (
         <Suspense key={path} fallback={null}>
-          <WarmProductModel model={previewModel(path)} defer={Boolean(model)} />
+          <WarmProductModel model={path} defer={Boolean(model && readyModel !== model)} />
         </Suspense>
       ))}
 
@@ -225,9 +225,7 @@ export const Best = () => {
   const [activeItem, setActiveItem] = useState(null)
   const [isViewerReady, setIsViewerReady] = useState(false)
   const [warmModels, setWarmModels] = useState(getInitialWarmModels)
-  const modelsToWarm = isViewerReady && !navigator.connection?.saveData
-    ? bestModels
-    : warmModels
+  const [readyModel, setReadyModel] = useState(null)
 
   // 상품 이미지 펼침 상태
   const [isExpanded, setIsExpanded] = useState(false)
@@ -244,15 +242,32 @@ export const Best = () => {
 
       setIsViewerReady(true)
       observer.disconnect()
-    }, { rootMargin: '2400px 0px' })
+    }, { rootMargin: '1600px 0px' })
 
     observer.observe(stage)
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (navigator.connection?.saveData) return
+
+    previewModels.forEach(asset => useGLTF.preload(modelPath(asset)))
+  }, [])
+
+  useEffect(() => {
+    if (!isViewerReady || navigator.connection?.saveData) return
+    if (activeItem && readyModel !== activeItem.model) return
+
+    const timers = bestItems.map(({ model }, index) =>
+      window.setTimeout(() => {
+        setWarmModels(models => models.includes(model) ? models : [...models, model])
+      }, 800 + 300 * index)
+    )
+
+    return () => timers.forEach(timer => window.clearTimeout(timer))
+  }, [activeItem, isViewerReady, readyModel])
+
   function prepareItem(item) {
-    if (isViewerReady || navigator.connection?.saveData) return
-    useGLTF.preload(modelPath(previewModel(item.model)))
     setWarmModels(models => models.includes(item.model) ? models : [...models, item.model])
   }
 
@@ -346,7 +361,7 @@ export const Best = () => {
 
           {(isViewerReady || warmModels.length > 0 || activeItem) && (
             <div className="best__canvas" inert={!activeItem}>
-              <ProductViewer model={activeItem?.model} warmModels={modelsToWarm} />
+              <ProductViewer model={activeItem?.model} warmModels={warmModels} readyModel={readyModel} onModelReady={setReadyModel} />
             </div>
           )}
 
