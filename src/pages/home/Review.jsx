@@ -1,46 +1,25 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { RollingText } from '../../components/layout/RollingText';
+import reviewData from '../community/review-data.json';
 import './scss/review.scss';
 
-const reviewItems = [
-  {
-    id: 1,
-    image: '/images/main/review/photo-meal.png',
-    title: '반찬을 차린 식탁',
-    description: '흰 도자기에 담은 여러 가지 반찬',
-  },
-  {
-    id: 2,
-    image: '/images/main/review/photo-centered-tableware.png',
-    title: '흰 공기와 접시',
-    description: '공기 두 개와 접시 두 개를 놓은 모습',
-  },
-  {
-    id: 3,
-    image: '/images/main/review/photo-strawberry-dessert.png',
-    title: '딸기 디저트',
-    description: '접시에 담은 딸기와 크림 디저트',
-  },
-  {
-    id: 4,
-    image: '/images/main/review/photo-lidded-ceramic.png',
-    title: '백색 뚜껑 그릇',
-    description: '나뭇결 위에 놓인 주름 무늬 도자기',
-  },
-  {
-    id: 5,
-    image: '/images/main/review/photo-gift-cups.png',
-    title: '소리잔 선물 세트',
-    description: '붉은 상자에 담긴 네 개의 소리잔',
-  },
-  {
-    id: 6,
-    image: '/images/main/review/photo-ivory-tableware.png',
-    title: '아이보리 그릇 모음',
-    description: '공기와 접시, 세 칸 찬기를 함께 놓은 모습',
-  },
-];
+const reviewItems = reviewData.products
+  .flatMap(product => product.reviews.flatMap((review, index) => {
+    const image = review.images?.find(Boolean) || review.image;
+    if (!image) return [];
+
+    return [{
+      id: `${product.productId}-${index}`,
+      image,
+      title: review.title || product.productName,
+      description: review.summary,
+      rating: review.rating ?? product.averageRating,
+      date: Date.parse(review.date) || 0,
+    }];
+  }))
+  .sort((a, b) => b.date - a.date)
+  .slice(0, 6);
 
 // 하단 스크롤바 너비 비율
 const THUMB_RATIO = 0.2766;
@@ -297,7 +276,7 @@ export default function Review() {
 
       {/* 더보기 버튼 */}
       <Link
-        to="/review"
+        to="/community/review"
         className="review__more"
       >
         <RollingText>더보기</RollingText>
@@ -329,7 +308,7 @@ export default function Review() {
           {reviewItems.map((item) => (
             <article
               key={item.id}
-              className={`review__card review__card--${item.id}`}
+              className="review__card"
               tabIndex={0}
             >
 
@@ -339,6 +318,7 @@ export default function Review() {
                 src={item.image}
                 alt={item.title}
                 draggable={false}
+                loading="lazy"
               />
 
               {/* 검정색 오버레이 */}
@@ -353,20 +333,13 @@ export default function Review() {
                 <p className="review__comment">
                   {item.description}
                 </p>
+                {item.rating != null && (
+                  <div className="review__rating">
+                    <img src="/images/community/review/review-modal-star.svg" alt="" />
+                    <span>{item.rating.toFixed(1)}</span>
+                  </div>
+                )}
               </div>
-
-              {/* 평점 */}
-              {item.rating && (
-                <div className="review__rating">
-                  <img
-                    src="/images/main/review/review-rating.png"
-                    alt="평점"
-                    draggable={false}
-                  />
-
-                  <span>{item.rating}</span>
-                </div>
-              )}
 
             </article>
           ))}

@@ -5,51 +5,41 @@ import './scss/promotion-banner.scss';
 const promotionItems = [
   {
     id: 1,
-    title: ['광주요와 함께하는', '따뜻한 연말의 식탁'],
-    discount: '20% OFF',
-    image: '/images/main/promotion/promotion-01.jpg',
-    link: '/promotion/1',
+    title: ['빛나는 순간', '마음을 담은 축복'],
+    discount: '24% OFF',
+    image: '/images/community/promotion/holiday-hero.png',
+    link: '/community/promotion/holiday',
   },
   {
     id: 2,
-    title: ['일상에 깊이를 더하는', '가을 한정 혜택'],
-    discount: '15% OFF',
+    title:['접이 시리즈 런칭', '한복 저고리 깃의 선을 담다'],
+    discount: '10% OFF',
     image: '/images/main/promotion/promotion-02.jpg',
-    link: '/promotion/2',
+    link: '/community/promotion/jeobi',
   },
   {
     id: 3,
-    title: ['소중한 마음을 전하는', '광주요 선물 제안'],
-    discount: '10% OFF',
+    title: ['선 시리즈', '런칭 프로모션'],
+    discount: '20% OFF',
     image: '/images/main/promotion/promotion-03.png',
-    link: '/promotion/3',
+    link: '/community/promotion/26473',
   },
 ];
 
 export default function PromotionBanner() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [slide, setSlide] = useState({ activeIndex: 0, previousIndex: null, direction: 1 });
+  const { activeIndex, previousIndex, direction } = slide;
 
-  const currentItem = promotionItems[activeIndex];
-
-  const handlePrev = () => {
-    setActiveIndex((prev) =>
-      (prev - 1 + promotionItems.length) % promotionItems.length
-    );
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) =>
-      (prev + 1) % promotionItems.length
-    );
-  };
+  function move(direction, destination) {
+    setSlide(current => {
+      const next = destination ?? (current.activeIndex + direction + promotionItems.length) % promotionItems.length;
+      if (next === current.activeIndex) return current;
+      return { activeIndex: next, previousIndex: current.activeIndex, direction };
+    });
+  }
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setActiveIndex((prev) =>
-        (prev + 1) % promotionItems.length
-      );
-    }, 6000);
-
+    const timer = setTimeout(() => move(1), 4000);
     return () => clearTimeout(timer);
   }, [activeIndex]);
 
@@ -61,7 +51,7 @@ export default function PromotionBanner() {
         <button
           type="button"
           className="promotion-banner__arrow promotion-banner__arrow--prev"
-          onClick={handlePrev}
+          onClick={() => move(-1)}
           aria-label="이전 프로모션"
         >
           <img
@@ -71,47 +61,64 @@ export default function PromotionBanner() {
         </button>
 
         {/* 프로모션 콘텐츠 */}
-        <div className="promotion-banner__inner">
+        <div className="promotion-banner__viewport" data-direction={direction === 1 ? 'next' : 'previous'}>
+          {(previousIndex === null ? [activeIndex] : [previousIndex, activeIndex]).map(index => {
+            const item = promotionItems[index];
+            const outgoing = index === previousIndex;
+            return (
+              <div
+                key={item.id}
+                className={`promotion-banner__inner${outgoing ? ' is-exiting' : previousIndex !== null ? ' is-entering' : ''}`}
+                inert={outgoing}
+                aria-hidden={outgoing || undefined}
+                onAnimationEnd={event => {
+                  if (!outgoing || event.target !== event.currentTarget) return;
+                  setSlide(current => current === slide ? { ...current, previousIndex: null } : current);
+                }}
+              >
 
-          <div className="promotion-banner__image">
-            <img
-              src={currentItem.image}
-              alt={currentItem.title.join(' ')}
-            />
-          </div>
+                <div className="promotion-banner__image">
+                  <img
+                    src={item.image}
+                    alt={item.title.join(' ')}
+                  />
+                </div>
 
-          <div className="promotion-banner__content">
-            <div className="promotion-banner__text">
-              <h2 className="promotion-banner__title">
-                {currentItem.title.map((line, index) => (
-                  <span key={index}>{line}</span>
-                ))}
-              </h2>
+                <div className="promotion-banner__content">
+                  <div className="promotion-banner__text">
+                    <h2 className="promotion-banner__title">
+                      {item.title.map((line, index) => (
+                        <span key={index}>{line}</span>
+                      ))}
+                    </h2>
 
-              <p className="promotion-banner__discount">
-                <span>일부상품</span>
-                <strong>{currentItem.discount}</strong>
-              </p>
-            </div>
+                    <p className="promotion-banner__discount">
+                      <span>일부상품</span>
+                      <strong>{item.discount}</strong>
+                    </p>
+                  </div>
 
-            <Link
-              to={currentItem.link}
-              className="promotion-banner__more"
-            >
-              <span>더 보기</span>
-              <img
-                src="/images/icon/promotion-plus.svg"
-                alt=""
-              />
-            </Link>
-          </div>
+                  <Link
+                    to={item.link}
+                    className="promotion-banner__more"
+                  >
+                    <span>더 보기</span>
+                    <img
+                      src="/images/icon/promotion-plus.svg"
+                      alt=""
+                    />
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* 다음 버튼 */}
         <button
           type="button"
           className="promotion-banner__arrow promotion-banner__arrow--next"
-          onClick={handleNext}
+          onClick={() => move(1)}
           aria-label="다음 프로모션"
         >
           <img
@@ -131,7 +138,7 @@ export default function PromotionBanner() {
             className={`promotion-banner__dot ${
               activeIndex === index ? 'is-active' : ''
             }`}
-            onClick={() => setActiveIndex(index)}
+            onClick={() => move(index > activeIndex ? 1 : -1, index)}
             aria-label={`${index + 1}번째 프로모션`}
             aria-current={activeIndex === index}
           />
