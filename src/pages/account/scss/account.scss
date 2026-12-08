@@ -1312,3 +1312,408 @@ body:has(.site-search[open]) { overflow: hidden; }
   right: 0;
   transform: translateY(-50%);
 }
+
+// Account page titles follow the shared responsive type scale.
+@media (min-width: 801px) and (max-width: 1200px) {
+  .account-page--revised h1 { font-size: 28px; line-height: 36px; }
+}
+
+// Address cards: independently anchor delete; center details and edit controls.
+.account-page--revised .account-addresses > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  padding: 24px 146px 24px 24px;
+  min-height: 174px;
+  > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+}
+.account-page--revised .account-addresses__actions {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  margin: 0;
+  align-items: center;
+}
+.account-page--revised .account-addresses__actions .account-address-remove {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+.account-page--revised .account-addresses > li:has(.account-address-remove) {
+  .account-addresses__actions { position: static; transform: none; }
+  .account-addresses__actions > a { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); }
+}
+@media (max-width: 800px) {
+  .account-page--revised .account-addresses > li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 12px;
+    padding: 20px 16px;
+  }
+  .account-page--revised .account-addresses__actions,
+  .account-page--revised .account-addresses > li:has(.account-address-remove) .account-addresses__actions {
+    position: static;
+    transform: none;
+    align-self: flex-end;
+    margin: 0;
+  }
+  .account-page--revised .account-addresses > li:has(.account-address-remove) .account-addresses__actions > a {
+    position: static;
+    transform: none;
+  }
+}
+
+// Shared wishlist/cart product rows: top controls, photo + description/price, lower actions.
+.account-page--revised {
+  .account-selection--wish .account-selection__row,
+  .account-cart .account-selection__row {
+    grid-template-columns: 24px minmax(0,1fr) auto;
+    grid-template-rows: auto;
+    gap: 12px;
+    align-items: start;
+    min-height: 152px;
+    padding: 20px 8px;
+    border: 0;
+    border-top: 1px solid var(--account-line);
+    border-radius: 0;
+  }
+  .account-selection__rows { gap: 0; border-bottom: 1px solid var(--account-line); }
+  .account-selection__row > .account-check { grid-column: 1; grid-row: 1; align-self: start; margin: 0; }
+  .account-selection__row > .wish-product-detail,
+  .account-cart .account-selection__row > .account-product-info { grid-column: 2; grid-row: 1; min-width: 0; }
+  .account-selection__row .account-product-info {
+    display: grid;
+    grid-template-columns: 96px minmax(0,1fr);
+    align-items: start;
+    gap: 16px;
+  }
+  .account-selection__row .account-product-info > div:last-child { grid-column: 2; grid-row: 1; min-width: 0; }
+  .account-selection__row .account-product-photo { grid-column: 1; grid-row: 1; width: 96px; }
+  .account-selection__row .account-product-price { display: block; margin-top: 8px; color: #111; font-size: 16px; font-weight: 700; text-align: left; }
+  .account-wish-actions { grid-column: 3; grid-row: 1; align-self: end; display: flex; flex-direction: row; width: auto; gap: 8px; padding: 0; margin: 0; }
+  .account-wish-actions .account-action { width: auto; min-width: 100px; height: 42px; min-height: 42px; }
+  .account-cart__controls { display: contents; }
+  .account-cart .account-quantity { grid-column: 3; grid-row: 1; align-self: end; justify-self: end; }
+  .account-selection__row .account-remove { position: absolute; top: 16px; right: 8px; }
+}
+@media (max-width: 800px) {
+  .account-page--revised {
+    .account-selection--wish .account-selection__row,
+    .account-cart .account-selection__row {
+      grid-template-columns: minmax(0,1fr);
+      grid-template-rows: 24px auto auto;
+      padding: 12px 0 18px;
+      gap: 10px;
+      min-height: 0;
+    }
+    .account-selection__row > .account-check { grid-column: 1; grid-row: 1; justify-self: start; }
+    .account-selection__row .account-remove { top: 12px; right: 0; }
+    .account-selection__row > .wish-product-detail,
+    .account-cart .account-selection__row > .account-product-info { grid-column: 1; grid-row: 2; width: 100%; }
+    .account-selection__row .account-product-info { grid-template-columns: 80px minmax(0,1fr); gap: 14px; }
+    .account-selection__row .account-product-photo { width: 80px; }
+    .account-selection__row .account-product-price { font-size: 16px; margin-top: 6px; }
+    .account-wish-actions { grid-column: 1; grid-row: 3; justify-self: end; width: auto; gap: 8px; }
+    .account-wish-actions .account-action { min-width: 88px; min-height: 36px; font-size: 12px; }
+    .account-cart .account-quantity { grid-column: 1; grid-row: 3; justify-self: end; }
+  }
+}
+.account-page--revised .account-addresses__actions:empty { display: none; }
+.account-page--revised .account-selection__row .wish-product-detail { width: 100%; }
+.account-page--revised .account-selection__row .account-product-photo {
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  border-radius: 0;
+}
+
+// Product row purchase, inline quantity and independent top-right delete hit area.
+.account-page--revised {
+  .account-cart .account-selection__row { min-height: 184px; padding-block: 24px; }
+  .account-cart .account-product-info .account-quantity {
+    display: flex;
+    margin-top: 16px;
+    width: 104px;
+    min-width: 104px;
+    height: 34px;
+    justify-content: space-between;
+  }
+  .account-cart__individual-order {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: end;
+    justify-self: end;
+    min-width: 100px;
+    min-height: 42px;
+    font-size: 14px;
+  }
+  .account-selection--wish .account-selection__row > .account-remove,
+  .account-cart .account-selection__row > .account-remove {
+    position: absolute;
+    grid-area: auto;
+    top: 16px;
+    right: 8px;
+    bottom: auto;
+    left: auto;
+    z-index: 2;
+    margin: 0;
+  }
+  .account-selection__bulk-delete {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+    .account-action { min-width: 100px; min-height: 42px; font-size: 14px; }
+    .account-action:disabled { background: #f1f1f1; border-color: #d4d7dc; color: #888; cursor: default; }
+  }
+}
+@media (max-width: 800px) {
+  .account-page--revised {
+    .account-cart .account-selection__row { min-height: 0; padding-block: 12px 20px; gap: 16px; }
+    .account-cart .account-product-info .account-quantity { margin-top: 12px; }
+    .account-cart__individual-order { grid-column: 1; grid-row: 3; min-width: 88px; min-height: 36px; font-size: 12px; }
+    .account-selection--wish .account-selection__row > .account-remove,
+    .account-cart .account-selection__row > .account-remove { top: 12px; right: 0; grid-area: auto; }
+    .account-selection__bulk-delete .account-action { min-width: 88px; min-height: 36px; font-size: 12px; }
+  }
+}
+
+// Separate list-level actions from per-product actions with a full-width divider.
+.account-page--revised {
+  .account-selection__rows { border-bottom: 0; }
+  .account-selection__bulk-delete {
+    border-top: 1px solid var(--account-line);
+    margin-top: 24px;
+    padding: 24px 8px 0 0;
+    margin-bottom: 24px;
+    gap: 8px;
+    .account-action { width: 100px; min-width: 100px; height: 42px; min-height: 42px; padding-inline: 4px; }
+  }
+  .account-wish-actions .account-action,
+  .account-cart__individual-order { width: 100px; min-width: 100px; height: 42px; min-height: 42px; }
+}
+@media (max-width: 800px) {
+  .account-page--revised {
+    .account-selection__bulk-delete { padding-right: 0; margin-top: 20px; padding-top: 20px; margin-bottom: 20px; }
+    .account-selection__bulk-delete .account-action,
+    .account-wish-actions .account-action,
+    .account-cart__individual-order { width: 88px; min-width: 88px; height: 36px; min-height: 36px; }
+  }
+}
+
+// 스타일가이드 · 광주요 상세페이지 그리드 (Tablet 1024px)
+// 4열 · 열 너비 176px · 거터 20px · 마진 130px · 콘텐츠 764px
+// 태블릿 마이메뉴는 사이드바 대신 본문 위 펼침 메뉴를 사용합니다.
+@media (min-width: 801px) and (max-width: 1200px) {
+  .account-page--revised {
+    --detail-grid-margin: clamp(36px, 12.6953125vw, 130px);
+    --detail-grid-gutter: 20px;
+    width: calc(100% - 2 * var(--detail-grid-margin));
+    .account-shell { display: block; }
+    .account-shell__sidebar { display: none; }
+    .account-shell__mobile-menu {
+      display: block;
+      margin-bottom: 24px;
+      summary { cursor: pointer; width: fit-content; min-height: 36px; padding: 8px 12px; border: 1px solid var(--account-line); border-radius: 4px; }
+      .account-side-nav { margin-top: 12px; padding: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px var(--detail-grid-gutter); border: 1px solid var(--account-line); border-radius: 4px; }
+      .account-side-nav > :is(a, span) { white-space: normal; padding-inline: 8px 18px; }
+    }
+
+    // 2열 입력 영역 = 그리드 2칸씩 (176 × 2 + 20 = 372px), 열 간격은 거터 20px
+    .account-columns,
+    .account-profile,
+    .account-address-form .account-columns { column-gap: var(--detail-grid-gutter); }
+  }
+}
+
+// 장바구니 수량 버튼: 왼쪽 상품 설명(옵션) 아래, 바닥선은 오른쪽 주문하기 버튼과 맞춤 (PC · 태블릿 · 모바일 공통)
+.account-page--revised .account-cart .account-selection__row > .account-product-info { align-self: stretch; }
+.account-page--revised .account-cart .account-selection__row .account-product-info > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  min-width: 0;
+}
+.account-page--revised .account-cart .account-selection__row .account-product-info > div:last-child > p { margin-bottom: 16px; }
+.account-page--revised .account-cart .account-selection__row .account-product-info > div:last-child > .account-quantity {
+  position: static;
+  grid-area: auto;
+  align-self: flex-start;
+  justify-self: auto;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  align-items: center;
+  width: 104px;
+  min-width: 104px;
+  height: 34px;
+  margin: auto 0 0; // 남는 공간을 위에 두어 주문하기 버튼 바닥선에 맞춤
+  padding: 0;
+  overflow: hidden;
+  button {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 18px;
+    line-height: 1;
+  }
+  output { display: block; text-align: center; font-size: 15px; line-height: 1; }
+}
+@media (max-width: 800px) {
+  .account-page--revised .account-cart .account-selection__row .account-product-info > div:last-child > .account-quantity {
+    grid-template-columns: 28px minmax(0, 1fr) 28px;
+    width: 92px;
+    min-width: 92px;
+    height: 30px;
+    button { font-size: 16px; }
+    output { font-size: 14px; }
+  }
+  .account-page--revised .account-cart .account-selection__row .account-product-info > div:last-child > p { margin-bottom: 12px; }
+  // 모바일에서도 주문하기를 수량 버튼과 같은 줄(오른쪽 아래)에 둠
+  .account-page--revised .account-cart .account-selection__row > .account-cart__individual-order { grid-column: 1; grid-row: 2; align-self: end; justify-self: end; height: 36px; min-height: 36px; }
+}
+
+// 주문 상세 · 상태별 요청 버튼 (주문취소 / 배송취소 / 교환 신청 / 반품 신청)
+.account-page--revised .account-order-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.account-page--revised .account-order-detail > .account-message { margin-top: 16px; }
+
+// 주문취소 중 · 취소/반품 요청은 붉은 글씨
+.account-page--revised :is(.order-list-heading, .order-detail-heading) .order-status.order-status--cancel,
+.account-page--revised .account-request .request-status.request-status--cancel { color: #8a342b; font-weight: 600; }
+.account-page--revised .account-product-links > .account-action.request-link--danger { color: #8a342b; font-weight: 600; }
+.account-page--revised .account-product-links > .account-action.request-link--normal { color: var(--account-muted); font-weight: 500; }
+.account-page--revised .account-order-detail__actions .account-action.request-link--danger { color: #8a342b; }
+
+// 배송지 카드: 장바구니처럼 × 는 오른쪽 위, 수정 버튼은 오른쪽 아래 / 글씨 크기 축소
+.account-page--revised .account-addresses > li {
+  align-items: flex-start;
+  min-height: 152px;
+  padding: 24px 140px 24px 24px;
+  h2 { margin-bottom: 10px; font-size: 18px; font-weight: 600; line-height: 1.4; }
+  p { margin-top: 4px; font-size: 15px; color: var(--account-muted); line-height: 1.5; }
+}
+.account-page--revised .account-addresses > li .account-addresses__actions,
+.account-page--revised .account-addresses > li:has(.account-address-remove) .account-addresses__actions { position: static; transform: none; }
+.account-page--revised .account-addresses > li .account-addresses__actions > a,
+.account-page--revised .account-addresses > li:has(.account-address-remove) .account-addresses__actions > a {
+  position: absolute;
+  top: auto;
+  right: 16px;
+  bottom: 16px;
+  transform: none;
+  min-width: 100px;
+  min-height: 42px;
+}
+.account-page--revised .account-addresses > li .account-addresses__actions .account-address-remove { position: absolute; top: 16px; right: 16px; bottom: auto; }
+@media (min-width: 801px) and (max-width: 1200px) {
+  .account-page--revised .account-addresses > li {
+    padding: 20px 120px 20px 20px;
+    h2 { font-size: 17px; }
+    p { font-size: 14px; }
+  }
+  .account-page--revised .account-addresses > li .account-addresses__actions > a { min-width: 88px; min-height: 38px; }
+}
+@media (max-width: 800px) {
+  .account-page--revised .account-addresses > li {
+    display: block;
+    min-height: 152px;
+    padding: 16px 16px 66px;
+    h2 { font-size: 16px; padding-right: 32px; }
+    p { font-size: 13px; }
+  }
+  .account-page--revised .account-addresses > li .account-addresses__actions > a,
+  .account-page--revised .account-addresses > li:has(.account-address-remove) .account-addresses__actions > a { position: absolute; right: 16px; bottom: 16px; min-width: 76px; min-height: 34px; }
+}
+
+// 주문 목록 카드: 상품명과 수량·가격 간격 좁힘, 구매상품·요청 링크는 카드 아래쪽에 붙임
+.account-page--revised .account-orders .account-order-product > div:not(.account-product-photo):not(.account-order-product__actions) {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  > p { margin-top: 6px; }
+  > .account-order-items { margin-top: auto; padding-top: 10px; }
+  > .account-product-links { margin-top: auto; padding-top: 6px; }
+  > .account-order-items + .account-product-links { margin-top: 2px; padding-top: 0; }
+}
+
+// 위시리스트 · 장바구니 상품 행: 같은 높이 · 같은 여백, 목록 맨 아래 구분선은 마지막 행에 바로 붙임
+.account-page--revised {
+  .account-selection--wish .account-selection__row,
+  .account-cart .account-selection__row { min-height: 196px; padding-block: 24px; }
+  .account-selection--wish .account-selection__row > .account-wish-actions { align-self: end; }
+  .account-selection__bulk-delete { margin-top: 0; padding-top: 24px; margin-bottom: 24px; }
+}
+@media (max-width: 800px) {
+  .account-page--revised {
+    .account-selection--wish .account-selection__row,
+    .account-cart .account-selection__row { min-height: 200px; padding-block: 20px; }
+    .account-selection__bulk-delete { margin-top: 0; padding-top: 20px; margin-bottom: 20px; }
+  }
+}
+
+// 전화번호 입력 공통: 앞번호 선택 + 중간번호 + 끝번호 (회원정보와 같은 형태, 크기는 각 화면 입력칸에 맞춤)
+.phone-triplet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+.phone-triplet input { min-width: 0; }
+.account-page .phone-triplet select {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 10px 15px;
+  border: 1px solid var(--account-line);
+  border-radius: 8px;
+  background: white;
+  color: var(--account-ink);
+  font: inherit;
+  font-weight: 400;
+}
+@media (max-width: 800px) {
+  .account-page .phone-triplet select,
+  .account-page .phone-triplet input { padding-inline: 10px; }
+}
+
+// 사용 완료 쿠폰은 흐리게 (목록 아래쪽)
+.account-page--revised .account-coupon.is-used { opacity: 0.55; }
+
+// 배송지 추가·수정 입력칸 높이 52 (PC · 태블릿 · 모바일 공통), 글씨는 세로 가운데
+.account-page--revised .account-address-form {
+  .account-field input,
+  .phone-triplet input,
+  .phone-triplet select { height: 52px; }
+  .account-address-search .account-action { height: 52px; min-height: 52px; }
+}
+
+// 배송지 추가·수정 태블릿 — 회원정보 태블릿과 같은 1열 배치
+// 항목 이름 16 · 입력 글씨 16 · 항목 이름↔입력칸 8 · 항목 사이 20 · 하단 버튼 184×58
+@media (min-width: 801px) and (max-width: 1200px) {
+  .account-page--revised .account-address-form {
+    .account-columns { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .account-field { gap: 8px; font-size: 16px; }
+    .account-field input,
+    .phone-triplet input,
+    .phone-triplet select { font-size: 16px; }
+    > .account-check { margin: 20px 0; }
+    .account-address-form__actions { gap: 8px; }
+    .account-address-form__actions > .account-action { width: 184px; min-height: 58px; }
+  }
+}
+
+// 푸터와 바로 위 콘텐츠 간격 = 페이지 하단 여백만 (PC 140 · 태블릿 80 · 모바일 60)
+.account-page .account-content > :last-child,
+.account-page .account-content > :last-child > :last-child { margin-bottom: 0; }

@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import './scss/notice.scss'
 import './scss/faq.scss'
 
@@ -59,11 +59,20 @@ const questions = [
 ]
 
 export function Faq() {
-  const [category, setCategory] = useState(categories[0])
+  const [params] = useSearchParams()
+  const requestedCategory = categories.includes(params.get('category')) ? params.get('category') : categories[0]
+  const [category, setCategory] = useState(requestedCategory)
   const [search, setSearch] = useState('')
   const [keyword, setKeyword] = useState('')
-  const [expanded, setExpanded] = useState(questions[0].title)
+  const [expanded, setExpanded] = useState(() => (questions.find(q => requestedCategory === categories[0] || q.category === requestedCategory)?.title ?? null))
   const input = useRef(null)
+
+  useEffect(() => {
+    setCategory(requestedCategory)
+    setSearch('')
+    setKeyword('')
+    setExpanded(questions.find(q => requestedCategory === categories[0] || q.category === requestedCategory)?.title ?? null)
+  }, [requestedCategory])
 
   const matches = questions.filter((question) => {
     const matchesCategory = category === categories[0] || category === question.category

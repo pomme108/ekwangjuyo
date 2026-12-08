@@ -5,7 +5,7 @@ import DetailContent from './DetailContent';
 import './partnership.scss';
 
 const groups = [
-  { key: 'dining', label: '다이닝 솔루션' },
+  { key: 'dining', label: '다이닝솔루션' },
   { key: 'custom', label: '커스텀' },
   { key: 'gift-box', label: '기프트 박스' },
   { key: 'collaboration', label: '컬래버레이션' },
@@ -67,9 +67,13 @@ export function Partnership({ initialContact = false }) {
   const requested = search.get('category');
   const active = requested === 'all' || groups.some(group => group.key === requested) ? requested : 'all';
   const groupIndex = groups.findIndex(group => group.key === active);
-  // 39개 브랜드를 요청한 세 페이지에 배치합니다.
-  const pageStarts = [0, 20, 36, partners.length];
-  const pages = pageStarts.slice(0, -1).map((start, i) => partners.slice(start, pageStarts[i + 1]));
+  // Figma 전체 탭의 브랜드 배치 순서 (1페이지 20개, 2페이지 19개).
+  const allOrder = [
+    '18', '19', '20', '22', '23', '1', '2', '3', '4', '21', '24', '25', '26', '29', '30', '5', '27', '31', '28', '32',
+    '33', '6', '7', '8', '34', '35', '36', '9', '37', '38', '10', '39', '11', '12', '13', '14', '15', '16', '17'
+  ];
+  const orderedPartners = allOrder.map(id => partners.find(partner => partner.id === id));
+  const pages = [orderedPartners.slice(0, 20), orderedPartners.slice(20)];
   const requestedPage = Number(search.get('page'));
   const page = Number.isInteger(requestedPage) && requestedPage >= 1 && requestedPage <= pages.length
     ? requestedPage : 1;

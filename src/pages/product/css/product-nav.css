@@ -1,0 +1,87 @@
+.product-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 520px;
+  max-width: 100%;
+  gap: 80px;
+  margin: 22px auto 80px;
+}
+.product-nav .product-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 120px;
+  gap: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+.product-nav .product-nav-item:disabled {
+  cursor: default;
+}
+.product-nav .product-nav-item .product-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+.product-nav .product-nav-item .product-nav-icon img {
+  display: block;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+.product-nav .product-nav-item span {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 30px;
+  text-align: center;
+  color: #3a3b3e;
+}
+.product-nav .product-nav-item.product-nav-item--all .product-nav-icon {
+  background-color: #ddd;
+}
+.product-nav .product-nav-item.product-nav-item--all.active .product-nav-icon {
+  background-color: #a1a1a1;
+}
+.product-nav .product-nav-item.product-nav-item--collection .product-nav-icon {
+  background-color: #e8d8c2;
+}
+.product-nav .product-nav-item.product-nav-item--collection.active .product-nav-icon {
+  background-color: #a69267;
+}
+.product-nav .product-nav-item.product-nav-item--gift .product-nav-icon {
+  background-color: #bacec9;
+}
+.product-nav .product-nav-item.product-nav-item--gift.active .product-nav-icon {
+  background-color: #6c9389;
+}
+
+@media (max-width: 600px) {
+  .product-nav {
+    gap: 24px;
+    margin: 22px auto 48px;
+  }
+  .product-nav .product-nav-item {
+    width: 80px;
+    gap: 10px;
+  }
+  .product-nav .product-nav-item .product-nav-icon {
+    width: 76px;
+    height: 76px;
+  }
+  .product-nav .product-nav-item .product-nav-icon img {
+    width: 60px;
+    height: 60px;
+  }
+  .product-nav .product-nav-item span {
+    font-size: 14px;
+  }
+}

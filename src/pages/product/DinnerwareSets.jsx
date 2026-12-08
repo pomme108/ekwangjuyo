@@ -9,9 +9,7 @@ import sideDishes from './side-dish-data.json'
 import cupsAndMugs from './cup-mug-data.json'
 import plates from './plate-data.json'
 import { giftProducts } from './product-gift-data'
-import { ProductGiftCard } from './ProductGiftCard'
-import { ProductGiftSort } from './ProductGiftSort'
-import './scss/product-gift.scss'
+import { ProductGiftCard, ProductGiftSort } from './ProductGiftCard'
 import './scss/dinnerware-sets.scss'
 
 const reviewsByProductId = new Map(reviewData.products.map(product => [product.productId, product]))
@@ -136,7 +134,7 @@ export const DinnerwareSets = ({ isCupSeries = false, isRiceBowlSet = false, isB
       </div>}
       <ProductGiftSort sort={sort} count={visibleProducts.length} onSort={option => { setSort(option); setPage(1) }} supportsReviewSort />
       <div className="product-gift__grid">
-        {pageProducts.map(item => <ProductGiftCard key={item.id} item={item} showColorCount />)}
+        {pageProducts.map(item => <ProductGiftCard key={item.id} item={item} showColorCount detailPath={`/products/detail/${item.id}`} />)}
       </div>
       {pageCount > 1 && (
         <nav className="dinnerware-sets__pagination" aria-label="잔 시리즈 페이지">

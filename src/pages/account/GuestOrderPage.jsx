@@ -51,7 +51,6 @@ export function GuestOrderPage() {
         <div className="account-panel account-guest-result" role="status">
           <strong>{result.status}</strong>
           <p>{result.id}</p>
-          {result.demo && <p>테스트 주문 · 실제 결제 없음</p>}
           <p>
             {result.product.name} · {money(result.total ?? result.product.price)}
           </p>

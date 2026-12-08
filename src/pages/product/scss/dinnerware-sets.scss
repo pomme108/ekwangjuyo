@@ -129,3 +129,14 @@
 .dinnerware-sets .product-gift-card__variant-image[src*="/images/product/plate/"][src*="-products."] {
   clip-path: inset(0 0 16% 0);
 }
+
+.dinnerware-sets .product-gift-card__photo-link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  &:focus-visible {
+    outline: 2px solid #0e3324;
+    outline-offset: -2px;
+  }
+}

@@ -14,7 +14,7 @@ export function CartPage() {
   const [purchaseIds, setPurchaseIds] = useState([])
   function openPurchase(ids) { setPurchaseIds(ids); purchaseDialog.current.showModal() }
   const removeDialog = useRef(null)
-  const [pendingRemoval, setPendingRemoval] = useState(null)
+  const [pendingRemoval, setPendingRemoval] = useState([])
   const available = products.filter((product) => cart[product.id])
   const domestic = shipment === 'domestic'
   const rows = domestic ? available : []
@@ -31,13 +31,19 @@ export function CartPage() {
     setCart((items) => (items[id] ? { ...items, [id]: Math.min(99, Math.max(1, items[id] + delta)) } : items))
   }
 
-  function remove(id) {
+  function requestRemoval(ids) {
+    if (!ids.length) return
+    setPendingRemoval(ids)
+    removeDialog.current.showModal()
+  }
+
+  function remove(ids) {
     setCart((items) => {
       const next = { ...items }
-      delete next[id]
+      ids.forEach(id => delete next[id])
       return next
     })
-    setExcluded((current) => new Set([...current].filter((item) => item !== id)))
+    setExcluded((current) => new Set([...current].filter((item) => !ids.includes(item))))
   }
 
   return (
@@ -60,9 +66,7 @@ export function CartPage() {
                     checked={selection.has(product.id)}
                     onChange={() => setExcluded((current) => toggle(current, product.id))}
                   />
-                  <ProductInfo product={product} />
-                  <div className="account-cart__controls">
-                    <strong>{money(product.price * cart[product.id])}</strong>
+                  <ProductInfo product={product} price={money(product.price * cart[product.id])}>
                     <div className="account-quantity">
                       <button
                         type="button"
@@ -82,19 +86,17 @@ export function CartPage() {
                         +
                       </button>
                     </div>
-                    <button
+                  </ProductInfo>
+                  <Action className="account-cart__individual-order" kind="primary" aria-haspopup="dialog" onClick={() => openPurchase([product.id])}>주문하기</Action>
+                  <button
                       type="button"
                       className="account-remove"
                       aria-label={product.name + ' 삭제'}
                       aria-haspopup="dialog"
-                      onClick={() => {
-                        setPendingRemoval(product)
-                        removeDialog.current.showModal()
-                      }}
+                      onClick={() => requestRemoval([product.id])}
                     >
                       ×
                     </button>
-                  </div>
                 </li>
               ))}
             </ul>
@@ -103,6 +105,10 @@ export function CartPage() {
               {domestic ? '장바구니에 담긴 상품이 없습니다.' : '해외배송 상품이 없습니다.'}
             </p>
           )}
+          <div className="account-selection__bulk-delete">
+            <Action disabled={!ids.length} aria-haspopup="dialog" onClick={() => requestRemoval(ids)}>전체삭제</Action>
+            <Action disabled={!selection.size} aria-haspopup="dialog" onClick={() => requestRemoval([...selection])}>선택삭제</Action>
+          </div>
           <p className="account-selection__bottom">장바구니 상품은 7일 동안 보관됩니다.</p>
         </div>
         <aside className="account-cart__summary" aria-label="주문 요약">
@@ -141,13 +147,13 @@ export function CartPage() {
       <AccountPopup
         dialogRef={removeDialog}
         title="장바구니에서 상품을 삭제하시겠습니까?"
-        description={pendingRemoval?.name}
+        description={pendingRemoval.length === 1 ? products.find(p => p.id === pendingRemoval[0])?.name : `상품 ${pendingRemoval.length}개`}
         confirmLabel="삭제"
         confirmKind="danger-filled"
-        confirmDisabled={!pendingRemoval}
+        confirmDisabled={!pendingRemoval.length}
         onConfirm={() => {
-          if (!pendingRemoval) return
-          remove(pendingRemoval.id)
+          if (!pendingRemoval.length) return
+          remove(pendingRemoval)
         }}
       />
       <AccountPopup
