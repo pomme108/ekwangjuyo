@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react'
-import { BrandHeading, BrandSort, BrandCard, BrandPagination, useBrandPageSize } from './BrandCommon'
-import './scss/brand.scss'
+import { useState } from 'react'
+import { BrandHeading, BrandListing } from './BrandCommon'
 
 // 시안에 표시된 9개 기사. 전용 이미지가 없으면 중립적인 이미지 자리만 표시합니다.
 const news = [
@@ -26,8 +25,6 @@ export const News = () => {
   const [sort, setSort] = useState('latest')
 
   const [page, setPage] = useState(1)
-  const pageSize = useBrandPageSize()
-  useEffect(() => { setPage(1) }, [pageSize])
   const items = [...news].sort((a, b) => {
     switch (sort) {
       case 'views':
@@ -39,41 +36,10 @@ export const News = () => {
     }
   })
 
-  const pageCount = Math.ceil(items.length / pageSize)
-  const currentPage = Math.min(page, Math.max(1, pageCount))
-  const visible = items.slice(
-    (currentPage - 1) * pageSize,
-    currentPage * pageSize
-  )
 
   return <main className="brand-page brand-news">
     <BrandHeading title="뉴스" />
-    <section className="brand-inner brand-list">
-      <BrandSort
-        options={[['latest', '최신순'],
-        ['views', '조회순']
-        ]}
-        value={sort}
-        onChange={v => {
-          setSort(v)
-          setPage(1)
-        }}
-        count={items.length}
-        unit="news"
-      />
-      <div className="brand-grid">
-        {visible.map(item => (
-          <BrandCard
-            key={item.id}
-            item={item}
-            news
-          />
-        ))}
-      </div>
-      <BrandPagination
-        page={currentPage}
-        total={pageCount}
-        onChange={setPage} />
-    </section>
+    <BrandListing items={items} page={page} setPage={setPage}
+      sort={sort} setSort={setSort} options={[['latest', '최신순'], ['views', '조회순']]} unit="news" news />
   </main>
 }

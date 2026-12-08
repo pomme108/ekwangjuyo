@@ -125,3 +125,14 @@
     margin-inline: 0;
   }
 }
+
+
+.product-gift .product-nav-item--all .product-nav-icon {
+  height: auto;
+  aspect-ratio: 120 / 120.374;
+  background-color: transparent;
+
+  img {
+    max-width: 100%;
+  }
+}

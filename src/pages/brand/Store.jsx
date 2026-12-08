@@ -11,7 +11,6 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 
 import { BrandHeading } from './BrandCommon'
-import './scss/brand.scss'
 
 const stores = [
   ['백화점', '경기', '현대 판교점',

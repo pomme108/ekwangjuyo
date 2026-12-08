@@ -94,7 +94,7 @@ const ProductModel = ({ asset, fitted, visible = true, onReady }) => {
       fitted.current = true
       bounds.refresh(centeredModel.current).reset().fit().clip()
     }
-    onReady()
+    onReady?.()
   }, [bounds, fitted, onReady])
 
   return (
@@ -104,21 +104,19 @@ const ProductModel = ({ asset, fitted, visible = true, onReady }) => {
   )
 }
 
-const ProgressiveProduct = ({ model, onModelVisible, onModelReady }) => {
+const ProgressiveProduct = ({ model, onModelReady }) => {
   const [showDetail, setShowDetail] = useState(false)
   const fitted = useRef(false)
-  const showPreview = useCallback(() => onModelVisible(model), [model, onModelVisible])
   const showFullModel = useCallback(() => {
     setShowDetail(true)
-    onModelVisible(model)
     onModelReady(model)
-  }, [model, onModelVisible, onModelReady])
+  }, [model, onModelReady])
 
   return (
     <Bounds maxDuration={0.01} margin={1.5}>
       {!showDetail && (
         <Suspense fallback={null}>
-          <ProductModel asset={previewModel(model)} fitted={fitted} onReady={showPreview} />
+          <ProductModel asset={previewModel(model)} fitted={fitted} />
         </Suspense>
       )}
       <Suspense fallback={null}>
@@ -172,7 +170,7 @@ const WarmProductModel = ({ model, defer }) => {
   return null
 }
 
-const ProductViewer = ({ model, warmModels, readyModel, onModelReady, onModelVisible }) => {
+const ProductViewer = ({ model, warmModels, readyModel, onModelReady }) => {
   return (
     <Canvas
       camera={{
@@ -190,7 +188,7 @@ const ProductViewer = ({ model, warmModels, readyModel, onModelReady, onModelVis
       />
 
       {model && (
-        <ProgressiveProduct key={model} model={model} onModelVisible={onModelVisible} onModelReady={onModelReady} />
+        <ProgressiveProduct key={model} model={model} onModelReady={onModelReady} />
       )}
 
       <Suspense fallback={null}>
@@ -228,7 +226,6 @@ export const Best = () => {
   const [isViewerReady, setIsViewerReady] = useState(false)
   const [warmModels, setWarmModels] = useState(getInitialWarmModels)
   const [readyModel, setReadyModel] = useState(null)
-  const [visibleModel, setVisibleModel] = useState(null)
 
   // 상품 이미지 펼침 상태
   const [isExpanded, setIsExpanded] = useState(false)
@@ -275,7 +272,6 @@ export const Best = () => {
   }
 
   function selectItem(item) {
-    if (activeItem?.model !== item.model) setVisibleModel(null)
     setActiveItem(item)
 
     try {
@@ -365,17 +361,12 @@ export const Best = () => {
 
           {(isViewerReady || warmModels.length > 0 || activeItem) && (
             <div className="best__canvas" inert={!activeItem}>
-              <ProductViewer model={activeItem?.model} warmModels={warmModels} readyModel={readyModel} onModelReady={setReadyModel} onModelVisible={setVisibleModel} />
+              <ProductViewer model={activeItem?.model} warmModels={warmModels} readyModel={readyModel} onModelReady={setReadyModel} />
             </div>
           )}
 
           {activeItem ? (
             <>
-              {visibleModel !== activeItem.model && (
-                <div className="best__loading-photo" aria-hidden="true">
-                  <img src={`/images/main/best/${activeItem.image}`} alt="" />
-                </div>
-              )}
               {/* 선택한 상품 정보 */}
               <div className="best__viewer-info">
 

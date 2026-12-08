@@ -6,16 +6,22 @@ import { giftProducts } from '../product/product-gift-data'
 const giftProductsById = new Map(giftProducts.map(product => [product.id, product]))
 const pageSize = 12
 const reviewCount = product => product.reviewCount ?? product.reviews.length
+// Order published in the official store’s monthly Best Items section.
+const bestItemIds = [7830, 8133, 8811, 8813, 8142, 8658, 8473, 8804, 8306, 8812, 8414, 8805, 8421, 8654, 7810, 8608, 8263, 7827, 8139, 8661, 8300, 8119]
+const bestItemRanks = new Map(bestItemIds.map((id, index) => [id, index]))
+const bestItemRank = product => bestItemRanks.get(product.productId) ?? bestItemIds.length
 const sorts = {
   가나다순: (a, b) => a.productName.localeCompare(b.productName, 'ko'),
-  추천순: (a, b) => (b.averageRating ?? -1) - (a.averageRating ?? -1),
-  리뷰순: (a, b) => reviewCount(b) - reviewCount(a),
+  추천순: (a, b) => bestItemRank(a) - bestItemRank(b) || reviewCount(b) - reviewCount(a),
+  리뷰순: (a, b) =>
+    reviewCount(b) - reviewCount(a) ||
+    (b.averageRating ?? -1) - (a.averageRating ?? -1),
 }
 const imagePath = '/images/community/review/'
 
 export const ReviewProduct = ({ onOpenReview }) => {
   const [query, setQuery] = useState('')
-  const [sort, setSort] = useState('가나다순')
+  const [sort, setSort] = useState('추천순')
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [page, setPage] = useState(1)
   const keyword = query.trim().toLocaleLowerCase()
