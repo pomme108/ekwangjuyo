@@ -1,12 +1,8 @@
 import { useState } from 'react'
 import { ProductIntro } from './ProductIntro'
 import { ProductNav } from './ProductNav'
-import { ProductGiftBanner } from './ProductGiftBanner'
-import { ProductGiftFilter } from './ProductGiftFilter'
-import { ProductGiftSort } from './ProductGiftSort'
-import { ProductGiftCard } from './ProductGiftCard'
+import { ProductGiftCard, ProductGiftSort } from './ProductGiftCard'
 import { giftProducts } from './product-gift-data'
-import './scss/product-gift.scss'
 
 const sortProducts = {
   newest: () => 0,
@@ -50,3 +46,51 @@ export const ProductGift = () => {
     </main>
   )
 }
+
+export const ProductGiftBanner = () => (
+  <div className="product-gift-banner">
+    <div className="product-gift-banner__offers" aria-label="연말 선물 추천">
+      <strong>연말 GIFT 추천</strong>
+      <div className="product-gift-banner__offer">추천 GIFT 제품 <span>~24%</span></div>
+      <div className="product-gift-banner__offer">담 시리즈 <span>~20%</span></div>
+      <div className="product-gift-banner__offer">선 시리즈 <span>~35%</span></div>
+    </div>
+    <img className="product-gift-banner__snow" src="/images/product/gift/snow.svg" alt="" />
+    <div className="product-gift-banner__boxes" aria-hidden="true">
+      <img src="/images/product/gift/boxes.png" alt="" />
+      {Array.from({ length: 18 }, (_, index) => (
+        <span
+          className="product-gift-banner__box-flake"
+          key={index}
+          style={{
+            '--flake-left': (5 + index * 31 % 89) + '%',
+            '--flake-size': (2 + index % 3) + 'px',
+            '--flake-top': (4 + index * 23 % 91) + '%',
+            '--flake-duration': (2.5 + index % 3 * 0.5) + 's',
+            '--flake-delay': (-index * 0.43) + 's',
+          }}
+        />
+      ))}
+    </div>
+  </div>
+)
+
+const priceOptions = ['전체', '1~5만원대', '5~10만원대', '10~20만원대', '20만원 이상']
+const purposeOptions = ['전체', '결혼', '집들이', '선물', '명절']
+
+export const ProductGiftFilter = ({ price, purpose, onPrice, onPurpose }) => (
+  <div className="product-gift-filter">
+    <div className="product-gift-filter__row" role="group" aria-label="가격대">
+      <strong>가격대</strong>
+      {priceOptions.map((label, index) => (
+        <button key={label} type="button" aria-pressed={price === index} onClick={() => onPrice(index)}>{label}</button>
+      ))}
+    </div>
+    <div className="product-gift-filter__row" role="group" aria-label="선물 목적">
+      <strong>선물 목적</strong>
+      {purposeOptions.map(label => (
+        <button key={label} type="button" aria-pressed={purpose === label} onClick={() => onPurpose(label)}>{label}</button>
+      ))}
+    </div>
+  </div>
+)
