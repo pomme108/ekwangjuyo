@@ -1,3 +1,4 @@
+import { ReviewPagination } from './ReviewPagination'
 import { useState } from 'react'
 import { ReviewProductCard } from './ReviewProductCard'
 import reviewData from './review-data.json'
@@ -67,16 +68,7 @@ export const ReviewProduct = ({ onOpenReview }) => {
             giftProduct={giftProductsById.get(product.productId)} onOpenReview={onOpenReview} />
         ))}
       </div>
-      {pageCount > 1 && (
-        <nav className="review-pagination" aria-label="구매후기 페이지">
-          <button type="button" aria-label="이전 페이지" disabled={page === 1} onClick={() => setPage(page - 1)}>‹</button>
-          {Array.from({ length: pageCount }, (_, index) => (
-            <button key={index} type="button" aria-current={page === index + 1 ? 'page' : undefined}
-              onClick={() => setPage(index + 1)}>{index + 1}</button>
-          ))}
-          <button type="button" aria-label="다음 페이지" disabled={page === pageCount} onClick={() => setPage(page + 1)}>›</button>
-        </nav>
-      )}
+      <ReviewPagination page={page} pageCount={pageCount} onPageChange={setPage} label="구매후기 페이지" />
     </div>
   )
 }

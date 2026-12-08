@@ -1,0 +1,812 @@
+[
+  {
+    "id": 8071,
+    "name": "월백 원형 접시 17cm",
+    "price": 29700,
+    "image": "/images/product/plate/8071-products.jpg",
+    "originalPrice": 33000,
+    "discount": 10,
+    "reviewCount": 2,
+    "averageRating": 5
+  },
+  {
+    "id": 8110,
+    "name": "월백 통형 접시 14cm",
+    "price": 27000,
+    "image": "/images/product/plate/8110-products.jpg",
+    "originalPrice": 30000,
+    "discount": 10,
+    "reviewCount": 4,
+    "averageRating": 5
+  },
+  {
+    "id": 8085,
+    "name": "월백 참외형 접시 15cm",
+    "price": 36000,
+    "image": "/images/product/plate/8085-products.jpg",
+    "originalPrice": 40000,
+    "discount": 10,
+    "reviewCount": 1,
+    "averageRating": 5
+  },
+  {
+    "id": 8104,
+    "name": "월백 원형 턱 접시 20cm",
+    "price": 53100,
+    "image": "/images/product/plate/8104-products.jpg",
+    "originalPrice": 59000,
+    "discount": 10,
+    "reviewCount": 1,
+    "averageRating": 5
+  },
+  {
+    "id": 8087,
+    "name": "월백 직사각 접시 27cm",
+    "price": 58500,
+    "image": "/images/product/plate/8087-products.jpg",
+    "originalPrice": 65000,
+    "discount": 10,
+    "reviewCount": 4,
+    "averageRating": 5
+  },
+  {
+    "id": 8252,
+    "name": "백합 원형 접시 19cm",
+    "price": 38000,
+    "colorVariants": [
+      {
+        "name": "백색",
+        "swatch": "#ECECEA",
+        "image": "/images/community/review/baekhap-round-plate-19cm/white.png"
+      },
+      {
+        "name": "유백색",
+        "swatch": "#D9D3C3",
+        "image": "/images/community/review/baekhap-round-plate-19cm/ivory.png"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 2,
+    "averageRating": 5
+  },
+  {
+    "id": 8251,
+    "name": "백합 원형 접시 23cm",
+    "price": 55000,
+    "colorVariants": [
+      {
+        "name": "백색",
+        "swatch": "#ECECEA",
+        "image": "/images/community/review/baekhap-round-plate-23cm/white.png"
+      },
+      {
+        "name": "유백색",
+        "swatch": "#D9D3C3",
+        "image": "/images/community/review/baekhap-round-plate-23cm/ivory.png"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 2,
+    "averageRating": 5
+  },
+  {
+    "id": 8254,
+    "name": "백합 오목 접시 23cm",
+    "price": 57000,
+    "image": "/images/product/plate/8254-products.jpg",
+    "colorVariants": [
+      {
+        "name": "백색",
+        "swatch": "#ebeae5",
+        "image": "/images/product/plate/8254-products.jpg"
+      },
+      {
+        "name": "유백색",
+        "swatch": "#eae5d2",
+        "image": "/images/product/plate/8254-1.jpg"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 15,
+    "averageRating": 4.7
+  },
+  {
+    "id": 7817,
+    "name": "[NEW] 미각 설빛 접시 20",
+    "price": 34200,
+    "image": "/images/product/plate/7817-products.jpg",
+    "originalPrice": 38000,
+    "discount": 10,
+    "reviewCount": 3,
+    "averageRating": 5
+  },
+  {
+    "id": 7816,
+    "name": "[NEW] 미각 설빛 접시 25",
+    "price": 53100,
+    "image": "/images/product/plate/7816-products.jpg",
+    "originalPrice": 59000,
+    "discount": 10,
+    "reviewCount": 3,
+    "averageRating": 5
+  },
+  {
+    "id": 8166,
+    "name": "미각 정사각 접시 20cm",
+    "price": 49500,
+    "image": "/images/product/plate/8166-products.jpg",
+    "originalPrice": 55000,
+    "discount": 10,
+    "reviewCount": 6,
+    "averageRating": 4.3
+  },
+  {
+    "id": 8167,
+    "name": "미각 직사각 접시 30cm",
+    "price": 50400,
+    "image": "/images/product/plate/8167-products.jpg",
+    "originalPrice": 56000,
+    "discount": 10,
+    "reviewCount": 2,
+    "averageRating": 5
+  },
+  {
+    "id": 8291,
+    "name": "담 시리즈 원형 턱 접시 25cm",
+    "price": 39000,
+    "image": "/images/product/plate/8291-products.jpg",
+    "colorVariants": [
+      {
+        "name": "담백색",
+        "swatch": "#e9e8e2",
+        "image": "/images/product/plate/8291-products.jpg"
+      },
+      {
+        "name": "담회색",
+        "swatch": "#b9b5b1",
+        "image": "/images/product/plate/8291-1.jpg"
+      },
+      {
+        "name": "담녹색",
+        "swatch": "#c5cbbc",
+        "image": "/images/product/plate/8291-2.jpg"
+      }
+    ],
+    "colors": 3,
+    "reviewCount": 10,
+    "averageRating": 4.8
+  },
+  {
+    "id": 6785,
+    "name": "헤리티지 목단 현玄 디저트접시 17+오동나무 케이스",
+    "price": 250000,
+    "image": "/images/product/plate/6785-products.jpg",
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 6783,
+    "name": "헤리티지 목단 현玄 디저트접시 22+오동나무 케이스",
+    "price": 300000,
+    "image": "/images/product/plate/6783-products.jpg",
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 6601,
+    "name": "헤리티지 목단 백白 디저트접시 17+오동나무 케이스",
+    "price": 250000,
+    "image": "/images/product/plate/6601-products.jpg",
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 6603,
+    "name": "헤리티지 목단 백白 디저트접시 22+오동나무 케이스",
+    "price": 300000,
+    "image": "/images/product/plate/6603-products.jpg",
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 6799,
+    "name": "백자 음각 목단문 완형 한식기 17",
+    "price": 175000,
+    "image": "/images/product/plate/6799-products.jpg",
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 6798,
+    "name": "백자 음각 목단문 완형 한식기 13",
+    "price": 130000,
+    "image": "/images/product/plate/6798-products.jpg",
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 6793,
+    "name": "백자 음각 목단문 원형접시 22",
+    "price": 201000,
+    "image": "/images/product/plate/6793-products.jpg",
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 8327,
+    "name": "귀얄 원형 평 접시 2P",
+    "price": 97000,
+    "image": "/images/product/plate/8327-products.jpg",
+    "reviewCount": 2,
+    "averageRating": 5
+  },
+  {
+    "id": 8399,
+    "name": "한결 원형 볼 22cm",
+    "price": 63000,
+    "image": "/images/product/plate/8399-products.jpg",
+    "colorVariants": [
+      {
+        "name": "설백",
+        "swatch": "#ebebe0",
+        "image": "/images/product/plate/8399-products.jpg"
+      },
+      {
+        "name": "청백",
+        "swatch": "#d2d8d4",
+        "image": "/images/product/plate/8399-1.jpg"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 3,
+    "averageRating": 5
+  },
+  {
+    "id": 8397,
+    "name": "한결 삼단 나눔접시 30cm",
+    "price": 46000,
+    "image": "/images/product/plate/8397-products.jpg",
+    "reviewCount": 11,
+    "averageRating": 4.5
+  },
+  {
+    "id": 8484,
+    "name": "한결 원형 굽 접시 21cm",
+    "price": 120000,
+    "image": "/images/product/plate/8484-products.jpg",
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 8603,
+    "name": "담 시리즈 굽 접시 16cm",
+    "price": 24000,
+    "image": "/images/product/plate/8603-products.jpg",
+    "colorVariants": [
+      {
+        "name": "담백색",
+        "swatch": "#e9e8e2",
+        "image": "/images/product/plate/8603-products.jpg"
+      },
+      {
+        "name": "담회색",
+        "swatch": "#b9b5b1",
+        "image": "/images/product/plate/8603-1.jpg"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 3,
+    "averageRating": 5
+  },
+  {
+    "id": 8293,
+    "name": "담 시리즈 원형 턱 접시 15cm",
+    "price": 17000,
+    "image": "/images/product/plate/8293-products.jpg",
+    "colorVariants": [
+      {
+        "name": "담백색",
+        "swatch": "#e9e8e2",
+        "image": "/images/product/plate/8293-products.jpg"
+      },
+      {
+        "name": "담회색",
+        "swatch": "#b9b5b1",
+        "image": "/images/product/plate/8293-1.jpg"
+      },
+      {
+        "name": "담녹색",
+        "swatch": "#c5cbbc",
+        "image": "/images/product/plate/8293-2.jpg"
+      }
+    ],
+    "colors": 3,
+    "reviewCount": 16,
+    "averageRating": 5
+  },
+  {
+    "id": 8292,
+    "name": "담 시리즈 원형 턱 접시 20cm",
+    "price": 31000,
+    "image": "/images/product/plate/8292-products.jpg",
+    "colorVariants": [
+      {
+        "name": "담백색",
+        "swatch": "#e9e8e2",
+        "image": "/images/product/plate/8292-products.jpg"
+      },
+      {
+        "name": "담회색",
+        "swatch": "#b9b5b1",
+        "image": "/images/product/plate/8292-1.jpg"
+      },
+      {
+        "name": "담녹색",
+        "swatch": "#c5cbbc",
+        "image": "/images/product/plate/8292-2.jpg"
+      }
+    ],
+    "colors": 3,
+    "reviewCount": 14,
+    "averageRating": 4.5
+  },
+  {
+    "id": 7811,
+    "name": "[NEW] 미각 설빛 참외형접시 16",
+    "price": 24300,
+    "image": "/images/product/plate/7811-products.jpg",
+    "originalPrice": 27000,
+    "discount": 10,
+    "reviewCount": 5,
+    "averageRating": 5
+  },
+  {
+    "id": 7809,
+    "name": "[NEW] 미각 설빛 참외형접시 25",
+    "price": 51300,
+    "image": "/images/product/plate/7809-products.jpg",
+    "originalPrice": 57000,
+    "discount": 10,
+    "reviewCount": 5,
+    "averageRating": 4.4
+  },
+  {
+    "id": 8088,
+    "name": "월백 좁은 직사각 접시 23cm",
+    "price": 52200,
+    "image": "/images/product/plate/8088-products.jpg",
+    "originalPrice": 58000,
+    "discount": 10,
+    "reviewCount": 2,
+    "averageRating": 5
+  },
+  {
+    "id": 8543,
+    "name": "한결 원형 굽 접시 25cm",
+    "price": 155000,
+    "image": "/images/product/plate/8543-products.jpg",
+    "reviewCount": 1,
+    "averageRating": 5
+  },
+  {
+    "id": 7825,
+    "name": "[NEW] 미각 설빛 접시 15",
+    "price": 26100,
+    "image": "/images/product/plate/7825-products.jpg",
+    "originalPrice": 29000,
+    "discount": 10,
+    "reviewCount": 2,
+    "averageRating": 5
+  },
+  {
+    "id": 8640,
+    "name": "미각 색 접시 25cm",
+    "price": 60000,
+    "image": "/images/product/plate/8640-products.jpg",
+    "colorVariants": [
+      {
+        "name": "백색",
+        "swatch": "#ebeae5",
+        "image": "/images/product/plate/8640-products.jpg"
+      },
+      {
+        "name": "연모래색",
+        "swatch": "#eadeca",
+        "image": "/images/product/plate/8640-1.jpg"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 1,
+    "averageRating": 5
+  },
+  {
+    "id": 8639,
+    "name": "미각 색 직사각 접시 30cm",
+    "price": 56000,
+    "image": "/images/product/plate/8639-products.jpg",
+    "colorVariants": [
+      {
+        "name": "백색",
+        "swatch": "#ebeae5",
+        "image": "/images/product/plate/8639-products.jpg"
+      },
+      {
+        "name": "연모래색",
+        "swatch": "#eadeca",
+        "image": "/images/product/plate/8639-1.jpg"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 1,
+    "averageRating": 5
+  },
+  {
+    "id": 8675,
+    "name": "선 시리즈 원형 접시 세트 3P",
+    "price": 112000,
+    "image": "/images/product/plate/8675-products.jpg",
+    "colorVariants": [
+      {
+        "name": "연백색",
+        "swatch": "#eae6d9",
+        "image": "/images/product/plate/8675-products.jpg"
+      },
+      {
+        "name": "연하늘색",
+        "swatch": "#dce5e3",
+        "image": "/images/product/plate/8675-1.jpg"
+      },
+      {
+        "name": "회청색",
+        "swatch": "#cecec4",
+        "image": "/images/product/plate/8675-2.jpg"
+      }
+    ],
+    "colors": 3,
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 8669,
+    "name": "선 시리즈 원형 접시 19cm",
+    "price": 33000,
+    "image": "/images/product/plate/8669-products.jpg",
+    "colorVariants": [
+      {
+        "name": "연백색",
+        "swatch": "#eae6d9",
+        "image": "/images/product/plate/8669-products.jpg"
+      },
+      {
+        "name": "연하늘색",
+        "swatch": "#dce5e3",
+        "image": "/images/product/plate/8669-1.jpg"
+      },
+      {
+        "name": "회청색",
+        "swatch": "#cecec4",
+        "image": "/images/product/plate/8669-2.jpg"
+      }
+    ],
+    "colors": 3,
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 8668,
+    "name": "선 시리즈 원형 접시 24cm",
+    "price": 59000,
+    "image": "/images/product/plate/8668-products.jpg",
+    "colorVariants": [
+      {
+        "name": "연백색",
+        "swatch": "#eae6d9",
+        "image": "/images/product/plate/8668-products.jpg"
+      },
+      {
+        "name": "연하늘색",
+        "swatch": "#dce5e3",
+        "image": "/images/product/plate/8668-1.jpg"
+      },
+      {
+        "name": "회청색",
+        "swatch": "#cecec4",
+        "image": "/images/product/plate/8668-2.jpg"
+      }
+    ],
+    "colors": 3,
+    "reviewCount": 3,
+    "averageRating": 4.3
+  },
+  {
+    "id": 8667,
+    "name": "선 시리즈 오목 접시 24cm",
+    "price": 57000,
+    "image": "/images/product/plate/8667-products.jpg",
+    "colorVariants": [
+      {
+        "name": "연백색",
+        "swatch": "#eae6d9",
+        "image": "/images/product/plate/8667-products.jpg"
+      },
+      {
+        "name": "연하늘색",
+        "swatch": "#dce5e3",
+        "image": "/images/product/plate/8667-1.jpg"
+      },
+      {
+        "name": "회청색",
+        "swatch": "#cecec4",
+        "image": "/images/product/plate/8667-2.jpg"
+      }
+    ],
+    "colors": 3,
+    "reviewCount": 4,
+    "averageRating": 5
+  },
+  {
+    "id": 8661,
+    "name": "선 시리즈 오목 접시 24cm 2P",
+    "price": 114000,
+    "image": "/images/product/plate/8661-products.jpg",
+    "colorVariants": [
+      {
+        "name": "연백색",
+        "swatch": "#eae6d9",
+        "image": "/images/product/plate/8661-products.jpg"
+      },
+      {
+        "name": "연하늘색",
+        "swatch": "#dce5e3",
+        "image": "/images/product/plate/8661-1.jpg"
+      },
+      {
+        "name": "회청색",
+        "swatch": "#cecec4",
+        "image": "/images/product/plate/8661-2.jpg"
+      }
+    ],
+    "colors": 3,
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 8664,
+    "name": "선 시리즈 긴 육각 접시 28cm",
+    "price": 46000,
+    "image": "/images/product/plate/8664-products.jpg",
+    "colorVariants": [
+      {
+        "name": "연백색",
+        "swatch": "#eae6d9",
+        "image": "/images/product/plate/8664-products.jpg"
+      },
+      {
+        "name": "연하늘색",
+        "swatch": "#dce5e3",
+        "image": "/images/product/plate/8664-1.jpg"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 1,
+    "averageRating": 5
+  },
+  {
+    "id": 8540,
+    "name": "국화문 연홍색 원형 접시 22cm",
+    "price": 17900,
+    "image": "/images/product/plate/8540-products.jpg",
+    "reviewCount": 2,
+    "averageRating": 4
+  },
+  {
+    "id": 8542,
+    "name": "[단종] 국화문 연홍색 타원 접시 25cm",
+    "price": 21900,
+    "image": "/images/community/review/chrysanthemum-pink-oval-plate-25cm.png",
+    "reviewCount": 10,
+    "averageRating": 4.7
+  },
+  {
+    "id": 8706,
+    "name": "설후 원형접시 18cm",
+    "price": 58500,
+    "image": "/images/product/plate/8706-products.jpg",
+    "reviewCount": 4,
+    "averageRating": 5
+  },
+  {
+    "id": 8804,
+    "name": "목부용 담화 원형 턱 접시 25cm",
+    "price": 50000,
+    "image": "/images/product/plate/8804-products.jpg",
+    "originalPrice": 58000,
+    "discount": 14,
+    "reviewCount": 1,
+    "averageRating": 5
+  },
+  {
+    "id": 8803,
+    "name": "목부용 담화 원형 턱 접시 2P (15cm, 20cm)",
+    "price": 62000,
+    "originalPrice": 72000,
+    "discount": 14,
+    "colorVariants": [
+      {
+        "name": "백색&회색",
+        "swatch": "linear-gradient(90deg, #F3F2EF 50%, #B7B3AD 50%)",
+        "image": "/images/community/review/damhwa-round-plate-set/mixed.png"
+      },
+      {
+        "name": "백색",
+        "swatch": "#F3F2EF",
+        "image": "/images/community/review/damhwa-round-plate-set/white.png"
+      },
+      {
+        "name": "회색",
+        "swatch": "#B7B3AD",
+        "image": "/images/community/review/damhwa-round-plate-set/gray.png"
+      }
+    ],
+    "colors": 3,
+    "reviewCount": 13,
+    "averageRating": 4.6
+  },
+  {
+    "id": 8826,
+    "name": "월백 원형 평 접시 22cm",
+    "price": 53000,
+    "image": "/images/product/plate/8826-products.jpg",
+    "colorVariants": [
+      {
+        "name": "흰빛",
+        "swatch": "#f1f1ef",
+        "image": "/images/product/plate/8826-products.jpg"
+      },
+      {
+        "name": "먹빛",
+        "swatch": "#292725",
+        "image": "/images/product/plate/8826-1.jpg"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 8825,
+    "name": "월백 원형 평 접시 28cm",
+    "price": 85000,
+    "image": "/images/product/plate/8825-products.jpg",
+    "colorVariants": [
+      {
+        "name": "흰빛",
+        "swatch": "#f1f1ef",
+        "image": "/images/product/plate/8825-products.jpg"
+      },
+      {
+        "name": "먹빛",
+        "swatch": "#292725",
+        "image": "/images/product/plate/8825-1.jpg"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 8081,
+    "name": "월백 연잎 접시 25cm",
+    "price": 91000,
+    "image": "/images/product/plate/8081-products.jpg",
+    "reviewCount": 4,
+    "averageRating": 5
+  },
+  {
+    "id": 8082,
+    "name": "월백 연잎 접시 15cm",
+    "price": 37000,
+    "image": "/images/product/plate/8082-products.jpg",
+    "reviewCount": 4,
+    "averageRating": 3.8
+  },
+  {
+    "id": 8867,
+    "name": "네 쪽 접이 접시 17cm",
+    "price": 81000,
+    "image": "/images/product/plate/8867-products.jpg",
+    "originalPrice": 90000,
+    "discount": 10,
+    "colorVariants": [
+      {
+        "name": "설빛",
+        "swatch": "#e5dbc6",
+        "image": "/images/product/plate/8867-products.jpg"
+      },
+      {
+        "name": "흰빛",
+        "swatch": "#f1f1ef",
+        "image": "/images/product/plate/8867-1.jpg"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 8866,
+    "name": "네 쪽 접이 접시 24cm",
+    "price": 108000,
+    "image": "/images/product/plate/8866-products.jpg",
+    "originalPrice": 120000,
+    "discount": 10,
+    "colorVariants": [
+      {
+        "name": "설빛",
+        "swatch": "#e5dbc6",
+        "image": "/images/product/plate/8866-products.jpg"
+      },
+      {
+        "name": "흰빛",
+        "swatch": "#f1f1ef",
+        "image": "/images/product/plate/8866-1.jpg"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 8865,
+    "name": "네 쪽 접이 접시 28cm",
+    "price": 153000,
+    "image": "/images/product/plate/8865-products.jpg",
+    "originalPrice": 170000,
+    "discount": 10,
+    "colorVariants": [
+      {
+        "name": "설빛",
+        "swatch": "#e5dbc6",
+        "image": "/images/product/plate/8865-products.jpg"
+      },
+      {
+        "name": "흰빛",
+        "swatch": "#f1f1ef",
+        "image": "/images/product/plate/8865-1.jpg"
+      }
+    ],
+    "colors": 2,
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 8864,
+    "name": "청자 네 쪽 접이 접시 17cm",
+    "price": 90000,
+    "image": "/images/product/plate/8864-products.jpg",
+    "originalPrice": 100000,
+    "discount": 10,
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 8863,
+    "name": "청자 네 쪽 접이 접시 24cm",
+    "price": 117000,
+    "image": "/images/product/plate/8863-products.jpg",
+    "originalPrice": 130000,
+    "discount": 10,
+    "reviewCount": 0,
+    "averageRating": -1
+  },
+  {
+    "id": 8862,
+    "name": "청자 네 쪽 접이 접시 28cm",
+    "price": 162000,
+    "image": "/images/product/plate/8862-products.jpg",
+    "originalPrice": 180000,
+    "discount": 10,
+    "reviewCount": 0,
+    "averageRating": -1
+  }
+]

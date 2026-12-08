@@ -1,22 +1,24 @@
 import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import './scss/product-gift.scss'
 
 const formatPrice = new Intl.NumberFormat('ko-KR')
 
-export const ProductGiftCard = ({ item, showColorCount = false }) => {
+export const ProductGiftCard = ({ item, showColorCount = false, detailPath }) => {
   const colors = item.colorVariants
   const hasColorVariants = Boolean(colors?.length)
+  const photo = item.image && <img src={item.image} alt="" loading="lazy" width="366" height="366" />
 
   return (
     <article className="product-gift-card">
       {hasColorVariants ? (
-        <ProductColorGallery name={item.name} colors={colors} />
+        <ProductColorGallery name={item.name} colors={colors} detailPath={detailPath} />
       ) : item.image ? (
-        <img src={item.image} alt="" loading="lazy" width="366" height="366" />
+        detailPath ? <Link to={detailPath} aria-label={item.name}>{photo}</Link> : photo
       ) : (
         <div className="product-gift-card__placeholder" aria-hidden="true" />
       )}
-      <h2>{item.name}</h2>
+      <h2>{detailPath ? <Link to={detailPath}>{item.name}</Link> : item.name}</h2>
       {item.originalPrice && <del>{formatPrice.format(item.originalPrice)}원</del>}
       <p>
         {item.discount && <span className="product-gift-card__discount">{item.discount}%</span>}
@@ -28,7 +30,7 @@ export const ProductGiftCard = ({ item, showColorCount = false }) => {
   )
 }
 
-export const ProductColorGallery = ({ name, colors }) => {
+export const ProductColorGallery = ({ name, colors, detailPath }) => {
   const [selection, setSelection] = useState({ current: null, previous: null })
   const images = useRef(new Map())
   const lastRequest = useRef(0)
@@ -70,6 +72,9 @@ export const ProductColorGallery = ({ name, colors }) => {
           />
         )
       })}
+      {detailPath && (
+        <Link className="product-gift-card__photo-link" to={detailPath} aria-label={name} />
+      )}
       <div className="product-gift-card__swatches" role="group" aria-label={`${name} 색상`}>
         {colors.map(color => (
           <button

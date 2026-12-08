@@ -113,3 +113,99 @@
   .home-support__welcome, .home-support__conversation { padding-inline: 18px; }
   .home-support__compose, .home-support__caption { padding-inline: 18px; }
 }
+
+// 최신 Figma 채널톡 디자인 — 공통 레이아웃에서 한 번만 렌더링
+.home-support {
+  --support-ink: #0f452f;
+  --support-jade: #e8f0ec;
+  --support-ivory: #f8f2e4;
+}
+.home-support__dialog {
+  border: 0;
+  border-radius: 20px;
+  background: var(--support-ivory);
+  height: min(760px, calc(100dvh - var(--support-bottom) - 72px));
+}
+.home-support__header {
+  background: transparent;
+  padding: 20px 14px 20px 25px;
+  color: #212226;
+  h2 { font-size: 24px; font-weight: 600; }
+  button { min-width: 34px; min-height: 34px; background: transparent; font-size: 28px; line-height: 1; }
+}
+.home-support__conversation { padding: 0 23px 16px; }
+.home-support__bubble {
+  max-width: 100%;
+  padding: 16px;
+  background: #fdfbf6;
+  color: #0f452f;
+  border-radius: 16px;
+  font-size: 18px;
+  line-height: 24px;
+  p { margin: 12px 0 0; }
+}
+.home-support__brand { display: block; font-weight: 600; }
+.home-support__bubble--mine { max-width: 85%; padding: 14px 21px; background: #0f452f; color: white; p { margin: 0; } }
+.home-support__topics { display: flex; flex-wrap: wrap; gap: 12px 8px; margin: 20px 0; }
+.home-support__topics button {
+  flex: 1 1 auto;
+  min-height: 50px;
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #0f452f;
+  font-size: 16px;
+  font-weight: 500;
+  &:hover, &:focus-visible { background: #e8f0ec; border-color: #bacec9; }
+}
+.home-support__compose { padding: 12px 23px 8px; }
+.home-support__compose input { border-color: #bacec9; border-radius: 8px; }
+.home-support__compose button { background: #0f452f; border-radius: 8px; }
+@media (max-width: 600px) {
+  .home-support__dialog { height: min(680px, calc(100dvh - var(--support-bottom) - 72px)); }
+  .home-support__header { padding-inline: 18px 12px; h2 { font-size: 20px; } }
+  .home-support__conversation, .home-support__compose { padding-inline: 16px; }
+  .home-support__bubble { font-size: 16px; }
+}
+.home-support__dialog {
+  background-image: url('../assets/chat-bundle.svg');
+  background-repeat: no-repeat;
+  background-size: 158px auto;
+  background-position: -53px 95%;
+}
+.home-support__brand img { display: block; width: 39px; height: 34px; object-fit: contain; }
+.home-support__dialog {
+  background-image: url('../assets/chat-jar.svg'), url('../assets/chat-tea.svg'), url('../assets/chat-bundle.svg');
+  background-size: 96px auto, 104px auto, 158px auto;
+  background-position: left top, right 62%, -53px 95%;
+}
+
+.home-support__reply-links {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #bacec9;
+    border-radius: 8px;
+    background: #e8f0ec;
+    color: #0f452f;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    &:hover, &:focus-visible { background: #0f452f; color: #fff; }
+  }
+}
+.home-support__login-hint, .home-support__reply-loading {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 18px;
+  color: #53665c;
+}

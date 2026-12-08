@@ -218,13 +218,15 @@ export function SelectAll({ ids, selection, onChange }) {
   )
 }
 
-export function ProductInfo({ product }) {
+export function ProductInfo({ product, price, children }) {
   return (
     <div className="account-product-info">
       <ProductPhoto product={product} />
       <div>
         <h2>{product.name}</h2>
-        <p>{product.option}</p>
+        {price != null && <strong className="account-product-price">{price}</strong>}
+        {product.option && <p>{product.option}</p>}
+        {children}
       </div>
     </div>
   )
@@ -240,7 +242,6 @@ export function OrderProduct({ order, summary, children, links, caption }) {
         <p>
           {summary ? order.status : '수량 ' + (order.items?.reduce((sum, item) => sum + item.quantity, 0) ?? 1)} · {money(order.total ?? order.product.price)}
         </p>
-        {order.demo && !summary && <small>테스트 주문 · 실제 결제 없음</small>}
         {order.items?.length > 1 && (
           <details className="account-order-items">
             <summary>구매상품 <span aria-hidden="true" /></summary>
@@ -261,9 +262,15 @@ export function OrderProduct({ order, summary, children, links, caption }) {
 
 // 공통 값과 함수
 export function redirectTarget(value) {
-  return typeof value === 'string' && (value === '/wishlist' || /^\/mypage(?:\/|$)/.test(value))
-    ? value
-    : '/mypage'
+  const supportDestinations = [
+    '/brand/store',
+    '/products',
+    '/community/faq',
+    '/community/faq?category=' + encodeURIComponent('결제'),
+  ]
+  return typeof value === 'string' && (
+    value === '/wishlist' || /^\/mypage(?:\/|$)/.test(value) || supportDestinations.includes(value)
+  ) ? value : '/mypage'
 }
 
 export function toggle(selection, id) {
@@ -273,15 +280,23 @@ export function toggle(selection, id) {
   return next
 }
 
+// 주문 상태별로 할 수 있는 요청
+// 주문취소: 배송 전이라 바로 취소 / 배송취소·교환·반품: 사유를 적어 신청
 export const requestOptions = {
-  '배송 완료': [['반품', '반품 신청']],
+  '입금 전': [['주문취소', '주문취소']],
+  '결제 완료': [['주문취소', '주문취소']],
+  '배송 준비 중': [['주문취소', '주문취소']],
   '배송 중': [
     ['취소', '배송취소'],
     ['교환', '교환 신청'],
   ],
+  '배송 완료': [
+    ['반품', '반품 신청'],
+    ['교환', '교환 신청'],
+  ],
 }
 
-export const requestLabels = { 반품: '반품 신청', 취소: '배송취소 신청', 교환: '교환 신청' }
+export const requestLabels = { 주문취소: '주문취소', 반품: '반품 신청', 취소: '배송취소 신청', 교환: '교환 신청' }
 
 export const requestsPath = '/mypage/requests'
 

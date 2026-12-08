@@ -210,3 +210,44 @@
   .signup-field select { height: 56px; }
   .guest-signup, .signup-address .account-action { height: 56px; min-height: 56px; }
 }
+
+// Keep the desktop underline navigation and centered auth headings at every breakpoint.
+.account-auth__tabs {
+  gap: 0;
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 4px;
+    border-radius: 0;
+    background: transparent;
+    border-bottom: 1px solid #ddd;
+  }
+  a[aria-current='page'] {
+    border-bottom: 2px solid #111;
+    background: transparent;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1200px) {
+  .account-auth--login, .account-auth--guest, .account-auth--signup {
+    > h1 { font-size: 28px; line-height: 36px; text-align: center; }
+  }
+}
+@media (max-width: 800px) {
+  .account-auth--login, .account-auth--guest, .account-auth--signup {
+    > h1 { font-size: 24px; line-height: 32px; text-align: center; }
+  }
+}
+@media (min-width: 1201px) {
+  .account-auth--signup > h1 { font-size: 32px; line-height: 40px; }
+}
+// Match detailed-product responsive margins without changing the desktop form.
+@media (min-width: 801px) and (max-width: 1200px) {
+  .account-auth { padding-inline: clamp(48px, 7.8125vw, 80px); }
+}
+@media (max-width: 800px) {
+  .account-auth { padding-inline: clamp(20px, 9.23vw, 36px); }
+}

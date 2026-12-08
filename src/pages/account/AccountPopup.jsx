@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Action, requestOptions, requestLabels, requestsPath } from './ui'
+import { useAccount } from './AccountContext'
 import './scss/account-popup.scss'
 
 export function AccountPopup({
@@ -58,15 +59,22 @@ export function AccountPopup({
   )
 }
 
-export function RequestActions({ order }) {
+// 주문취소 · 배송취소 · 반품은 붉은 글씨로 표시
+const dangerTypes = new Set(['주문취소', '취소', '반품'])
+
+export function RequestActions({ order, kind = '' }) {
   const [pending, setPending] = useState(null)
   const dialog = useRef(null)
   const navigate = useNavigate()
+  const { cancelOrder } = useAccount()
+  const cancelling = pending === '주문취소'
   return (
     <>
       {(requestOptions[order.status] ?? []).map(([type, label]) => (
         <Action
           key={type}
+          kind={kind}
+          className={'request-link request-link--' + (dangerTypes.has(type) ? 'danger' : 'normal')}
           aria-haspopup="dialog"
           onClick={() => {
             setPending(type)
@@ -78,10 +86,13 @@ export function RequestActions({ order }) {
       ))}
       <AccountPopup
         dialogRef={dialog}
-        title={pending && `${requestLabels[pending]} 화면으로 이동하시겠습니까?`}
-        description={order.product.name}
+        title={cancelling ? '주문을 취소하시겠습니까?' : pending && `${requestLabels[pending]} 화면으로 이동하시겠습니까?`}
+        description={cancelling ? `주문번호 ${order.id} · 사용한 쿠폰과 적립금은 돌려드립니다.` : order.product.name}
+        confirmLabel={cancelling ? '주문취소' : undefined}
         onConfirm={() =>
-          navigate(requestsPath + '?' + new URLSearchParams({ order: order.id, type: pending }))
+          cancelling
+            ? cancelOrder(order.id)
+            : navigate(requestsPath + '?' + new URLSearchParams({ order: order.id, type: pending }))
         }
       />
     </>
