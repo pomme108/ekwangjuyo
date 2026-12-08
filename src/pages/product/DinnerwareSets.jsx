@@ -7,6 +7,7 @@ import bowls from './bowl-data.json'
 import sauceDishes from './sauce-dish-data.json'
 import sideDishes from './side-dish-data.json'
 import cupsAndMugs from './cup-mug-data.json'
+import plates from './plate-data.json'
 import { giftProducts } from './product-gift-data'
 import { ProductGiftCard } from './ProductGiftCard'
 import { ProductGiftSort } from './ProductGiftSort'
@@ -99,19 +100,19 @@ const dinnerwareTabs = ['2인', '4인'].map(label => ({
 }))
 const cupPageSize = 12
 
-export const DinnerwareSets = ({ isCupSeries = false, isRiceBowlSet = false, isBowl = false, isSauceDish = false, isSideDish = false, isCupMug = false }) => {
+export const DinnerwareSets = ({ isCupSeries = false, isRiceBowlSet = false, isBowl = false, isSauceDish = false, isSideDish = false, isCupMug = false, isPlate = false }) => {
   const [size, setSize] = useState(null)
   const [sort, setSort] = useState('newest')
   const [page, setPage] = useState(1)
-  const title = isCupSeries ? '잔 시리즈' : isRiceBowlSet ? '공기대접 세트' : isBowl ? '볼' : isSauceDish ? '종지' : isSideDish ? '찬기' : isCupMug ? '물잔/머그/커피잔' : '그릇세트'
-  const tabs = isCupSeries ? cupSeries.tabs : isRiceBowlSet || isBowl || isSauceDish || isSideDish || isCupMug ? [] : dinnerwareTabs
-  const catalog = isCupSeries ? cupSeries.products : isRiceBowlSet ? riceBowlSets : isBowl ? bowls : isSauceDish ? sauceDishes : isSideDish ? sideDishes : isCupMug ? cupsAndMugs : products
+  const title = isCupSeries ? '잔 시리즈' : isRiceBowlSet ? '공기대접 세트' : isBowl ? '볼' : isSauceDish ? '종지' : isSideDish ? '찬기' : isCupMug ? '물잔/머그/커피잔' : isPlate ? '접시' : '그릇세트'
+  const tabs = isCupSeries ? cupSeries.tabs : isRiceBowlSet || isBowl || isSauceDish || isSideDish || isCupMug || isPlate ? [] : dinnerwareTabs
+  const catalog = isCupSeries ? cupSeries.products : isRiceBowlSet ? riceBowlSets : isBowl ? bowls : isSauceDish ? sauceDishes : isSideDish ? sideDishes : isCupMug ? cupsAndMugs : isPlate ? plates : products
   const tab = tabs.find(option => size === option.label)
   const byId = new Map(catalog.map(item => [item.id, item]))
   const visibleProducts = tab ? tab.ids.map(id => byId.get(id)) : [...catalog]
   const comparator = isCupSeries && sort === 'reviews' ? compareCupReviews
     : isCupSeries && sort === 'newest' ? compareCupNewest
-    : (isRiceBowlSet || isBowl || isSauceDish || isSideDish || isCupMug) && sort === 'reviews' ? compareCatalogReviews
+    : (isRiceBowlSet || isBowl || isSauceDish || isSideDish || isCupMug || isPlate) && sort === 'reviews' ? compareCatalogReviews
     : compare[sort]
   if (comparator) visibleProducts.sort(comparator)
 
