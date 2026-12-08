@@ -69,7 +69,12 @@
 
       &.active {
         .product-nav-icon {
-          background-color: #a1a1a1;
+          background-color: transparent;
+
+          img {
+            width: 100%;
+            height: auto;
+          }
         }
       }
     }
