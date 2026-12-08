@@ -2,17 +2,39 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { catalog } from './product-catalog-data'
 import { ProductCatalogCard } from './ProductCatalogCard'
+import { categoryItems } from './product-categories'
 import './scss/product-detail.scss'
 import './scss/product-list.scss'
 
 const money = n => `${Number(n || 0).toLocaleString('ko-KR')}원`
 const swatchColor = c => {
   const name = c.value || c.label || ""
+  const exact = { '믹스': 'linear-gradient(90deg, #ded8c8 50%, #f2f1ed 50%)', '백색': '#f2f1ed', '유백색': '#ded8c8', '연백색': '#eeeee7', '연하늘색': '#e2e8e8', '회청색': '#bfc5c1' }
+  if (exact[name]) return exact[name]
   if (/녹|청자|green/i.test(name)) return "#bfc5ba"
   if (/회|gray|grey/i.test(name)) return "#b5b5b2"
   if (/백|white|아이보리/i.test(name)) return "#e9e8e4"
   if (/흑|검|black/i.test(name)) return "#333"
   return "#ded8cc"
+}
+// Screenshot-confirmed gallery mapping for product 8260.
+const galleryColorImages = {
+  8260: {
+    '백색': '6e42bdb61f30e365f5b3034ff572c955.jpg',
+    '유백색': '794dd083b27340f4ed44c19ef67d01ec.jpg'
+  },
+  8811: {
+    '담녹색': '147d68eb60bc0e557c5560fcdcb37048.jpg'
+  }
+}
+const optionImage = (p, c) => {
+  if (!c) return null
+  if (c.image) return c.image
+  const filename = galleryColorImages[p.id]?.[c.value]
+  const mapped = filename && [p.main_image, ...(p.gallery_images || [])].find(url => url?.endsWith(filename))
+  if (mapped) return mapped
+  const variant = p.variants?.find(v => v.color === c.value)
+  return variant?.images?.find(url => url && url !== p.main_image && url !== p.listing_image) || null
 }
 const unique = a => [...new Set(a.filter(Boolean))]
 export function ProductDetail() {
@@ -21,6 +43,9 @@ export function ProductDetail() {
   return product ? <Detail key={id} p={product} /> : <main className="pd"><p>상품을 찾을 수 없습니다.</p><Link to="/products">전체 상품 보기</Link></main>
 }
 function Detail({ p }) {
+  const category = categoryItems.find(item =>
+    p.category_ids?.includes(item.jsonId)
+  )
   const [image, setImage] = useState(p.main_image)
   const [color, setColor] = useState('')
   const [qty, setQty] = useState(1)
@@ -43,13 +68,14 @@ function Detail({ p }) {
       const candidates = unique([
         p.main_image,
         ...(p.gallery_images || []),
-        ...colors.map(c => c.image)
-      ]).filter(url => !url.includes('/small/'))
+        ...colors.map(c => optionImage(p, c))
+      ]).filter(url => !url.includes('/small/') || url.includes('/extra/small/'))
+      const preferred = candidates.filter(url => !url.includes('/extra/small/') || !candidates.some(other => other === url.replace('/extra/small/', '/extra/big/')))
 
       const result = []
       const signatures = []
 
-      for (const url of candidates) {
+      for (const url of preferred) {
         const signature = await getImageSignature(url)
 
         const duplicated = signatures.some(
@@ -118,16 +144,69 @@ function Detail({ p }) {
   const recommendations = related.length ? related : catalog.products.filter(x => x.id !== p.id && x.category_ids?.some(c => p.category_ids?.includes(c))).slice(0, 3)
   const addOns = [{ name: '쇼핑백', price: 1000 }, { name: '선물포장 (쇼핑백+종이 패키지+리본)', price: 5000 }]
   const total = (price + addOns.filter(x => extras.includes(x.name)).reduce((s, x) => s + x.price, 0)) * qty
-  const choose = c => { setColor(c.value); if (c.image) setImage(c.image) }
+  const choose = c => {
+    setColor(c.value)
+    setImage(optionImage(p, c) || p.main_image)
+  }
+  const selectedColor = colors.find(c => c.value === color)
+  const parseReviewNumber = value => {
+    if (value == null || String(value).trim() === '') return null
+    const n = Number(String(value).replace(/,/g, ''))
+    return Number.isFinite(n) && n >= 0 ? n : null
+  }
+  const reviewCount = parseReviewNumber(p.review_count)
+  const rating = parseReviewNumber(p.rating)
   const purchase = () => setNotice('구매 및 장바구니 연동은 준비 중입니다.')
   return <main className="pd">
     <div className="pd-layout">
       <section className="pd-gallery" aria-label="상품 이미지">
-        <div className="pd-thumbs">{gallery.map(url => <button key={url} aria-pressed={image === url} onClick={() => setImage(url)}><img src={url} alt="상품 이미지 선택" /></button>)}</div>
-        <div className="pd-main-image"><img src={image || gallery[0]} alt={p.name} /></div>
+        <div className="pd-thumbs">
+          {gallery.map(url => (
+            <button
+              key={url}
+              aria-pressed={image === url}
+              onClick={() => setImage(url)}
+            >
+              <img
+                src={url}
+                alt="상품 이미지 선택"
+                className={
+                  colors.length > 1 && url === p.main_image
+                    ? 'hide-color-chip'
+                    : ''
+                }
+              />
+            </button>
+          ))}
+        </div>
+
+        <div className="pd-main-image">
+          <img
+            src={image || gallery[0]}
+            alt={p.name}
+            className={
+              colors.length > 1 && (image || gallery[0]) === p.main_image
+                ? 'hide-color-chip'
+                : ''
+            }
+          />
+
+          {selectedColor &&
+            !optionImage(p, selectedColor) &&
+            image === p.main_image && (
+              <small>
+                선택 색상의 이미지가 연결되지 않아 대표 이미지를 표시합니다.
+              </small>
+            )}
+        </div>
       </section>
       <section className="pd-buy">
-        <Link className="pd-back" to="/products">제품 ›</Link>
+        <Link
+          className="pd-back"
+          to={category ? `/products/${category.id}` : '/products'}
+        >
+          {category?.name || '제품'} ›
+        </Link>
         <div className="pd-name"><h1>{p.name}</h1><button aria-label="관심상품" aria-pressed={liked} onClick={() => setLiked(!liked)}>{liked ? '♥' : '♡'}</button><button aria-label="공유" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setNotice('주소를 복사했습니다.') } catch { setNotice('주소창의 링크를 복사해 주세요.') } }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m9 10 6-4m-6 8 6 4" /></svg></button></div>
         {discount > 0 && <del>{money(p.retail_price)}</del>}
         <div className="pd-price">{discount > 0 && <b>{discount}%</b>} <strong>{price > 0 ? money(price) : p.product_fields?.['판매가'] || '가격 문의'}</strong>{sold && <span>일시품절</span>}</div>
@@ -136,9 +215,7 @@ function Detail({ p }) {
           <span className="pd-review-star">★</span>
 
           <strong>
-            {p.rating != null
-              ? Number(p.rating).toFixed(1)
-              : '-'}
+            {reviewCount !== 0 && rating > 0 && rating <= 5 ? rating.toFixed(1) : '-'}
           </strong>
 
           <span className="pd-review-divider">|</span>
@@ -147,7 +224,7 @@ function Detail({ p }) {
             to={`/product/${p.id}/reviews`}
             className="pd-review-link"
           >
-            리뷰 {Number(p.review_count).toLocaleString()}개
+            {reviewCount == null ? '리뷰 정보 없음' : `리뷰 ${reviewCount.toLocaleString('ko-KR')}개`}
           </Link>
 
           <div className="pd-review-images">
@@ -161,7 +238,7 @@ function Detail({ p }) {
             ))}
           </div>
         </div>
-        <div className="pd-quantity"><p>{p.name}{color && ` / ${color}`}</p><div><button onClick={() => setQty(q => Math.max(1, q - 1))} aria-label="수량 감소">−</button><span>{qty}</span><button onClick={() => setQty(q => q + 1)} aria-label="수량 증가">+</button><div className="pd-quantity-price"><strong>{money(price * qty)}</strong><small>적립금 {money(Math.floor(price * qty / 100))} (1%)</small></div></div></div>
+        <div className="pd-quantity"><p>{p.name}{color && ` / ${selectedColor?.label || color}`}</p><div><button onClick={() => setQty(q => Math.max(1, q - 1))} aria-label="수량 감소">−</button><span>{qty}</span><button onClick={() => setQty(q => q + 1)} aria-label="수량 증가">+</button><div className="pd-quantity-price"><strong>{money(price * qty)}</strong><small>적립금 {money(Math.floor(price * qty / 100))} (1%)</small></div></div></div>
         <div className="pd-benefits"><dl className="pd-shipping"><dt>적립금</dt><dd>{p.product_fields?.['적립금'] || '—'}</dd><dt>배송비</dt><dd>{p.shipping?.label || p.product_fields?.['배송비'] || '상품별 안내'}</dd></dl><button className="pd-coupon" onClick={() => setNotice("쿠폰 서비스 준비 중입니다.")}>쿠폰 받기 ↓</button></div>
         {colors.length > 0 && <select aria-label="색상 선택" value={color} onChange={e => { const c = colors.find(x => x.value === e.target.value); if (c) choose(c); else { setColor(''); setImage(p.main_image) } }}><option value="">색상 선택</option>{colors.map(c => <option key={c.value} value={c.value} disabled={c.disabled}>{c.label}</option>)}</select>}
         <details className="pd-extras" open><summary><b>추가 구성 · 선물포장</b><small>추가로 구매를 원할시 선택</small></summary><p className="pd-wrap-note">[선물 포장] 배송메시지에 선물 포장 원하는 품목 기재 필수! (미기재시 품목 임의 포장)</p>{addOns.map(x => <label key={x.name}><input type="checkbox" checked={extras.includes(x.name)} onChange={e => setExtras(a => e.target.checked ? [...a, x.name] : a.filter(v => v !== x.name))} />{x.name}<span>{money(x.price)}</span></label>)}</details>

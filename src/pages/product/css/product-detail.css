@@ -560,3 +560,8 @@
     flex-wrap: wrap;
   }
 }
+
+.pd-main-image img.hide-color-chip,
+.pd-thumbs img.hide-color-chip {
+  clip-path: inset(0 0 20% 0);
+}
