@@ -359,8 +359,10 @@
       overflow: hidden;
       text-overflow: ellipsis;
 
-      &.review-summary-multiline {
+      &.review-summary-multiline .review-summary-link {
         display: -webkit-box;
+        width: 100%;
+        overflow: hidden;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
         white-space: normal;
