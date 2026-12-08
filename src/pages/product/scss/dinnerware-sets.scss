@@ -120,3 +120,11 @@
 ) {
   clip-path: inset(0 0 16% 0);
 }
+
+// Hide color dots printed on the bowl listing photos.
+.dinnerware-sets .product-gift-card__variant-image[src*="/images/product/bowl/"][src$="-products.jpg"],
+.dinnerware-sets .product-gift-card__variant-image[src*="/images/product/sauce-dish/"][src$="-products.jpg"],
+.dinnerware-sets .product-gift-card__variant-image[src*="/images/product/side-dish/"][src$="-products.jpg"],
+.dinnerware-sets .product-gift-card__variant-image[src*="/images/product/cup-mug/"][src$="-products.jpg"] {
+  clip-path: inset(0 0 16% 0);
+}

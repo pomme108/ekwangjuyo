@@ -3,8 +3,8 @@
   "scope": "링크된 갤러리 첫 페이지의 상단 리뷰와 리뷰 목록",
   "catalog": "로컬 상품 JSON 및 선물세트 데이터",
   "priceBasis": "선물세트 로컬 표시가 우선, 그 외 로컬 상품 JSON 판매가",
-  "reviewCount": 347,
-  "productCount": 78,
+  "reviewCount": 427,
+  "productCount": 142,
   "products": [
     {
       "productId": 8654,
@@ -3715,6 +3715,1251 @@
           "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🙂 감사합니다!",
           "section": "리뷰 목록",
           "sourceUrl": "https://ekwangjuyo.com/article/review/4/26916/"
+        }
+      ]
+    },
+    {
+      "productId": 8092,
+      "averageRating": 4.9,
+      "productName": "월백 배형 볼 11cm",
+      "localPriceKrw": 33300,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8092",
+      "image": "/images/product/bowl/8092-products.jpg",
+      "reviewCount": 7,
+      "reviews": [
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.👍 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26766/"
+        },
+        {
+          "date": "2026-07-28",
+          "rating": 4,
+          "summary": "디자인 예뻐요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26752/"
+        }
+      ]
+    },
+    {
+      "productId": 8103,
+      "averageRating": 3.8,
+      "productName": "월백 달형 밥그릇 10cm",
+      "localPriceKrw": 22500,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8103",
+      "image": "/images/product/bowl/8103-products.jpg",
+      "reviewCount": 8,
+      "reviews": [
+        {
+          "date": "2026-12-04",
+          "rating": 1,
+          "summary": "좋다고 말하기엔 살짝 망설여지네요🤐 아직은 손이 잘 안 가요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27163/"
+        },
+        {
+          "date": "2026-10-29",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🌈 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27121/"
+        }
+      ]
+    },
+    {
+      "productId": 8061,
+      "averageRating": 5,
+      "productName": "월백 달형 밥그릇 10cm (뚜껑 포함)",
+      "localPriceKrw": 40500,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8061",
+      "image": "/images/product/bowl/8061-products.jpg",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2025-07-20",
+          "rating": 5,
+          "summary": "이 밥그릇은 꼭 뚜껑이랑 같이 구입하고 싶어서 세트로 구입했어요. 바쁠땐 뚜껑 없이 쓰겠지만 뚜껑을 덮었을 때 너무 귀엽고 예뻐요. 정말 마음에 듭니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25645/"
+        },
+        {
+          "date": "2024-07-24",
+          "rating": 5,
+          "summary": "예쁩니다 잘쓰겠습니다\n\n(2024-07-23 21:13:44 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/24311/"
+        }
+      ]
+    },
+    {
+      "productId": 8102,
+      "averageRating": 5,
+      "productName": "월백 달형 국그릇 14cm",
+      "localPriceKrw": 28800,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8102",
+      "image": "/images/product/bowl/8102-products.jpg",
+      "reviewCount": 5,
+      "reviews": [
+        {
+          "date": "2026-11-18",
+          "rating": 5,
+          "summary": "두껍고 너무 좋아요이빠요\n\n(2026-11-17 20:43:37 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27139/"
+        },
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🍀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26850/"
+        }
+      ]
+    },
+    {
+      "productId": 8099,
+      "averageRating": 4.8,
+      "productName": "월백 달형 면기 21cm",
+      "localPriceKrw": 53100,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8099",
+      "image": "/images/product/bowl/8099-products.jpg",
+      "reviewCount": 11,
+      "reviews": [
+        {
+          "date": "2026-11-21",
+          "rating": 5,
+          "summary": "여기서 사길 잘한 것 같아요. 다음에도 이용할게요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27145/"
+        },
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🙂 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26831/"
+        }
+      ]
+    },
+    {
+      "productId": 8076,
+      "averageRating": 5,
+      "productName": "월백 참외형 높은 볼 15cm",
+      "localPriceKrw": 59400,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8076",
+      "image": "/images/product/bowl/8076-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2025-05-21",
+          "rating": 5,
+          "summary": "너무 예뻐서 다들 물어봐요\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2025-05-20 08:20:44 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25086/"
+        }
+      ]
+    },
+    {
+      "productId": 8405,
+      "averageRating": 5,
+      "productName": "한결 밥그릇 11cm",
+      "localPriceKrw": 29000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8405",
+      "image": "/images/product/bowl/8405-products.jpg",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2026-07-27",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🍀🍀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26676/"
+        },
+        {
+          "date": "2025-07-12",
+          "rating": 5,
+          "summary": "세일히 기다렸다 제꺼 세트 구매했어요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25231/"
+        }
+      ]
+    },
+    {
+      "productId": 8404,
+      "averageRating": 5,
+      "productName": "한결 국그릇 13cm",
+      "localPriceKrw": 33000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8404",
+      "image": "/images/product/bowl/8404-products.jpg",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2025-07-20",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😃😃",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25660/"
+        },
+        {
+          "date": "2025-07-12",
+          "rating": 5,
+          "summary": "기존 그릇이랑 디자인이 달라서 (아래가 얇음)쓰기 어색한데 색상도 예쁘고 유니크해요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25229/"
+        }
+      ]
+    },
+    {
+      "productId": 8398,
+      "averageRating": 5,
+      "productName": "한결 면기 17cm",
+      "localPriceKrw": 51000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8398",
+      "image": "/images/product/bowl/8398-products.jpg",
+      "reviewCount": 3,
+      "reviews": [
+        {
+          "date": "2026-01-14",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😍😍",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26153/"
+        },
+        {
+          "date": "2025-09-25",
+          "rating": 5,
+          "summary": "면기가 없어서 셋트로 갖출려고 주문했어요 \n한결 너무 이쁘고 가격적으로도 부담없는데 100% 만족합니다 직접 보면 더 이뽀요 ᆢ 다른 크기도 주문하려고 합니다",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25933/"
+        }
+      ]
+    },
+    {
+      "productId": 8256,
+      "averageRating": 5,
+      "productName": "백합 밥그릇 11cm",
+      "localPriceKrw": 24000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8256",
+      "image": "/images/product/bowl/8256-products.jpg",
+      "reviewCount": 3,
+      "reviews": [
+        {
+          "date": "2026-01-15",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😆 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26158/"
+        },
+        {
+          "date": "2025-08-27",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🙂 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25837/"
+        }
+      ]
+    },
+    {
+      "productId": 8261,
+      "averageRating": 5,
+      "productName": "백합 국그릇 13cm",
+      "localPriceKrw": 27000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8261",
+      "image": "/images/product/bowl/8261-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2025-07-21",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😃 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25743/"
+        }
+      ]
+    },
+    {
+      "productId": 8258,
+      "averageRating": 5,
+      "productName": "백합 면기 18cm",
+      "localPriceKrw": 43000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8258",
+      "image": "/images/product/bowl/8258-products.jpg",
+      "reviewCount": 6,
+      "reviews": [
+        {
+          "date": "2026-08-11",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😃 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26911/"
+        },
+        {
+          "date": "2026-08-10",
+          "rating": 5,
+          "summary": "너무 예쁘고 가볍고 사용하기 너무 좋아요\n담에 또 구매할게요\n\n\t\t\t\t\n\t\t\t\t\n\n\n(2026-08-09 20:05:09 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26909/"
+        }
+      ]
+    },
+    {
+      "productId": 8644,
+      "averageRating": null,
+      "productName": "미각 색 국그릇 14cm",
+      "localPriceKrw": 27000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8644",
+      "image": "/images/product/bowl/8644-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8642,
+      "averageRating": 4.7,
+      "productName": "미각 색 밥그릇 12cm",
+      "localPriceKrw": 24000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8642",
+      "image": "/images/product/bowl/8642-products.jpg",
+      "reviewCount": 3,
+      "reviews": [
+        {
+          "date": "2026-09-18",
+          "rating": 4,
+          "summary": "기존에 백화점에서 구입하고 인터넷에서 추가구매한건데..색깔 오류가 있었지만,\n탄탄합니다.\n\n(2026-09-17 09:05:39 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27014/"
+        },
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🌈🌈",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26854/"
+        }
+      ]
+    },
+    {
+      "productId": 8829,
+      "averageRating": null,
+      "productName": "월백 달형 면기 17cm",
+      "localPriceKrw": 47000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8829",
+      "image": "/images/product/bowl/8829-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8828,
+      "averageRating": 5,
+      "productName": "월백 달형 면기 17cm 2P",
+      "localPriceKrw": 94000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8828",
+      "image": "/images/product/bowl/8828-products.jpg",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2026-10-18",
+          "rating": 5,
+          "summary": "꼼꼼히 포장해서 배송해주셔서 안전하게 잘 받았습니다. 면기가 묵직하고 깨끗하고 예뻐요\n잘 쓰겠습니다\n\n(2026-10-17 19:28:49 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27109/"
+        },
+        {
+          "date": "2026-10-17",
+          "rating": 5,
+          "summary": "꼼꼼하게 잘 포장해서 배송해주셔서 안전하게 잘 받았습니다  묵직하고 깨끗하고 예뻐요 잘 쓰겠습니다",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27108/"
+        }
+      ]
+    },
+    {
+      "productId": 8827,
+      "averageRating": null,
+      "productName": "월백 원형 볼 22cm",
+      "localPriceKrw": 96000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8827",
+      "image": "/images/product/bowl/8827-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8062,
+      "averageRating": null,
+      "productName": "월백 높은 종지 7cm (뚜껑 포함)",
+      "localPriceKrw": 32400,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8062",
+      "image": "/images/product/sauce-dish/8062-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8063,
+      "averageRating": 5,
+      "productName": "월백 낮은 종지 8cm (뚜껑 포함)",
+      "localPriceKrw": 32400,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8063",
+      "image": "/images/product/sauce-dish/8063-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-02-07",
+          "rating": 5,
+          "summary": "설 전에 배송받으려고 주발, 종지, 작은 접시 등 기본 그릇만 일단 주문했는데 받고 보니 너무 맘에 들어요. 혹시나 싶어 장바구니에 모아 놓은…",
+          "section": "리뷰 원문 발췌",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26229/"
+        }
+      ]
+    },
+    {
+      "productId": 8070,
+      "averageRating": 5,
+      "productName": "월백 달형 종지 8cm",
+      "localPriceKrw": 17100,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8070",
+      "image": "/images/product/sauce-dish/8070-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2025-06-19",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요👍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25148/"
+        }
+      ]
+    },
+    {
+      "productId": 8403,
+      "averageRating": 5,
+      "productName": "한결 종지 8cm",
+      "localPriceKrw": 19000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8403",
+      "image": "/images/product/sauce-dish/8403-products.jpg",
+      "reviewCount": 3,
+      "reviews": [
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🙂 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26763/"
+        },
+        {
+          "date": "2025-08-31",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🌈 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25842/"
+        }
+      ]
+    },
+    {
+      "productId": 8250,
+      "averageRating": 4.2,
+      "productName": "백합 종지 9cm",
+      "localPriceKrw": 16000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8250",
+      "image": "/images/product/sauce-dish/8250-products.jpg",
+      "reviewCount": 5,
+      "reviews": [
+        {
+          "date": "2026-08-06",
+          "rating": 1,
+          "summary": "흠..😐",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26905/"
+        },
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😆😆",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26777/"
+        }
+      ]
+    },
+    {
+      "productId": 8650,
+      "averageRating": null,
+      "productName": "미각 색 종지 9cm",
+      "localPriceKrw": 16000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8650",
+      "image": "/images/product/sauce-dish/8650-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 7815,
+      "averageRating": 5,
+      "productName": "[NEW] 미각 설빛 종지 9",
+      "localPriceKrw": 14400,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=7815",
+      "image": "/images/product/sauce-dish/7815-products.jpg",
+      "reviewCount": 3,
+      "reviews": [
+        {
+          "date": "2026-07-15",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🍀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26508/"
+        },
+        {
+          "date": "2025-12-24",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🌈🌈",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26095/"
+        }
+      ]
+    },
+    {
+      "productId": 8290,
+      "averageRating": 5,
+      "productName": "담 시리즈 종지 8cm",
+      "localPriceKrw": 12000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8290",
+      "image": "/images/product/sauce-dish/8290-products.jpg",
+      "reviewCount": 3,
+      "reviews": [
+        {
+          "date": "2026-07-27",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🙂🙂",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26677/"
+        },
+        {
+          "date": "2026-07-23",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😀😀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26617/"
+        }
+      ]
+    },
+    {
+      "productId": 6794,
+      "averageRating": null,
+      "productName": "백자 음각 목단문 완형 종지 1조",
+      "localPriceKrw": 179000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=6794",
+      "image": "/images/product/sauce-dish/6794-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8674,
+      "averageRating": null,
+      "productName": "선 시리즈 종지 9cm",
+      "localPriceKrw": 16000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8674",
+      "image": "/images/product/sauce-dish/8674-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8665,
+      "averageRating": 4,
+      "productName": "선 시리즈 다과 볼 10cm",
+      "localPriceKrw": 21000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8665",
+      "image": "/images/product/sauce-dish/8665-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-08-01",
+          "rating": 4,
+          "summary": "절대깨지지않게 보내주셔서 감사합니다",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26890/"
+        }
+      ]
+    },
+    {
+      "productId": 8660,
+      "averageRating": null,
+      "productName": "선 시리즈 다과 볼 10cm 2P",
+      "localPriceKrw": 42000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8660",
+      "image": "/images/product/sauce-dish/8660-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 6795,
+      "averageRating": null,
+      "productName": "백자 음각 목단문 완형 쟁첩 1조",
+      "localPriceKrw": 208000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=6795",
+      "image": "/images/product/sauce-dish/6795-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8060,
+      "averageRating": null,
+      "productName": "월백 찬기 9cm (뚜껑 포함)",
+      "localPriceKrw": 32400,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8060",
+      "image": "/images/product/side-dish/8060-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8073,
+      "averageRating": 5,
+      "productName": "월백 찬기 11cm",
+      "localPriceKrw": 22500,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8073",
+      "image": "/images/product/side-dish/8073-products.jpg",
+      "reviewCount": 4,
+      "reviews": [
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🍀 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26852/"
+        },
+        {
+          "date": "2026-02-07",
+          "rating": 5,
+          "summary": "설 전에 배송받으려고 주발, 종지, 작은 접시 등 기본 그릇만 일단 주문했는데 받고 보니 너무 맘에 들어요. 혹시나 싶어 장바구니에 모아 놓은…",
+          "section": "리뷰 원문 발췌",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26227/"
+        }
+      ]
+    },
+    {
+      "productId": 8117,
+      "averageRating": null,
+      "productName": "월백 찬기 11cm (뚜껑 포함)",
+      "localPriceKrw": 40500,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8117",
+      "image": "/images/product/side-dish/8117-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8069,
+      "averageRating": 5,
+      "productName": "월백 원형 볼 17cm",
+      "localPriceKrw": 47700,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8069",
+      "image": "/images/product/side-dish/8069-products.jpg",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2026-07-17",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🙂 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26514/"
+        },
+        {
+          "date": "2024-07-22",
+          "rating": 5,
+          "summary": "흰색이라 한식의 모든 요리와 잘 어울립니다. 단순한 색상과 디자인이라서 다른 식기와도 잘 어울려서 좋습니다. 무엇보다 가벼워서 좋습니다. 나이들어서 가벼운 식기가 필요했는데 무게가…",
+          "section": "리뷰 원문 발췌",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/24254/"
+        }
+      ]
+    },
+    {
+      "productId": 8401,
+      "averageRating": 5,
+      "productName": "한결 찬기 13cm",
+      "localPriceKrw": 29000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8401",
+      "image": "/images/product/side-dish/8401-products.jpg",
+      "reviewCount": 5,
+      "reviews": [
+        {
+          "date": "2026-01-14",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😀😀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26154/"
+        },
+        {
+          "date": "2025-08-31",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🌈🌈",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25841/"
+        }
+      ]
+    },
+    {
+      "productId": 8400,
+      "averageRating": 5,
+      "productName": "한결 찬기 17cm",
+      "localPriceKrw": 36000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8400",
+      "image": "/images/product/side-dish/8400-products.jpg",
+      "reviewCount": 3,
+      "reviews": [
+        {
+          "date": "2026-08-31",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🌈 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26956/"
+        },
+        {
+          "date": "2026-07-23",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😆😆",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26619/"
+        }
+      ]
+    },
+    {
+      "productId": 8248,
+      "averageRating": 5,
+      "productName": "백합 찬기 13cm",
+      "localPriceKrw": 21000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8248",
+      "image": "/images/product/side-dish/8248-products.jpg",
+      "reviewCount": 5,
+      "reviews": [
+        {
+          "date": "2026-07-31",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😆😆",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26882/"
+        },
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "다소곳하고 예쁜 광주요 ㅎㅎ 더많이 살껄~~~!!\n이쁜 그릇 부드럽고 촉감이 진짜 좋아요 ㅎㅎ",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26740/"
+        }
+      ]
+    },
+    {
+      "productId": 8247,
+      "averageRating": null,
+      "productName": "백합 찬기 15cm",
+      "localPriceKrw": 23000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8247",
+      "image": "/images/product/side-dish/8247-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8246,
+      "averageRating": 5,
+      "productName": "백합 찬기 17cm",
+      "localPriceKrw": 27000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8246",
+      "image": "/images/product/side-dish/8246-products.jpg",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2026-07-23",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😍 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26630/"
+        },
+        {
+          "date": "2025-07-12",
+          "rating": 5,
+          "summary": "우아하고 고상한 기품이 느껴지는 그릇입니다.\n찬기도 좋고, 앞접시로도 손색이 없습니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25214/"
+        }
+      ]
+    },
+    {
+      "productId": 8638,
+      "averageRating": null,
+      "productName": "미각 색 찬기 10cm",
+      "localPriceKrw": 17000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8638",
+      "image": "/images/product/side-dish/8638-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8649,
+      "averageRating": 5,
+      "productName": "미각 색 찬기 13cm",
+      "localPriceKrw": 21000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8649",
+      "image": "/images/product/side-dish/8649-products.jpg",
+      "reviewCount": 3,
+      "reviews": [
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26853/"
+        },
+        {
+          "date": "2026-07-23",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.🍀 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26638/"
+        }
+      ]
+    },
+    {
+      "productId": 8637,
+      "averageRating": null,
+      "productName": "미각 색 찬기 17cm",
+      "localPriceKrw": 27000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8637",
+      "image": "/images/product/side-dish/8637-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8830,
+      "averageRating": null,
+      "productName": "월백 찬기 9cm",
+      "localPriceKrw": 19000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8830",
+      "image": "/images/product/side-dish/8830-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 4779,
+      "averageRating": 5,
+      "productName": "[NEW] 미각 설백 머그",
+      "localPriceKrw": 33300,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=4779",
+      "image": "/images/product/cup-mug/4779-products.jpg",
+      "reviewCount": 6,
+      "reviews": [
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😆😆",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26794/"
+        },
+        {
+          "date": "2026-01-12",
+          "rating": 5,
+          "summary": "촉감이 좋아요  은은한  멋이 있습니다",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26146/"
+        }
+      ]
+    },
+    {
+      "productId": 8260,
+      "averageRating": 5,
+      "productName": "백합 머그 330ml",
+      "localPriceKrw": 32000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8260",
+      "image": "/images/product/cup-mug/8260-products.jpg",
+      "reviewCount": 3,
+      "reviews": [
+        {
+          "date": "2025-07-31",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😍😍",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25785/"
+        },
+        {
+          "date": "2025-07-13",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😃 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25364/"
+        }
+      ]
+    },
+    {
+      "productId": 8307,
+      "averageRating": 5,
+      "productName": "귀얄 일자 머그 240ml",
+      "localPriceKrw": 29000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8307",
+      "image": "/images/product/cup-mug/8307-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-10-09",
+          "rating": 5,
+          "summary": "실물로보니 더욱 더 이쁜컵이었습니다",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27086/"
+        }
+      ]
+    },
+    {
+      "productId": 7822,
+      "averageRating": 5,
+      "productName": "[NEW] 미각 설빛 물잔",
+      "localPriceKrw": 15300,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=7822",
+      "image": "/images/product/cup-mug/7822-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-11-10",
+          "rating": 5,
+          "summary": "받자마자 기분이 좋아졌어요 ㅎㅎ 이걸로 정착할게요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27131/"
+        }
+      ]
+    },
+    {
+      "productId": 8163,
+      "averageRating": null,
+      "productName": "한 쪽 접이 물잔",
+      "localPriceKrw": 31500,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8163",
+      "image": "/images/product/cup-mug/8163-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8162,
+      "averageRating": null,
+      "productName": "청자 한 쪽 접이 물잔",
+      "localPriceKrw": 36000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8162",
+      "image": "/images/product/cup-mug/8162-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8609,
+      "averageRating": 4.8,
+      "productName": "담 시리즈 낮은 머그 300ML",
+      "localPriceKrw": 22000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8609",
+      "image": "/images/product/cup-mug/8609-products.jpg",
+      "reviewCount": 5,
+      "reviews": [
+        {
+          "date": "2026-12-05",
+          "rating": 5,
+          "summary": "재구매 의사 있어요😆 다음에도 망설임 없이 또 살 거예요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27166/"
+        },
+        {
+          "date": "2026-04-04",
+          "rating": 4,
+          "summary": "적당한사이즈 쓰기좋아요\n\n(2026-04-03 13:14:17 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26340/"
+        }
+      ]
+    },
+    {
+      "productId": 8607,
+      "averageRating": 4.8,
+      "productName": "담 시리즈 높은 머그 420ML",
+      "localPriceKrw": 24000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8607",
+      "image": "/images/product/cup-mug/8607-products.jpg",
+      "reviewCount": 6,
+      "reviews": [
+        {
+          "date": "2026-08-05",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🙂 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26903/"
+        },
+        {
+          "date": "2026-01-26",
+          "rating": 4,
+          "summary": "만족할 만큼 좋은 상품이에요😍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26192/"
+        }
+      ]
+    },
+    {
+      "productId": 8259,
+      "averageRating": 5,
+      "productName": "백합 머그 330ml 2P",
+      "localPriceKrw": 64000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8259",
+      "image": "/images/product/gift/20.png",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2026-05-05",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🍀🍀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26432/"
+        },
+        {
+          "date": "2026-04-17",
+          "rating": 5,
+          "summary": "선물로 너무 좋습니다.\n\n(2026-04-16 20:19:14 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26390/"
+        }
+      ]
+    },
+    {
+      "productId": 8306,
+      "averageRating": 5,
+      "productName": "귀얄 일자 머그 240ml 2P",
+      "localPriceKrw": 58000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8306",
+      "image": "/images/product/gift/21.png",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2026-09-04",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🌈 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26965/"
+        },
+        {
+          "date": "2026-08-29",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26951/"
+        }
+      ]
+    },
+    {
+      "productId": 8263,
+      "averageRating": 4.5,
+      "productName": "백합 2인 커피잔 세트 2P",
+      "localPriceKrw": 34000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8263",
+      "image": "/images/product/gift/25.png",
+      "reviewCount": 6,
+      "reviews": [
+        {
+          "date": "2026-07-29",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😆 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26862/"
+        },
+        {
+          "date": "2026-03-12",
+          "rating": 4,
+          "summary": "선물했는데 맘에들어하네요\n\n(2026-03-11 09:08:02 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26303/"
+        }
+      ]
+    },
+    {
+      "productId": 7829,
+      "averageRating": 5,
+      "productName": "[NEW] 미각 설백 사과형 커피잔 2조 세트 (4p)+패키지",
+      "localPriceKrw": 128000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=7829",
+      "image": "/images/product/gift/26.png",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2026-07-27",
+          "rating": 5,
+          "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😃 감사합니다!",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26694/"
+        },
+        {
+          "date": "2025-06-25",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 😀😀",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25158/"
+        }
+      ]
+    },
+    {
+      "productId": 6599,
+      "averageRating": null,
+      "productName": "헤리티지 목단 백白 커피잔 2조 세트 (4p)+오동나무 케이스",
+      "localPriceKrw": 640000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=6599",
+      "image": "/images/product/cup-mug/6599-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8556,
+      "averageRating": 5,
+      "productName": "미각 설백 머그 450ml 2P",
+      "localPriceKrw": 74000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8556",
+      "image": "/images/product/cup-mug/8556-products.jpg",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2026-06-20",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요👍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26482/"
+        },
+        {
+          "date": "2026-02-11",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26239/"
+        }
+      ]
+    },
+    {
+      "productId": 8652,
+      "averageRating": 5,
+      "productName": "미각 색 일자 머그 380ml 2P",
+      "localPriceKrw": 56000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8652",
+      "image": "/images/product/cup-mug/8652-products.jpg",
+      "reviewCount": 7,
+      "reviews": [
+        {
+          "date": "2026-08-30",
+          "rating": 5,
+          "summary": "예쁩니다. 잘 왔어요\n\n(2026-08-29 10:58:48 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26953/"
+        },
+        {
+          "date": "2026-08-30",
+          "rating": 5,
+          "summary": "예쁩니다. 잘 왔어요.\n\n(2026-08-29 10:58:28 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26952/"
+        }
+      ]
+    },
+    {
+      "productId": 8636,
+      "averageRating": 5,
+      "productName": "미각 색 일자 머그 380ml",
+      "localPriceKrw": 28000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8636",
+      "image": "/images/product/cup-mug/8636-products.jpg",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2026-03-25",
+          "rating": 5,
+          "summary": "잘 산 것 같아 기분이 좋아요 🙂🙂",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26325/"
+        },
+        {
+          "date": "2026-03-25",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요🌈 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26324/"
+        }
+      ]
+    },
+    {
+      "productId": 8705,
+      "averageRating": null,
+      "productName": "국화문 백색 머그 350ml",
+      "localPriceKrw": 15900,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8705",
+      "image": "/images/product/cup-mug/8705-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 6780,
+      "averageRating": 5,
+      "productName": "헤리티지 목단 현玄 커피잔 2조 세트 (4p)+오동나무 케이스",
+      "localPriceKrw": 640000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=6780",
+      "image": "/images/product/cup-mug/6780-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-09-24",
+          "rating": 5,
+          "summary": "포장상태가 안전하게 꼼꼼히 정성이 돋보였습니다.\n감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27035/"
+        }
+      ]
+    },
+    {
+      "productId": 3776,
+      "averageRating": 5,
+      "productName": "월백 흰빛 다기 2인 세트 (6p)",
+      "localPriceKrw": 174000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=3776",
+      "image": "/images/product/cup-mug/3776-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-08-05",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26904/"
+        }
+      ]
+    },
+    {
+      "productId": 8707,
+      "averageRating": 5,
+      "productName": "백합 하늘색 커피잔 2P",
+      "localPriceKrw": 30000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8707",
+      "image": "/images/product/gift/catalog-8707.jpg",
+      "reviewCount": 10,
+      "reviews": [
+        {
+          "date": "2026-12-06",
+          "rating": 5,
+          "summary": "생각했던 대로 색감, 질감, 활용도 모두 만족합니다.\n\n(2026-12-05 15:40:36 에 등록된 네이버 페이 구매평)",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27167/"
+        },
+        {
+          "date": "2026-09-27",
+          "rating": 5,
+          "summary": "만족할 만큼 좋은 상품이에요😍 감사합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27048/"
+        }
+      ]
+    },
+    {
+      "productId": 8805,
+      "averageRating": 5,
+      "productName": "분청 목부용문 2인 커피잔 세트 4P",
+      "localPriceKrw": 420000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8805",
+      "image": "/images/product/cup-mug/8805-products.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-12-03",
+          "rating": 5,
+          "summary": "재구매 의사 있어요😍 다음에도 망설임 없이 또 살 거예요",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27160/"
         }
       ]
     }
