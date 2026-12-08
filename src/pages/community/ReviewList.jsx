@@ -1,3 +1,4 @@
+import { ReviewPagination } from './ReviewPagination'
 import { useEffect, useRef, useState } from 'react'
 import reviewData from './review-data.json'
 import { giftProducts } from '../product/product-gift-data'
@@ -71,7 +72,6 @@ export const ReviewList = ({ selectedReview }) => {
   ).sort(sorts[sort])
   const pageCount = Math.ceil(matches.length / pageSize)
   const visible = matches.slice((page - 1) * pageSize, page * pageSize)
-  const pageStart = Math.min(Math.max(1, page - 2), Math.max(1, pageCount - 4))
 
   function changePage(nextPage) {
     setPage(nextPage)
@@ -162,16 +162,7 @@ export const ReviewList = ({ selectedReview }) => {
         })}
       </div>
 
-      {pageCount > 1 && (
-        <nav className="review-pagination" aria-label="리스트 후기 페이지">
-          <button type="button" aria-label="이전 페이지" disabled={page === 1} onClick={() => changePage(page - 1)}>‹</button>
-          {Array.from({ length: Math.min(5, pageCount) }, (_, index) => pageStart + index).map(number => (
-            <button key={number} type="button" aria-current={page === number ? 'page' : undefined}
-              onClick={() => changePage(number)}>{number}</button>
-          ))}
-          <button type="button" aria-label="다음 페이지" disabled={page === pageCount} onClick={() => changePage(page + 1)}>›</button>
-        </nav>
-      )}
+      <ReviewPagination page={page} pageCount={pageCount} onPageChange={changePage} label="리스트 후기 페이지" />
     </div>
   )
 }

@@ -1,14 +1,4 @@
-import { useState, useEffect } from 'react'
-import {
-  MapContainer,
-  TileLayer,
-  Marker,
-  Popup,
-  useMap
-} from 'react-leaflet'
-
-import L from 'leaflet'
-import 'leaflet/dist/leaflet.css'
+import { useState, useEffect, useRef } from 'react'
 
 import { BrandHeading } from './BrandCommon'
 
@@ -64,69 +54,77 @@ const stores = [
   lng
 }))
 
-const storeIcon = L.divIcon({
-  className: 'store-marker',
-  html: '<div class="store-marker__pin"></div>',
-  iconSize: [28, 28],
-  iconAnchor: [14, 28],
-  popupAnchor: [0, -28],
-})
-
-const MapMove = ({ position }) => {
-  const map = useMap()
-  const [lat, lng] = position
-
-  useEffect(() => {
-    map.flyTo([lat, lng], 16, {
-      animate: true,
-      duration: 0.8,
-    })
-  }, [map, lat, lng])
-
-  return null
+let kakaoPromise
+const loadKakao = () => {
+  if (window.kakao?.maps?.Map) return Promise.resolve(window.kakao.maps)
+  if (kakaoPromise) return kakaoPromise
+  const key = import.meta.env.VITE_KAKAO_MAP_KEY
+  if (!key) return Promise.reject(new Error('카카오맵 JavaScript 키를 설정해 주세요.'))
+  kakaoPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script')
+    script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(key)}&autoload=false`
+    script.onload = () => {
+      if (!window.kakao?.maps?.load) return reject(new Error('카카오맵 SDK를 확인해 주세요.'))
+      window.kakao.maps.load(() => resolve(window.kakao.maps))
+    }
+    script.onerror = () => reject(new Error('카카오맵 키 및 등록 도메인을 확인해 주세요.'))
+    document.head.appendChild(script)
+  })
+  return kakaoPromise
 }
 
 const StoreMap = ({ store }) => {
-  if (
-    !Number.isFinite(store?.lat) ||
-    !Number.isFinite(store?.lng)
-  ) {
-    return <p>매장 위치를 확인할 수 없습니다.</p>
-  }
+  const container = useRef(null)
+  const mapRef = useRef(null)
+  const [error, setError] = useState('')
 
-  const position = [store.lat, store.lng]
+  useEffect(() => {
+    let active = true
+    let overlay, observer, maps, pin, onClick
+    if (!Number.isFinite(store?.lat) || !Number.isFinite(store?.lng)) return
+    loadKakao().then(sdk => {
+      if (!active || !container.current) return
+      maps = sdk
+      const position = new maps.LatLng(store.lat, store.lng)
+      const existing = mapRef.current
+      const map = existing || new maps.Map(container.current, { center: position, level: 3, scrollwheel: false })
+      mapRef.current = map
+      map.relayout()
+      if (existing) map.panTo(position)
+      pin = document.createElement('button')
+      pin.type = 'button'
+      pin.setAttribute('aria-label', store.name)
+      pin.title = store.name
+      pin.style.cssText = 'width:28px;height:28px;background:#24483b;border:2px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px #0004;cursor:pointer;padding:0;'
+      overlay = new maps.CustomOverlay({ position, content: pin, yAnchor: 1, clickable: true })
+      overlay.setMap(map)
+      const info = document.createElement('div')
+      info.style.cssText = 'padding:12px;min-width:180px;font-size:13px;'
+      const title = document.createElement('strong')
+      title.textContent = store.name
+      info.append(title, document.createElement('br'), store.address, document.createElement('br'), store.phone)
+      const popup = new maps.InfoWindow({ content: info, position, removable: true })
+      onClick = () => popup.open(map)
+      pin.addEventListener('click', onClick)
+      if (typeof ResizeObserver !== 'undefined') {
+        observer = new ResizeObserver(() => { map.relayout(); map.setCenter(position) })
+        observer.observe(container.current)
+      }
+      overlay.closePopup = () => popup.close()
+    }).catch(err => { if (active) setError(err.message) })
+    return () => {
+      active = false
+      observer?.disconnect()
+      overlay?.closePopup?.()
+      overlay?.setMap(null)
+      if (pin && onClick) pin.removeEventListener('click', onClick)
+    }
+  }, [store])
 
-  return (
-    <MapContainer
-      center={position}
-      zoom={16}
-      scrollWheelZoom={false}
-      style={{
-        width: '100%',
-        height: '100%',
-      }}
-    >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-
-      <MapMove position={position} />
-
-      <Marker
-        position={position}
-        icon={storeIcon}
-      >
-        <Popup>
-          <strong>{store.name}</strong>
-          <br />
-          {store.address}
-          <br />
-          {store.phone}
-        </Popup>
-      </Marker>
-    </MapContainer>
-  )
+  return <>
+    {error && <p role="alert">{error}</p>}
+    <div ref={container} style={{ width: '100%', height: '100%', minHeight: 320 }} />
+  </>
 }
 
 const initial = { type: '', region: '', query: '' }

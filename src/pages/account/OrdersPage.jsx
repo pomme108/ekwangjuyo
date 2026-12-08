@@ -15,7 +15,7 @@ export function OrdersPage() {
   return (
     <Page title="주문·배송 조회" crumbs={myCrumbs}>
       <OrderHistoryTabs />
-      {state?.orderCompleted && <p className="account-message" role="status">주문이 접수되었습니다. 주문번호 {state.orderCompleted} (테스트 주문)</p>}
+      {state?.orderCompleted && <p className="account-message" role="status">주문이 접수되었습니다. 주문번호 {state.orderCompleted}</p>}
       <section className="account-inset account-order-history">
         <div className="account-section-heading">
           <h2>최근 주문 {visible.length}건</h2>
@@ -41,7 +41,7 @@ export function OrdersPage() {
           {visible.map((order) => (
             <li key={order.id}>
               <p className="order-list-heading">
-                <span className="order-reference">{order.date} · 주문번호 <span className="order-id">{order.id}</span></span><span className="order-status">{order.status}</span>
+                <span className="order-reference">{order.date} · 주문번호 <span className="order-id">{order.id}</span></span><span className={'order-status' + (order.cancelled ? ' order-status--cancel' : '')}>{order.status}</span>
               </p>
               <OrderProduct order={order} links={<RequestActions order={order} />}>
                 <Action kind="primary" to={`/mypage/orders/${order.id}`}>주문상세</Action>

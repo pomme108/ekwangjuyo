@@ -1,21 +1,24 @@
-import { ProductColorGallery } from './ProductColorGallery'
+import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import './scss/product-gift.scss'
 
 const formatPrice = new Intl.NumberFormat('ko-KR')
 
-export const ProductGiftCard = ({ item, showColorCount = false }) => {
+export const ProductGiftCard = ({ item, showColorCount = false, detailPath }) => {
   const colors = item.colorVariants
   const hasColorVariants = Boolean(colors?.length)
+  const photo = item.image && <img src={item.image} alt="" loading="lazy" width="366" height="366" />
 
   return (
     <article className="product-gift-card">
       {hasColorVariants ? (
-        <ProductColorGallery name={item.name} colors={colors} />
+        <ProductColorGallery name={item.name} colors={colors} detailPath={detailPath} />
       ) : item.image ? (
-        <img src={item.image} alt="" loading="lazy" width="366" height="366" />
+        detailPath ? <Link to={detailPath} aria-label={item.name}>{photo}</Link> : photo
       ) : (
         <div className="product-gift-card__placeholder" aria-hidden="true" />
       )}
-      <h2>{item.name}</h2>
+      <h2>{detailPath ? <Link to={detailPath}>{item.name}</Link> : item.name}</h2>
       {item.originalPrice && <del>{formatPrice.format(item.originalPrice)}원</del>}
       <p>
         {item.discount && <span className="product-gift-card__discount">{item.discount}%</span>}
@@ -26,3 +29,86 @@ export const ProductGiftCard = ({ item, showColorCount = false }) => {
     </article>
   )
 }
+
+export const ProductColorGallery = ({ name, colors, detailPath }) => {
+  const [selection, setSelection] = useState({ current: null, previous: null })
+  const images = useRef(new Map())
+  const lastRequest = useRef(0)
+  const activeColor = colors.find(color => color.name === selection.current) ?? colors[0]
+
+  async function selectColor(name) {
+    const request = ++lastRequest.current
+    if (name === activeColor.name) return
+
+    try {
+      await images.current.get(name)?.decode()
+    } catch {
+      return
+    }
+
+    if (request !== lastRequest.current) return
+    setSelection(({ current }) => ({ current: name, previous: current ?? colors[0].name }))
+  }
+
+  return (
+    <div className={`product-gift-card__gallery${colors.length === 2 ? " product-gift-card__gallery--two-colors" : ""}`}>
+      {colors.map(color => {
+        const selected = color.name === activeColor.name
+
+        return (
+          <img
+            key={color.name}
+            className={`product-gift-card__variant-image${selected ? ' is-active' : color.name === selection.previous ? ' is-previous' : ''}`}
+            ref={node => {
+              if (node) images.current.set(color.name, node)
+              else images.current.delete(color.name)
+            }}
+            src={color.image}
+            alt={selected ? `${name} ${color.name}` : ''}
+            aria-hidden={!selected}
+            loading="lazy"
+            width="366"
+            height="366"
+          />
+        )
+      })}
+      {detailPath && (
+        <Link className="product-gift-card__photo-link" to={detailPath} aria-label={name} />
+      )}
+      <div className="product-gift-card__swatches" role="group" aria-label={`${name} 색상`}>
+        {colors.map(color => (
+          <button
+            key={color.name}
+            type="button"
+            aria-label={color.name}
+            title={color.name}
+            aria-pressed={color.name === activeColor.name}
+            style={{ background: color.swatch }}
+            onClick={() => selectColor(color.name)}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const sortOptions = [
+  ['newest', '신상품순'],
+  ['name', '상품명순'],
+  ['lowest', '낮은 가격순'],
+  ['highest', '높은 가격순'],
+  ['reviews', '리뷰순']
+]
+
+export const ProductGiftSort = ({ sort, count, onSort, supportsReviewSort = false }) => (
+  <div className="product-gift-sort">
+    <div className="product-gift-sort__options" role="group" aria-label="상품 정렬">
+      {sortOptions.map(([id, label]) => (
+        <button key={id} type="button" aria-pressed={sort === id} disabled={id === 'reviews' && !supportsReviewSort} onClick={() => onSort(id)}>
+          {label}
+        </button>
+      ))}
+    </div>
+    <p className="product-gift-sort__count" aria-live="polite"><span>{count}</span> Items</p>
+  </div>
+)

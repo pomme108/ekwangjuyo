@@ -1,3 +1,4 @@
+import { ReviewPagination } from './ReviewPagination'
 import React from 'react'
 import reviewData from './review-data.json'
 import { useState } from 'react'
@@ -139,34 +140,7 @@ export const ReviewPhoto = () => {
                     )
                 })}
             </div>
-            {pageCount > 1 && (
-                <nav className='review-pagination' aria-label="사진별 후기 페이지">
-                    <button
-                        type="button"
-                        aria-label="이전 페이지"
-                        disabled={page === 1}
-                        onClick={() => setPage(page - 1)}
-                    >
-                        ‹
-                    </button>
-                    {Array.from({ length: pageCount }, (_, index) => index + 1).map(number => (
-                        <button
-                            key={number}
-                            type="button"
-                            aria-current={page === number ? 'page' : undefined}
-                            onClick={() => setPage(number)}>
-                            {number}
-                        </button>
-                    ))}
-                    <button
-                        type="button"
-                        aria-label="다음 페이지"
-                        disabled={page === pageCount}
-                        onClick={() => setPage(page + 1)}>
-                        ›
-                    </button>
-                </nav>
-            )}
+            <ReviewPagination page={page} pageCount={pageCount} onPageChange={setPage} label="사진별 후기 페이지" />
             {activeReview && (
                 <ReviewPhotoModal
                     product={activeReview.product}

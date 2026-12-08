@@ -2,13 +2,13 @@
 const guestKey = 'kwangjuyo-guest-orders-v1'
 export const orderTotal = order => order.total ?? order.product.price
 export const orderItems = order => order.items ?? [{ product: order.product, quantity: 1 }]
-export function createOrder({ items, buyer, shipping, subtotal, deliveryFee, discount, points, total, method, cardCompany, installments, note, gift }) {
+export function createOrder({ items, buyer, shipping, subtotal, deliveryFee, discount, couponId, points, total, method, cardCompany, installments, note, gift }) {
   const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date())
   return {
     id: date.replaceAll('-', '') + '-' + crypto.randomUUID().slice(0, 8).toUpperCase(),
     date: date.replaceAll('-', '.'), product: items[0].product, items,
-    buyer, shipping, subtotal, deliveryFee, discount, points, total, method, cardCompany, installments, note, gift,
-    status: method === 'deposit' ? '입금 전' : '결제 완료', demo: true,
+    buyer, shipping, subtotal, deliveryFee, discount, ...(couponId ? { couponId } : {}), points, total, method, cardCompany, installments, note, gift,
+    status: method === 'deposit' ? '입금 전' : '배송 중', demo: true,
   }
 }
 function readGuestOrders() {

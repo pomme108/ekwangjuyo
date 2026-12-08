@@ -42,6 +42,7 @@ export const journalDetails = [
 export const newsDetails = [
   {
     id: 'popup',
+    productLink: { label: '담 시리즈 만나보기', to: '/products/collection/dam' },
     category: 'POP-UP · COLLABORATION',
     title: '결, 그리고 쓰임',
     subtitle: '광주요와 세 도예 작가의 만남',
@@ -92,6 +93,7 @@ export const newsDetails = [
 
   {
     id: 'deus',
+    productLink: { label: '관련 잔 시리즈 만나보기', to: '/products/cup-series' },
     category: 'COLLABORATION',
     title: '데우스와 광주요, 시작을 알리는 소리',
     subtitle: 'A Small Sound for Luck on the Road.',
@@ -282,8 +284,8 @@ journalDetails.push(...[
     ],
     "layout": "editorial",
     "productLink": {
-      "label": "광주요 제품 만나보기",
-      "to": "/product"
+      "label": "다기·주기 만나보기",
+      "to": "/products/tea-set"
     }
   },
   {
@@ -318,8 +320,8 @@ journalDetails.push(...[
     ],
     "layout": "editorial",
     "productLink": {
-      "label": "광주요 제품 만나보기",
-      "to": "/product"
+      "label": "미 시리즈 소리잔 만나보기",
+      "to": "/products/detail/8134"
     }
   },
   {
@@ -352,8 +354,8 @@ journalDetails.push(...[
     ],
     "layout": "editorial",
     "productLink": {
-      "label": "광주요 제품 만나보기",
-      "to": "/product"
+      "label": "한결 시리즈 만나보기",
+      "to": "/products/collection/hangyeol"
     }
   },
   {
@@ -395,8 +397,8 @@ journalDetails.push(...[
     ],
     "layout": "editorial",
     "productLink": {
-      "label": "광주요 제품 만나보기",
-      "to": "/product"
+      "label": "미 시리즈 구슬잔 2P 만나보기",
+      "to": "/products/detail/8169"
     }
   },
   {
@@ -429,8 +431,8 @@ journalDetails.push(...[
     ],
     "layout": "editorial",
     "productLink": {
-      "label": "광주요 제품 만나보기",
-      "to": "/product"
+      "label": "미각 시리즈 만나보기",
+      "to": "/products/collection/migak"
     }
   },
   {
@@ -463,8 +465,8 @@ journalDetails.push(...[
     ],
     "layout": "editorial",
     "productLink": {
-      "label": "광주요 제품 만나보기",
-      "to": "/product"
+      "label": "백합 시리즈 만나보기",
+      "to": "/products/collection/baekhap"
     }
   },
   {
@@ -568,8 +570,8 @@ journalDetails.push(...[
     ],
     "layout": "editorial",
     "productLink": {
-      "label": "광주요 제품 만나보기",
-      "to": "/product"
+      "label": "그릇세트 만나보기",
+      "to": "/products/dinnerware-set"
     }
   },
   {
@@ -603,7 +605,7 @@ journalDetails.push(...[
     "layout": "editorial",
     "productLink": {
       "label": "광주요 제품 만나보기",
-      "to": "/product"
+      "to": "/products"
     }
   }
 ])
@@ -849,7 +851,7 @@ newsDetails.push(...[
     "source": "에너지경제신문, BTS 홍매화 시리즈 출시 보도 (2019년)",
     "productLink": {
       "label": "광주요 제품 만나보기",
-      "to": "/product"
+      "to": "/products"
     }
   }
 ])

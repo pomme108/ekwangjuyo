@@ -1,125 +1,14 @@
+import { Link } from 'react-router-dom'
+import { classicItems, modernItems } from './product-collections'
 import { ProductIntro } from './ProductIntro'
 import { ProductNav } from './ProductNav'
 
 import './scss/product-collection.scss'
 
-// 클래식 시리즈
-const classicItems = [
-  {
-    id: 'heritage',
-    name: '헤리티지',
-    image: '/images/product/collection/heritage.png'
-  },
-  {
-    id: 'mokbuyong',
-    name: '목부용문',
-    image: '/images/product/collection/mokbuyong.png'
-  },
-  {
-    id: 'mokdan',
-    name: '목단문',
-    image: '/images/product/collection/mokdan.png'
-  },
-  {
-    id: 'zodiac',
-    name: '십이지신',
-    image: '/images/product/collection/zodiac.png'
-  },
-  {
-    id: 'wonho',
-    name: '원호',
-    image: '/images/product/wonho.png'
-  },
-  {
-    id: 'jinsa',
-    name: '진사 [안녕인사동점 단독]',
-    image: '/images/product/collection/jinsa.png'
-  },
-  {
-    id: 'sipjangsaeng',
-    name: '십장생문 3단 합',
-    image: '/images/product/collection/sipjangsaeng.png'
-  }
-]
-
-// 모던 시리즈
-const modernItems = [
-  {
-    id: 'wolbaek',
-    name: '월백',
-    image: '/images/product/collection/wolbaek.png'
-  },
-  {
-    id: 'hangyeol',
-    name: '한결',
-    image: '/images/product/collection/hangyeol.png'
-  },
-  {
-    id: 'baekhap',
-    name: '백합',
-    image: '/images/product/collection/baekhap.png'
-  },
-  {
-    id: 'migak',
-    name: '미각',
-    image: '/images/product/collection/migak.png'
-  },
-  {
-    id: 'migak-color',
-    name: '미각 색',
-    image: '/images/product/collection/migak-color.png'
-  },
-  {
-    id: 'dam',
-    name: '담 시리즈',
-    image: '/images/product/collection/dam.png'
-  },
-  {
-    id: 'seon',
-    name: '선 시리즈',
-    image: '/images/product/collection/seon.png'
-  },
-  {
-    id: 'su',
-    name: '수 시리즈',
-    image: '/images/product/collection/su.png'
-  },
-  {
-    id: 'yeonhwa',
-    name: '연화',
-    image: '/images/product/collection/yeonhwa.png'
-  },
-  {
-    id: 'hwajomun',
-    name: '화조문',
-    image: '/images/product/collection/hwajomun.png'
-  },
-  {
-    id: 'jeobi',
-    name: '접이',
-    image: '/images/product/collection/jeobi.png'
-  },
-  {
-    id: 'hwadam',
-    name: '화담',
-    image: '/images/product/collection/hwadam.png'
-  },
-  {
-    id: 'gwiyal',
-    name: '귀얄',
-    image: '/images/product/collection/gwiyal.png'
-  },
-  {
-    id: 'collaboration',
-    name: '컬래버레이션',
-    image: '/images/product/collection/collaboration.png'
-  }
-]
-
 // 컬렉션 공통 카드
 const CollectionCard = ({ item }) => {
   return (
-    <article className="collection-card">
+    <Link className="collection-card" to={`/products/collection/${item.id}`}>
       <div className="collection-card-image">
         <img
           src={item.image}
@@ -128,7 +17,7 @@ const CollectionCard = ({ item }) => {
       </div>
 
       <h4>{item.name}</h4>
-    </article>
+    </Link>
   )
 }
 
@@ -137,7 +26,9 @@ export const ProductCollection = () => {
     <main className="product-collection">
 
       {/* 상단 배너 */}
-      <ProductIntro />
+      <ProductIntro breadcrumb="컬렉션">
+        <div className="product-intro-banner collection-banner" style={{ backgroundImage: `url(${modernItems[1].image})` }} />
+      </ProductIntro>
 
       {/* 카테고리 메뉴 */}
       <ProductNav />

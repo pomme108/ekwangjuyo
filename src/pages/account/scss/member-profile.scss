@@ -3,7 +3,6 @@
   display: grid;
   gap: 40px;
   width: 100%;
-  max-width: 720px;
 
   &__status { color: var(--account-muted); }
 
@@ -159,5 +158,19 @@
     color: #b3b6bb;
     border-color: #e6e6e6;
     cursor: not-allowed;
+  }
+}
+
+// 회원정보 수정 PC — 그리드 콘텐츠 전체 너비(1282) 2열 배치 (태블릿·모바일은 1열)
+// 이름|휴대전화 · 일반전화|이메일 · 현재 비밀번호 / 성별(한 줄) · 생년월일|결혼기념일 · 배우자생일|추천인 아이디
+@media (min-width: 1201px) {
+  .member-profile__section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    align-items: start;
+
+    > h2,
+    > .member-profile__hint,
+    > .member-field--gender { grid-column: 1 / -1; }
   }
 }

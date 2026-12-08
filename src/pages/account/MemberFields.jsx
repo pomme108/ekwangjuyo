@@ -1,11 +1,24 @@
 /* eslint-disable react-refresh/only-export-components */
-// 회원가입 · 회원정보 수정에서 같이 쓰는 입력 묶음
+// 회원가입 · 회원정보 수정 · 배송지 · 주문결제에서 같이 쓰는 입력 묶음
+import { useState } from 'react'
 
 const mobilePrefixes = ['010', '011', '016', '017', '018', '019']
 const landlinePrefixes = [
   '02', '031', '032', '033', '041', '042', '043', '044', '051',
   '052', '053', '054', '055', '061', '062', '063', '064', '070',
 ]
+
+// 휴대전화 / 일반전화 / 연락처(둘 다 가능) 앞번호 목록
+const prefixesFor = kind => (kind === 'mobile' ? mobilePrefixes : kind === 'landline' ? landlinePrefixes : [...mobilePrefixes, ...landlinePrefixes])
+
+// 화면에 보여줄 때는 항상 하이픈 포함: 01015152525 → 010-1515-2525, 0212345678 → 02-1234-5678
+export function displayPhone(value = '') {
+  if (!value || String(value).includes('•')) return value || ''
+  const digits = String(value).replace(/[^0-9]/g, '')
+  if (digits.length < 9) return digits
+  const head = digits.startsWith('02') ? 2 : 3
+  return [digits.slice(0, head), digits.slice(head, -4), digits.slice(-4)].join('-')
+}
 
 const onlyDigits = event => {
   event.currentTarget.value = event.currentTarget.value.replace(/[^0-9]/g, '')
@@ -57,24 +70,62 @@ export function readMemberExtra(form) {
   return { values, error }
 }
 
-export function PhoneField({ name, label, mobile = false, defaultValue = '' }) {
-  const value = splitPhone(defaultValue, mobile)
-  const prefixes = mobile ? mobilePrefixes : landlinePrefixes
+// 폼 제출용(비제어) 전화번호 입력: 앞번호 선택 + 중간번호 + 끝번호
+export function PhoneField({
+  name, label, mobile = false, kind = mobile ? 'mobile' : 'landline', required = mobile, defaultValue = '',
+  className = 'signup-field member-field', tripletClassName = 'signup-triplet member-triplet',
+}) {
+  const value = splitPhone(defaultValue, kind !== 'landline')
+  const prefixes = prefixesFor(kind)
   return (
-    <div className="signup-field member-field">
+    <div className={className}>
       <span>{label}</span>
-      <div className="signup-triplet member-triplet">
-        <select name={name + 'Prefix'} aria-label={label + ' 앞번호'} defaultValue={value.prefix} required={mobile}>
+      <div className={tripletClassName}>
+        <select name={name + 'Prefix'} aria-label={label + ' 앞번호'} defaultValue={value.prefix} required={required}>
           {[...new Set([...prefixes, value.prefix])].map(code => <option key={code}>{code}</option>)}
         </select>
         <input
           name={name + 'Middle'} aria-label={label + ' 중간번호'} type="tel" inputMode="numeric"
-          pattern="[0-9]{3,4}" maxLength={4} defaultValue={value.middle} onInput={onlyDigits} required={mobile}
+          pattern="[0-9]{3,4}" maxLength={4} defaultValue={value.middle} onInput={onlyDigits} required={required}
         />
         <input
           name={name + 'Last'} aria-label={label + ' 끝번호'} type="tel" inputMode="numeric"
-          pattern="[0-9]{4}" maxLength={4} defaultValue={value.last} onInput={onlyDigits} required={mobile}
+          pattern="[0-9]{4}" maxLength={4} defaultValue={value.last} onInput={onlyDigits} required={required}
         />
+      </div>
+    </div>
+  )
+}
+
+// 상태로 관리하는(제어) 전화번호 입력 — 값은 숫자만 이어붙인 문자열 (예: 01015152525)
+export function PhoneInput({ label, value = '', onChange, kind = 'mobile', required = false, disabled = false, className = 'account-field phone-field' }) {
+  const [parts, setParts] = useState(() => splitPhone(value, kind !== 'landline'))
+  const [synced, setSynced] = useState(value)
+  const compose = next => (next.middle || next.last ? next.prefix + next.middle + next.last : '')
+  // 바깥에서 값이 바뀌면(저장 배송지 선택 등) 입력칸도 다시 나눔
+  if (value !== synced) {
+    setSynced(value)
+    if (value !== compose(parts)) setParts(splitPhone(value, kind !== 'landline'))
+  }
+  const prefixes = prefixesFor(kind)
+  function update(key, raw) {
+    const next = { ...parts, [key]: key === 'prefix' ? raw : raw.replace(/[^0-9]/g, '').slice(0, 4) }
+    setParts(next)
+    const digits = compose(next)
+    setSynced(digits)
+    onChange(digits)
+  }
+  return (
+    <div className={className}>
+      <span>{label}</span>
+      <div className="phone-triplet">
+        <select aria-label={label + ' 앞번호'} value={parts.prefix} disabled={disabled} onChange={e => update('prefix', e.target.value)}>
+          {[...new Set([...prefixes, parts.prefix])].map(code => <option key={code}>{code}</option>)}
+        </select>
+        <input aria-label={label + ' 중간번호'} type="tel" inputMode="numeric" pattern="[0-9]{3,4}" maxLength={4}
+          value={parts.middle} disabled={disabled} required={required} onChange={e => update('middle', e.target.value)} />
+        <input aria-label={label + ' 끝번호'} type="tel" inputMode="numeric" pattern="[0-9]{4}" maxLength={4}
+          value={parts.last} disabled={disabled} required={required || Boolean(parts.middle)} onChange={e => update('last', e.target.value)} />
       </div>
     </div>
   )
@@ -116,7 +167,7 @@ export function DateField({ name, label, calendar = false, defaultValue = '', de
 
 export function GenderField({ defaultValue = '' }) {
   return (
-    <div className="signup-field member-field">
+    <div className="signup-field member-field member-field--gender">
       <span>성별</span>
       <div className="signup-radio member-radio">
         <label>
