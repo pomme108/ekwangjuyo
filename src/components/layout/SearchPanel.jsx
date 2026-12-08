@@ -43,8 +43,8 @@ export function SearchPanel({ open, onClose, english }) {
             <ul className="site-search__tags" aria-label={english ? 'Suggested searches' : '추천 검색어'}>
               {suggestions.map(term => <li key={term}><button type="button" onClick={() => search(term)}>{term}</button></li>)}
             </ul>
-            <button className="site-search__close" type="button" onClick={onClose} aria-label={closeLabel}>
-              <span aria-hidden="true" />
+            <button className="site-search__dismiss" type="button" onClick={onClose} aria-label={closeLabel}>
+              {icon('search-close')}
             </button>
           </div>
 

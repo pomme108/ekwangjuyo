@@ -57,9 +57,11 @@ export const ProductNav = () => {
             <div className="product-nav-icon">
               <img
                 src={
-                  isActive && category.activeImage
-                    ? category.activeImage
-                    : category.image
+                  category.id === 'all' && activeCategory === 'gift'
+                    ? '/images/product/category-all-gift.svg'
+                    : isActive && category.activeImage
+                      ? category.activeImage
+                      : category.image
                 }
                 alt=""
               />

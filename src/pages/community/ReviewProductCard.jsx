@@ -40,7 +40,7 @@ export const ReviewProductCard = ({ product, giftProduct, onOpenReview }) => {
           </span>
 
           <span className="review-count">
-            리뷰 {product.reviews.length}개
+            리뷰 {product.reviews.length.toLocaleString('ko-KR')}개
           </span>
         </div>
       </div>
