@@ -1690,3 +1690,30 @@ body:has(.site-search[open]) { overflow: hidden; }
 
 // 사용 완료 쿠폰은 흐리게 (목록 아래쪽)
 .account-page--revised .account-coupon.is-used { opacity: 0.55; }
+
+// 배송지 추가·수정 입력칸 높이 52 (PC · 태블릿 · 모바일 공통), 글씨는 세로 가운데
+.account-page--revised .account-address-form {
+  .account-field input,
+  .phone-triplet input,
+  .phone-triplet select { height: 52px; }
+  .account-address-search .account-action { height: 52px; min-height: 52px; }
+}
+
+// 배송지 추가·수정 태블릿 — 회원정보 태블릿과 같은 1열 배치
+// 항목 이름 16 · 입력 글씨 16 · 항목 이름↔입력칸 8 · 항목 사이 20 · 하단 버튼 184×58
+@media (min-width: 801px) and (max-width: 1200px) {
+  .account-page--revised .account-address-form {
+    .account-columns { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .account-field { gap: 8px; font-size: 16px; }
+    .account-field input,
+    .phone-triplet input,
+    .phone-triplet select { font-size: 16px; }
+    > .account-check { margin: 20px 0; }
+    .account-address-form__actions { gap: 8px; }
+    .account-address-form__actions > .account-action { width: 184px; min-height: 58px; }
+  }
+}
+
+// 푸터와 바로 위 콘텐츠 간격 = 페이지 하단 여백만 (PC 140 · 태블릿 80 · 모바일 60)
+.account-page .account-content > :last-child,
+.account-page .account-content > :last-child > :last-child { margin-bottom: 0; }

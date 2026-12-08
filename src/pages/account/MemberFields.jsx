@@ -167,7 +167,7 @@ export function DateField({ name, label, calendar = false, defaultValue = '', de
 
 export function GenderField({ defaultValue = '' }) {
   return (
-    <div className="signup-field member-field">
+    <div className="signup-field member-field member-field--gender">
       <span>성별</span>
       <div className="signup-radio member-radio">
         <label>

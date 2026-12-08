@@ -213,3 +213,6 @@
 @media (max-width: 800px) {
   .checkout .phone-triplet select, .checkout .phone-triplet input { padding-inline: 10px; }
 }
+
+// 푸터와 바로 위 콘텐츠 간격: 태블릿 그리드 구간(801–1200) 전체 80
+@media (min-width: 801px) and (max-width: 1200px) { .checkout { padding-bottom: 80px; } }
