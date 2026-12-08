@@ -14,6 +14,7 @@ import { Product } from './pages/product/Product';
 import { ProductList } from './pages/product/ProductList';
 import { ProductCollection } from './pages/product/ProductCollection';
 import { ProductGift } from './pages/product/ProductGift';
+import { ProductCollectionList } from './pages/product/ProductCollectionList';
 
 // 브랜드
 import { About } from './pages/brand/About';
@@ -27,7 +28,7 @@ import { Notice } from './pages/community/Notice';
 import { Faq } from './pages/community/Faq';
 import { Review } from './pages/community/Review';
 import { Promotion } from './pages/community/Promotion';
-import { PromotionDetail} from './pages/community/PromotionDetail'
+import { PromotionDetail } from './pages/community/PromotionDetail'
 
 // 파트너십
 import {
@@ -63,6 +64,8 @@ import {
 // 회원 관련 SCSS
 import './pages/account/scss/account.scss';
 import './pages/account/scss/auth.scss';
+import { ProductDetail } from './pages/product/ProductDetail';
+
 
 // 상품 검색 결과 페이지
 const SearchResults = lazy(
@@ -113,10 +116,22 @@ function App() {
             element={<Product />}
           />
 
-          {/* 컬렉션별 */}
+          {/* 개별 상품 상세페이지 */}
+          <Route
+            path="/products/detail/:id"
+            element={<ProductDetail />}
+          />
+
+          {/* 컬렉션 */}
           <Route
             path="/products/collection"
             element={<ProductCollection />}
+          />
+
+          {/* 컬렉션 상세 목록 */}
+          <Route
+            path="/products/collection/:collection"
+            element={<ProductCollectionList />}
           />
 
           {/* 선물 추천 */}

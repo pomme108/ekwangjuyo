@@ -80,3 +80,5 @@
     opacity: 1;
   }
 }
+@media(max-width:1024px){.product-category{width:calc(100% - 2 * clamp(20px,7.8125vw,80px)); .product-category-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 16px;} .product-category-title h2{font-size:32px;}}}
+@media(max-width:600px){.product-category{width:calc(100% - 40px);.product-category-list{grid-template-columns:repeat(2,minmax(0,1fr));}.product-category-title{gap:12px;margin-bottom:32px;h2{font-size:26px;}p{font-size:16px;}}.product-category-card-name{font-size:18px;}}}

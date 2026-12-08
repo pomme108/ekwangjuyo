@@ -25,7 +25,7 @@ const mainMenu = [
           {
             id: 1011,
             name: '그릇세트',
-            path: '/products/bowl-set',
+            path: '/products/dinnerware-set',
             image: '/images/header-footer/bowlset.jpg'
           },
           {
@@ -37,7 +37,7 @@ const mainMenu = [
           {
             id: 1013,
             name: '공기대접 세트',
-            path: '/products/rice-bowl-set',
+            path: '/products/rice-soup-bowl-set',
             image: '/images/header-footer/menu-rice-bowl-set.png'
           },
           {
@@ -49,7 +49,7 @@ const mainMenu = [
           {
             id: 1015,
             name: '종지',
-            path: '/products/small-dish',
+            path: '/products/sauce-dish',
             image: '/images/header-footer/menu-small-dish.png'
           },
           {
@@ -67,19 +67,19 @@ const mainMenu = [
           {
             id: 1018,
             name: '잔/머그',
-            path: '/products/cup-mug',
+            path: '/products/cup',
             image: '/images/header-footer/menu-cup-mug.png'
           },
           {
             id: 1019,
             name: '다기/주기',
-            path: '/products/tea-liquor',
+            path: '/products/tea-set',
             image: '/images/header-footer/menu-tea-liquor.png'
           },
           {
             id: 1020,
             name: '수저받침',
-            path: '/products/rest',
+            path: '/products/spoon-rest',
             image: '/images/header-footer/menu-rest.png'
           },
           {
@@ -91,7 +91,7 @@ const mainMenu = [
           {
             id: 1022,
             name: '기타/오브제',
-            path: '/products/object',
+            path: '/products/objet',
             image: '/images/header-footer/menu-object.png'
           },
         ],
