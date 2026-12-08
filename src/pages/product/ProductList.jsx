@@ -3,7 +3,6 @@ import { DinnerwareSets } from './DinnerwareSets'
 import './scss/product-list.scss'
 
 const categoryNames = {
-  'tea-set': '다기/주기',
   'spoon-rest': '수저받침',
   'wonho': '원호',
   'objet': '기타/오브제'
@@ -17,6 +16,7 @@ export const ProductList = () => {
   if (category === 'plate') return <DinnerwareSets key={category} isPlate />
   if (category === 'side-dish') return <DinnerwareSets key={category} isSideDish />
   if (category === 'bowl') return <DinnerwareSets key={category} isBowl />
+  if (category === 'tea-set') return <DinnerwareSets key={category} isTeaSet />
   if (category === 'cup-series') return <DinnerwareSets key={category} isCupSeries />
   if (category === 'dinnerware-set' || category === 'bowl-set') return <DinnerwareSets key={category} />
 

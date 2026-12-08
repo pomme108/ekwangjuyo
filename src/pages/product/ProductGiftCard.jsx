@@ -73,7 +73,8 @@ export const ProductColorGallery = ({ name, colors, detailPath }) => {
         )
       })}
       {detailPath && (
-        <Link className="product-gift-card__photo-link" to={detailPath} aria-label={name} />
+        <Link className="product-gift-card__photo-link" to={activeColor.detailPath ?? detailPath}
+          aria-label={activeColor.detailPath ? `${activeColor.name} 상품 상세 보기` : name} />
       )}
       <div className="product-gift-card__swatches" role="group" aria-label={`${name} 색상`}>
         {colors.map(color => (
