@@ -214,12 +214,12 @@ export const Header = () => {
   // 페이지 이동 시 메뉴 초기화
   useEffect(() => {
     openMenu(null)
-    setUtility(state?.openSearch ? 'search' : null)
+    setUtility(current => current === 'search' || state?.openSearch ? 'search' : null)
   }, [key, state])
 
   // 외부 클릭 및 ESC 키 처리
   useEffect(() => {
-    if (!utility) return
+    if (!utility || utility === 'search') return
 
     function outside(event) {
       if (!header.current.contains(event.target)) {
@@ -249,7 +249,7 @@ export const Header = () => {
   // 사용자 메뉴 열기 및 닫기
   function toggle(name) {
     openMenu(null)
-    setUtility(current => current === name ? null : name)
+    setUtility(current => current === 'search' ? current : current === name ? null : name)
   }
 
   // 사용자 메뉴 마우스 진입
@@ -257,7 +257,7 @@ export const Header = () => {
     if (event.pointerType !== 'mouse') return
 
     openMenu(null)
-    setUtility(name)
+    setUtility(current => current === 'search' ? current : name)
   }
 
   // 사용자 메뉴 마우스 이탈
@@ -373,10 +373,10 @@ export const Header = () => {
           to="/"
           aria-label={english ? 'KWANGJUYO home' : '광주요 홈'}
         >
-          <img
-            src="/images/header-footer/logo.png"
-            alt={english ? 'KWANGJUYO' : '광주요'}
-          />
+          <picture>
+            <source media="(min-width: 1025px)" srcSet="/images/header-footer/logo-figma-desktop.png" />
+            <img src="/images/header-footer/logo.png" alt={english ? 'KWANGJUYO' : '광주요'} />
+          </picture>
         </Link>
 
         {/* 사용자 메뉴 */}

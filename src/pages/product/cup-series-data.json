@@ -1,0 +1,490 @@
+{
+  "products": [
+    {
+      "id": 8654,
+      "name": "미 시리즈 여울잔 2P",
+      "price": 40000,
+      "originalPrice": 54000,
+      "discount": 26,
+      "image": "/images/product/gift/catalog-8654.jpg",
+      "colorVariants": [
+        {
+          "name": "미설 + 미솜 / 하늘색과 아이보리",
+          "swatch": "linear-gradient(90deg, #D6E2E3 50%, #EDE5D1 50%)",
+          "image": "/images/product/gift/yeoul-cup-2p/mixed.png"
+        },
+        {
+          "name": "미설 / 하늘색",
+          "swatch": "#D6E2E3",
+          "image": "/images/product/gift/yeoul-cup-2p/miseol.png"
+        },
+        {
+          "name": "미솜 / 아이보리빛",
+          "swatch": "#EDE5D1",
+          "image": "/images/product/gift/yeoul-cup-2p/misom.png"
+        }
+      ],
+      "colors": 3,
+      "reviewCount": 24,
+      "averageRating": 4.9
+    },
+    {
+      "id": 8621,
+      "name": "매듭잔 2P",
+      "price": 36000,
+      "originalPrice": 44000,
+      "discount": 18,
+      "image": "/images/product/gift/catalog-8621.jpg",
+      "reviewCount": 8,
+      "averageRating": 3.9
+    },
+    {
+      "id": 8169,
+      "name": "미 시리즈 구슬잔 2P",
+      "price": 34000,
+      "originalPrice": 42000,
+      "discount": 19,
+      "image": "/images/product/gift/9.png",
+      "colorVariants": [
+        {
+          "name": "미설 / 눈꽃빛",
+          "swatch": "#F8FAF9",
+          "image": "/images/product/gift/bead-cup-2p/miseol.png"
+        },
+        {
+          "name": "미솜 / 아이보리빛",
+          "swatch": "#EDE5D1",
+          "image": "/images/product/gift/bead-cup-2p/misom.png"
+        },
+        {
+          "name": "미송 / 솔빛",
+          "swatch": "#A7C9B2",
+          "image": "/images/product/gift/bead-cup-2p/misong.png"
+        },
+        {
+          "name": "미율 / 밤빛",
+          "swatch": "#482C20",
+          "image": "/images/product/gift/bead-cup-2p/miyul.png"
+        }
+      ],
+      "colors": 4,
+      "reviewCount": 53,
+      "averageRating": 4.8
+    },
+    {
+      "id": 8168,
+      "name": "미 시리즈 구슬잔 4P",
+      "price": 68000,
+      "originalPrice": 84000,
+      "discount": 19,
+      "image": "/images/product/cup-series/8168-products.jpg",
+      "reviewCount": 22,
+      "averageRating": 4.8
+    },
+    {
+      "id": 8133,
+      "name": "미 시리즈 소리잔 2P",
+      "price": 35000,
+      "originalPrice": 46000,
+      "discount": 24,
+      "image": "/images/product/gift/11.png",
+      "colorVariants": [
+        {
+          "name": "미설 / 눈꽃빛",
+          "swatch": "#F8FAF9",
+          "image": "/images/product/gift/sori-cup-2p/miseol.png"
+        },
+        {
+          "name": "미솜 / 아이보리빛",
+          "swatch": "#EDE5D1",
+          "image": "/images/product/gift/sori-cup-2p/misom.png"
+        },
+        {
+          "name": "미송 / 솔빛",
+          "swatch": "#A7C9B2",
+          "image": "/images/product/gift/sori-cup-2p/misong.png"
+        },
+        {
+          "name": "미율 / 밤빛",
+          "swatch": "#482C20",
+          "image": "/images/product/gift/sori-cup-2p/miyul.png"
+        }
+      ],
+      "colors": 4,
+      "reviewCount": 138,
+      "averageRating": 4.9
+    },
+    {
+      "id": 8132,
+      "name": "미 시리즈 소리잔 4P",
+      "price": 70000,
+      "originalPrice": 92000,
+      "discount": 24,
+      "image": "/images/product/cup-series/8132-products.jpg",
+      "reviewCount": 44,
+      "averageRating": 4.8
+    },
+    {
+      "id": 8139,
+      "name": "담 시리즈 소리잔 2P",
+      "price": 35000,
+      "originalPrice": 46000,
+      "discount": 24,
+      "image": "/images/product/gift/13.png",
+      "colorVariants": [
+        {
+          "name": "담회색",
+          "swatch": "#B9B5AF",
+          "image": "/images/product/gift/dam-sori-cup-2p/damgray.png"
+        },
+        {
+          "name": "담녹색",
+          "swatch": "#C7CBBE",
+          "image": "/images/product/gift/dam-sori-cup-2p/damgreen.png"
+        }
+      ],
+      "colors": 2,
+      "reviewCount": 43,
+      "averageRating": 4.9
+    },
+    {
+      "id": 8308,
+      "name": "귀얄 소리잔 2P",
+      "price": 76000,
+      "image": "/images/product/cup-series/8308-products.jpg",
+      "reviewCount": 3,
+      "averageRating": 5
+    },
+    {
+      "id": 8480,
+      "name": "미각 소리잔 2P",
+      "price": 70000,
+      "image": "/images/product/cup-series/8480-products.jpg",
+      "reviewCount": 13,
+      "averageRating": 4.4
+    },
+    {
+      "id": 8058,
+      "name": "월백 소리잔 2P",
+      "price": 70000,
+      "image": "/images/product/cup-series/8058-products.jpg",
+      "reviewCount": 14,
+      "averageRating": 4.4
+    },
+    {
+      "id": 8020,
+      "name": "헤리티지 목단(현) 소리잔",
+      "price": 200000,
+      "image": "/images/product/cup-series/8020-products.jpg",
+      "reviewCount": 1,
+      "averageRating": 5
+    },
+    {
+      "id": 8019,
+      "name": "헤리티지 목단(백) 소리잔",
+      "price": 200000,
+      "image": "/images/product/cup-series/8019-products.jpg",
+      "reviewCount": 1,
+      "averageRating": 5
+    },
+    {
+      "id": 8021,
+      "name": "백자 도라지문 소리잔",
+      "price": 200000,
+      "image": "/images/product/cup-series/8021-products.jpg",
+      "reviewCount": 0,
+      "averageRating": -1
+    },
+    {
+      "id": 8016,
+      "name": "백자 음각 목단문 소리잔",
+      "price": 150000,
+      "image": "/images/product/cup-series/8016-products.jpg",
+      "reviewCount": 2,
+      "averageRating": 5
+    },
+    {
+      "id": 8017,
+      "name": "청자 음각 목단문 소리잔",
+      "price": 150000,
+      "image": "/images/product/cup-series/8017-products.jpg",
+      "reviewCount": 2,
+      "averageRating": 5
+    },
+    {
+      "id": 8134,
+      "name": "미 시리즈 소리잔",
+      "price": 23000,
+      "image": "/images/product/cup-series/8134-products.jpg",
+      "colorVariants": [
+        {
+          "name": "미설",
+          "swatch": "#DCE0DE",
+          "image": "/images/product/cup-series/8134-1.jpg"
+        },
+        {
+          "name": "미솜",
+          "swatch": "#ECE5D2",
+          "image": "/images/product/cup-series/8134-2.jpg"
+        },
+        {
+          "name": "미송",
+          "swatch": "#A8C9AF",
+          "image": "/images/product/cup-series/8134-3.jpg"
+        },
+        {
+          "name": "미율",
+          "swatch": "#40241B",
+          "image": "/images/product/cup-series/8134-4.jpg"
+        }
+      ],
+      "colors": 4,
+      "reviewCount": 10,
+      "averageRating": 5
+    },
+    {
+      "id": 8140,
+      "name": "담 시리즈 소리잔",
+      "price": 19550,
+      "originalPrice": 23000,
+      "discount": 15,
+      "image": "/images/product/cup-series/8140-products.jpg",
+      "colorVariants": [
+        {
+          "name": "담회색",
+          "swatch": "#B9B5B1",
+          "image": "/images/product/cup-series/8140-1.jpg"
+        },
+        {
+          "name": "담녹색",
+          "swatch": "#C5CBBC",
+          "image": "/images/product/cup-series/8140-2.jpg"
+        }
+      ],
+      "colors": 2,
+      "reviewCount": 4,
+      "averageRating": 5
+    },
+    {
+      "id": 8023,
+      "name": "분청 목부용문 소리잔",
+      "price": 200000,
+      "image": "/images/product/cup-series/8023-products.jpg",
+      "reviewCount": 0,
+      "averageRating": -1
+    },
+    {
+      "id": 8309,
+      "name": "귀얄 소리잔",
+      "price": 38000,
+      "image": "/images/product/cup-series/8309-products.jpg",
+      "reviewCount": 0,
+      "averageRating": -1
+    },
+    {
+      "id": 8481,
+      "name": "미각 소리잔",
+      "price": 35000,
+      "image": "/images/product/cup-series/8481-products.jpg",
+      "reviewCount": 2,
+      "averageRating": 4.5
+    },
+    {
+      "id": 8059,
+      "name": "월백 소리잔",
+      "price": 31500,
+      "originalPrice": 35000,
+      "discount": 10,
+      "image": "/images/product/cup-series/8059-products.jpg",
+      "reviewCount": 1,
+      "averageRating": 5
+    },
+    {
+      "id": 5392,
+      "name": "[소리잔] 오동나무 케이스",
+      "price": 8000,
+      "image": "/images/product/cup-series/5392-products.jpg",
+      "reviewCount": 20,
+      "averageRating": 4.8
+    },
+    {
+      "id": 8812,
+      "name": "[보자기 포장] 미 시리즈 소리잔 2P",
+      "price": 43000,
+      "originalPrice": 54000,
+      "discount": 20,
+      "colorVariants": [
+        {
+          "name": "미설",
+          "swatch": "#DDE2E0",
+          "image": "/images/community/review/mi-sori-cup-2p-bojagi/mi-seol.png"
+        },
+        {
+          "name": "미솜",
+          "swatch": "#F2EBD6",
+          "image": "/images/community/review/mi-sori-cup-2p-bojagi/mi-som.png"
+        },
+        {
+          "name": "미송",
+          "swatch": "#AED2B8",
+          "image": "/images/community/review/mi-sori-cup-2p-bojagi/mi-song.png"
+        },
+        {
+          "name": "미율",
+          "swatch": "#3E241C",
+          "image": "/images/community/review/mi-sori-cup-2p-bojagi/mi-yul.png"
+        }
+      ],
+      "colors": 4,
+      "reviewCount": 3,
+      "averageRating": 5
+    },
+    {
+      "id": 8811,
+      "name": "[보자기 포장] 담 시리즈 소리잔 2P",
+      "price": 43000,
+      "originalPrice": 54000,
+      "discount": 20,
+      "image": "/images/product/cup-series/8811-products.jpg",
+      "colorVariants": [
+        {
+          "name": "담회색",
+          "swatch": "#B9B5B1",
+          "image": "/images/product/cup-series/8811-products.jpg"
+        },
+        {
+          "name": "담녹색",
+          "swatch": "#C5CBBC",
+          "image": "/images/product/cup-series/8811-damgreen.jpg"
+        }
+      ],
+      "reviewCount": 0,
+      "averageRating": -1
+    },
+    {
+      "id": 8809,
+      "name": "[보자기 포장] 월백 소리잔 2P",
+      "price": 78000,
+      "image": "/images/product/cup-series/8809-products.jpg",
+      "reviewCount": 1,
+      "averageRating": 5
+    },
+    {
+      "id": 8808,
+      "name": "[보자기 포장] 미각 소리잔 2P",
+      "price": 78000,
+      "image": "/images/product/cup-series/8808-products.jpg",
+      "reviewCount": 1,
+      "averageRating": 5
+    },
+    {
+      "id": 8807,
+      "name": "[보자기 포장] 귀얄 소리잔 2P",
+      "price": 86000,
+      "image": "/images/product/cup-series/8807-products.jpg",
+      "reviewCount": 1,
+      "averageRating": 5
+    },
+    {
+      "id": 8802,
+      "name": "목부용 담화 소리잔 2P",
+      "price": 56100,
+      "originalPrice": 66000,
+      "discount": 15,
+      "colorVariants": [
+        {
+          "name": "백색&회색",
+          "swatch": "linear-gradient(90deg, #F3F2EF 50%, #B7B3AD 50%)",
+          "image": "/images/community/review/damhwa-sori-cup-set/mixed.png"
+        },
+        {
+          "name": "백색",
+          "swatch": "#F3F2EF",
+          "image": "/images/community/review/damhwa-sori-cup-set/white.png"
+        },
+        {
+          "name": "회색",
+          "swatch": "#B7B3AD",
+          "image": "/images/community/review/damhwa-sori-cup-set/gray.png"
+        }
+      ],
+      "colors": 3,
+      "reviewCount": 10,
+      "averageRating": 4
+    }
+  ],
+  "tabs": [
+    {
+      "label": "60주년 소리잔",
+      "ids": [
+        8020,
+        8019,
+        8023,
+        8021,
+        8016,
+        8017
+      ]
+    },
+    {
+      "label": "1P",
+      "ids": [
+        8134,
+        8140,
+        8481,
+        8059,
+        8309
+      ]
+    },
+    {
+      "label": "2P 이상",
+      "ids": [
+        8132,
+        8133,
+        8139,
+        8308,
+        8480,
+        8058,
+        8169,
+        8168,
+        8621,
+        8654,
+        8812,
+        8811,
+        8809,
+        8808,
+        8807,
+        8802
+      ]
+    }
+  ],
+  "newest": [
+    8812,
+    8811,
+    8809,
+    8808,
+    8807,
+    8802,
+    8654,
+    8621,
+    8481,
+    8480,
+    8309,
+    8308,
+    8169,
+    8168,
+    8140,
+    8139,
+    8134,
+    8133,
+    8132,
+    8059,
+    8058,
+    8023,
+    8021,
+    8020,
+    8019,
+    8017,
+    8016,
+    5392
+  ]
+}
