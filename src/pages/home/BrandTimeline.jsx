@@ -95,6 +95,7 @@ export const BrandTimeline = () => {
 
   const positionRef = useRef(0)
   const isDraggingRef = useRef(false)
+  const isMouseOverRef = useRef(false)
   const startXRef = useRef(0)
   const startScrollRef = useRef(0)
   const resumeTimeRef = useRef(0)
@@ -128,6 +129,7 @@ export const BrandTimeline = () => {
 
       if (
         !isDraggingRef.current &&
+        !isMouseOverRef.current &&
         time >= resumeTimeRef.current &&
         !reducedMotion.matches
       ) {
@@ -141,6 +143,7 @@ export const BrandTimeline = () => {
       if (
         groupWidth > 0 &&
         !isDraggingRef.current &&
+        !isMouseOverRef.current &&
         time >= resumeTimeRef.current
       ) {
         if (viewport.scrollLeft >= groupWidth * 2) {
@@ -240,6 +243,12 @@ export const BrandTimeline = () => {
       <div
         ref={viewportRef}
         className="brand-timeline__viewport"
+        onPointerEnter={event => {
+          if (event.pointerType === 'mouse') isMouseOverRef.current = true
+        }}
+        onPointerLeave={event => {
+          if (event.pointerType === 'mouse') isMouseOverRef.current = false
+        }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
