@@ -1,0 +1,163 @@
+// 회원정보 수정 — 회원가입 입력 구성 그대로, 기본은 조회(수정 불가) 상태
+.member-profile {
+  display: grid;
+  gap: 40px;
+  width: 100%;
+  max-width: 720px;
+
+  &__status { color: var(--account-muted); }
+
+  &__body {
+    display: grid;
+    gap: 48px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__section {
+    display: grid;
+    gap: 20px;
+
+    > h2 {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--account-ink);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 30px;
+
+      span { font-size: 16px; font-weight: 400; color: var(--account-muted); }
+    }
+  }
+
+  .member-field {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 600;
+
+    input:not([type='radio']):not([type='checkbox']),
+    select {
+      width: 100%;
+      min-width: 0;
+      height: 52px;
+      padding: 10px 15px;
+      border: 1px solid var(--account-line);
+      border-radius: 8px;
+      background: white;
+      color: var(--account-ink);
+      font: inherit;
+      font-weight: 400;
+
+      &::placeholder { color: var(--account-muted); }
+    }
+  }
+
+  .member-triplet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+  .member-radio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    font-size: 14px;
+    font-weight: 400;
+
+    label { display: flex; align-items: center; gap: 8px; }
+    input { appearance: auto; width: 18px; height: 18px; accent-color: var(--account-navy); }
+  }
+
+  &__hint { color: var(--account-muted); font-size: 14px; }
+
+  // 조회 상태: 입력칸 대신 읽기 전용 값처럼 보이게
+  &__body:disabled {
+    .member-field input:not([type='radio']):not([type='checkbox']),
+    .member-field select {
+      border-color: #e6e6e6;
+      background: #f7f7f7;
+      color: #464a51;
+      opacity: 1;
+      cursor: default;
+      -webkit-text-fill-color: currentColor;
+    }
+
+    .member-field select { appearance: none; }
+    .member-radio label { color: #464a51; }
+    ::placeholder { color: transparent; }
+  }
+
+  > .account-message:empty { display: none; }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+
+    .account-action { width: min(208px, 100%); min-height: 58px; font-size: 16px; }
+  }
+}
+
+@media (max-width: 800px) {
+  .member-profile {
+    gap: 32px;
+
+    &__body { gap: 36px; }
+    .member-field { font-size: 14px; }
+
+    .member-field input:not([type='radio']):not([type='checkbox']),
+    .member-field select { padding-inline: 10px; }
+
+    &__actions .account-action { flex: 1; }
+  }
+}
+
+// 배송지 추가 — 주소 검색 (우편번호 + 주소 입력 버튼)
+.account-address-field {
+  input + input { margin-top: 0; }
+
+  // 우편번호·기본주소는 '주소 입력' 버튼으로만 변경 (클릭·선택·포커스 불가)
+  input:disabled {
+    border-color: #e6e6e6;
+    background: #f7f7f7;
+    color: #464a51;
+    opacity: 1;
+    cursor: default;
+    user-select: none;
+    pointer-events: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.account-address-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  gap: 8px;
+
+  .account-action { min-height: 48px; padding: 4px 8px; white-space: nowrap; }
+}
+
+@media (max-width: 800px) {
+  .account-address-search { grid-template-columns: minmax(0, 1fr) 100px; }
+}
+
+// 회원정보·배송지 입력 단계 — 마이메뉴 · 경로 · 탭 이동 잠금
+.account-page--revised {
+  .account-side-nav .is-locked,
+  .account-crumbs .is-locked,
+  .account-order-tabs .is-locked {
+    color: #b3b6bb;
+    cursor: not-allowed;
+    user-select: none;
+  }
+
+  .account-side-nav .is-locked::before { display: none; }
+  .account-order-tabs .is-locked { pointer-events: none; }
+
+  .account-shell__mobile-menu.is-locked summary {
+    color: #b3b6bb;
+    border-color: #e6e6e6;
+    cursor: not-allowed;
+  }
+}

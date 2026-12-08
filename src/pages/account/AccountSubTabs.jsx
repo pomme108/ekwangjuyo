@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
-import { requestsPath } from './ui'
+import { MenuLink, requestsPath } from './ui'
+import { useAccount } from './AccountContext'
 import './scss/account-tabs.scss'
 
 const orderTabs = [
@@ -13,12 +13,13 @@ const profileTabs = [
 ]
 
 export function AccountSubTabs({ items, active, label, className = '' }) {
+  const { onboarding } = useAccount()
   return (
     <nav className={['account-order-tabs', className].filter(Boolean).join(' ')} aria-label={label}>
       {items.map(({ to, label }) => (
-        <Link key={to} to={to} aria-current={to === active ? 'page' : undefined}>
+        <MenuLink key={to} to={to} locked={Boolean(onboarding)} aria-current={to === active ? 'page' : undefined}>
           {label}
-        </Link>
+        </MenuLink>
       ))}
     </nav>
   )

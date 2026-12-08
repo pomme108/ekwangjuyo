@@ -42,12 +42,6 @@
     outline-offset: 4px;
   }
 
-  .about-inner {
-    width: calc(100% - var(--about-gutter) * 2);
-    max-width: 1600px;
-    margin-inline: auto;
-  }
-
   .about-section {
     padding-block: var(--about-space);
   }
@@ -101,13 +95,6 @@
         margin-top: 1.25em;
       }
     }
-  }
-
-  .about-breadcrumb {
-    text-align: right;
-    padding-top: 28px;
-    font-size: 14px;
-    color: var(--color-neutral-medium-gray-2);
   }
 
   .about-split {
@@ -413,7 +400,6 @@
     }
   }
 
-
   .about-research {
     >p {
       margin-top: 28px;
@@ -521,7 +507,7 @@
       color: var(--color-neutral-white);
     }
 
-    >.about-inner>p {
+    >.brand-inner>p {
       margin-top: 28px;
       color: var(--color-celadon-200);
     }
@@ -759,7 +745,6 @@
       }
     }
 
-
   }
 
   .about-closing {
@@ -881,16 +866,11 @@
   }
 }
 
-
-
 // 기존 brand.scss 하단에 추가할 매거진, 뉴스, 스토어 스타일입니다.
 // Vite additionalData에서 $font-main, $width 등의 공통 Sass 변수를 주입합니다.
 .brand-page {
-  --brand-gutter: clamp(20px, 8.33vw, 160px);
   --brand-gap: clamp(12px, 1.67vw, 32px);
-  --brand-max: 1600px;
   --brand-card-title: clamp(19px, 1.67vw, 32px);
-  --brand-bottom-space: 140px;
 
   font-family: $font-main;
   color: var(--color-neutral-black);
@@ -899,14 +879,8 @@
   padding: clamp(48px, 6.25vw, 140px) 0 var(--brand-bottom-space);
 
   // Tablet
-  @media (max-width: 1024px) {
-    --brand-bottom-space: 80px;
-  }
 
   // Mobile
-  @media (max-width: 767px) {
-    --brand-bottom-space: 60px;
-  }
 
   word-break: keep-all;
 
@@ -951,54 +925,18 @@
     outline-offset: 3px;
   }
 
-  .brand-inner {
-    width: calc(100% - var(--brand-gutter) * 2);
-    max-width: var(--brand-max);
-    margin-inline: auto;
-  }
-
-  .brand-heading {
-    .brand-breadcrumb {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      font-size: clamp(12px, .833vw, 14px);
-      color: var(--color-neutral-medium-gray-2);
-      margin-bottom: clamp(20px, 2.5vw, 40px);
-    }
-
-    [aria-current='page'] {
-      color: var(--color-neutral-black);
-    }
-
-    h1 {
-      font-family: 'Noto Serif KR', serif;
-      font-size: clamp(30px, 2.7vw, 48px);
-      font-weight: $font-w-M-500;
-      line-height: 1.4;
-      padding-bottom: clamp(16px, 1.46vw, 28px);
-      border-bottom: 1px solid var(--color-neutral-medium-gray-2);
-    }
-  }
-
-  .brand-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--brand-gap);
-    row-gap: clamp(36px, 3.33vw, 64px);
+  .brand-heading h1 {
+    font-family: 'Noto Serif KR', serif;
   }
 
   .brand-sort {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    margin-block: clamp(18px, 2.5vw, 32px) clamp(24px, 3.75vw, 60px);
-    font-size: clamp(12px, .938vw, 16px);
 
     >div {
       display: flex;
-      gap: clamp(14px, 1.67vw, 32px);
+
     }
 
     button {
@@ -1186,21 +1124,6 @@
     }
   }
 
-  @media (max-width: 1024px) {
-    .brand-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 767px) {
-    .brand-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .brand-sort {
-      margin-bottom: 24px;
-    }
-  }
 }
 
 .brand-journal {
@@ -1331,9 +1254,6 @@
   .brand-tabs {
     display: flex;
     align-items: center;
-    gap: clamp(24px, 4.167vw, 80px);
-    margin-top: clamp(36px, 3.333vw, 80px);
-    margin-bottom: clamp(12px, 2.083vw, 20px);
 
     button {
       position: relative;
@@ -1341,7 +1261,7 @@
       border: 0;
       background: transparent;
       font-family: $font-main;
-      font-size: clamp(14px, 1.25vw, 24px);
+
       font-weight: $font-w-R-400;
       color: var(--color-neutral-gray);
       white-space: nowrap;
@@ -1373,7 +1293,7 @@
 
   @media (max-width: 767px) {
     .brand-tabs {
-      gap: clamp(16px, 4vw, 32px);
+
       overflow-x: auto;
       scrollbar-width: none;
 
@@ -1734,30 +1654,13 @@
 // ==========================================
 
 .brand-page.brand-detail {
-  --brand-max: 1280px;
-  --brand-gutter: clamp(20px, 8.33vw, 160px);
-
-  --detail-editorial-width: 960px;
-  --detail-portrait-width: 640px;
-  --detail-copy-width: 1040px;
-
-  --detail-section-gap: clamp(64px, 6.25vw, 120px);
-  --detail-copy-gap: clamp(24px, 3.125vw, 60px);
-  --detail-image-gap: clamp(10px, 1.04vw, 20px);
 
   font-family: $font-main;
   color: var(--color-neutral-dark-gray);
   background: var(--color-neutral-white);
 
-
   padding-block:
     clamp(48px, 6.25vw, 120px) var(--brand-bottom-space);
-
-  .brand-inner {
-    max-width: var(--brand-max);
-    width: calc(100% - var(--brand-gutter) * 2);
-    margin-inline: auto;
-  }
 
   h1,
   h2,
@@ -2164,15 +2067,7 @@
   // RESPONSIVE
   // ======================================
 
-  @media (max-width: 1024px) {
-    --brand-gutter: clamp(24px, 5vw, 60px);
-  }
-
   @media (max-width: 767px) {
-    --brand-gutter: 20px;
-    --detail-section-gap: 56px;
-    --detail-copy-gap: 24px;
-    --detail-image-gap: 10px;
 
     .brand-detail__gallery--portrait {
       max-width: 75%;
@@ -2523,49 +2418,18 @@ $brand-mobile: 767px;
 // 공통 그리드. 최대 너비 + 최소 안전 여백을 사용해 중간 폭에서도 유동적으로 배치.
 .about-page,
 .brand-page {
-  --brand-frame-width: 1600px;
-  --brand-gutter: clamp(80px, calc(-11.42857143px + 8.92857143vw), 160px);
   --brand-max: var(--brand-frame-width);
-  --brand-bottom-space: clamp(80px, calc(11.42857143px + 6.69642857vw), 140px);
-  --brand-title-size: clamp(32px, calc(13.71428571px + 1.78571429vw), 48px);
-  --brand-title-line: clamp(40px, calc(21.71428571px + 1.78571429vw), 56px);
   --brand-title-weight: 600;
-  --brand-breadcrumb-size: 14px;
-  --brand-breadcrumb-line: 24px;
-  --brand-breadcrumb-gap: clamp(28px, calc(14.28571429px + 1.33928571vw), 40px);
-  --brand-heading-gap: 28px;
-
-  @media (max-width: $brand-tablet) {
-
-    --brand-gutter: clamp(20px, calc(-16.90851735px + 9.46372240vw), 80px);
-    --brand-bottom-space: clamp(60px, calc(47.69716088px + 3.15457413vw), 80px);
-    --brand-title-size: clamp(24px, calc(19.07886435px + 1.26182965vw), 32px);
-    --brand-title-line: clamp(32px, calc(27.07886435px + 1.26182965vw), 40px);
-    --brand-breadcrumb-size: 12px;
-    --brand-breadcrumb-line: 20px;
-    --brand-breadcrumb-gap: clamp(20px, calc(15.07886435px + 1.26182965vw), 28px);
-  }
 
   @media (max-width: $brand-mobile) {
 
     --brand-title-weight: $font-w-M-500;
-    --brand-heading-gap: 14px;
   }
 }
 
 .brand-page {
-  .brand-inner {
-    width: min(var(--brand-frame-width), calc(100% - 2 * var(--brand-gutter)));
-    max-width: none;
-  }
 
   .brand-heading {
-    .brand-breadcrumb {
-      font-size: var(--brand-breadcrumb-size);
-      line-height: var(--brand-breadcrumb-line);
-      margin-bottom: var(--brand-breadcrumb-gap);
-      letter-spacing: 0;
-    }
 
     h1 {
       font-size: var(--brand-title-size);
@@ -2583,11 +2447,6 @@ $brand-mobile: 767px;
   --about-gutter: var(--brand-gutter);
   --about-space: clamp(80px, calc(34.28571429px + 4.46428571vw), 120px);
   --about-gap: clamp(16px, calc(6.85714286px + 0.89285714vw), 24px);
-
-  .about-inner {
-    width: min(var(--brand-frame-width), calc(100% - 2 * var(--about-gutter)));
-    max-width: none;
-  }
 
   h2 {
     font-size: var(--brand-title-size);
@@ -2716,21 +2575,7 @@ $brand-mobile: 767px;
 
 // JOURNAL / NEWS — 공통 카드. 모바일 일반 페이지는 사용자 지정 350px 우선.
 .brand-page:is(.brand-journal, .brand-news) {
-  --brand-gap: clamp(24px, calc(14.85714286px + 0.89285714vw), 32px);
-  --brand-card-title: clamp(24px, calc(14.85714286px + 0.89285714vw), 32px);
-  --brand-card-line: clamp(32px, calc(22.85714286px + 0.89285714vw), 40px);
-  --brand-card-meta: clamp(14px, calc(9.42857143px + 0.44642857vw), 18px);
-  --brand-card-meta-line: 24px;
-  --brand-card-meta-gap: clamp(16px, calc(11.42857143px + 0.44642857vw), 20px);
-  --brand-card-arrow: clamp(20px, calc(15.42857143px + 0.44642857vw), 24px);
   --brand-card-arrow-line: clamp(30px, calc(27.71428571px + 0.22321429vw), 32px);
-  --brand-card-desc: clamp(16px, calc(11.42857143px + 0.44642857vw), 20px);
-  --brand-card-desc-line: clamp(24px, calc(17.14285714px + 0.66964286vw), 30px);
-
-  .brand-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--brand-gap);
-  }
 
   .brand-card {
     &__meta {
@@ -2767,20 +2612,7 @@ $brand-mobile: 767px;
   }
 
   @media (max-width: $brand-tablet) {
-    --brand-gap: clamp(12px, calc(4.61829653px + 1.89274448vw), 24px);
-    --brand-card-title: clamp(20px, calc(17.53943218px + 0.63091483vw), 24px);
-    --brand-card-line: clamp(30px, calc(28.76971609px + 0.31545741vw), 32px);
-    --brand-card-meta: clamp(12px, calc(10.76971609px + 0.31545741vw), 14px);
-    --brand-card-meta-line: clamp(20px, calc(17.53943218px + 0.63091483vw), 24px);
-    --brand-card-meta-gap: clamp(10px, calc(6.30914826px + 0.94637224vw), 16px);
-    --brand-card-arrow: clamp(16px, calc(13.53943218px + 0.63091483vw), 20px);
     --brand-card-arrow-line: clamp(24px, calc(20.30914826px + 0.94637224vw), 30px);
-    --brand-card-desc: clamp(14px, calc(12.76971609px + 0.31545741vw), 16px);
-    --brand-card-desc-line: 24px;
-
-    .brand-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 
     .brand-card--news {
       .brand-card__image {
@@ -2793,22 +2625,12 @@ $brand-mobile: 767px;
     }
 
     .brand-sort {
-      font-size: 14px;
+
       line-height: 24px;
 
-      >div {
-        gap: 22px;
-      }
     }
   }
 
-  @media (max-width: $brand-mobile) {
-    .brand-grid {
-      grid-template-columns: minmax(0, 1fr);
-      column-gap: 0;
-      row-gap: 32px;
-    }
-  }
 }
 
 .brand-page.brand-journal {
@@ -3083,8 +2905,6 @@ $brand-mobile: 767px;
         grid-template-columns: 62px minmax(0, 1fr);
       }
 
-
-
       p+p {
         margin-top: 2px;
       }
@@ -3103,18 +2923,7 @@ $brand-mobile: 767px;
 
 // DETAIL — 사용자 지정 inner를 우선 적용. 월백 시안의 좁은 본문과 기존 변형 보존.
 .brand-page.brand-detail {
-  --brand-frame-width: 1280px;
   --brand-max: var(--brand-frame-width);
-  --brand-gutter: clamp(132px, calc(-82.85714286px + 20.98214286vw), 320px);
-  --detail-editorial-width: clamp(760px, calc(533.71428571px + 22.09821429vw), 958px);
-  --detail-section-gap: clamp(64px, calc(0.00000000px + 6.25000000vw), 120px);
-  --detail-copy-gap: clamp(40px, calc(17.14285714px + 2.23214286vw), 60px);
-  --detail-image-gap: clamp(12px, calc(2.85714286px + 0.89285714vw), 20px);
-
-  .brand-inner {
-    width: min(var(--brand-frame-width), calc(100% - 2 * var(--brand-gutter)));
-    max-width: none;
-  }
 
   .brand-detail__heading {
     padding-bottom: 16px;
@@ -3179,12 +2988,6 @@ $brand-mobile: 767px;
 
   @media (max-width: $brand-tablet) {
 
-    --brand-gutter: clamp(36px, calc(-23.05362776px + 15.14195584vw), 132px);
-    --detail-editorial-width: clamp(318px, calc(46.10725552px + 69.71608833vw), 760px);
-    --detail-section-gap: clamp(36px, calc(18.77602524px + 4.41640379vw), 64px);
-    --detail-copy-gap: clamp(28px, calc(20.61829653px + 1.89274448vw), 40px);
-    --detail-image-gap: 12px;
-
     .brand-detail__heading {
       padding-bottom: 12px;
 
@@ -3230,10 +3033,6 @@ $brand-mobile: 767px;
 
   @media (max-width: $brand-mobile) {
 
-    .brand-inner {
-      width: min(var(--brand-frame-width), calc(100% - 2 * var(--brand-gutter)));
-    }
-
     .brand-detail__heading {
       padding-bottom: 16px;
 
@@ -3259,7 +3058,6 @@ $brand-mobile: 767px;
     }
   }
 }
-
 
 // =============================================================
 // Brand responsive refinements (2026-12-04)
@@ -3425,7 +3223,6 @@ $brand-mobile: 767px;
     font-weight: $font-w-SB-600;
   }
 
-
 }
 
 @media (max-width: 767px) {
@@ -3569,7 +3366,6 @@ $brand-mobile: 767px;
     }
   }
 
-
 }
 
 // Mobile detail: multi-image galleries use full inner width.
@@ -3709,7 +3505,7 @@ $brand-mobile: 767px;
   --bf-detail-copy-title-gap: clamp(22px, calc(10.57142857px + 1.11607143vw), 32px);
   --bf-detail-category: clamp(16px, calc(11.42857143px + 0.44642857vw), 20px);
   --bf-detail-category-line: clamp(24px, calc(17.14285714px + 0.66964286vw), 30px);
-  --bf-detail-nav: clamp(48px, calc(34.28571429px + 1.33928571vw), 60px);
+  --bf-detail-nav: clamp(48px, calc(-8.571429px + 6.696429vw), 120px);
   --bf-detail-product: clamp(48px, calc(20.57142857px + 2.67857143vw), 72px);
   --bf-detail-nav-text: clamp(18px, calc(11.14285714px + 0.66964286vw), 24px);
   --bf-detail-caption: clamp(14px, calc(11.71428571px + 0.22321429vw), 16px);
@@ -3722,8 +3518,10 @@ $brand-mobile: 767px;
   --bf-journal-split: clamp(24px, calc(-40.00000000px + 6.25000000vw), 80px);
   --bf-sort-top: clamp(24px, calc(14.85714286px + 0.89285714vw), 32px);
   --bf-sort-bottom: clamp(40px, calc(17.14285714px + 2.23214286vw), 60px);
-  --bf-sort-text: clamp(14px, calc(11.71428571px + 0.22321429vw), 16px);
-  --bf-sort-gap: clamp(22px, calc(10.57142857px + 1.11607143vw), 32px);
+  --bf-sort-text: 16px;
+  --bf-sort-gap: 28px;
+  --bf-tabs-text: 24px;
+  --bf-tabs-gap: 32px;
 
   @media (max-width: 1024px) {
     --bf-gutter: clamp(20px, calc(-16.90851735px + 9.46372240vw), 80px);
@@ -3814,7 +3612,7 @@ $brand-mobile: 767px;
     --bf-detail-copy-title-gap: clamp(16px, calc(12.30914826px + 0.94637224vw), 22px);
     --bf-detail-category: clamp(14px, calc(12.76971609px + 0.31545741vw), 16px);
     --bf-detail-category-line: 24px;
-    --bf-detail-nav: clamp(36px, calc(28.61829653px + 1.89274448vw), 48px);
+    --bf-detail-nav: clamp(36px, calc(21.236593px + 3.785489vw), 60px);
     --bf-detail-product: clamp(36px, calc(28.61829653px + 1.89274448vw), 48px);
     --bf-detail-nav-text: clamp(14px, calc(11.53943218px + 0.63091483vw), 18px);
     --bf-detail-caption: clamp(12px, calc(10.76971609px + 0.31545741vw), 14px);
@@ -3827,8 +3625,16 @@ $brand-mobile: 767px;
     --bf-journal-split: clamp(16px, calc(11.07886435px + 1.26182965vw), 24px);
     --bf-sort-top: clamp(18px, calc(14.30914826px + 0.94637224vw), 24px);
     --bf-sort-bottom: clamp(24px, calc(14.15772871px + 2.52365931vw), 40px);
-    --bf-sort-text: clamp(12px, calc(10.76971609px + 0.31545741vw), 14px);
-    --bf-sort-gap: clamp(14px, calc(9.07886435px + 1.26182965vw), 22px);
+    --bf-sort-text: 12px;
+    --bf-sort-gap: 16px;
+    --bf-tabs-text: 18px;
+    --bf-tabs-gap: 28px;
+  }
+
+  @media (max-width: 767px) {
+    --bf-sort-gap: 12px;
+    --bf-tabs-text: 14px;
+    --bf-tabs-gap: 24px;
   }
 
   --brand-frame-width: 1600px;
@@ -3848,11 +3654,6 @@ $brand-mobile: 767px;
   --about-gutter: var(--bf-gutter);
   --about-space: var(--bf-section);
   --about-gap: var(--bf-about-gap);
-
-  .about-inner {
-    width: min(1600px, calc(100% - 2 * var(--about-gutter)));
-    max-width: none;
-  }
 
   h2 {
     font-size: var(--bf-title);
@@ -3882,11 +3683,6 @@ $brand-mobile: 767px;
       font-size: var(--bf-small);
       line-height: var(--bf-small-line);
     }
-  }
-
-  .about-breadcrumb {
-    padding-top: var(--bf-md);
-    font-size: var(--bf-breadcrumb);
   }
 
   .about-split {
@@ -3985,11 +3781,11 @@ $brand-mobile: 767px;
   .about-design {
     padding-block: var(--bf-design-padding);
 
-    >.about-inner {
+    >.brand-inner {
       container-type: inline-size;
     }
 
-    >.about-inner>p {
+    >.brand-inner>p {
       margin-top: var(--bf-md);
     }
 
@@ -4138,26 +3934,9 @@ $brand-mobile: 767px;
   --brand-card-desc: var(--bf-small);
   --brand-card-desc-line: var(--bf-small-line);
 
-  .brand-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--bf-gap);
-    row-gap: var(--bf-row-gap);
-
-    // Tablet
-    @media (max-width: 1024px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    // Mobile
-    @media (max-width: 767px) {
-      grid-template-columns: minmax(0, 1fr);
-      column-gap: 0;
-    }
-  }
-
   .brand-sort {
     font-size: var(--bf-sort-text);
+    gap: var(--bf-sort-gap);
     margin-block: var(--bf-sort-top) var(--bf-sort-bottom);
 
     >div {
@@ -4165,21 +3944,12 @@ $brand-mobile: 767px;
     }
   }
 
-  .brand-card__title h2 {
-    font-size: var(--bf-card-title);
-    line-height: var(--bf-card-title-line);
-  }
-
   .brand-card__meta {
     font-size: var(--bf-meta);
     line-height: var(--bf-meta-line);
   }
 
-  .brand-card__title span {
-    font-size: var(--bf-arrow);
-  }
-
-  .brand-card__link>p {
+.brand-card__link>p {
     font-size: var(--bf-small);
     line-height: var(--bf-small-line);
   }
@@ -4225,11 +3995,11 @@ $brand-mobile: 767px;
   }
 
   .brand-tabs {
-    gap: var(--bf-lg);
+    gap: var(--bf-tabs-gap);
     margin-block: var(--bf-lg) var(--bf-sm);
 
     button {
-      font-size: var(--bf-label);
+      font-size: var(--bf-tabs-text);
     }
   }
 
@@ -4348,11 +4118,6 @@ $brand-mobile: 767px;
   --detail-section-gap: var(--bf-detail-section);
   --detail-copy-gap: var(--bf-detail-copy);
   --detail-image-gap: var(--bf-detail-image);
-
-  .brand-inner {
-    width: min(1280px, calc(100% - 2 * var(--brand-gutter)));
-    max-width: none;
-  }
 
   .brand-detail__heading {
     h1 {
@@ -4516,12 +4281,6 @@ $brand-mobile: 767px;
           br { display: none; }
         }
       }
-    }
-
-    .about-breadcrumb {
-      padding-top: var(--bf-md);
-      font-size: var(--bf-breadcrumb);
-      line-height: var(--bf-breadcrumb-line);
     }
 
     .about-heritage {
@@ -4691,7 +4450,7 @@ $brand-mobile: 767px;
     .about-design {
       padding-block: var(--about-mobile-section);
 
-      > .about-inner > p { margin-top: var(--bf-md); }
+      > .brand-inner > p { margin-top: var(--bf-md); }
 
       &__grid {
         display: flex;
@@ -4781,7 +4540,6 @@ $brand-mobile: 767px;
   }
 }
 
-
 // ABOUT — mobile collection rail: enforce one size for all five cards.
 // Keep desktop/tablet mosaic sizing untouched. Explicit child selectors avoid
 // repeated .about-page ancestors when Sass expands nested parent selectors.
@@ -4831,5 +4589,76 @@ $brand-mobile: 767px;
       object-fit: cover;
       object-position: center;
     }
+  }
+}
+
+// ABOUT — same RollingText interaction as Gift's “선물 고르기”.
+.about-page .about-next {
+  .about-next__heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  a .about-next__heading span {
+    margin-left: 0;
+  }
+
+  a .about-next__heading > .about-next__arrow {
+    display: inline-block;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+
+  a:hover .about-next__heading > .about-next__arrow,
+  a:focus-visible .about-next__heading > .about-next__arrow {
+    transform: translateX(5px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a .about-next__heading > .about-next__arrow {
+      transition: none;
+    }
+  }
+}
+
+// Shared brand layout and navigation. Detail pages override frame/gutter tokens only.
+.about-page,
+.brand-page {
+  .brand-inner {
+    width: min(var(--brand-frame-width), calc(100% - 2 * var(--brand-gutter)));
+    max-width: none;
+    margin-inline: auto;
+  }
+
+  .brand-breadcrumb {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    font-size: var(--bf-breadcrumb);
+    line-height: var(--bf-breadcrumb-line);
+    letter-spacing: 0;
+    color: var(--color-neutral-medium-gray-2);
+
+    a { color: inherit; text-decoration: none; }
+    [aria-current='page'] { color: var(--color-neutral-black); }
+  }
+}
+
+.about-page > .brand-breadcrumb { padding-top: var(--bf-md); }
+.brand-page .brand-heading > .brand-breadcrumb { margin-bottom: var(--bf-breadcrumb-gap); }
+
+.brand-page:is(.brand-journal, .brand-news) .brand-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--bf-gap);
+  row-gap: var(--bf-row-gap);
+
+  @media (max-width: $brand-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: $brand-mobile) {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
   }
 }

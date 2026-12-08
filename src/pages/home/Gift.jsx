@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { RollingText } from './RollingText'
+import { RollingText } from '../../components/layout/RollingText'
 import './scss/gift.scss'
 
 const giftItems = [
@@ -156,7 +156,7 @@ export const Gift = () => {
                 alt=""
               />
 
-              <span>{service.name}</span>
+              <RollingText>{service.name}</RollingText>
 
             </Link>
           ))}

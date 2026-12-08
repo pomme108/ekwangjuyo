@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getInstagramPosts } from '../../service/instagramService';
 
 import './scss/sns.scss';
@@ -21,6 +21,28 @@ const fallbackPosts = [
 
 function SNS() {
   const [posts, setPosts] = useState(fallbackPosts);
+  const [revealed, setRevealed] = useState(false);
+  const gridRef = useRef(null);
+
+  // 스크롤해서 사진 영역이 화면에 들어오면 한 번만 재생
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || revealed) return;
+    if (!('IntersectionObserver' in window)) {
+      setRevealed(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setRevealed(true);
+        observer.disconnect();
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(grid);
+    return () => observer.disconnect();
+  }, [revealed]);
 
   useEffect(() => {
     let cancelled = false;
@@ -53,7 +75,10 @@ function SNS() {
           </p>
         </div>
 
-        <div className="sns__grid">
+        <div
+          ref={gridRef}
+          className={`sns__grid sns__grid--animate${revealed ? ' is-revealed' : ''}`}
+        >
           {posts.map((post, index) => (
             <a
               key={post.id}

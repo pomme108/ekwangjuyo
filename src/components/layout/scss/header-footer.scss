@@ -1,6 +1,7 @@
 
 .site-header {
   --menu-panel-background: #f5f5f5;
+  --header-hover-background: rgb(255 255 255 / 90%);
   position: relative;
   color: $color-text-pri;
   font-family: $font-main;
@@ -19,28 +20,20 @@
   background-color: var(--menu-panel-background);
 }
 
+.site-header--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-neutral-white, #fff);
+}
+
 // 메인 페이지: 헤더를 영상 위에 겹치기
 .site-header--overlay {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 100;
-}
-
-@media (hover: hover) {
-  .site-header:hover {
-    color: $color-bg;
-
-    .site-header__logo img,
-    .site-header__utilities img {
-      filter: brightness(0);
-    }
-
-    .site-header__utilities {
-      color: $color-bg;
-    }
-  }
 }
 
 .site-header__inner {
@@ -74,7 +67,7 @@
   display: block;
   width: 130px;
   height: 68px;
-  transform: translateX(clamp(0px, calc((100vw - 960px) * 0.052604), 50.5px));
+  transform: none;
 
   picture {
     display: block;
@@ -85,7 +78,7 @@
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 }
 
@@ -560,38 +553,6 @@
   z-index: 10;
 }
 
-.site-header:not(.site-header--overlay) .site-header__logo {
-  transform: none;
-  width: 100px;
-}
-
-.site-header:not(.site-header--overlay) .site-header__logo img {
-  object-fit: contain;
-  filter: brightness(0);
-}
-
-.site-header:not(.site-header--overlay) .site-header__utilities img {
-  filter: brightness(0);
-}
-
-.site-header[data-utility] {
-  background: white;
-  color: var(--color-neutral-black);
-}
-
-.site-header[data-utility] img {
-  filter: brightness(0);
-}
-
-.site-header__logo--home {
-  visibility: hidden;
-}
-
-html[lang='en'] .site-header__logo--home {
-  visibility: visible;
-  transform: none;
-}
-
 // 모바일 메뉴 기본 숨김
 .site-header__mobile-menu,
 .site-header__mobile-panel {
@@ -605,34 +566,6 @@ html[lang='en'] .site-header__logo--home {
   place-items: center;
   width: 32px;
   height: 40px;
-}
-
-@media (min-width: 801px) {
-  .site-header--overlay {
-    .site-header__inner {
-      padding-inline-end: clamp(20px, calc(100vw * 70 / 1920), 70px);
-    }
-
-    .site-header__utilities {
-      gap: 20px;
-    }
-
-    .site-header__shortcuts {
-      gap: 0;
-
-      > a,
-      > button,
-      > .site-header__account > button {
-        width: 44px;
-        height: 68px;
-      }
-    }
-
-    .site-header__cart span {
-      right: 10px;
-      bottom: 23px;
-    }
-  }
 }
 
 // 장바구니
@@ -663,63 +596,49 @@ html[lang='en'] .site-header__logo--home {
   height: 40px;
 }
 
-// 공통 사용자 메뉴 팝업
-.site-header__utility-popup {
+// 헤더 언어 바로 아래에 대체 언어 표시
+.site-header__language-panel {
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translateX(-50%);
-  width: 176px;
-  box-sizing: border-box;
-  display: grid;
-  grid-auto-rows: 36px;
-  padding: 12px 16px;
   z-index: 2;
-  background: var(--color-neutral-white);
-  color: var(--color-neutral-black);
-  font-size: 14px;
-  line-height: 17px;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 9%);
+  transform: translateX(-50%);
+  background-color: var(--header-hover-background);
+  border: 0.5px solid var(--color-neutral-lighter-gray, #e4e6ea);
+  color: var(--color-neutral-black, #111);
 
-  &::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-inline: 8px solid transparent;
-    border-bottom: 8px solid var(--color-neutral-white);
-    pointer-events: none;
-  }
-
-  > * + * {
-    border-top: 1px solid var(--color-neutral-lighter-gray);
+  > button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
   }
 }
 
-// 언어 선택 팝업
-.site-header__language-panel > button {
+.site-header__account-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 2;
+  width: 144px;
+  transform: translateX(-50%);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 24px 14px;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  padding: 0;
+  gap: 10px;
+  padding: 14px 20px 13px;
+  background-color: var(--header-hover-background);
+  border: 0.5px solid var(--color-neutral-lighter-gray, #e4e6ea);
+  color: var(--color-neutral-black, #111);
+  font-size: 14px;
+  font-weight: 500;
   text-align: left;
-  font-weight: 400;
+  white-space: nowrap;
 
-  &[aria-pressed='true'] {
-    font-weight: 600;
+  > :first-child {
+    line-height: 24px;
   }
-}
-
-// 계정 메뉴
-.site-header__account-menu > li > * {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  text-align: left;
 }
 
 // 모바일 푸터 메뉴 기본 숨김
@@ -732,20 +651,6 @@ html[lang='en'] .site-header__logo--home {
 // =====================================================
 
 @media (max-width: 800px) {
-  .site-header.site-header--overlay:not(.site-header--scrolled) {
-    background-color: transparent;
-    color: #fff;
-
-    .site-header__logo img,
-    .site-header__utilities img {
-      filter: brightness(0) invert(1);
-    }
-
-    .site-header__utilities {
-      color: #fff;
-    }
-  }
-
   .site-header--overlay::before {
     display: none;
   }
@@ -775,7 +680,6 @@ html[lang='en'] .site-header__logo--home {
 
   .site-header__nav,
   .site-header__account,
-  .site-header__shortcuts > .site-header__wish,
   .site-header__sub {
     display: none;
   }
@@ -797,7 +701,6 @@ html[lang='en'] .site-header__logo--home {
     top: 62px;
     left: 16px;
     transform: none;
-    width: min(176px, calc(100vw - 40px));
   }
 
   .site-header .site-header__logo,
@@ -962,3 +865,81 @@ html[lang='en'] .site-header__logo--home {
   background: #fff;
   color: #8a342b;
 }
+
+// Common header dimensions and foreground states (including search panel).
+.site-header__inner {
+  --header-logo-width: 100px;
+  --header-logo-height: 68px;
+  --header-control-width: 44px;
+  --header-control-height: 68px;
+  --header-icon-size: 24px;
+  --header-control-gap: 0px;
+  --header-utility-gap: 20px;
+  box-sizing: border-box;
+  padding-inline: clamp(20px, 3.854vw, 74px);
+}
+.site-header__inner .site-header__logo {
+  width: var(--header-logo-width);
+  height: var(--header-logo-height);
+  transform: none;
+  visibility: visible;
+}
+.site-header__inner .site-header__logo img { width: 100%; height: 100%; object-fit: contain; }
+.site-header__inner .site-header__utilities { gap: var(--header-utility-gap); }
+.site-header__inner .site-header__shortcuts { gap: var(--header-control-gap); }
+.site-header__inner .site-header__shortcuts > :is(a, button),
+.site-header__inner .site-header__account > :is(a, button),
+.site-header__inner .site-header__lang > button {
+  display: grid; place-items: center; flex: none;
+  width: var(--header-control-width); height: var(--header-control-height); min-width: 0; padding: 0;
+}
+.site-header__inner .site-header__shortcuts img { width: var(--header-icon-size); height: var(--header-icon-size); object-fit: contain; }
+.site-header__inner .site-header__shortcuts .site-header__account-icon { width: calc(var(--header-icon-size) * .72); height: calc(var(--header-icon-size) * .76); }
+.site-header__inner .site-header__cart span { right: calc((var(--header-control-width) - var(--header-icon-size)) / 2); bottom: calc((var(--header-control-height) - var(--header-icon-size)) / 2 + 1px); }
+.site-header .site-header__inner { color: #111; }
+.site-header .site-header__inner :is(.site-header__logo, .site-header__utilities) img { filter: brightness(0); }
+.site-header--overlay .site-header__inner { color: #fff; }
+.site-header--overlay .site-header__inner :is(.site-header__logo, .site-header__utilities) img { filter: brightness(0) invert(1); }
+@mixin home-header-light {
+  background-color: var(--header-hover-background);
+
+  .site-header__inner { color: #111; }
+  .site-header__inner :is(.site-header__logo, .site-header__utilities) img { filter: brightness(0); }
+}
+.site-header--overlay[data-home-scrolled='true'] {
+  @include home-header-light;
+}
+@media (hover: hover) {
+  .site-header--overlay:hover {
+    @include home-header-light;
+  }
+}
+.site-header .site-header__inner :is(.site-header__nav a, .site-header__lang > button, .site-header__mobile-menu) { color: inherit; }
+.site-header .site-header__nav a:hover, .site-header .site-header__nav a[data-active='true'] { color: inherit; }
+.site-header[data-menu-open='true'], .site-header[data-utility='mobile'], .site-header[data-utility='search'] { background: #fff; color: #111; }
+.site-header[data-menu-open='true'] .site-header__sub { background: #fff; }
+.site-header[data-menu-open='true'] .site-header__inner,
+.site-header[data-utility='mobile'] .site-header__inner,
+.site-header[data-utility='search'] .site-header__inner { color: #111; }
+.site-header[data-menu-open='true'] .site-header__inner img,
+.site-header[data-utility='mobile'] .site-header__inner img,
+.site-header[data-utility='search'] .site-header__inner img { filter: brightness(0); }
+.site-header__mobile-panel { color: #111; }
+@media (min-width: 801px) and (max-width: 1350px) {
+  .site-header__inner { --header-logo-width: 100px; --header-logo-height: 62px; --header-control-width: 36px; --header-control-height: 62px; --header-icon-size: 20px; --header-utility-gap: 12px; min-height: 62px; padding-inline: 40px; }
+  .site-header__inner .site-header__nav { gap: clamp(16px, 2.2vw, 32px); font-size: 14px; }
+}
+@media (max-width: 800px) {
+  .site-header__inner { --header-logo-width: 74px; --header-logo-height: 44px; --header-control-width: 36px; --header-control-height: 44px; --header-icon-size: 22px; --header-utility-gap: 0px; padding: 0 16px; min-height: 62px; }
+  .site-header__inner .site-header__lang > button { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .site-header__inner .site-header__shortcuts > .site-header__wish { display: grid; }
+}
+@media (max-width: 360px) { .site-header__inner { --header-control-width: 32px; padding-inline: 12px; } }
+
+html { scrollbar-gutter: stable; }
+
+// State changes affect only color, never the geometry of the shared header.
+.site-header__inner { height: var(--header-logo-height); }
+.site-header__inner .site-header__nav a { font-weight: 500; padding: 0; border: 0; transform: none; }
+.site-header__inner .site-header__nav a:is(:hover, :focus, [data-active='true'], .active) { font-weight: 500; padding: 0; border: 0; transform: none; }
+@media (max-width: 800px) { .site-header__inner { height: 62px; } }

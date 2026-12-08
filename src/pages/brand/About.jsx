@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import './scss/brand.scss'
+import { BrandBreadcrumb } from './BrandCommon'
+import { RollingText } from '../../components/layout/RollingText';
 
-// 레이아웃 확인용 기존 이미지. 최종 사진 확보 후 경로만 교체하세요.
 const assets = {
   hero: 'brand-hero.png', heritage: ['heritage-01.png', 'heritage-03.png', 'heritage-02.png', 'heritage-04.png',],
   research: ['research-main.png'],
@@ -114,10 +114,8 @@ export const About = () => {
             한국의 맛과 멋을 세계에 전합니다.</p>
         </div>
       </section>
-      <div className="about-inner about-breadcrumb" aria-label="현재 위치">
-        <Link to="/">홈</Link> / 브랜드 / 브랜드 소개
-      </div>
-      <section className="about-section about-inner about-heritage">
+      <BrandBreadcrumb title="브랜드 소개" className="brand-inner" />
+      <section className="about-section brand-inner about-heritage">
         <div className="about-split">
           <h2>꺼진 가마에 다시 불을 지피다</h2>
           <div>
@@ -130,7 +128,7 @@ export const About = () => {
         </div>
       </section>
       <section className="about-section about-history">
-        <div className="about-inner">
+        <div className="brand-inner">
           <div className="about-history__heading">
             <div>
               <h2>시간이 쌓여 광주요가 되다</h2>
@@ -173,7 +171,7 @@ export const About = () => {
           </div>
         </div>
       </section>
-      <section className="about-section about-inner about-research">
+      <section className="about-section brand-inner about-research">
         <h2>전통을 연구하고 오늘의 쓰임을 빚다.</h2>
         <p>흙과 유약, 형태와 쓰임을 연구하며 일상에 어울리는 도자를 만듭니다.</p>
         <div className="about-research__gallery">
@@ -209,7 +207,7 @@ export const About = () => {
         </div>
       </section>
       <section className="about-section about-design">
-        <div className="about-inner">
+        <div className="brand-inner">
           <h2>전통을 연구하고 오늘의 쓰임을 빚다.</h2>
           <p>흙의 물성부터 유약의 색감, 섬세한 표면의 질감까지. 전통 제작 기법에 현대 기술을 더해 오늘의 쓰임에 어울리는 도자기를 연구합니다.</p>
 
@@ -240,7 +238,7 @@ export const About = () => {
           </div>
         </div>
       </section>
-      <section className="about-section about-inner about-closing">
+      <section className="about-section brand-inner about-closing">
         <h2>오늘의 광주요, 내일의 전통</h2>
         <div className="about-closing__gallery">
           {assets.closing.map(name => <Photo key={name} name={name} />)}
@@ -250,13 +248,17 @@ export const About = () => {
           <p>전통의 가치를 오늘의 일상으로 이어가며 새로운 도자문화를 만들어갑니다.</p>
         </div>
         <nav className="about-next" aria-label="브랜드 콘텐츠">
-          <Link to="/brand/journal">매거진
-            <span>→</span>
-            <small>그릇에 담긴 의미를 읽는 시간</small>
+          <Link to="/brand/journal">
+            <div className="about-next__content">
+              <div className="about-next__heading"><RollingText>매거진</RollingText><span className="about-next__arrow" aria-hidden="true">→</span></div>
+              <small>그릇에 담긴 의미를 읽는 시간</small>
+            </div>
           </Link>
-          <Link to="/brand/news">뉴스
-            <span>→</span>
-            <small>광주요가 만들어가는 새로운 만남</small>
+          <Link to="/brand/news">
+            <div className="about-next__content">
+              <div className="about-next__heading"><RollingText>뉴스</RollingText><span className="about-next__arrow" aria-hidden="true">→</span></div>
+              <small>광주요가 만들어가는 새로운 만남</small>
+            </div>
           </Link>
         </nav>
       </section>

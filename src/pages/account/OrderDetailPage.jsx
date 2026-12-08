@@ -12,7 +12,7 @@ export function OrderDetailPage() {
     <Page title="주문 상세" crumbs={orderCrumbs}>
       <section className="account-inset account-detail account-order-detail">
         <div className="order-detail-heading">
-          <h2>{order ? '주문 상품 · ' + order.id : '주문을 찾을 수 없습니다.'}</h2>
+          <h2>{order ? <>주문 상품 · <span className="order-id">{order.id}</span></> : '주문을 찾을 수 없습니다.'}</h2>
           {order && <span className="order-status">{order.status}</span>}
         </div>
         {order && <>
