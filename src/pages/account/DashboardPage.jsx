@@ -2,13 +2,14 @@ import { Action, FormMessage, Page, OrderProduct } from './ui'
 import { Link, useLocation } from 'react-router-dom'
 import { useAccount } from './AccountContext'
 import { money } from '../../service/sampleData'
+import { availableRegisteredCoupons, welcomeCouponsLeft } from '../../service/coupons'
 
 export function DashboardPage() {
   const { state } = useLocation()
-  const { wishlist, orders } = useAccount()
+  const { user, wishlist, orders } = useAccount()
   const order = orders[0]
-  const availableCoupons = Math.max(0, 2 - orders.filter(o => o.demo && o.discount > 0).length)
-  const availablePoints = Math.max(0, 3200 - orders.reduce((sum, o) => sum + (o.points || 0), 0))
+  const availableCoupons = welcomeCouponsLeft(orders) + availableRegisteredCoupons(user?.uid, orders).length
+  const availablePoints = Math.max(0, 3200 - orders.reduce((sum, o) => sum + (o.cancelled ? 0 : o.points || 0), 0))
   const total = orders.reduce((sum, item) => sum + (item.total ?? item.product.price), 0)
   const statuses = [
     ['입금 전', orders.filter(item => item.status === '입금 전').length], ['결제 완료', orders.filter(item => item.status === '결제 완료').length], ['배송 준비 중', 0],

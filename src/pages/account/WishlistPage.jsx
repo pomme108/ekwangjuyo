@@ -33,7 +33,7 @@ export function WishlistPage() {
   const [cartToast, setCartToast] = useState(0)
   const toastTimer = useRef(null)
   const removeDialog = useRef(null)
-  const [pendingRemoval, setPendingRemoval] = useState(null)
+  const [pendingRemoval, setPendingRemoval] = useState([])
 
   useEffect(() => () => window.clearTimeout(toastTimer.current), [])
   const rows = products.filter((product) => wishlist.includes(product.id))
@@ -52,10 +52,17 @@ export function WishlistPage() {
     purchaseDialog.current.showModal()
   }
 
-  function remove(product) {
-    setWishlist((current) => current.filter((id) => id !== product.id))
-    setSelection((current) => new Set([...current].filter((id) => id !== product.id)))
-    setMessage({ text: `${product.name} 찜을 해제했습니다.` })
+  function requestRemoval(idsToRemove) {
+    if (!idsToRemove.length) return
+    setPendingRemoval(idsToRemove)
+    removeDialog.current.showModal()
+  }
+
+  function remove(idsToRemove) {
+    if (!idsToRemove.length) return
+    setWishlist(current => current.filter(id => !idsToRemove.includes(id)))
+    setSelection(current => new Set([...current].filter(id => !idsToRemove.includes(id))))
+    setMessage({ text: `상품 ${idsToRemove.length}개의 찜을 해제했습니다.` })
   }
 
   return (
@@ -74,20 +81,23 @@ export function WishlistPage() {
                   onChange={() => setSelection((current) => toggle(current, product.id))}
                 />
                 <button type="button" className="wish-product-detail" onClick={() => { recordProductView(product.id); setDetail(product) }} aria-label={product.name + ' 상세보기'}>
-                  <ProductInfo product={product} />
+                  <ProductInfo product={product} price={money(product.price)} />
                 </button>
-                <strong>{money(product.price)}</strong>
                 <div className="account-wish-actions">
-                  <Action onClick={() => add([product.id])}>장바구니 담기</Action>
+                  <Action onClick={() => add([product.id])}>장바구니</Action>
                   <Action kind="primary" onClick={() => orderProducts([product.id])}>주문하기</Action>
                 </div>
-                <button className="account-remove" type="button" aria-label={product.name + ' 찜 해제'} aria-haspopup="dialog" onClick={() => { setPendingRemoval(product); removeDialog.current.showModal() }}>×</button>
+                <button className="account-remove" type="button" aria-label={product.name + ' 찜 해제'} aria-haspopup="dialog" onClick={() => requestRemoval([product.id])}>×</button>
               </li>
             ))}
           </ul>
         ) : (
           <p className="account-empty">찜한 상품이 없습니다.</p>
         )}
+        <div className="account-selection__bulk-delete">
+          <Action disabled={!ids.length} aria-haspopup="dialog" onClick={() => requestRemoval(ids)}>전체삭제</Action>
+          <Action disabled={!selection.size} aria-haspopup="dialog" onClick={() => requestRemoval(ids.filter(id => selection.has(id)))}>선택삭제</Action>
+        </div>
         <div className="account-selection__bottom">
           <span>선택한 상품 {selection.size}개</span>
           <div className="account-actions">
@@ -108,9 +118,10 @@ export function WishlistPage() {
         <AccountPopup
           dialogRef={removeDialog}
           title="찜을 해제하시겠습니까?"
-          description={pendingRemoval?.name}
+          description={pendingRemoval.length === 1 ? products.find(p => p.id === pendingRemoval[0])?.name : `상품 ${pendingRemoval.length}개`}
           confirmLabel="찜 해제"
           confirmKind="danger-filled"
+          confirmDisabled={!pendingRemoval.length}
           onConfirm={() => remove(pendingRemoval)}
         />
       </div>

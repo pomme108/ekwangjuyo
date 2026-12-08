@@ -423,10 +423,17 @@ export const Header = () => {
             {/* 계정 메뉴 */}
             <div
               className="site-header__account"
-              onPointerEnter={event => hoverUtility(event, 'account')}
-              onPointerLeave={event => leaveUtility(event, 'account')}
+              onPointerEnter={event => { if (!window.matchMedia('(min-width: 801px) and (max-width: 1200px)').matches) hoverUtility(event, 'account') }}
+              onPointerLeave={event => { if (!window.matchMedia('(min-width: 801px) and (max-width: 1200px)').matches) leaveUtility(event, 'account') }}
             >
-              <Link to={user ? '/mypage' : '/login'} aria-label={user ? accountLabel : loginLabel}>
+              <Link to={user ? '/mypage' : '/login'} aria-label={user ? accountLabel : loginLabel}
+                data-utility-trigger="account" aria-expanded={utility === 'account'}
+                onClick={event => {
+                  if (user && window.matchMedia('(min-width: 801px) and (max-width: 1200px)').matches) {
+                    event.preventDefault()
+                    toggle('account')
+                  }
+                }}>
                 <img
                   src="/images/header-footer/account.svg"
                   alt=""

@@ -7,6 +7,7 @@ import { saveMemberProfile } from '../../service/memberProfile'
 import { authError } from '../../service/authActions'
 import { useAccount } from './AccountContext'
 import { AddressSearch } from './AddressSearch'
+import { PhoneField, readPhone, displayPhone } from './MemberFields'
 import './scss/member-profile.scss'
 import { ProfileTabs } from './AccountSubTabs'
 
@@ -54,15 +55,15 @@ export function AddressBook() {
                     {address.primary && ' · 기본 배송지'}
                   </h2>
                   <p>
-                    {address.recipient} · {address.phone}
+                    {address.recipient} · {displayPhone(address.phone)}
                   </p>
                   <p className="account-description">
                     {address.address} · {address.detail}
                   </p>
                 </div>
                 <div className="account-actions account-addresses__actions">
-                  
-                  {addresses.length > 1 && <Action to={`/mypage/addresses/new?edit=${encodeURIComponent(address.id)}`}>수정</Action>}
+                  {/* 하단 수정하기 버튼을 없앴으므로 배송지가 1개여도 각 배송지에서 수정 가능 */}
+                  <Action to={`/mypage/addresses/new?edit=${encodeURIComponent(address.id)}`}>수정</Action>
                   {/* 기본 배송지는 삭제할 수 없음 */}
                   {!address.primary && <AddressDeleteAction onDelete={() => onDeleteAddress(address.id)} />}
                 </div>
@@ -75,7 +76,6 @@ export function AddressBook() {
           </p>
         )}
         <div className="account-actions account-address-book-actions">
-          {addresses.length > 0 && <Action to={`/mypage/addresses/new?edit=${encodeURIComponent(addresses[0].id)}`}>수정하기</Action>}
           <Action kind="primary" to="/mypage/addresses/new">배송지 추가</Action>
         </div>
       </section>
@@ -127,10 +127,14 @@ function AddressFormBody({ current, values, settingUp }) {
       ...place,
       detail: form.get('detail').trim(),
     }
-    for (const [name] of fields) entry[name] = form.get(name).trim()
+    for (const [name, , , type] of fields) entry[name] = type === 'tel' ? readPhone(form, name) : form.get(name).trim()
     if (!entry.label || !entry.recipient || !entry.phone) {
       return setMessage({ error: true, text: '필수 배송지 정보를 입력해 주세요.' })
     }
+    if (!/^0[0-9]{8,10}$/.test(entry.phone.replace(/-/g, '')) || /[^0-9-]/.test(entry.phone)) {
+      return setMessage({ error: true, text: '연락처는 숫자로 된 전화번호만 입력해 주세요.' })
+    }
+    entry.phone = formatPhone(entry.phone)
     if (!entry.postcode || !entry.address) {
       return setMessage({ error: true, text: '주소 입력 버튼을 눌러 주소를 선택해 주세요.' })
     }
@@ -157,17 +161,31 @@ function AddressFormBody({ current, values, settingUp }) {
       <ProfileTabs addresses />
       <form ref={formRef} className="account-inset account-address-form" onSubmit={submit}>
         <div className="account-columns">
-          {fields.map(([name, label, placeholder, type]) => (
-            <Field
-              key={name}
-              name={name}
-              label={label}
-              placeholder={placeholder}
-              type={type}
-              defaultValue={values[name]}
-              required
-            />
-          ))}
+          {fields.map(([name, label, placeholder, type]) =>
+            type === 'tel' ? (
+              // 연락처: 앞번호 선택 + 중간번호 + 끝번호 (숫자만)
+              <PhoneField
+                key={name}
+                name={name}
+                label={label}
+                kind="any"
+                required
+                defaultValue={values[name]}
+                className="account-field phone-field"
+                tripletClassName="phone-triplet"
+              />
+            ) : (
+              <Field
+                key={name}
+                name={name}
+                label={label}
+                placeholder={placeholder}
+                type={type}
+                defaultValue={values[name]}
+                required
+              />
+            ),
+          )}
           <div className="account-field account-field--wide account-address-field">
             <span>주소</span>
             <div className="account-address-search">

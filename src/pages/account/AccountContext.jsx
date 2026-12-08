@@ -9,6 +9,7 @@ import {
 } from '../../service/sampleData'
 import { canSaveMemberProfile, loadMemberProfile } from '../../service/memberProfile'
 import { loadMemberExtra } from '../../service/memberExtra'
+import { clearRegisteredCoupons } from '../../service/coupons'
 
 const AccountContext = createContext(null)
 const demoSessionKey = 'kwangjuyo-demo-login'
@@ -157,6 +158,7 @@ export function AccountProvider({ children }) {
   function loginDemo() {
     setWishlist(starterWishlist)
     setDemoMember(starterMember)
+    clearRegisteredCoupons(demoUser.uid) // 테스트 계정은 쿠폰 미등록 상태로 시작
     storeDemoLogin(true)
     setDemoSignedIn(true)
   }
@@ -165,6 +167,7 @@ export function AccountProvider({ children }) {
     if (isDemoUser) {
       // 테스트 계정의 예시 상태가 다음 방문자에게 남지 않도록 비움
       setWishlist([])
+      clearRegisteredCoupons(demoUser.uid)
       const key = cartKeyFor(demoUser.uid)
       try {
         localStorage.removeItem(key)
@@ -238,6 +241,11 @@ export function AccountProvider({ children }) {
     if (!user) throw new Error('로그인 상태를 확인해 주세요.')
     setOrders(items => [order, ...items.filter(item => item.id !== order.id)])
   }
+  // 배송 전(입금 전 · 결제 완료 · 배송 준비 중) 주문은 바로 취소 → 사용한 쿠폰·적립금은 다시 사용 가능
+  function cancelOrder(id) {
+    const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date()).replaceAll('-', '.')
+    setOrders(items => items.map(item => (item.id === id ? { ...item, status: '주문취소 중', cancelled: true, cancelledAt: date } : item)))
+  }
   const recordProductView = (id) =>
     setRecentProducts((items) => [id, ...items.filter((item) => item !== id)].slice(0, 20))
 
@@ -255,6 +263,7 @@ export function AccountProvider({ children }) {
         onboarding,
         orders,
         addOrder,
+        cancelOrder,
         addresses,
         setAddresses,
         cart,

@@ -161,3 +161,58 @@
 
 .checkout-method-label { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; }
 
+
+// Match the same account heading scale without changing checkout structure.
+@media (min-width: 801px) and (max-width: 1200px) {
+  .checkout h1 { font-size: 28px; line-height: 36px; }
+}
+@media (max-width: 800px) {
+  .checkout h1 { font-size: 24px; line-height: 32px; }
+}
+@media (min-width: 801px) and (max-width: 1200px) {
+  .checkout { width: calc(100% - 2 * clamp(48px, 7.8125vw, 80px)); }
+}
+@media (max-width: 800px) {
+  .checkout { width: calc(100% - 2 * clamp(20px, 9.23vw, 36px)); }
+}
+
+// 스타일가이드 · 광주요 상세페이지 그리드 (Tablet 1024px)
+// 마진 130px · 콘텐츠 764px · 거터 20px → 본문 474px + 결제 금액 270px
+@media (min-width: 801px) and (max-width: 1200px) {
+  .checkout { width: calc(100% - 2 * clamp(36px, 12.6953125vw, 130px)); }
+  .checkout-grid { grid-template-columns: minmax(0, 1fr) minmax(240px, 270px); gap: 32px 20px; }
+  .checkout-pay { position: sticky; top: 86px; }
+}
+
+// 결제수단 버튼: 아이콘과 글자가 겹치거나 줄바꿈되지 않게 한 줄로 가운데 정렬
+.checkout-method { justify-content: center; overflow: hidden; }
+.checkout-method-label { white-space: nowrap; word-break: keep-all; overflow-wrap: normal; line-height: 1.3; flex: 0 1 auto; min-width: 0; }
+@media (min-width: 801px) and (max-width: 1200px) {
+  .checkout-methods { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .checkout-method { height: 60px; min-height: 60px; padding: 0 4px; gap: 6px; font-size: 14px; }
+  .checkout-method .checkout-brand-icon { width: 18px; height: 18px; }
+  .checkout-method--kakao .checkout-brand-icon { width: 36px; height: 14px; }
+  .checkout-method--naver .checkout-brand-icon { width: 28px; height: 28px; }
+  .checkout-method--toss .checkout-brand-icon { width: 34px; height: 30px; }
+}
+@media (max-width: 800px) {
+  .checkout-method { height: 56px; min-height: 56px; padding: 0 6px; gap: 6px; font-size: 13px; }
+  .checkout-method .checkout-brand-icon { width: 18px; height: 18px; }
+  .checkout-method--kakao, .checkout-method--naver, .checkout-method--toss { gap: 8px; }
+  .checkout-method--kakao .checkout-brand-icon { width: 34px; height: 14px; }
+  .checkout-method--naver .checkout-brand-icon { width: 26px; height: 26px; }
+  .checkout-method--toss .checkout-brand-icon { width: 32px; height: 28px; }
+}
+@media (max-width: 340px) {
+  .checkout-method-label { white-space: normal; text-align: center; }
+}
+
+// 주문결제 전화번호: 앞번호 선택 + 중간번호 + 끝번호 (다른 입력칸과 같은 높이)
+.checkout .phone-triplet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+.checkout .phone-field select:disabled, .checkout .phone-field input:disabled { background: #f7f7f7; color: #464a51; }
+@media (max-width: 800px) {
+  .checkout .phone-triplet select, .checkout .phone-triplet input { padding-inline: 10px; }
+}
+
+// 푸터와 바로 위 콘텐츠 간격: 태블릿 그리드 구간(801–1200) 전체 80
+@media (min-width: 801px) and (max-width: 1200px) { .checkout { padding-bottom: 80px; } }
