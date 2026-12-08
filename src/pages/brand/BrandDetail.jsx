@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { BrandPhoto } from './BrandCommon'
 import { journalDetails, newsDetails, } from './brandDetailData'
-import './scss/brand.scss'
 
 function DetailSection({ section }) {
     return (
