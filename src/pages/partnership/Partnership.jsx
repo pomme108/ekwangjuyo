@@ -5,7 +5,7 @@ import DetailContent from './DetailContent';
 import './partnership.scss';
 
 const groups = [
-  { key: 'dining', label: '다이닝 솔루션' },
+  { key: 'dining', label: '다이닝솔루션' },
   { key: 'custom', label: '커스텀' },
   { key: 'gift-box', label: '기프트 박스' },
   { key: 'collaboration', label: '컬래버레이션' },
