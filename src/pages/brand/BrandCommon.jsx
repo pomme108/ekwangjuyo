@@ -1,15 +1,20 @@
 import { Link } from 'react-router-dom'
 import { useState, useEffect } from 'react'
+import './scss/brand.scss'
+
+export function BrandBreadcrumb({ title, className = '' }) {
+  return <nav className={`brand-breadcrumb ${className}`.trim()} aria-label="현재 위치">
+    <Link to="/">홈</Link>
+    <span aria-hidden="true">/</span>
+    <Link to="/brand/about">브랜드</Link>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{title}</span>
+  </nav>
+}
 
 export function BrandHeading({ title }) {
   return <div className="brand-inner brand-heading">
-    <nav className="brand-breadcrumb" aria-label="현재 위치">
-      <Link to="/">홈</Link>
-      <span>/</span>
-      <Link to="/brand/about">브랜드</Link>
-      <span>/</span>
-      <span aria-current="page">{title}</span>
-    </nav>
+    <BrandBreadcrumb title={title} />
     <h1>{title}</h1>
   </div>
 }
@@ -138,4 +143,32 @@ export function useBrandPageSize() {
   }, [])
 
   return pageSize
+}
+
+// Shared listing state and responsive pagination.
+export function useBrandPagination(items, page, setPage) {
+  const pageSize = useBrandPageSize()
+  useEffect(() => { setPage(1) }, [pageSize, setPage])
+  const pageCount = Math.max(1, Math.ceil(items.length / pageSize))
+  const currentPage = Math.min(page, pageCount)
+  const visible = items.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+  return { pageCount, currentPage, visible }
+}
+
+// Shared journal/news list presentation. Filtering and sorting remain page-specific.
+export function BrandListing({ items, page, setPage, sort, setSort, options, unit, news = false, children }) {
+  const { pageCount, currentPage, visible } = useBrandPagination(items, page, setPage)
+  return (
+    <section className="brand-inner brand-list">
+      {children}
+      <BrandSort options={options} value={sort} onChange={value => {
+        setSort(value)
+        setPage(1)
+      }} count={items.length} unit={unit} />
+      <div className="brand-grid">
+        {visible.map(item => <BrandCard key={item.id} item={item} news={news} />)}
+      </div>
+      <BrandPagination page={currentPage} total={pageCount} onChange={setPage} />
+    </section>
+  )
 }
