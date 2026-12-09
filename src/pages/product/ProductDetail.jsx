@@ -1,5 +1,5 @@
 import { catalog, swatchColor, optionImage, shouldHideColorChip } from './product-catalog-data'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAccount } from '../account/AccountContext'
@@ -9,6 +9,8 @@ import { ProductCatalogCard } from './ProductCatalogCard'
 import { categoryItems } from './product-categories'
 import './scss/product-detail.scss'
 import './scss/product-list.scss'
+
+const ProductShowroom = lazy(() => import('./ProductShowroom'))
 
 const money = n => `${Number(n || 0).toLocaleString('ko-KR')}원`
 const unique = a => [...new Set(a.filter(Boolean))]
@@ -308,7 +310,7 @@ function Detail({ p }) {
           {<button
             className="pd-expand"
             aria-expanded={expanded}
-            onClick={() => { if (expanded) detailRef.current?.scrollIntoView({ block: 'start' }); setExpanded(v => !v) }}>{expanded ? '상세정보 접기' : '상세정보 펼치기'}</button>}{expanded && !images.length && <p>등록된 상세 이미지가 없습니다.</p>}</div> : <div className="pd-3d" />}
+            onClick={() => { if (expanded) detailRef.current?.scrollIntoView({ block: 'start' }); setExpanded(v => !v) }}>{expanded ? '상세정보 접기' : '상세정보 펼치기'}</button>}{expanded && !images.length && <p>등록된 상세 이미지가 없습니다.</p>}</div> : <Suspense fallback={<p role="status">3D 광주요 소품을 불러오는 중입니다.</p>}><ProductShowroom productName={p.name} productColor={selectedColor?.label || color} /></Suspense>}
         {recommendations.length > 0 &&
           <section className="pd-related">
             <h2>고객님을 위한 추천상품</h2>
