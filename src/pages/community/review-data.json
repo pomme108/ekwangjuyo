@@ -3,8 +3,8 @@
   "scope": "링크된 갤러리 첫 페이지의 상단 리뷰와 리뷰 목록",
   "catalog": "로컬 상품 JSON 및 선물세트 데이터",
   "priceBasis": "선물세트 로컬 표시가 우선, 그 외 로컬 상품 JSON 판매가",
-  "reviewCount": 482,
-  "productCount": 192,
+  "reviewCount": 505,
+  "productCount": 218,
   "products": [
     {
       "productId": 8654,
@@ -5876,6 +5876,437 @@
       "localPriceKrw": 162000,
       "officialProductUrl": "https://ekwangjuyo.com/product/detail.html?product_no=8862",
       "image": "/images/product/plate/8862-products.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8091,
+      "averageRating": 5,
+      "productName": "월백 수저받침",
+      "localPriceKrw": 9900,
+      "officialProductUrl": "https://ekwangjuyo.com/product/월백-수저받침/8091/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202610/429bd90d511da4ba984ca22fba237e11.jpg",
+      "reviewCount": 5,
+      "reviews": [
+        {
+          "date": "2026-07-27",
+          "rating": 5,
+          "summary": "구매한 제품에 만족했다는 후기입니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26683/"
+        },
+        {
+          "date": "2026-01-27",
+          "rating": 5,
+          "summary": "상품 선택이 만족스러웠다는 후기입니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26193/"
+        },
+        {
+          "date": "2025-09-09",
+          "rating": 5,
+          "summary": "구매를 잘한 것 같다는 반응입니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25868/"
+        },
+        {
+          "date": "2025-07-12",
+          "rating": 5,
+          "summary": "할인 행사 때 구입해 만족했다고 합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25224/"
+        },
+        {
+          "date": "2025-06-02",
+          "rating": 5,
+          "summary": "돈가스를 전자레인지에 데울 때 쓰려고 샀으며, 본인에게 필요한 방식으로 활용하고 있다고 합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25113/",
+          "image": "https://ekwangjuyo.com/file_data/kwangjuyo2012//2025/06/02/033f2462e8e66384449ee8bf371c5885.jpg"
+        }
+      ]
+    },
+    {
+      "productId": 8255,
+      "averageRating": 5,
+      "productName": "백합 수저받침",
+      "localPriceKrw": 11000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/백합-수저받침/8255/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202611/0f052ce3f80567589cd405f7ddaff1bc.jpg",
+      "reviewCount": 4,
+      "reviews": [
+        {
+          "date": "2026-07-28",
+          "rating": 5,
+          "summary": "디자인이 마음에 들었고 파손 방지 포장이 꼼꼼했다고 합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26749/"
+        },
+        {
+          "date": "2026-02-04",
+          "rating": 5,
+          "summary": "구매한 선택에 만족했다는 후기입니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26217/"
+        },
+        {
+          "date": "2025-07-14",
+          "rating": 5,
+          "summary": "제품이 예쁘고 포장이 꼼꼼했다고 합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25459/"
+        },
+        {
+          "date": "2024-08-14",
+          "rating": 5,
+          "summary": "크기가 조금 큰 편이지만 도자기 특유의 느낌이 예쁘다고 합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/24405/",
+          "image": "https://ekwangjuyo.com/file_data/kwangjuyo2012//2024/08/14/81b41980b31460a76066f29aec8e8227.jpeg"
+        }
+      ]
+    },
+    {
+      "productId": 8402,
+      "averageRating": 5,
+      "productName": "한결 수저받침",
+      "localPriceKrw": 12000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/한결-수저받침/8402/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202610/59ffd1f0a09d7f0fca5fb93f28c2b352.jpg",
+      "reviewCount": 3,
+      "reviews": [
+        {
+          "date": "2026-11-14",
+          "rating": 5,
+          "summary": "받아 본 뒤 자주 쓰게 될 만큼 마음에 들었다고 합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27137/"
+        },
+        {
+          "date": "2026-01-07",
+          "rating": 5,
+          "summary": "제품에 만족했다는 네이버페이 구매 후기입니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26130/"
+        },
+        {
+          "date": "2025-09-23",
+          "rating": 5,
+          "summary": "받은 상품에 만족했다는 후기입니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25911/"
+        }
+      ]
+    },
+    {
+      "productId": 8698,
+      "averageRating": null,
+      "productName": "[단종] 국화문 운백색 수저받침",
+      "localPriceKrw": 8900,
+      "officialProductUrl": "https://ekwangjuyo.com/product/단종-국화문-운백색-수저받침/8698/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202610/767f56a2dcae1c7c51ef02b5ffb6b157.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 6797,
+      "averageRating": null,
+      "productName": "백자 음각 목단문 완형 수저받침",
+      "localPriceKrw": 22000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/백자-음각-목단문-완형-수저받침/6797/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/2200S0801.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8477,
+      "averageRating": 4,
+      "productName": "월백 원호 20cm",
+      "localPriceKrw": 450000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/월백-원호-20cm/8477/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202412/a1b4d8d222084b5ed3d895594fb8b489.jpg",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2026-09-27",
+          "rating": 5,
+          "summary": "상품을 받아 본 뒤 만족했다는 후기입니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27049/"
+        },
+        {
+          "date": "2025-09-16",
+          "rating": 3,
+          "summary": "상품이 무난하다는 평가입니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25888/"
+        }
+      ]
+    },
+    {
+      "productId": 8013,
+      "averageRating": null,
+      "productName": "박미란 작가 컬래버 옻칠 미니 원호_파도",
+      "localPriceKrw": null,
+      "officialProductUrl": "https://ekwangjuyo.com/product/박미란-작가-컬래버-옻칠-미니-원호파도/8013/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202401/8e6bc513a7d0c5d2cfe6d2abc6232750.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8011,
+      "averageRating": null,
+      "productName": "박미란 작가 컬래버 옻칠 미니 원호_빛",
+      "localPriceKrw": null,
+      "officialProductUrl": "https://ekwangjuyo.com/product/박미란-작가-컬래버-옻칠-미니-원호빛/8011/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202401/9cb4fe52fab8079bd8e68e11948374e2.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8012,
+      "averageRating": null,
+      "productName": "박미란 작가 컬래버 옻칠 미니 원호_나무",
+      "localPriceKrw": null,
+      "officialProductUrl": "https://ekwangjuyo.com/product/박미란-작가-컬래버-옻칠-미니-원호나무/8012/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202401/c19428a04b3093e79467e2f56a5a6420.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8154,
+      "averageRating": 5,
+      "productName": "[단종] 호리형 화병 소",
+      "localPriceKrw": 20000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/단종-호리형-화병-소/8154/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202405/045fc6d6015e297e61bccaebe8964a20.jpg",
+      "reviewCount": 2,
+      "reviews": [
+        {
+          "date": "2025-10-21",
+          "rating": 5,
+          "summary": "예상보다 작았지만 디자인이 예뻐 만족했다고 합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26012/"
+        },
+        {
+          "date": "2025-09-25",
+          "rating": 5,
+          "summary": "구매한 상품에 만족했다는 후기입니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25928/"
+        }
+      ]
+    },
+    {
+      "productId": 8155,
+      "averageRating": 5,
+      "productName": "[단종] 호리형 화병 대",
+      "localPriceKrw": 85000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/단종-호리형-화병-대/8155/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202611/ec0582ead12d1bd86b91f7f0c9b937ed.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-10-14",
+          "rating": 5,
+          "summary": "홍시색이 마음에 들었고, 특대 크기가 있었다면 선택했을 것이라고 합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27104/"
+        }
+      ]
+    },
+    {
+      "productId": 7827,
+      "averageRating": 5,
+      "productName": "[NEW] 미각 설백 사과형 합 小 1조",
+      "localPriceKrw": 60300,
+      "officialProductUrl": "https://ekwangjuyo.com/product/new-미각-설백-사과형-합-小-1조/7827/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202610/09c75cd959413bffbf66f6c3e4fe8af2.jpg",
+      "reviewCount": 5,
+      "reviews": [
+        {
+          "date": "2026-12-02",
+          "rating": 5,
+          "summary": "받아 본 뒤 자주 쓰게 되어 만족했다고 합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27157/"
+        },
+        {
+          "date": "2026-11-10",
+          "rating": 5,
+          "summary": "주변에도 권하고 싶을 만큼 제품이 마음에 들었다고 합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/27133/"
+        },
+        {
+          "date": "2026-07-22",
+          "rating": 5,
+          "summary": "시그니엘에서 본 뒤 주문했고, 기대보다 작았지만 디자인이 마음에 들어 사용하기로 했다고 합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26564/"
+        },
+        {
+          "date": "2025-12-05",
+          "rating": 5,
+          "summary": "매끈하고 깔끔한 마감이 인상적이었고, 비채나에서 본 미각 반상의 합과 같은 제품으로 보였다고 합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26070/"
+        },
+        {
+          "date": "2025-07-18",
+          "rating": 5,
+          "summary": "구매에 만족했다는 후기입니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/25589/"
+        }
+      ]
+    },
+    {
+      "productId": 8001,
+      "averageRating": null,
+      "productName": "청자 음각 목단문 십이지신 쥐 합 1조",
+      "localPriceKrw": 490000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/청자-음각-목단문-십이지신-쥐-합-1조/8001/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202401/988f16591afc58947d8903eb46ae28c0.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8000,
+      "averageRating": null,
+      "productName": "청자 음각 목단문 십이지신 소 합 1조",
+      "localPriceKrw": 490000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/청자-음각-목단문-십이지신-소-합-1조/8000/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202401/7c9567e0d8def68a05b293e35c1b756a.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 7996,
+      "averageRating": null,
+      "productName": "청자 음각 목단문 십이지신 용 합 1조",
+      "localPriceKrw": 490000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/청자-음각-목단문-십이지신-용-합-1조/7996/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202611/86ad03f53de50cb901d876dd99320766.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8005,
+      "averageRating": null,
+      "productName": "청자 음각 목단문 십이지신 뱀 합 1조",
+      "localPriceKrw": 490000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/청자-음각-목단문-십이지신-뱀-합-1조/8005/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202611/d2c083bb02e3e8146d7298fdad23afa2.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8004,
+      "averageRating": null,
+      "productName": "청자 음각 목단문 십이지신 말 합 1조",
+      "localPriceKrw": 490000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/청자-음각-목단문-십이지신-말-합-1조/8004/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202611/a73ff905efc33b86c557b9e5e2b6ce7b.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8010,
+      "averageRating": null,
+      "productName": "청자 음각 목단문 십이지신 양 합 1조",
+      "localPriceKrw": 490000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/청자-음각-목단문-십이지신-양-합-1조/8010/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202611/ff0712b0a5da8416505e95f3051670da.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8008,
+      "averageRating": null,
+      "productName": "청자 음각 목단문 십이지신 원숭이 합 1조",
+      "localPriceKrw": 490000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/청자-음각-목단문-십이지신-원숭이-합-1조/8008/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202401/eb7541839f84e28b5f6c88b4100b3c06.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8009,
+      "averageRating": null,
+      "productName": "청자 음각 목단문 십이지신 닭 합 1조",
+      "localPriceKrw": 490000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/청자-음각-목단문-십이지신-닭-합-1조/8009/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202611/23e8d292d32fb8b5207221958fe722bd.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8007,
+      "averageRating": null,
+      "productName": "청자 음각 목단문 십이지신 개 합 1조",
+      "localPriceKrw": 490000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/청자-음각-목단문-십이지신-개-합-1조/8007/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202611/adbbc6008973448db5c6121933f5806e.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 8006,
+      "averageRating": null,
+      "productName": "청자 음각 목단문 십이지신 돼지 합 1조",
+      "localPriceKrw": 490000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/청자-음각-목단문-십이지신-돼지-합-1조/8006/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202611/5d37ab0b0ff99abe5ecb0fc1621e6c06.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 6710,
+      "averageRating": 2,
+      "productName": "백자 음각 목단문 사과형 합 1조",
+      "localPriceKrw": 499000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/백자-음각-목단문-사과형-합-1조/6710/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/2200H3526.jpg",
+      "reviewCount": 1,
+      "reviews": [
+        {
+          "date": "2026-06-30",
+          "rating": 2,
+          "summary": "포장 상태는 좋았지만 제품이 기성품처럼 보이고, 뚜껑 장식이 너무 얇아 전체 비율이 아쉬웠다고 합니다.",
+          "section": "리뷰 목록",
+          "sourceUrl": "https://ekwangjuyo.com/article/review/4/26491/"
+        }
+      ]
+    },
+    {
+      "productId": 7433,
+      "averageRating": null,
+      "productName": "헤리티지 목단 현玄 원형 합 18 1조+오동나무 케이스",
+      "localPriceKrw": 1800000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/헤리티지-목단-현玄-원형-합-18-1조오동나무-케이스/7433/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202112/0dd8dfedd3540e9e03be3d47522aefd8.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 7416,
+      "averageRating": null,
+      "productName": "헤리티지 목단 백白 원형 합 18 1조+오동나무 케이스",
+      "localPriceKrw": 1800000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/헤리티지-목단-백白-원형-합-18-1조오동나무-케이스/7416/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202112/4e1aa648b7fd58705a5551d5bf7b6e64.jpg",
+      "reviewCount": 0,
+      "reviews": []
+    },
+    {
+      "productId": 6787,
+      "averageRating": null,
+      "productName": "헤리티지 목단 현玄 칠절판 세트 (10p)+오동나무 케이스",
+      "localPriceKrw": 2290000,
+      "officialProductUrl": "https://ekwangjuyo.com/product/헤리티지-목단-현玄-칠절판-세트-10p오동나무-케이스/6787/",
+      "image": "https://cafe24img.poxo.com/kwangjuyo2012/web/product/big/202611/e9d0a6709a34561ae8cb561852a6b4d4.jpg",
       "reviewCount": 0,
       "reviews": []
     }

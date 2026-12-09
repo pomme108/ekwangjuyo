@@ -435,9 +435,9 @@ export const Header = () => {
                   }
                 }}>
                 <img
-                  src="/images/header-footer/account.svg"
+                  src={user ? '/images/header-footer/account-signed-in.svg' : '/images/header-footer/account.svg'}
                   alt=""
-                  className="site-header__account-icon"
+                  className={user ? 'site-header__account-icon site-header__account-icon--signed-in' : 'site-header__account-icon'}
                 />
               </Link>
               {utility === 'account' && (

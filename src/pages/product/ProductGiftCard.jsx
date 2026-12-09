@@ -22,7 +22,7 @@ export const ProductGiftCard = ({ item, showColorCount = false, detailPath }) =>
       {item.originalPrice && <del>{formatPrice.format(item.originalPrice)}원</del>}
       <p>
         {item.discount && <span className="product-gift-card__discount">{item.discount}%</span>}
-        <strong>{formatPrice.format(item.price)}원</strong>
+        <strong>{item.priceLabel ?? `${formatPrice.format(item.price)}원`}</strong>
       </p>
       {item.soldOut && <span className="product-gift-card__sold-out">일시품절</span>}
       {(!hasColorVariants || showColorCount) && item.colors && <small>+{item.colors}Colors</small>}

@@ -36,10 +36,7 @@ export const Notice = () => {
 
   const startIndex = (currentPage - 1) * itemsPerPage
 
-  const currentData = filteredData.slice(
-    startIndex,
-    startIndex + itemsPerPage
-  )
+  const currentData = filteredData.slice(startIndex, startIndex + itemsPerPage)
 
   const hasNoSearchResults = Boolean(keyword) && filteredData.length === 0
 
@@ -163,13 +160,14 @@ export const Notice = () => {
             <h2>{article.title}</h2>
           </header>
           <div className="notice-detail-body">
+            {(article.images ?? (article.image ? [article.image] : [])).map((image, index) => (
+              <img key={image} src={image} alt={`${article.title} 안내 이미지 ${index + 1}`} style={{ maxWidth: '100%', height: 'auto' }} />
+            ))}
             {article.body ? (
               article.body.map((paragraph, index) => (
                 <p key={paragraph}>{index === 1 ? <strong>{paragraph}</strong> : paragraph}</p>
               ))
-            ) : (
-              <p>등록된 본문이 없습니다.</p>
-            )}
+            ) : !article.image && !article.images?.length && <p>등록된 본문이 없습니다.</p>}
           </div>
           <div className="notice-detail-actions">
             <Link to="/community" state={{ category }}>목록으로</Link>

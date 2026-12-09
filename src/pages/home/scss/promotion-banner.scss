@@ -77,21 +77,22 @@
   &__text {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 28px;
   }
 
   // 행사 제목
   &__title {
     margin: 0;
     font-family: 'Noto Serif KR', serif;
-    font-size: 40px;
-    font-weight: 500;
-    line-height: 50px;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 56px;
     color: #111;
 
     span {
       display: block;
     }
+    letter-spacing: -1px;
   }
 
   // 할인 문구
@@ -100,11 +101,11 @@
     align-items: center;
     gap: 12px;
     margin: 0;
-    font-family: 'Noto Sans KR', sans-serif;
+    font-family: 'Pretendard', sans-serif;
     font-size: 24px;
-    line-height: 40px;
-    font-weight: 400;
-    color: #565a63;
+    line-height: 30px;
+    font-weight: 500;
+    color: #767676;
 
     strong {
       font-weight: 500;
@@ -125,7 +126,7 @@
     border-radius: 3px;
     background: #fff;
     color: #111;
-    font-family: 'Noto Sans KR', sans-serif;
+    font-family: 'Pretendard', sans-serif;
     font-size: 18px;
     font-weight: 500;
     text-decoration: none;
@@ -139,6 +140,7 @@
     &:hover {
       background: #f5f5f5;
     }
+    line-height: 24px;
   }
 
   // 좌우 화살표

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { classicItems, modernItems, collectionBanner } from './product-collections'
+import { classicItems, modernItems } from './product-collections'
 import { ProductIntro } from './ProductIntro'
 import { ProductNav } from './ProductNav'
 import './scss/product-collection.scss'
@@ -9,10 +9,7 @@ const CollectionCard = ({ item }) => {
   return (
     <Link className="collection-card" to={`/products/collection/${item.id}`}>
       <div className="collection-card-image">
-        <img
-          src={item.image}
-          alt={item.name}
-        />
+        <img src={item.image} alt={item.name} />
       </div>
 
       <h4>{item.name}</h4>
@@ -23,22 +20,15 @@ const CollectionCard = ({ item }) => {
 export const ProductCollection = () => {
   return (
     <main className="product-collection">
-
       {/* 상단 배너 */}
       <ProductIntro breadcrumb="컬렉션">
-        <div
-          className="product-intro-banner collection-banner"
-          style={{
-            backgroundImage: `url(${collectionBanner})`
-          }}
-        />
+        <div className="product-intro-banner collection-banner" />
       </ProductIntro>
 
       {/* 카테고리 메뉴 */}
       <ProductNav />
 
       <div className="product-collection-inner">
-
         {/* 컬렉션 메인 제목 */}
         <div className="collection-title">
           <h2>컬렉션</h2>
@@ -51,7 +41,6 @@ export const ProductCollection = () => {
 
         {/* 클래식 시리즈 */}
         <section className="collection-section">
-
           <div className="collection-section-title">
             <h3>클래식 시리즈</h3>
 
@@ -64,18 +53,13 @@ export const ProductCollection = () => {
 
           <div className="collection-list">
             {classicItems.map((item) => (
-              <CollectionCard
-                key={item.id}
-                item={item}
-              />
+              <CollectionCard key={item.id} item={item} />
             ))}
           </div>
-
         </section>
 
         {/* 모던 시리즈 */}
         <section className="collection-section">
-
           <div className="collection-section-title">
             <h3>모던 시리즈</h3>
 
@@ -88,15 +72,10 @@ export const ProductCollection = () => {
 
           <div className="collection-list">
             {modernItems.map((item) => (
-              <CollectionCard
-                key={item.id}
-                item={item}
-              />
+              <CollectionCard key={item.id} item={item} />
             ))}
           </div>
-
         </section>
-
       </div>
     </main>
   )

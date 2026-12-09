@@ -14,6 +14,7 @@ import { Product } from './pages/product/Product';
 import { ProductList } from './pages/product/ProductList';
 import { ProductCollection } from './pages/product/ProductCollection';
 import { ProductGift } from './pages/product/ProductGift';
+import { ProductYearEndGift } from './pages/product/ProductYearEndGift';
 import { ProductCollectionList } from './pages/product/ProductCollectionList';
 
 // 브랜드
@@ -140,6 +141,7 @@ function App() {
             path="/products/gift"
             element={<ProductGift />}
           />
+          <Route path="/products/gift/year-end" element={<ProductYearEndGift />} />
 
           {/* 카테고리별 상품 목록 */}
           <Route

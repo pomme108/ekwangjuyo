@@ -9,6 +9,9 @@ import sideDishes from './side-dish-data.json'
 import cupsAndMugs from './cup-mug-data.json'
 import plates from './plate-data.json'
 import { teaSets } from './tea-set-data'
+import { spoonRests } from './spoon-rest-data'
+import { wonhoProducts } from './wonho-data'
+import { objets } from './objet-data'
 import { giftProducts } from './product-gift-data'
 import { ProductGiftCard, ProductGiftSort } from './ProductGiftCard'
 import './scss/dinnerware-sets.scss'
@@ -99,14 +102,14 @@ const dinnerwareTabs = ['2인', '4인'].map(label => ({
 }))
 const cupPageSize = 12
 
-export const DinnerwareSets = ({ isCupSeries = false, isRiceBowlSet = false, isBowl = false, isSauceDish = false, isSideDish = false, isCupMug = false, isPlate = false, isTeaSet = false }) => {
+export const DinnerwareSets = ({ isCupSeries = false, isRiceBowlSet = false, isBowl = false, isSauceDish = false, isSideDish = false, isCupMug = false, isPlate = false, isTeaSet = false, isSpoonRest = false, isWonho = false, isObjet = false }) => {
   const [size, setSize] = useState(null)
   const [sort, setSort] = useState('newest')
   const [page, setPage] = useState(1)
-  const isSingleList = isRiceBowlSet || isBowl || isSauceDish || isSideDish || isCupMug || isPlate || isTeaSet
-  const title = isCupSeries ? '잔 시리즈' : isRiceBowlSet ? '공기대접 세트' : isBowl ? '볼' : isSauceDish ? '종지' : isSideDish ? '찬기' : isCupMug ? '물잔/머그/커피잔' : isPlate ? '접시' : isTeaSet ? '다기/주기' : '그릇세트'
+  const isSingleList = isRiceBowlSet || isBowl || isSauceDish || isSideDish || isCupMug || isPlate || isTeaSet || isSpoonRest || isWonho || isObjet
+  const title = isCupSeries ? '잔 시리즈' : isRiceBowlSet ? '공기대접 세트' : isBowl ? '볼' : isSauceDish ? '종지' : isSideDish ? '찬기' : isCupMug ? '물잔/머그/커피잔' : isPlate ? '접시' : isTeaSet ? '다기/주기' : isSpoonRest ? '수저받침' : isWonho ? '원호' : isObjet ? '기타/오브제' : '그릇세트'
   const tabs = isCupSeries ? cupSeries.tabs : isSingleList ? [] : dinnerwareTabs
-  const catalog = isCupSeries ? cupSeries.products : isRiceBowlSet ? riceBowlSets : isBowl ? bowls : isSauceDish ? sauceDishes : isSideDish ? sideDishes : isCupMug ? cupsAndMugs : isPlate ? plates : isTeaSet ? teaSets : products
+  const catalog = isCupSeries ? cupSeries.products : isRiceBowlSet ? riceBowlSets : isBowl ? bowls : isSauceDish ? sauceDishes : isSideDish ? sideDishes : isCupMug ? cupsAndMugs : isPlate ? plates : isTeaSet ? teaSets : isSpoonRest ? spoonRests : isWonho ? wonhoProducts : isObjet ? objets : products
   const tab = tabs.find(option => size === option.label)
   const byId = new Map(catalog.map(item => [item.id, item]))
   const visibleProducts = tab ? tab.ids.map(id => byId.get(id)) : [...catalog]
@@ -122,7 +125,8 @@ export const DinnerwareSets = ({ isCupSeries = false, isRiceBowlSet = false, isB
     : visibleProducts
 
   return (
-    <main className={isCupSeries ? "dinnerware-sets dinnerware-sets--cups" : "dinnerware-sets"}>
+    <main className={isCupSeries ? 'dinnerware-sets dinnerware-sets--cups'
+      : isSingleList ? 'dinnerware-sets' : 'dinnerware-sets dinnerware-sets--sets'}>
       <nav className="dinnerware-sets__breadcrumb" aria-label="현재 위치">
         <Link to="/">홈</Link> / <Link to="/products">제품</Link> / <span aria-current="page">{title}</span>
       </nav>

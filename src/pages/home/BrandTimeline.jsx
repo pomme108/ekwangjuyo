@@ -7,14 +7,14 @@ const timelineItems = [
     id: 1,
     name: '하나자기',
     year: '2003',
-    description: '생활자기 브랜드',
+    description: '생활자기 브랜드 런칭',
     image: 'hana.png',
   },
   {
     id: 2,
     name: '월백',
     year: '2010',
-    description: '달 항아리의 곡선미',
+    description: '달 항아리의 곡선미 구현',
     image: 'wolbaek.png',
   },
   {
@@ -28,7 +28,7 @@ const timelineItems = [
     id: 4,
     name: '한결',
     year: '2016',
-    description: '삼베의 질감을 담다',
+    description: '삼베 질감의 재현',
     image: 'hangyeol-2016.png',
   },
   {
@@ -42,42 +42,42 @@ const timelineItems = [
     id: 6,
     name: '미각 색',
     year: '2019',
-    description: '일상의 식탁에 색을',
+    description: '일상 속 색채의 확장',
     image: 'migak-color.png',
   },
   {
     id: 7,
     name: '백합',
     year: '2020',
-    description: '조개껍데기의 유려한 곡선',
+    description: '조개껍데기의 유려한 곡선미 구현',
     image: 'baekhap.png',
   },
   {
     id: 8,
     name: '접이',
     year: '2020',
-    description: '단아한 선과 한국의 예를 담다',
+    description: '한국적 선의 미학과 예의 계승',
     image: 'jeobi.png',
   },
   {
     id: 9,
     name: '화담',
     year: '2020',
-    description: '전통적인 곡선과 감각적인 색감',
+    description: '일상 속 전통 오브제의 제안',
     image: 'hwadam.png',
   },
   {
     id: 10,
     name: '원',
     year: '2021',
-    description: '담백한 색과 흙의 질감',
+    description: '모듈형 생활자기의 탄생',
     image: 'won.png',
   },
   {
     id: 11,
     name: '한결',
     year: '2024',
-    description: '쓰임과 모양을 다듬은',
+    description: '한국 전통 직조미의 재현',
     image: 'hangyeol-2024.png',
   },
   {
@@ -289,17 +289,14 @@ export const BrandTimeline = () => {
 
                   <div className="brand-timeline__info">
 
-                    <h3 className="brand-timeline__name">
-                      {item.name}
-                    </h3>
-
                     <p className="brand-timeline__year">
                       {item.year}
                     </p>
 
-                    <p className="brand-timeline__description">
-                      {item.description}
-                    </p>
+                    <div>
+                      <h3 className="brand-timeline__name">‘{item.name}’</h3>
+                      <p className="brand-timeline__description">{item.description}</p>
+                    </div>
 
                   </div>
 
