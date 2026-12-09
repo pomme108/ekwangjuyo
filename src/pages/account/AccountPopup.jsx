@@ -15,6 +15,8 @@ export function AccountPopup({
   confirmKind = 'primary',
   confirmDisabled = false,
   closeLabel,
+  className = '',
+  validate,
 }) {
   const titleId = useId()
   const descriptionId = useId()
@@ -24,6 +26,8 @@ export function AccountPopup({
   }
 
   function confirm() {
+    // validate가 false를 돌려주면(필수 입력 누락 등) 팝업을 닫지 않음
+    if (validate && validate() === false) return
     close()
     onConfirm()
   }
@@ -31,7 +35,7 @@ export function AccountPopup({
   return (
     <dialog
       ref={dialogRef}
-      className="account-popup"
+      className={'account-popup' + (className ? ' ' + className : '')}
       onClose={onClose}
       aria-labelledby={titleId}
       aria-describedby={description == null ? undefined : descriptionId}

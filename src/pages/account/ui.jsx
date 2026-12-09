@@ -140,6 +140,19 @@ export function Page({ title, description, actions, crumbs = [], dashboard = fal
   )
 }
 
+// 비밀번호 칸: 브라우저(구글 비밀번호 관리자 등)의 '안전한 비밀번호 추천'·저장 팝업이 뜨지 않게
+// password 칸은 그대로 두고(영문 입력 고정 · 한글 입력기 조합으로 커서가 밀리는 문제 없음)
+// 자동완성 종류를 one-time-code로 지정 → 크롬 비밀번호 관리자가 비밀번호 칸으로 다루지 않음
+// eslint-disable-next-line react-refresh/only-export-components
+export function secretInput(visible = false) {
+  return {
+    type: visible ? 'text' : 'password',
+    autoComplete: 'one-time-code',
+    autoCapitalize: 'off', autoCorrect: 'off', spellCheck: false,
+    'data-lpignore': 'true', 'data-1p-ignore': 'true', 'data-form-type': 'other',
+  }
+}
+
 export function Field({ label, className, ...props }) {
   return (
     <label className={'account-field ' + (className ?? '')}>
