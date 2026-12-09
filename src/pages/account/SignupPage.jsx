@@ -1,4 +1,4 @@
-import { Action, Check, Field, FormMessage, AuthPage, GoogleIcon, redirectTarget } from './ui'
+import { Action, Check, Field, FormMessage, AuthPage, GoogleIcon, redirectTarget, secretInput } from './ui'
 import { useRef, useState } from 'react'
 import { AddressSearch } from './AddressSearch'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
@@ -24,9 +24,8 @@ function SignupPassword({ label, name, placeholder, children }) {
         <input
           id={'signup-' + name}
           name={name}
-          type={visible ? 'text' : 'password'}
+          {...secretInput(visible)}
           placeholder={placeholder}
-          autoComplete="new-password"
           minLength={10}
           maxLength={16}
           required

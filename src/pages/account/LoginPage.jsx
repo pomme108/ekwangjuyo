@@ -1,4 +1,4 @@
-import { Action, Field, FormMessage, AuthPage, GoogleIcon, redirectTarget } from './ui'
+import { Action, Field, FormMessage, AuthPage, GoogleIcon, redirectTarget, secretInput } from './ui'
 import { useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAccount } from './AccountContext'
@@ -8,7 +8,7 @@ const demoEmail = testAccount.email
 const demoPassword = testAccount.password
 
 export function LoginPage() {
-  const { user, ready, firebaseConfigured, setMember } = useAccount()
+  const { user, ready, firebaseConfigured, setMember, guestLookup } = useAccount()
   const { state } = useLocation()
   const [mode, setMode] = useState('login')
   const [busy, setBusy] = useState(false)
@@ -72,7 +72,8 @@ export function LoginPage() {
           <Link to="/login" aria-current="page">
             로그인
           </Link>
-          <Link to="/guest-order">비회원 배송조회</Link>
+          {/* 비회원 배송조회 상태면 조회한 주문의 배송조회 화면으로 바로 이동 */}
+          <Link to={guestLookup ? '/guest-order/view' : '/guest-order'}>비회원 배송조회</Link>
         </nav>
       )}
       <form key={mode} onSubmit={submit}>
@@ -89,8 +90,7 @@ export function LoginPage() {
           <Field
             label="비밀번호"
             name="password"
-            type="password"
-            autoComplete="current-password"
+            {...secretInput()}
             defaultValue={demoPassword}
             placeholder="비밀번호를 입력해 주세요"
             required

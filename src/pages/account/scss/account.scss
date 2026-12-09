@@ -1957,3 +1957,252 @@ a.account-product-photo { display: grid; }
   margin-top: 10px;
   padding-top: 0;
 }
+
+// 비회원 주문 완료 · 비회원 배송조회: 마이페이지 메뉴 없이 그리드 가운데 한 단
+// (PC 1280 · 태블릿 1024에서 764 · 모바일 390에서 318)
+.account-page.account-page--guest {
+  width: min(1280px, 100% - 260px);
+  > .account-guest__intro { margin-top: 12px; }
+  > .account-detail, > .account-guest-code { margin-top: 40px; }
+  // 주문번호 상자와 아래 주문 상품·배송·결제 상자 가로 길이를 같게 (마이페이지용 안쪽 여백 28px 제거)
+  > .account-inset { margin-inline: 0; }
+  .account-guest-code {
+    display: grid;
+    gap: 12px;
+    padding: 28px 32px;
+    border: 1px solid var(--account-line);
+    border-radius: 8px;
+    background: #fff;
+    h2 { font-size: 18px; }
+    p { color: var(--account-muted); font-size: 15px; line-height: 1.6; word-break: keep-all; }
+    b { color: #111; font-weight: 600; }
+  }
+  .account-guest-code__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .account-guest-code__row strong { font-size: 28px; font-weight: 700; letter-spacing: .02em; }
+  .account-guest-code__copy {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--account-line);
+    border-radius: 4px;
+    background: #fff;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .account-guest-code + .account-detail { margin-top: 24px; }
+  .account-guest__notice { margin-top: 24px; color: var(--account-muted); font-size: 14px; }
+  .account-guest__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px; }
+  .account-guest__actions > .account-action { min-width: 200px; min-height: 52px; }
+}
+@media (max-width: 800px) {
+  .account-page.account-page--guest {
+    width: calc(100% - 72px);
+    .account-guest-code { padding: 20px; }
+    .account-guest-code__row strong { font-size: 20px; }
+    .account-guest__actions > .account-action { flex: 1 1 0; min-width: 0; }
+  }
+}
+
+// 비회원 신청 팝업: 기본 팝업보다 넓게(약 2.2배) · 신청 대상 주문(사진·이름·수량·가격·구매상품) + 넓은 사유 입력칸
+dialog.account-popup.account-popup--wide { width: min(860px, 100% - 40px); }
+.account-guest-request-popup {
+  .account-popup__body { justify-items: stretch; gap: 20px; text-align: left; }
+  .account-guest-request-popup__order {
+    display: grid;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid var(--account-line);
+    border-radius: 8px;
+    h3 { font-size: 17px; font-weight: 600; }
+    .account-order-product { padding: 16px 20px; border-radius: 4px; background: var(--account-ivory, #f8f7f3); }
+    .account-order-product .account-product-photo { width: 80px; }
+    .account-order-product__actions { align-self: center; }
+  }
+  .account-guest-reason { display: grid; gap: 8px; }
+  .account-guest-reason > span { font-weight: 600; }
+  .account-guest-reason textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 12px 16px;
+    border: 1px solid var(--account-line, #ddd);
+    border-radius: 4px;
+    background: #fff;
+    resize: vertical;
+    font: inherit;
+    box-sizing: border-box;
+  }
+  .account-guest-reason textarea:focus { outline: 0; box-shadow: inset 0 0 0 1px #111; }
+}
+@media (max-width: 800px) {
+  dialog.account-popup.account-popup--wide { width: calc(100% - 32px); }
+  .account-guest-request-popup .account-guest-request-popup__order { padding: 14px; }
+  .account-guest-request-popup .account-order-product .account-product-photo { width: 64px; }
+}
+.account-page--guest .account-guest-request {
+  display: grid;
+  gap: 8px;
+  p { color: var(--account-muted); font-size: 15px; }
+  b { color: #111; font-weight: 600; }
+  b.is-cancel { color: #8a342b; }
+}
+
+// 비회원 신청 팝업: 상품 오른쪽에 주문 상태(배송 중 · 배송 완료 등) 표시
+.account-guest-request-popup .account-guest-request-popup__order .account-order-product {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  > div:not(.account-product-photo):not(.account-order-product__actions) { flex: 1 1 auto; min-width: 0; }
+}
+.account-guest-request-popup .account-order-product__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-left: auto;
+}
+.account-guest-request-popup .account-tag {
+  display: inline-block;
+  min-width: 104px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--account-soft, #e7efeb);
+  color: var(--account-navy, #2b3570);
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;
+}
+// 신청 내용: '현재 상태'와 상태 글씨 사이 간격
+.account-page--guest .account-guest-request b { margin-left: 6px; }
+@media (max-width: 800px) {
+  .account-guest-request-popup .account-guest-request-popup__order .account-order-product { flex-wrap: wrap; gap: 12px; }
+  .account-guest-request-popup .account-order-product__actions { margin-left: 76px; }
+}
+
+// 신청 대상 주문(비회원 신청 팝업 · 회원 배송취소/교환/반품 신청 화면) 공통:
+// 상품 줄은 흰 배경 · 테두리 없음 · 사진↔이름 간격 넓힘 · 주문 상태는 배경 없이 검은 글씨
+.account-guest-request-popup .account-guest-request-popup__order .account-order-product,
+.account-page--revised .account-request-form .account-order-product {
+  padding: 16px 0;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  gap: 32px;
+}
+.account-guest-request-popup .account-tag,
+.account-page--revised .account-request-form .account-tag {
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #111;
+  font-weight: 500;
+}
+@media (max-width: 800px) {
+  .account-guest-request-popup .account-guest-request-popup__order .account-order-product,
+  .account-page--revised .account-request-form .account-order-product { gap: 12px 20px; }
+}
+// 신청 대상 주문: 오른쪽 주문 상태 글씨를 상자 오른쪽 끝에서 띄움
+.account-guest-request-popup .account-guest-request-popup__order .account-order-product,
+.account-page--revised .account-request-form .account-order-product { padding-right: 32px; }
+@media (max-width: 800px) {
+  .account-guest-request-popup .account-guest-request-popup__order .account-order-product,
+  .account-page--revised .account-request-form .account-order-product { padding-right: 16px; }
+}
+// 신청 대상 주문: 주문 상태 글씨 왼쪽에 얇은 세로선 (주문번호 옆 상태 구분선과 같은 모양)
+.account-guest-request-popup .account-tag,
+.account-page--revised .account-request-form .account-tag {
+  border-left: 1px solid var(--account-line, #d4d7dc);
+  padding-left: 32px;
+  line-height: 1.2;
+}
+@media (max-width: 800px) {
+  .account-guest-request-popup .account-tag,
+  .account-page--revised .account-request-form .account-tag { padding-left: 16px; }
+}
+// 주문 상태 세로선 길이 2배 (글씨 위아래로 늘림)
+.account-guest-request-popup .account-tag,
+.account-page--revised .account-request-form .account-tag { padding-block: 8px; }
+// 비회원 신청 팝업 버튼: 회원 신청 화면 버튼(신청 목록 · 배송취소 신청 접수)과 같은 가로 길이(글자 길이 + 좌우 22px)
+dialog.account-popup.account-guest-request-popup .account-popup__actions { gap: 16px; }
+dialog.account-popup.account-guest-request-popup .account-popup__actions > .account-action {
+  width: auto;
+  min-width: 118px;
+  height: auto;
+  min-height: 48px;
+  padding: 8px 22px;
+  font-size: 18px;
+}
+@media (max-width: 800px) {
+  dialog.account-popup.account-guest-request-popup .account-popup__actions { display: flex; justify-content: center; gap: 8px; }
+  dialog.account-popup.account-guest-request-popup .account-popup__actions > .account-action { min-width: 90px; padding: 8px 16px; font-size: 16px; }
+}
+
+// 주문 완료(회원): 추천상품 가로 슬라이드 — 피그마와 같게 제목 + 2px 구분선, 카드 264px · 간격 20px(모바일 12px)
+.account-page--guest .order-recommend {
+  margin-top: 64px;
+  .order-recommend__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #cdcfc5;
+    margin-bottom: 40px;
+  }
+  .order-recommend__head h2 { font-size: 24px; font-weight: 600; }
+  .order-recommend__buttons { display: flex; gap: 8px; }
+  .order-recommend__buttons button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--account-line);
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .order-recommend__buttons span {
+    width: 8px;
+    height: 8px;
+    border-left: 1.5px solid #111;
+    border-bottom: 1.5px solid #111;
+    transform: translateX(2px) rotate(45deg);
+  }
+  .order-recommend__buttons button + button span { transform: translateX(-2px) rotate(-135deg); }
+  .order-recommend__track {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 264px;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    > li { scroll-snap-align: start; }
+    &::-webkit-scrollbar { display: none; }
+  }
+}
+@media (max-width: 800px) {
+  .account-page--guest .order-recommend { margin-top: 48px; }
+  .account-page--guest .order-recommend .order-recommend__head { margin-bottom: 16px; }
+  .account-page--guest .order-recommend .order-recommend__head h2 { font-size: 18px; }
+  .account-page--guest .order-recommend .order-recommend__track { gap: 12px; }
+}
+// 추천상품 카드 글씨(PC): 피그마 '데스크탑 디자인스토리' 카드 글씨 그대로 (카드만 264px로 줄임)
+// 이름 16px Medium(24) · 할인 전 가격 15px Medium(20) · 가격 16px SemiBold(24) · 색상 수 12px Medium(20)
+.account-page--guest .order-recommend__track .product-catalog-card {
+  h2 { font-size: 16px; font-weight: 500; line-height: 24px; color: #222; margin: 7px 0 0; border: 0; padding: 0; }
+  del { margin-top: 4px; font-size: 15px; font-weight: 500; line-height: 20px; color: #a1a1a1; }
+  .product-catalog-price { margin: 4px 0 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #222; }
+  .product-catalog-price strong { color: #ff1e22; font-weight: 600; margin-right: 8px; }
+  small { margin-top: 4px; font-size: 12px; font-weight: 500; line-height: 20px; color: #767676; }
+}
+// 태블릿·모바일: 피그마 '태블릿 4개짜리 디자인스토리' 카드 그대로 — 카드 228px · 이름/가격 12px Medium(20) · 할인 전 가격 12px Regular · 색상 수 약 9px
+@media (max-width: 1200px) {
+  .account-page--guest .order-recommend .order-recommend__track { grid-auto-columns: 228px; }
+  .account-page--guest .order-recommend__track .product-catalog-card {
+    h2 { margin: 0; font-size: 12px; font-weight: 500; line-height: 20px; }
+    del { margin-top: 0; font-size: 12px; font-weight: 400; line-height: 20px; }
+    .product-catalog-price { margin: 0; font-size: 12px; font-weight: 500; line-height: 20px; }
+    .product-catalog-price strong { font-weight: 500; margin-right: 5px; }
+    small { margin-top: 12px; font-size: 9px; line-height: 14px; }
+  }
+}
