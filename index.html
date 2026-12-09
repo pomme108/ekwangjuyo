@@ -39,7 +39,7 @@
 <script>
 (() => {
 const overlay = document.getElementById("site-intro");
-if (/^\/community\/promotion(?:\/|$)/.test(location.pathname)) {
+if (location.pathname !== "/" && location.pathname !== "/index.html") {
   overlay.remove();
   return;
 }
