@@ -1,0 +1,128 @@
+.dinnerware-sets {
+  width: min(100% - 40px, 1600px);
+  margin-inline: auto;
+  padding: 40px 0 120px;
+  color: var(--color-neutral-black, #111);
+}
+.dinnerware-sets h1 {
+  margin: 40px 0 0;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--color-neutral-light-gray);
+  font: 600 clamp(32px, 4vw, 48px)/1.17 var(--kw-serif-family, "Noto Serif KR", serif);
+  letter-spacing: -1px;
+  text-align: center;
+}
+.dinnerware-sets .product-gift-sort__count {
+  color: #111;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 30px;
+  text-transform: lowercase;
+}
+.dinnerware-sets .product-gift-sort__count span {
+  color: #a69267;
+  font-weight: 700;
+}
+.dinnerware-sets .product-gift__grid {
+  row-gap: clamp(32px, 3.125vw, 60px);
+}
+
+.dinnerware-sets__breadcrumb {
+  font-size: 14px;
+  text-align: right;
+}
+
+.dinnerware-sets__breadcrumb [aria-current="page"] {
+  color: var(--color-neutral-black);
+}
+.dinnerware-sets__sizes {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+.dinnerware-sets__sizes button {
+  padding: 11px 0;
+  color: #767676;
+  font-family: Pretendard, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 30px;
+}
+.dinnerware-sets__sizes button[aria-pressed=true] {
+  box-shadow: inset 0 -2px #111;
+  color: #111;
+}
+
+.product-gift-card__placeholder {
+  aspect-ratio: 1;
+}
+
+.product-gift-card__sold-out {
+  align-self: flex-start;
+  padding-inline: 10px;
+  background: #3a3b3e;
+  color: #fff;
+  font-size: 12px;
+}
+
+.dinnerware-sets .product-gift-card__variant-image[src$="/migak-color-2in-12p-white.jpg"],
+.dinnerware-sets .product-gift-card__variant-image[src$="/migak-color-4in-20p-mix.jpg"],
+.dinnerware-sets .product-gift-card__variant-image[src$="/baekhap-2in-12p-white.jpg"] {
+  clip-path: inset(0 0 16% 0);
+}
+
+@media (width > 800px) {
+  .dinnerware-sets--cups .product-gift__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-inline: 0;
+  }
+}
+.dinnerware-sets--cups .product-gift-card__variant-image:is([src$="/cup-series/8134-1.jpg"],
+[src$="/cup-series/8140-1.jpg"]) {
+  clip-path: inset(0 0 16% 0);
+}
+
+.dinnerware-sets__pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 60px;
+}
+.dinnerware-sets__pagination button {
+  width: 44px;
+  min-height: 44px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.dinnerware-sets__pagination button[aria-current=page] {
+  border-color: #0e3324;
+  background: #0e3324;
+  color: #fff;
+}
+.dinnerware-sets__pagination button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.dinnerware-sets .product-gift-card__variant-image:is([src$="/rice-bowl-set/8645-products.jpg"],
+[src$="/rice-bowl-set/8300-products.jpg"]) {
+  clip-path: inset(0 0 16% 0);
+}
+
+.dinnerware-sets .product-gift-card__variant-image[src*="/images/product/bowl/"][src$="-products.jpg"],
+.dinnerware-sets .product-gift-card__variant-image[src*="/images/product/sauce-dish/"][src$="-products.jpg"],
+.dinnerware-sets .product-gift-card__variant-image[src*="/images/product/side-dish/"][src$="-products.jpg"],
+.dinnerware-sets .product-gift-card__variant-image[src*="/images/product/cup-mug/"][src$="-products.jpg"],
+.dinnerware-sets .product-gift-card__variant-image[src*="/images/product/plate/"][src*="-products."] {
+  clip-path: inset(0 0 16% 0);
+}
+
+.dinnerware-sets .product-gift-card__photo-link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.dinnerware-sets .product-gift-card__photo-link:focus-visible {
+  outline: 2px solid #0e3324;
+  outline-offset: -2px;
+}

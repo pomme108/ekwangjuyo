@@ -224,9 +224,6 @@
   padding: 13px 64px 13px 22px;
   border-right: 1.5px solid var(--color-celadon-300);
 }
-.gift__service:hover {
-  color: #638779;
-}
 @media (max-width: 1200px) {
   .gift {
     min-height: auto;

@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
-import { classicItems, modernItems } from './product-collections'
+import { classicItems, modernItems, collectionBanner } from './product-collections'
 import { ProductIntro } from './ProductIntro'
 import { ProductNav } from './ProductNav'
-
 import './scss/product-collection.scss'
 
 // 컬렉션 공통 카드
@@ -27,7 +26,12 @@ export const ProductCollection = () => {
 
       {/* 상단 배너 */}
       <ProductIntro breadcrumb="컬렉션">
-        <div className="product-intro-banner collection-banner" style={{ backgroundImage: `url(${modernItems[1].image})` }} />
+        <div
+          className="product-intro-banner collection-banner"
+          style={{
+            backgroundImage: `url(${collectionBanner})`
+          }}
+        />
       </ProductIntro>
 
       {/* 카테고리 메뉴 */}

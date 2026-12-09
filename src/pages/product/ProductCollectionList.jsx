@@ -27,10 +27,26 @@ export const ProductCollectionList = () => {
   const { collection } = useParams()
   const [params, setParams] = useSearchParams()
   const item = collectionItems.find(c => c.id === collection)
-  if (!item) return <main className="product-list"><p>존재하지 않는 컬렉션입니다.</p><Link to="/products/collection">컬렉션 보기</Link></main>
-  const base = catalog.products.filter(p => item.jsonId ? p.category_ids.includes(item.jsonId) : /컬래버|콜라보/.test(p.name))
-  const tabs = filters.filter(([, , test]) => base.some(test))
-  const active = tabs.find(([id]) => id === params.get('filter')) || filters[0]
+  if (!item) return <main className="product-list">
+    <p>존재하지 않는 컬렉션입니다.</p>
+    <Link to="/products/collection">컬렉션 보기
+    </Link>
+    </main>
+  const base = catalog.products.filter(p => {
+    if (item.productIds?.length) {
+      return item.productIds.includes(Number(p.id))
+    }
+
+    if (item.jsonId) {
+      return p.category_ids?.includes(item.jsonId)
+    }
+
+    return false
+  })
+  const tabs = filters.filter(([, , test]) => 
+    base.some(test))
+  const active = tabs.find(([id]) => 
+    id === params.get('filter')) || filters[0]
   const sort = params.get('sort') || 'new'
   const products = base.filter(active[2]).sort((a, b) => {
     switch (sort) {
@@ -41,9 +57,16 @@ export const ProductCollectionList = () => {
       default: return b.id - a.id
     }
   })
-  const update = (key, value) => { const next = new URLSearchParams(params); next.set(key, value); setParams(next) }
+  const update = (key, value) => { 
+    const next = new URLSearchParams(params); 
+    next.set(key, value); setParams(next) }
   return <main className="collection-detail">
-    <div className="collection-detail-banner" style={{ backgroundImage: `url(${item.image})` }} role="img" aria-label={`${item.name} 컬렉션`} />
+    <div
+      className="collection-detail-banner"
+      style={{ backgroundImage: `url(${item.bannerImage || item.image})` }}
+      role="img"
+      aria-label={`${item.name} 컬렉션`}
+    />
     <div className="product-list collection-detail-inner">
       <nav className="product-list-breadcrumb" aria-label="현재 위치">
         <Link to="/">홈</Link>

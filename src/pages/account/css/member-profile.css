@@ -1,0 +1,195 @@
+.member-profile {
+  display: grid;
+  gap: 40px;
+  width: 100%;
+}
+.member-profile__status {
+  color: var(--account-muted);
+}
+.member-profile__body {
+  display: grid;
+  gap: 48px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.member-profile__section {
+  display: grid;
+  gap: 20px;
+}
+.member-profile__section > h2 {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--account-ink);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 30px;
+}
+.member-profile__section > h2 span {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--account-muted);
+}
+.member-profile .member-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.member-profile .member-field input:not([type=radio]):not([type=checkbox]),
+.member-profile .member-field select {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 10px 15px;
+  border: 1px solid var(--account-line);
+  border-radius: 8px;
+  background: white;
+  color: var(--account-ink);
+  font: inherit;
+  font-weight: 400;
+}
+.member-profile .member-field input:not([type=radio]):not([type=checkbox])::placeholder,
+.member-profile .member-field select::placeholder {
+  color: var(--account-muted);
+}
+.member-profile .member-triplet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.member-profile .member-radio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.member-profile .member-radio label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.member-profile .member-radio input {
+  appearance: auto;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--account-navy);
+}
+.member-profile__hint {
+  color: var(--account-muted);
+  font-size: 14px;
+}
+.member-profile__body:disabled .member-field input:not([type=radio]):not([type=checkbox]),
+.member-profile__body:disabled .member-field select {
+  border-color: #e6e6e6;
+  background: #f7f7f7;
+  color: #464a51;
+  opacity: 1;
+  cursor: default;
+  -webkit-text-fill-color: currentColor;
+}
+.member-profile__body:disabled .member-field select {
+  appearance: none;
+}
+.member-profile__body:disabled .member-radio label {
+  color: #464a51;
+}
+.member-profile__body:disabled ::placeholder {
+  color: transparent;
+}
+.member-profile > .account-message:empty {
+  display: none;
+}
+.member-profile__actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.member-profile__actions .account-action {
+  width: min(208px, 100%);
+  min-height: 58px;
+  font-size: 16px;
+}
+
+@media (max-width: 800px) {
+  .member-profile {
+    gap: 32px;
+  }
+  .member-profile__body {
+    gap: 36px;
+  }
+  .member-profile .member-field {
+    font-size: 14px;
+  }
+  .member-profile .member-field input:not([type=radio]):not([type=checkbox]),
+  .member-profile .member-field select {
+    padding-inline: 10px;
+  }
+  .member-profile__actions .account-action {
+    flex: 1;
+  }
+}
+.account-address-field input + input {
+  margin-top: 0;
+}
+.account-address-field input:disabled {
+  border-color: #e6e6e6;
+  background: #f7f7f7;
+  color: #464a51;
+  opacity: 1;
+  cursor: default;
+  user-select: none;
+  pointer-events: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.account-address-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  gap: 8px;
+}
+.account-address-search .account-action {
+  min-height: 48px;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .account-address-search {
+    grid-template-columns: minmax(0, 1fr) 100px;
+  }
+}
+.account-page--revised .account-side-nav .is-locked,
+.account-page--revised .account-crumbs .is-locked,
+.account-page--revised .account-order-tabs .is-locked {
+  color: #b3b6bb;
+  cursor: not-allowed;
+  user-select: none;
+}
+.account-page--revised .account-side-nav .is-locked::before {
+  display: none;
+}
+.account-page--revised .account-order-tabs .is-locked {
+  pointer-events: none;
+}
+.account-page--revised .account-shell__mobile-menu.is-locked summary {
+  color: #b3b6bb;
+  border-color: #e6e6e6;
+  cursor: not-allowed;
+}
+
+@media (min-width: 1201px) {
+  .member-profile__section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    align-items: start;
+  }
+  .member-profile__section > h2,
+  .member-profile__section > .member-profile__hint,
+  .member-profile__section > .member-field--gender {
+    grid-column: 1/-1;
+  }
+}

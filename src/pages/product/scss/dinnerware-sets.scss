@@ -7,7 +7,7 @@
   h1 {
     margin: 40px 0 0;
     padding-bottom: 24px;
-    border-bottom: 2px solid #a1a1a1;
+    border-bottom: 2px solid var(--color-neutral-light-gray);
     font: 600 clamp(32px, 4vw, 48px) / 1.17 var(--kw-serif-family, "Noto Serif KR", serif);
     letter-spacing: -1px;
     text-align: center;
@@ -34,6 +34,11 @@
 .dinnerware-sets__breadcrumb {
   font-size: 14px;
   text-align: right;
+  color: var(--color-neutral-medium-gray-2);
+
+  [aria-current="page"] {
+    color: var(--color-neutral-black);
+  }
 }
 
 .dinnerware-sets__sizes {
@@ -44,7 +49,7 @@
   button {
     padding: 11px 0;
     color: #767676;
-    font-family: Pretendard, sans-serif;
+    font-family: $font-main;
     font-size: 20px;
     font-weight: 500;
     line-height: 30px;
@@ -82,10 +87,8 @@
   }
 }
 
-.dinnerware-sets--cups .product-gift-card__variant-image:is(
-  [src$="/cup-series/8134-1.jpg"],
-  [src$="/cup-series/8140-1.jpg"]
-) {
+.dinnerware-sets--cups .product-gift-card__variant-image:is([src$="/cup-series/8134-1.jpg"],
+  [src$="/cup-series/8140-1.jpg"]) {
   clip-path: inset(0 0 16% 0);
 }
 
@@ -114,10 +117,8 @@
   }
 }
 
-.dinnerware-sets .product-gift-card__variant-image:is(
-  [src$="/rice-bowl-set/8645-products.jpg"],
-  [src$="/rice-bowl-set/8300-products.jpg"]
-) {
+.dinnerware-sets .product-gift-card__variant-image:is([src$="/rice-bowl-set/8645-products.jpg"],
+  [src$="/rice-bowl-set/8300-products.jpg"]) {
   clip-path: inset(0 0 16% 0);
 }
 
