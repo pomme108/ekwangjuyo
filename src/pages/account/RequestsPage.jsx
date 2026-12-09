@@ -74,14 +74,14 @@ export function RequestsPage() {
     >
       <OrderHistoryTabs requests />
       <section className="account-inset account-detail account-request-list">
-        <div className="account-section-heading account-section-heading--line">
+        <div className="account-section-heading">
           <h2>요청 내역</h2>
           <span className="account-description">전체 {entries.length}건</span>
         </div>
         {entries.map(({ id, order, type, status, reason, date }) => (
           <div key={id} className="account-panel account-request">
             <OrderProduct order={order} caption={id === 'sample' ? '접수일 2026.11.24' : date ? '접수일 ' + date : undefined}>
-              <span className={'request-status' + (type === '주문취소' ? ' request-status--cancel' : '')}>{id === 'sample' ? '교환 검토 중' : status}</span>
+              <span className={'request-status' + (['주문취소', '취소', '반품'].includes(type) ? ' request-status--cancel' : '')}>{id === 'sample' ? '교환 검토 중' : status}</span>
             </OrderProduct>
             <div className="account-request__receipt">
               <strong>{id === 'sample' ? '교환 요청 접수' : status}</strong>

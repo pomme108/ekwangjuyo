@@ -5,9 +5,10 @@ import { AddressSearch } from './AddressSearch'
 import { PhoneInput, displayPhone } from './MemberFields'
 import { AccountPopup } from './AccountPopup'
 import { useAccount } from './AccountContext'
-import { money, products, saveAddress } from '../../service/sampleData'
+import { formatPhone, money, saveAddress } from '../../service/sampleData'
+import { findProduct } from '../../service/accountProducts'
 import { createOrder, saveGuestOrder, validGuestPassword } from '../../service/checkoutOrders'
-import { loadMemberProfile } from '../../service/memberProfile'
+import { loadMemberProfile, saveMemberProfile } from '../../service/memberProfile'
 import { availableRegisteredCoupons, welcomeCouponsLeft } from '../../service/coupons'
 import './scss/purchase.scss'
 
@@ -79,10 +80,19 @@ export function PurchasePage() {
   return <Checkout key={user?.uid || 'guest'} profile={result?.profile} profileError={result?.error} />
 }
 
+// 회원별 주문 설정: 마지막 주문 때의 '주문자 정보와 동일' · 배송 요청사항을 다음 주문에도 유지
+const checkoutPrefKey = uid => 'kwangjuyo-checkout-' + uid
+function readCheckoutPref(uid) {
+  try { return JSON.parse(localStorage.getItem(checkoutPrefKey(uid))) || {} } catch { return {} }
+}
+
 function Checkout({ profile, profileError }) {
-  const { addresses, setAddresses, cart, setCart, user, isDemoUser, orders, addOrder } = useAccount()
+  const { addresses, setAddresses, cart, setCart, user, isDemoUser, orders, addOrder, setMember } = useAccount()
   const { state } = useLocation()
   const navigate = useNavigate()
+  // 이 회원(UID · 비회원은 guest)의 지난 주문 설정
+  const prefOwner = user?.uid || 'guest'
+  const [pref] = useState(() => readCheckoutPref(prefOwner))
   const saved = user ? addresses.find(a => a.primary) || addresses[0] : null
   const digits = value => value?.includes('•') ? '' : (value || '').replace(/[^0-9]/g, '')
   const [buyer, setBuyer] = useState(() => ({
@@ -91,19 +101,25 @@ function Checkout({ profile, profileError }) {
     email: isDemoUser ? 'checkout-test@example.com' : user?.email || saved?.email || '',
     phone: isDemoUser ? '01000001234' : digits(profile?.phone || user?.phoneNumber || saved?.phone),
     landline: isDemoUser ? '020001234' : digits(profile?.landline ?? saved?.landline),
-    postcode: profile?.postcode || saved?.postcode || (isDemoUser ? '00000' : ''),
-    address: profile?.address || saved?.address || '',
-    detail: profile?.detail ?? saved?.detail ?? '',
+    // 주문자 주소: 배송지 관리에서 정한 기본 배송지(수정한 내용) → 없으면 회원정보 주소
+    postcode: saved?.postcode || profile?.postcode || (isDemoUser ? '00000' : ''),
+    address: saved?.address || profile?.address || '',
+    detail: saved ? saved.detail ?? '' : profile?.detail ?? '',
   }))
   const [editingBuyer, setEditingBuyer] = useState(false)
-  const [shipping, setShipping] = useState(() => ({ ...blank, ...saved, phone: digits(saved?.phone), landline: digits(saved?.landline) }))
-  const [same, setSame] = useState(true)
+  // 배송지(직접입력)는 빈 칸에서 시작 · '최근 배송지'에서 고르거나 '주문자 정보와 동일'로 채움
+  const [shipping, setShipping] = useState(() => ({ ...blank }))
+  const [same, setSame] = useState(() => Boolean(pref.same))
+  // 최근 배송지: 지난 주문들의 배송지 (같은 주소는 한 번만)
+  const recentShipping = [...new Map(orders.filter(order => order.shipping?.address)
+    .map(order => [[order.shipping.recipient, order.shipping.address, order.shipping.detail].join('|'), order.shipping])).values()]
   const [addressMode, setAddressMode] = useState('direct')
-  const [cardCompany, setCardCompany] = useState('')
-  const [installments, setInstallments] = useState('일시불')
+  const [cardCompany, setCardCompany] = useState(() => (pref.payment?.method === 'card' ? pref.payment.cardCompany || '' : ''))
+  const [installments, setInstallments] = useState(() => (pref.payment?.method === 'card' && pref.payment.installments) || '일시불')
   const [saveDelivery, setSaveDelivery] = useState(false)
-  const [rememberMethod, setRememberMethod] = useState(false)
-  const [method, setMethod] = useState(() => sessionStorage.getItem('checkout-method') || 'card')
+  // '결제수단을 다음에도 사용': 결제수단 · 카드사 · 할부를 회원별로 저장해 다음 주문에 그대로 선택
+  const [rememberMethod, setRememberMethod] = useState(() => Boolean(pref.payment))
+  const [method, setMethod] = useState(() => pref.payment?.method || 'card')
   const [coupon, setCoupon] = useState('')
   const [points, setPoints] = useState(0)
   const [password, setPassword] = useState('')
@@ -115,7 +131,7 @@ function Checkout({ profile, profileError }) {
   const dialog = useRef(null)
   const lock = useRef(false)
   const ids = Array.isArray(state?.productIds) ? state.productIds : []
-  const items = products.filter(p => ids.includes(p.id) && cart[p.id]).map(product => ({ product, quantity: cart[product.id] }))
+  const items = ids.filter(id => cart[id]).map(id => ({ product: findProduct(id), quantity: cart[id] })).filter(item => item.product)
   const subtotal = items.reduce((sum, { product, quantity }) => sum + product.price * quantity, 0)
   const deliveryFee = subtotal >= 70000 ? 0 : 3000
   // 사용할 수 있는 쿠폰: 신규 회원 5%(기본 지급) + 쿠폰번호로 등록한 쿠폰
@@ -130,6 +146,29 @@ function Checkout({ profile, profileError }) {
   const appliedPoints = Math.min(maxPoints, Math.max(0, Math.floor(Number(points) || 0)))
   const total = subtotal + deliveryFee - discount - appliedPoints
   const destination = same ? buyer : shipping
+
+  // 주문자 정보 '완료': 회원정보(Firestore users/{uid})에 저장 + 기본 배송지가 있으면 같은 내용으로 맞춤
+  const [savingBuyer, setSavingBuyer] = useState(false)
+  async function toggleBuyerEdit() {
+    if (!editingBuyer) { setEditingBuyer(true); setMessage(''); return }
+    if (![buyer.recipient, buyer.email, buyer.phone, buyer.postcode, buyer.address].every(v => String(v || '').trim())) { setMessage('필수 주문자 정보를 입력해 주세요.'); return }
+    if (!/^0[0-9]{8,10}$/.test(buyer.phone) || (buyer.landline && !/^0[0-9]{8,10}$/.test(buyer.landline))) { setMessage('휴대전화·일반전화는 숫자로 된 전화번호만 입력해 주세요.'); return }
+    if (isDemoUser) { setEditingBuyer(false); setMessage(''); return }
+    setSavingBuyer(true)
+    try {
+      const nextProfile = { ...profile, name: buyer.recipient.trim(), phone: buyer.phone, landline: buyer.landline || '',
+        postcode: buyer.postcode, address: buyer.address, detail: (buyer.detail || '').trim() }
+      const savedProfile = await saveMemberProfile(user.uid, nextProfile)
+      setMember({ profile: savedProfile })
+      if (saved) setAddresses(list => list.map(a => a.id === saved.id
+        ? { ...a, recipient: savedProfile.name, phone: formatPhone(savedProfile.phone),
+            postcode: savedProfile.postcode, address: savedProfile.address, detail: savedProfile.detail } : a))
+      setEditingBuyer(false)
+      setMessage('')
+    } catch {
+      setMessage('주문자 정보를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.')
+    } finally { setSavingBuyer(false) }
+  }
 
   function submit(event) {
     event.preventDefault()
@@ -155,15 +194,28 @@ function Checkout({ profile, profileError }) {
     try {
       if (user) {
         addOrder(pending)
+        // '기본 배송지로 저장': 이번 배송지를 배송지 관리의 기본 배송지로 저장 (같은 주소가 있으면 그 배송지를 기본으로)
         if (saveDelivery) {
-          const existing = addresses.find(a => a.address === pending.shipping.address && a.detail === pending.shipping.detail && a.recipient === pending.shipping.recipient)
-          setAddresses(previous => saveAddress(previous, { ...pending.shipping, id: existing?.id || crypto.randomUUID(), label: existing?.label || '기본 배송지', primary: true }))
+          const s = pending.shipping
+          setAddresses(previous => {
+            const existing = previous.find(a => a.address === s.address && (a.detail || '') === (s.detail || '') && a.recipient === s.recipient)
+            return saveAddress(previous, {
+              id: existing?.id || crypto.randomUUID(), label: existing?.label || '기본 배송지', primary: true,
+              recipient: s.recipient, phone: formatPhone(s.phone), landline: s.landline || '',
+              postcode: s.postcode, address: s.address, detail: s.detail || '',
+            })
+          })
         }
+
       } else await saveGuestOrder(pending, password)
+      // 주문 설정 저장 (회원: 주문자 정보와 동일 · 배송 요청사항 / 회원·비회원: 결제수단)
       try {
-        if (rememberMethod) sessionStorage.setItem('checkout-method', method)
-        else sessionStorage.removeItem('checkout-method')
-      } catch { /* optional preference */ }
+        const nextPref = { ...readCheckoutPref(prefOwner) }
+        if (user) Object.assign(nextPref, { same, note: pending.note || '' })
+        if (rememberMethod) nextPref.payment = { method, cardCompany: method === 'card' ? cardCompany : '', installments: method === 'card' ? installments : '일시불' }
+        else delete nextPref.payment
+        localStorage.setItem(checkoutPrefKey(prefOwner), JSON.stringify(nextPref))
+      } catch { /* 저장 생략 */ }
       setComplete(pending)
       setCart(previous => Object.fromEntries(Object.entries(previous).filter(([id]) => !pending.items.some(item => item.product.id === id))))
       if (user) navigate('/mypage/orders', { replace: true, state: { orderCompleted: pending.id } })
@@ -191,19 +243,22 @@ function Checkout({ profile, profileError }) {
         </li>)}</ul>
       </Panel>
       <div className="checkout-main">
-        <Panel title="주문자 정보" action={user && <button type="button" onClick={() => { if (editingBuyer && ![buyer.recipient, buyer.email, buyer.phone, buyer.postcode, buyer.address].every(v => String(v || '').trim())) { setMessage('필수 주문자 정보를 입력해 주세요.'); return } setEditingBuyer(v => !v); setMessage('') }}>{editingBuyer ? '완료' : '수정'}</button>}>
+        <Panel title="주문자 정보" action={user && <button type="button" disabled={savingBuyer} onClick={toggleBuyerEdit}>{editingBuyer ? (savingBuyer ? '저장 중' : '완료') : '수정'}</button>}>
           {profileError && <p role="status">회원정보를 불러오지 못했습니다. 수정 버튼으로 주문자 정보를 입력해 주세요.</p>}
           {!user || editingBuyer ? <Fields contact={buyer} setContact={setBuyer}/> : <dl className="checkout-buyer-summary">{[['주문자',buyer.recipient],['이메일',buyer.email],['휴대전화',displayPhone(buyer.phone)],['일반전화',displayPhone(buyer.landline)],['주소',[buyer.postcode && '(' + buyer.postcode + ')',buyer.address,buyer.detail].filter(Boolean).join(' ')]].map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value || '미등록'}</dd></div>)}</dl>}
         </Panel>
         <Panel title="배송지">
           <div className="checkout-delivery">
             <button type="button" aria-pressed={addressMode === 'direct'} onClick={() => { setAddressMode('direct') }}>직접입력</button>
-            <button type="button" aria-pressed={addressMode === 'recent'} disabled={!user} onClick={() => { setAddressMode('recent') }}>최근 배송지</button>
+            {/* 주문한 적이 없으면(최근 배송지 없음) 누를 수 없음 */}
+            <button type="button" aria-pressed={addressMode === 'recent'} disabled={!user || !recentShipping.length} onClick={() => { setAddressMode('recent') }}>최근 배송지</button>
           </div>
-          {addressMode === 'recent' && user && <select aria-label="저장 배송지 선택" value="" onChange={e => { const a = addresses.find(a => a.id === e.target.value); if (a) { setShipping({ ...blank, ...a, phone: digits(a.phone), landline: digits(a.landline) }); setSame(false); setAddressMode('direct') } }}><option value="">저장 배송지 선택</option>{addresses.map(a => <option value={a.id} key={a.id}>{a.label} · {a.address}</option>)}</select>}
-          <label className="checkout-check"><input type="checkbox" checked={same} onChange={e => { if (!e.target.checked) setShipping({ ...buyer }); setSame(e.target.checked) }}/>주문자 정보와 동일</label>
+          {addressMode === 'recent' && user && <select aria-label="최근 배송지 선택" value="" onChange={e => { const a = recentShipping[Number(e.target.value)]; if (a) { setShipping({ ...blank, ...a, phone: digits(a.phone), landline: digits(a.landline) }); setSame(false); setAddressMode('direct') } }}><option value="">최근 배송지 선택</option>{recentShipping.map((a, index) => <option value={index} key={index}>{a.recipient} · {a.address} {a.detail}</option>)}</select>}
+          {/* 직접입력: 배송지 관리에 저장한 배송지 불러오기 */}
+          {addressMode === 'direct' && user && addresses.length > 0 && <select aria-label="저장된 배송지 불러오기" value="" onChange={e => { const a = addresses.find(a => a.id === e.target.value); if (a) { setShipping({ ...blank, ...a, phone: digits(a.phone), landline: digits(a.landline) }); setSame(false) } }}><option value="">저장된 배송지 불러오기</option>{addresses.map(a => <option value={a.id} key={a.id}>{a.label}{a.primary ? ' (기본)' : ''} · {a.address} {a.detail}</option>)}</select>}
+          <label className="checkout-check"><input type="checkbox" checked={same} onChange={e => { if (!e.target.checked) setShipping({ ...blank }); setSame(e.target.checked) }}/>주문자 정보와 동일</label>
           <Fields contact={destination} setContact={setShipping} shipping same={same}/>
-          <select name="delivery-note" aria-label="배송 요청사항" defaultValue=""><option value="">배송 요청사항을 선택해 주세요</option><option>문 앞에 놓아주세요</option><option>배송 전에 연락해 주세요</option><option>경비실에 맡겨주세요</option></select>
+          <select name="delivery-note" aria-label="배송 요청사항" defaultValue={pref.note || ''}><option value="">배송 요청사항을 선택해 주세요</option><option>문 앞에 놓아주세요</option><option>배송 전에 연락해 주세요</option><option>경비실에 맡겨주세요</option></select>
           <label className="checkout-check"><input type="checkbox" checked={saveDelivery} disabled={!user} onChange={e => setSaveDelivery(e.target.checked)}/>기본 배송지로 저장</label>
         </Panel>
         <Panel title="할인/부가결제">

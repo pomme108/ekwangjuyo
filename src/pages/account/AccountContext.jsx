@@ -1,39 +1,22 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { auth } from '../../firebase/firebase'
-import {
-  products, starterCart, starterWishlist, starterRecentProducts, starterPosts,
-  starterAddresses, starterRequests, starterMember, orders as starterOrders,
-  sampleOrderIds, sampleAddressIds, homeAddress,
-} from '../../service/sampleData'
+import { sampleOrderIds, sampleAddressIds } from '../../service/sampleData'
+import { findProduct, knownKeys } from '../../service/accountProducts'
 import { canSaveMemberProfile, loadMemberProfile } from '../../service/memberProfile'
 import { loadMemberExtra } from '../../service/memberExtra'
-import { clearRegisteredCoupons } from '../../service/coupons'
 
 const AccountContext = createContext(null)
-const demoSessionKey = 'kwangjuyo-demo-login'
-const demoUser = {
-  uid: 'local-demo-test',
-  displayName: 'test',
-  email: '',
-}
 
-function readDemoLogin() {
-  try {
-    return sessionStorage.getItem(demoSessionKey) === 'yes'
-  } catch {
-    return false
+// 예전 로컬 테스트 로그인(local-demo-test) 흔적 정리 — 테스트 계정도 이제 Firebase 회원으로 로그인
+try {
+  sessionStorage.removeItem('kwangjuyo-demo-login')
+  for (const key of ['cart', 'wishlist', 'recent', 'posts', 'addresses', 'orders', 'coupons']) {
+    localStorage.removeItem('kwangjuyo-' + key + '-local-demo-test')
   }
-}
-
-function storeDemoLogin(signedIn) {
-  try {
-    if (signedIn) sessionStorage.setItem(demoSessionKey, 'yes')
-    else sessionStorage.removeItem(demoSessionKey)
-  } catch {
-    /* 저장 실패 시 현재 로그인 상태 유지 */
-  }
+} catch {
+  /* 저장소를 사용할 수 없는 경우 */
 }
 
 // 장바구니는 계정별로 따로 저장 (비회원은 guest)
@@ -48,16 +31,14 @@ try {
   /* 저장소를 사용할 수 없는 경우 */
 }
 
-// 기본 장바구니는 비어 있음 (테스트 계정만 예시 상품으로 시작)
+// 장바구니는 비어 있는 상태로 시작 · 상품 상세에서 담은 상품(키: 상품번호 또는 상품번호::색상)만 남김
 function readCart(key, initial = {}) {
   try {
     const saved = JSON.parse(localStorage.getItem(key))
     if (!saved?.cart || saved.expires <= Date.now()) return initial
     return Object.fromEntries(
-      products.flatMap(({ id }) => {
-        const quantity = saved.cart[id]
-        return Number.isInteger(quantity) && quantity >= 1 && quantity <= 99 ? [[id, quantity]] : []
-      }),
+      Object.entries(saved.cart).filter(([id, quantity]) =>
+        findProduct(id) && Number.isInteger(quantity) && quantity >= 1 && quantity <= 99),
     )
   } catch {
     return {}
@@ -122,23 +103,12 @@ function useMemberRecord(uid) {
 
 export function AccountProvider({ children }) {
   const [firebaseSession, setFirebaseSession] = useState({ ready: !auth, user: null })
-  const [demoSignedIn, setDemoSignedIn] = useState(readDemoLogin)
-  const lastFirebaseUid = useRef(null)
-  const [wishlist, setWishlist] = useState(() => (readDemoLogin() ? starterWishlist : []))
   const [carts, setCarts] = useState({})
   const [language, setLanguage] = useState(readLanguage)
-  const [demoMember, setDemoMember] = useState(starterMember)
 
   useEffect(() => {
     if (!auth) return
     return onAuthStateChanged(auth, (user) => {
-      const uid = user?.uid ?? null
-      if (uid && lastFirebaseUid.current !== uid) setWishlist([])
-      lastFirebaseUid.current = uid
-      if (user) {
-        storeDemoLogin(false)
-        setDemoSignedIn(false)
-      }
       setFirebaseSession({ ready: true, user })
     })
   }, [])
@@ -155,52 +125,25 @@ export function AccountProvider({ children }) {
 
   const refreshUser = () => setFirebaseSession({ ready: true, user: auth.currentUser })
 
-  function loginDemo() {
-    setWishlist(starterWishlist)
-    setDemoMember(starterMember)
-    clearRegisteredCoupons(demoUser.uid) // 테스트 계정은 쿠폰 미등록 상태로 시작
-    storeDemoLogin(true)
-    setDemoSignedIn(true)
-  }
-
   function logout() {
-    if (isDemoUser) {
-      // 테스트 계정의 예시 상태가 다음 방문자에게 남지 않도록 비움
-      setWishlist([])
-      clearRegisteredCoupons(demoUser.uid)
-      const key = cartKeyFor(demoUser.uid)
-      try {
-        localStorage.removeItem(key)
-      } catch {
-        /* 저장소를 사용할 수 없는 경우 */
-      }
-      setCarts(previous => {
-        const next = { ...previous }
-        delete next[key]
-        return next
-      })
-    }
-    storeDemoLogin(false)
-    setDemoSignedIn(false)
     if (firebaseSession.user) return signOut(auth)
   }
 
-  const isDemoUser = !firebaseSession.user && demoSignedIn
-  const user = isDemoUser ? demoUser : firebaseSession.user
-  const ready = firebaseSession.ready || isDemoUser
+  // 테스트 계정도 일반 회원과 같은 Firebase 회원 (예시 데이터 없이 빈 상태에서 시작)
+  const isDemoUser = false
+  const user = firebaseSession.user
+  const ready = firebaseSession.ready
 
-  const [firebaseMember, setFirebaseMember] = useMemberRecord(firebaseSession.user?.uid ?? null)
-  const member = isDemoUser ? { uid: demoUser.uid, status: 'ready', ...demoMember } : firebaseMember
-  const setMember = isDemoUser ? next => setDemoMember(current => ({ ...current, ...next })) : setFirebaseMember
+  const [member, setMember] = useMemberRecord(firebaseSession.user?.uid ?? null)
 
   // Firestore users 문서가 없는 회원(구글 가입 등) → 회원정보 → 배송지 순서로 입력 안내
-  const needsProfile = !isDemoUser && Boolean(firebaseSession.user)
+  const needsProfile = Boolean(firebaseSession.user)
     && member.status === 'ready' && !canSaveMemberProfile(member.profile)
   const onboarding = needsProfile ? (member.profile?.phone ? 'address' : 'profile') : null
 
   // 지금 로그인한 계정의 장바구니
   const cartKey = cartKeyFor(ready ? user?.uid : null)
-  const cartInitial = isDemoUser ? starterCart : {}
+  const cartInitial = {}
   const cart = carts[cartKey] ?? readCart(cartKey, cartInitial)
   function setCart(update) {
     setCarts(previous => {
@@ -208,6 +151,23 @@ export function AccountProvider({ children }) {
       return { ...previous, [cartKey]: typeof update === 'function' ? update(current) : update }
     })
   }
+  // 비회원 때 담은 장바구니는 로그인하면 그 회원 장바구니에 합치고 비회원 장바구니는 비움
+  const signedInUid = ready ? user?.uid : null
+  useEffect(() => {
+    if (!signedInUid) return
+    const guestKey = cartKeyFor(null)
+    const guest = readCart(guestKey)
+    if (!Object.keys(guest).length) return
+    const memberKey = cartKeyFor(signedInUid)
+    setCarts(previous => {
+      const current = previous[memberKey] ?? readCart(memberKey)
+      const merged = { ...current }
+      for (const [id, quantity] of Object.entries(guest)) merged[id] = Math.min(99, (merged[id] || 0) + quantity)
+      return { ...previous, [memberKey]: merged, [guestKey]: {} }
+    })
+    try { localStorage.removeItem(guestKey) } catch { /* 저장소를 사용할 수 없는 경우 */ }
+  }, [signedInUid])
+
   const changedCart = carts[cartKey]
   useEffect(() => {
     if (!changedCart) return
@@ -218,24 +178,28 @@ export function AccountProvider({ children }) {
     }
   }, [cartKey, changedCart])
 
-  const sample = (value) => (isDemoUser ? value : [])
-  const home = homeAddress(member.profile)
+  // 위시리스트 · 최근 본 상품은 계정별로 저장 (상품 상세에서 찜하거나 본 상품)
+  const [wishlist, updateWishlist] = useAccountActivity(user && 'kwangjuyo-wishlist-' + user.uid, [], false, knownKeys)
+  const setWishlist = next => updateWishlist(current => (typeof next === 'function' ? next(current) : next))
   const [recentProducts, setRecentProducts] = useAccountActivity(
     user && 'kwangjuyo-recent-' + user.uid,
-    sample(starterRecentProducts),
+    [],
+    false,
+    knownKeys,
   )
-  const [posts, setPosts] = useAccountActivity(user && 'kwangjuyo-posts-' + user.uid, sample(starterPosts))
+  // 게시글(사진 포함)은 저장 실패 시 알 수 있도록 strict
+  const [posts, setPosts] = useAccountActivity(user && 'kwangjuyo-posts-' + user.uid, [], true)
   const [addresses, setAddresses] = useAccountActivity(
     user && 'kwangjuyo-addresses-' + user.uid,
-    isDemoUser ? starterAddresses : home ? [home] : [],
+    [], // 회원가입 때 입력한 주소는 회원정보(기본정보)에만 저장 · 배송지 관리에는 직접 추가한 배송지만
     false,
-    list => (isDemoUser ? list : list.filter(address => !sampleAddressIds.has(address.id))),
+    list => list.filter(address => !sampleAddressIds.has(address.id)),
   )
   const [orders, setOrders] = useAccountActivity(
     user && 'kwangjuyo-orders-' + user.uid,
-    sample(starterOrders),
+    [],
     true,
-    list => (isDemoUser ? list : list.filter(order => !sampleOrderIds.has(order.id))),
+    list => list.filter(order => !sampleOrderIds.has(order.id)),
   )
   function addOrder(order) {
     if (!user) throw new Error('로그인 상태를 확인해 주세요.')
@@ -245,6 +209,13 @@ export function AccountProvider({ children }) {
   function cancelOrder(id) {
     const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date()).replaceAll('-', '.')
     setOrders(items => items.map(item => (item.id === id ? { ...item, status: '주문취소 중', cancelled: true, cancelledAt: date } : item)))
+  }
+  // 배송취소·교환·반품 신청: 주문 상태를 'OO 요청 중'으로 바꾸고 신청 내용을 주문에 함께 저장
+  function requestOrder(id, type, reason) {
+    const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date()).replaceAll('-', '.')
+    setOrders(items => items.map(item => (item.id === id && !item.request
+      ? { ...item, request: { type, reason, date, previousStatus: item.status }, status: `${type} 요청 중` }
+      : item)))
   }
   const recordProductView = (id) =>
     setRecentProducts((items) => [id, ...items.filter((item) => item !== id)].slice(0, 20))
@@ -256,7 +227,6 @@ export function AccountProvider({ children }) {
         ready,
         firebaseConfigured: Boolean(auth),
         isDemoUser,
-        loginDemo,
         logout,
         member,
         setMember,
@@ -264,6 +234,7 @@ export function AccountProvider({ children }) {
         orders,
         addOrder,
         cancelOrder,
+        requestOrder,
         addresses,
         setAddresses,
         cart,
@@ -304,18 +275,17 @@ export function onboardingRedirect(onboarding, pathname) {
 }
 
 function MemberSession() {
-  const { addresses, setAddresses, isDemoUser, member, onboarding } = useAccount()
-  const [requests, setRequests] = useState(() => (isDemoUser ? starterRequests : []))
+  const { addresses, setAddresses, member, onboarding, orders, requestOrder } = useAccount()
   const navigate = useNavigate()
   const { pathname } = useLocation()
+  // 요청 내역 = 신청이 저장된 주문 (새로고침해도 유지)
+  const requests = orders.filter(order => order.request).map(order => ({
+    id: `${order.id}-${order.request.type}`, order, type: order.request.type, reason: order.request.reason,
+    status: `${order.request.type} 요청 접수 중`, date: order.request.date,
+  }))
 
   function onRequest(order, type, reason) {
-    setRequests((list) => {
-      const id = `${order.id}-${type}`
-      return list.some((entry) => entry.order.id === order.id && entry.type === type)
-        ? list
-        : [{ id, order, type, reason, status: `${type} 요청 접수 중` }, ...list]
-    })
+    requestOrder(order.id, type, reason)
     navigate('/mypage/requests')
   }
 

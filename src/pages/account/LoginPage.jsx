@@ -2,14 +2,13 @@ import { Action, Field, FormMessage, AuthPage, GoogleIcon, redirectTarget } from
 import { useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAccount } from './AccountContext'
-import { authError, login, loginWithGoogle, resetPassword } from '../../service/authActions'
+import { authError, isTestAccount, login, loginTestAccount, loginWithGoogle, resetPassword, testAccount } from '../../service/authActions'
 
-const demoEmail = 'demo@example.test'
-
-const demoPassword = 'GJ-e752c4cfb5ce2bbd!'
+const demoEmail = testAccount.email
+const demoPassword = testAccount.password
 
 export function LoginPage() {
-  const { user, ready, firebaseConfigured, loginDemo } = useAccount()
+  const { user, ready, firebaseConfigured, setMember } = useAccount()
   const { state } = useLocation()
   const [mode, setMode] = useState('login')
   const [busy, setBusy] = useState(false)
@@ -33,9 +32,10 @@ export function LoginPage() {
         await resetPassword(email.trim())
         setMessage({ text: '등록된 계정으로 비밀번호 재설정 안내를 보냈습니다.' })
       } else {
-        if (email.trim().toLowerCase() === demoEmail && password === demoPassword) {
-          event.currentTarget.reset()
-          loginDemo()
+        if (isTestAccount(email, password)) {
+          // 테스트 계정도 Firebase 회원으로 로그인 (처음이면 회원가입과 같이 만들고 회원정보 저장)
+          const created = await loginTestAccount()
+          if (created) setMember(created)
         } else await login(email.trim(), password)
       }
     } catch (error) {

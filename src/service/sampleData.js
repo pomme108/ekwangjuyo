@@ -58,7 +58,14 @@ export function homeAddress(profile) {
 export const blankAddress = { label: '', recipient: '', phone: '', postcode: '', address: '', detail: '', primary: false }
 export const money = value => new Intl.NumberFormat('ko-KR').format(value) + '원'
 
+// 장바구니 담기: 이미 담긴 상품(같은 색상)이면 수량 +1 (최대 99)
 export function addToCart(cart, ids) {
+  const next = { ...cart }
+  ids.forEach(id => { next[id] = Math.min(99, (next[id] || 0) + 1) })
+  return next
+}
+// 바로 구매용: 장바구니에 없을 때만 1개로 담음 (이미 있으면 그 수량 유지)
+export function ensureInCart(cart, ids) {
   return { ...Object.fromEntries(ids.map(id => [id, 1])), ...cart }
 }
 

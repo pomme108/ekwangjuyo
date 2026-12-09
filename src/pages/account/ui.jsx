@@ -4,11 +4,14 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { onboardingRedirect, useAccount } from './AccountContext'
 import './scss/member-profile.scss'
 import { money } from '../../service/sampleData'
+import { findProduct } from '../../service/accountProducts'
+
+// 상품 → 상품 상세 주소 (예전 주문처럼 주소가 없으면 상품번호로 찾음)
+export const productLink = product => product?.link || findProduct(product?.id)?.link || null
 
 const accountNav = [
   ['/mypage/orders', '주문·배송 조회'],
   ['/wishlist', '위시리스트'],
-  ['/cart', '장바구니'],
   ['/mypage/benefits', '쿠폰·적립금'],
   ['/mypage/profile', '회원정보 수정'],
   ['/mypage/recent', '최근 본 상품'],
@@ -155,11 +158,13 @@ export function Check({ children, inputRef, ...props }) {
   )
 }
 
-export function ProductPhoto({ product, inline = false }) {
+export function ProductPhoto({ product, inline = false, onOpen, to }) {
   const [missing, setMissing] = useState(false)
-  const Wrapper = inline ? 'span' : 'div'
+  const Wrapper = to ? Link : onOpen ? 'button' : inline ? 'span' : 'div'
+  const extra = to ? { to, 'aria-label': product.name + ' 상품 보기' }
+    : onOpen ? { type: 'button', onClick: onOpen, 'aria-label': product.name + ' 상세보기' } : {}
   return (
-    <Wrapper className="account-product-photo">
+    <Wrapper className="account-product-photo" {...extra}>
       {!missing && <img src={product.image} alt="" onError={() => setMissing(true)} />}
     </Wrapper>
   )
@@ -218,12 +223,12 @@ export function SelectAll({ ids, selection, onChange }) {
   )
 }
 
-export function ProductInfo({ product, price, children }) {
+export function ProductInfo({ product, price, children, onOpen }) {
   return (
     <div className="account-product-info">
-      <ProductPhoto product={product} />
+      <ProductPhoto product={product} onOpen={onOpen} />
       <div>
-        <h2>{product.name}</h2>
+        <h2>{onOpen ? <button type="button" className="account-product-info__name" onClick={onOpen}>{product.name}</button> : product.name}</h2>
         {price != null && <strong className="account-product-price">{price}</strong>}
         {product.option && <p>{product.option}</p>}
         {children}
@@ -236,9 +241,9 @@ export function ProductInfo({ product, price, children }) {
 export function OrderProduct({ order, summary, children, links, caption }) {
   return (
     <div className="account-order-product">
-      <ProductPhoto product={order.product} />
+      <ProductPhoto product={order.product} to={productLink(order.product)} />
       <div>
-        <strong>{order.product.name}{order.items?.length > 1 ? " 외 " + (order.items.length - 1) + "종" : ""}</strong>
+        <strong>{productLink(order.product) ? <Link className="account-product-link" to={productLink(order.product)}>{order.product.name}</Link> : order.product.name}{order.items?.length > 1 ? " 외 " + (order.items.length - 1) + "종" : ""}</strong>
         <p>
           {summary ? order.status : '수량 ' + (order.items?.reduce((sum, item) => sum + item.quantity, 0) ?? 1)} · {money(order.total ?? order.product.price)}
         </p>
@@ -246,8 +251,11 @@ export function OrderProduct({ order, summary, children, links, caption }) {
           <details className="account-order-items">
             <summary>구매상품 <span aria-hidden="true" /></summary>
             <ul>
-              {order.items.map(({ product, quantity }) => (
-                <li key={product.id}>{product.name} · {quantity}개</li>
+              {order.items.map(({ product, quantity }, index) => (
+                <li key={product.id + '-' + index}>
+                  {productLink(product) ? <Link className="account-product-link" to={productLink(product)}>{product.name}</Link> : product.name}
+                  {product.option ? ' (' + product.option + ')' : ''} · {quantity}개
+                </li>
               ))}
             </ul>
           </details>
@@ -269,7 +277,8 @@ export function redirectTarget(value) {
     '/community/faq?category=' + encodeURIComponent('결제'),
   ]
   return typeof value === 'string' && (
-    value === '/wishlist' || /^\/mypage(?:\/|$)/.test(value) || supportDestinations.includes(value)
+    value === '/wishlist' || value === '/cart' || /^\/mypage(?:\/|$)/.test(value) || supportDestinations.includes(value)
+    || /^\/products\/detail\/[^/?#]+$/.test(value)
   ) ? value : '/mypage'
 }
 
@@ -299,6 +308,9 @@ export const requestOptions = {
 export const requestLabels = { 주문취소: '주문취소', 반품: '반품 신청', 취소: '배송취소 신청', 교환: '교환 신청' }
 
 export const requestsPath = '/mypage/requests'
+
+// 붉은 글씨로 보여 줄 주문 상태: 주문취소 중 · 취소 요청 중 · 반품 요청 중
+export const cancelLike = order => Boolean(order?.cancelled) || ['취소', '반품'].includes(order?.request?.type)
 
 export const myCrumbs = [['/mypage', '마이페이지']]
 

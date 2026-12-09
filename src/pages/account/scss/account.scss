@@ -1715,5 +1715,245 @@ body:has(.site-search[open]) { overflow: hidden; }
 }
 
 // 푸터와 바로 위 콘텐츠 간격 = 페이지 하단 여백만 (PC 140 · 태블릿 80 · 모바일 60)
-.account-page .account-content > :last-child,
-.account-page .account-content > :last-child > :last-child { margin-bottom: 0; }
+// (팝업 dialog는 제외 — 아래 여백을 0으로 만들면 화면 아래쪽에 붙어 뜸)
+.account-page .account-content > :last-child:not(dialog),
+.account-page .account-content > :last-child:not(dialog) > :last-child:not(dialog) { margin-bottom: 0; }
+
+// 마이페이지 · 적립금·예치금: 피그마처럼 4칸을 같은 너비로 맞추고, 금액 아래 구분선 / 블록 아래 간격은 다른 블록과 같은 32
+.account-page--revised {
+  .dashboard-points {
+    min-height: 0;
+    padding-bottom: 21px;
+
+    .dashboard-info-grid {
+      column-gap: 0;
+      margin: 27px 0 0;
+      padding-bottom: 21px;
+      border-bottom: 1px solid #edeef1;
+    }
+
+    > p { margin: 0; font-size: 14px; line-height: 24px; color: var(--account-muted); }
+    .dashboard-info-grid + p { margin-top: 18px; }
+    > p + p { margin-top: 8px; }
+  }
+
+  .dashboard-more { margin-top: 0; }
+  .dashboard-more .account-recent { min-height: 0; }
+}
+@media (max-width: 800px) {
+  .account-page--revised .dashboard-points .dashboard-info-grid { gap: 16px; }
+}
+
+// 주문 상세: 요청(주문취소·배송취소·교환·반품)은 제목 줄 오른쪽 글씨 링크
+.account-page--revised .order-detail-heading { align-items: center; }
+.account-page--revised .order-detail-heading__links {
+  gap: 15px;
+  margin: 0 0 0 auto;
+}
+
+// 위시리스트 · 장바구니: 전체삭제 · 선택삭제는 전체 선택 줄 오른쪽 글씨 링크
+.account-page--revised .account-selection__delete-links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: auto;
+
+  .account-action {
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--account-muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .account-action:not(:disabled):hover { color: var(--account-ink); text-decoration: underline; }
+  .account-action:disabled { background: none; color: #b3b6bb; cursor: default; }
+}
+
+// 장바구니: 국내배송 · 해외배송은 목록 아래 왼쪽
+.account-page--revised .account-cart__shipping-row {
+  justify-content: flex-start;
+  padding-right: 0;
+  .account-cart__shipping { margin: 0; }
+}
+
+// 위시리스트: 목록 아래 구분선은 선택 상품·담기 줄 위로
+.account-page--revised .account-selection--wish .account-selection__bottom {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--account-line);
+}
+@media (max-width: 800px) {
+  .account-page--revised .account-selection--wish .account-selection__bottom { margin-top: 20px; padding-top: 20px; }
+}
+
+// 선택칸(앞번호·년월일 등) 펼침 화살표: 오른쪽 끝에서 16px 띄움 (피그마 '공통 / 펼침 화살표'와 같은 위치)
+:is(.account-page, .account-auth, .checkout) select:not([multiple]):not([size]) {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23111111' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 10px 6px;
+}
+// 회원정보 조회 상태(수정 불가)는 화살표 없이 값만
+:is(.account-page, .account-auth) .member-profile__body:disabled select:not([multiple]):not([size]) { background-image: none; padding-right: 15px; }
+
+// 입력칸 포커스: 바깥 테두리(두 줄) 대신 입력칸 안쪽 테두리를 두껍게
+:is(.account-page, .account-auth, .checkout) :is(input:not([type='checkbox']):not([type='radio']), select, textarea):focus {
+  outline: none;
+  border-color: var(--account-navy);
+  box-shadow: inset 0 0 0 1px var(--account-navy);
+}
+
+// 위시리스트: 상품 사진·이름을 누르면 상품 상세로 이동 (버튼이지만 보이는 모양은 그대로)
+.account-product-info__name { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.account-product-info__name:hover { text-decoration: underline; }
+button.account-product-photo { padding: 0; border: 0; background: none; cursor: pointer; }
+.wish-product-detail { display: block; }
+
+// 위시리스트: 색상이 있는 상품은 가격 아래에서 색상 선택
+.account-page .account-wish-color {
+  display: block;
+  width: min(100%, 220px);
+  height: 36px;
+  margin-top: 10px;
+  padding: 0 40px 0 12px;
+  border: 1px solid var(--account-line);
+  border-radius: 4px;
+  background-color: #fff;
+  color: var(--account-ink);
+  font-size: 14px;
+}
+@media (max-width: 800px) {
+  .account-page .account-wish-color { height: 32px; font-size: 12px; }
+}
+
+// 위시리스트 · 장바구니: 전체삭제는 붉은 글씨
+.account-page--revised .account-selection__delete-links .account-action:first-child:not(:disabled) { color: #8a342b; font-weight: 600; }
+
+// 쿠폰등록: 입력칸은 피그마처럼 흰 배경 · 버튼과 같은 높이 48, 안내문은 입력칸 묶음 가운데 (모바일은 왼쪽)
+.account-page--revised .account-coupon-register {
+  input { height: 48px; background: #fff; color: var(--account-ink); }
+  .account-action { height: 48px; min-height: 48px; }
+  p { text-align: center; }
+}
+@media (max-width: 800px) {
+  .account-page--revised .account-coupon-register p { text-align: left; }
+}
+
+// 마이페이지 적립금·예치금 안내문: 줄 간격 8 · 가운데 정렬 (모바일은 왼쪽 정렬)
+.account-page--revised .dashboard-points > p { text-align: center; }
+@media (max-width: 800px) {
+  .account-page--revised .dashboard-points > p { text-align: left; }
+}
+
+// 한글 문장이 단어 중간에서 끊기지 않도록 (띄어쓰기 단위로 줄바꿈)
+.account-page,
+.account-auth,
+.checkout { word-break: keep-all; overflow-wrap: break-word; }
+
+// 요청 내역 제목과 '전체 N건'은 글자 밑선(베이스라인)에 맞춤
+.account-page--revised .account-request-list .account-section-heading { align-items: baseline; }
+
+// 주문 목록 '구매상품' 펼침: 상품 이름 사이 간격 넓힘
+.account-order-items > ul { gap: 10px; margin-top: 12px; }
+
+// 상품 이름 · 사진 → 상품 상세로 이동
+.account-product-link { color: inherit; }
+.account-product-link:hover { text-decoration: underline; }
+a.account-product-photo { display: grid; }
+
+// 주문 상세: 주문한 상품을 하나씩 모두 표시 (상품 사이 구분선)
+.account-page--revised .account-detail .order-detail-product .order-detail-item + .order-detail-item { border-top: 1px solid var(--account-line); }
+.account-page--revised .order-detail-item small { display: block; margin-top: 6px; font-size: 14px; }
+
+// 구매상품 펼침: 화살표를 글씨에서 조금 더 띄움 · 펼친 목록과 아래 신청 링크 사이도 위(구매상품↔목록)와 같은 12
+.account-order-items summary { gap: 10px; }
+.account-page--revised .account-order-items + .account-product-links { margin-top: 12px; }
+
+// 마이페이지 적립금·예치금 안내문: 줄 사이 간격 줄임
+.account-page--revised .dashboard-points {
+  .dashboard-info-grid + p { margin-top: 14px; }
+  > p + p { margin-top: 2px; }
+}
+
+// 게시글 작성: 사진 첨부 (최대 3장) · 게시글 사진
+.account-post-form__photos ul,
+.account-post__photos { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
+.account-post-form__photos li,
+.account-post__photos li { position: relative; width: 96px; aspect-ratio: 1; border: 1px solid var(--account-line); border-radius: 4px; overflow: hidden; background: #fff; }
+.account-post-form__photos img,
+.account-post__photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.account-post-form__photos li > button {
+  position: absolute; top: 4px; right: 4px; display: grid; place-items: center;
+  width: 22px; height: 22px; border-radius: 50%; background: rgb(0 0 0 / 55%); color: #fff; font-size: 14px; line-height: 1;
+}
+.account-post-form__photo-add {
+  display: grid; place-content: center; justify-items: center; gap: 2px; width: 100%; height: 100%;
+  color: var(--account-muted); font-weight: 400; cursor: pointer;
+  input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  span { font-size: 24px; line-height: 1; }
+  small { font-size: 12px; }
+  &:has(input:focus-visible) { outline: 2px solid var(--account-navy); outline-offset: -2px; }
+}
+.account-post__photos { margin-top: 16px; }
+@media (max-width: 800px) {
+  .account-post-form__photos li, .account-post__photos li { width: 80px; }
+}
+
+// 게시글 작성·수정: 취소 · 저장 버튼 나란히 (같은 크기)
+.account-post-form__actions { display: flex; justify-content: center; gap: 12px; }
+.account-post-form__actions > .account-action { flex: 0 1 208px; min-width: 0; }
+@media (max-width: 800px) {
+  .account-post-form__actions { gap: 8px; }
+  .account-post-form__actions > .account-action { flex: 1; }
+}
+
+// 나의 게시글: 첨부 사진 눌러서 크게 보기
+.account-post__photos li > button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.account-post__product a.account-product-photo { flex: none; }
+.account-photo-viewer {
+  position: fixed;
+  inset: 0;
+  max-width: min(100vw - 136px, 960px);
+  max-height: 88vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+
+  &::backdrop { background: rgb(0 0 0 / 75%); }
+  img { display: block; max-width: min(100vw - 136px, 960px); max-height: 82vh; object-fit: contain; border-radius: 4px; }
+  button { position: absolute; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgb(0 0 0 / 55%); color: #fff; cursor: pointer; }
+  &__close { top: -44px; right: 0; width: 36px; height: 36px; font-size: 22px; }
+  // 이전·다음: 사진 바깥 양옆, 네모 배경
+  &__prev, &__next { top: 50%; width: 44px; height: 44px; margin-top: -22px; border-radius: 4px; font-size: 26px; }
+  &__prev { left: -56px; }
+  &__next { right: -56px; }
+  &__count { margin: 8px 0 0; color: #fff; font-size: 14px; text-align: center; }
+}
+
+// 게시글 작성: 구매 상품 · 별점은 두 줄 · 내용 칸은 넉넉히 펼친 높이로 시작
+.account-post-form__row { display: grid; gap: inherit; }
+.account-post-form textarea { min-height: 330px; }
+@media (max-width: 800px) {
+  .account-post-form textarea { min-height: 240px; }
+}
+
+// 배송지 추가: 맨 위 '내 주소 입력' (회원정보 주소로 채우기)
+.account-address-form__mine { margin-bottom: 20px; }
+.account-address-form__mine .account-check { font-size: 14px; }
+
+// 주문 목록 '구매상품' 펼침: 목록 마지막 상품 ↔ 아래 배송취소·교환 신청 글씨 간격을
+// 위(구매상품 ↔ 목록)와 같게 (링크 버튼 높이 30 안의 여백까지 맞춰 눈에 보이는 간격 동일)
+.account-page--revised .account-orders .account-order-product > div:not(.account-product-photo):not(.account-order-product__actions) > .account-order-items[open] + .account-product-links {
+  margin-top: 10px;
+  padding-top: 0;
+}
