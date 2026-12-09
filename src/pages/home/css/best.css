@@ -165,6 +165,7 @@
 .best__item--1 img {
   height: 398.84%;
   top: -298.84%;
+  transform-origin: center 87.46%;
 }
 .best__item--2 {
   left: 73.33%;

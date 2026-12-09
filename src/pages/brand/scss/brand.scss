@@ -58,7 +58,7 @@
   .about-hero {
     position: relative;
     min-height: 320px;
-    height: clamp(320px, 38vw, 800px);
+    height: clamp(293px, 34.77vw, 732px);
     display: grid;
     place-items: center;
     isolation: isolate;
@@ -90,7 +90,7 @@
       }
 
       p {
-        color: var(--color-neutral-light-gray);
+        color: var(--color-neutral-white);
         font-weight: 300;
         margin-top: 1.25em;
       }
@@ -1676,7 +1676,7 @@
 
   .brand-detail__heading {
     padding-bottom: clamp(16px, 1.04vw, 20px);
-    border-bottom: 1px solid var(--color-neutral-medium-gray-1);
+    border-bottom: 1px solid var(--color-neutral-light-gray);
 
     h1 {
       font-family: 'Noto Serif KR', serif;
@@ -2436,7 +2436,7 @@ $brand-mobile: 767px;
       line-height: var(--brand-title-line);
       font-weight: var(--brand-title-weight);
       padding-bottom: var(--brand-heading-gap);
-      border-bottom: 2px solid var(--color-neutral-medium-gray-1);
+      border-bottom: 2px solid var(--color-neutral-light-gray);
       letter-spacing: 0;
     }
   }
@@ -4722,5 +4722,184 @@ $brand-mobile: 767px;
   @media (max-width: $brand-mobile) {
     grid-template-columns: minmax(0, 1fr);
     column-gap: 0;
+  }
+}
+
+// About interaction — IntersectionObserver
+.about-page {
+  --about-ease: cubic-bezier(.22, 1, .36, 1);
+
+  @media (prefers-reduced-motion: no-preference) {
+
+    h2.motion-ready,
+    .about-process__row.motion-ready,
+    .about-heritage .about-split.motion-ready>h2,
+    .about-heritage .about-split.motion-ready>div,
+    .about-history__heading.motion-ready h2,
+    .about-history__heading.motion-ready p,
+    .about-closing__copy.motion-ready>h3,
+    .about-closing__copy.motion-ready>p,
+    .about-research>h2.motion-ready+p,
+    .about-design>.brand-inner>h2.motion-ready+p {
+      opacity: 0;
+      translate: 0 36px;
+      transition: opacity 1.15s var(--about-ease), translate 1.15s var(--about-ease);
+    }
+
+    h2.motion-ready.motion-visible,
+    .about-process__row.motion-ready.motion-visible,
+    .about-heritage .about-split.motion-visible>h2,
+    .about-heritage .about-split.motion-visible>div,
+    .about-history__heading.motion-visible h2,
+    .about-history__heading.motion-visible p,
+    .about-closing__copy.motion-visible>h3,
+    .about-closing__copy.motion-visible>p,
+    .about-research>h2.motion-visible+p,
+    .about-design>.brand-inner>h2.motion-visible+p {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    // Titles first, descriptions follow independently.
+    .about-heritage .about-split.motion-ready>div,
+    .about-history__heading.motion-ready p,
+    .about-closing__copy.motion-ready>p,
+    .about-research>h2.motion-ready+p,
+    .about-design>.brand-inner>h2.motion-ready+p {
+      transition-delay: .25s;
+    }
+
+    .about-heritage .about-split.motion-ready>h2,
+    .about-heritage .about-split.motion-ready>div {
+      transition-duration: .85s;
+    }
+
+    .about-heritage__gallery.motion-ready {
+      >img {
+        opacity: 0;
+        translate: var(--piece-x, 0px) var(--piece-y, 0px);
+        transition: opacity 1.55s var(--about-ease), translate 1.55s var(--about-ease);
+
+        &:nth-child(1) {
+          --piece-x: -36px;
+          transition-delay: .15s;
+        }
+
+        &:nth-child(2) {
+          --piece-y: -30px;
+          transition-delay: .50s;
+        }
+
+        &:nth-child(3) {
+          --piece-y: 30px;
+          transition-delay: .85s;
+        }
+
+        &:nth-child(4) {
+          --piece-x: 36px;
+          transition-delay: 1.20s;
+        }
+      }
+
+      &.motion-visible>img {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .about-history__track.motion-ready {
+      .about-history__item {
+        @for $i from 1 through 4 {
+          &:nth-child(#{$i}) {
+            --line-delay: #{($i - 1) * .45}s;
+            --group-delay: #{1.9 + ($i - 1) * .5}s;
+          }
+        }
+
+        .about-history__point::before {
+          scale: 0 1;
+          transform-origin: left center;
+          transition: scale .45s linear var(--line-delay, 0s);
+        }
+
+        .about-history__photo,
+        .about-history__content {
+          visibility: hidden;
+          opacity: 0;
+          translate: 0 24px;
+          transition: none;
+        }
+
+        .about-history__point::after,
+        .about-history__point span {
+          visibility: hidden;
+          opacity: 0;
+          transition: none;
+        }
+      }
+
+      &.motion-visible {
+        .about-history__point::before {
+          scale: 1 1;
+        }
+
+        .about-history__photo,
+        .about-history__content {
+          animation: about-history-group-in 1.05s var(--about-ease) var(--group-delay, 1.9s) both;
+        }
+
+        .about-history__point::after,
+        .about-history__point span {
+          animation: about-history-marker-in .9s ease var(--group-delay, 1.9s) both;
+        }
+      }
+    }
+  }
+}
+
+@keyframes about-history-group-in {
+  from {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 24px;
+  }
+
+  to {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes about-history-marker-in {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  to {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+// Journal & News title interaction
+@keyframes brand-heading-rise {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .brand-page.brand-journal .brand-heading h1,
+  .brand-page.brand-news .brand-heading h1 {
+    animation: brand-heading-rise 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
   }
 }

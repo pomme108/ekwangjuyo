@@ -1,0 +1,23 @@
+.rolling-text {
+  display: inline-block;
+  overflow: hidden;
+}
+.rolling-text__track {
+  position: relative;
+  display: block;
+}
+.rolling-text__copy {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rolling-text__track {
+    transition: transform 0.32s ease-in-out;
+  }
+  a:is(:hover, :focus-visible) .rolling-text__track {
+    transform: translateY(-100%);
+  }
+}

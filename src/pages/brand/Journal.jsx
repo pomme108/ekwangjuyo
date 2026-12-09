@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { BrandHeading, BrandPhoto, BrandListing } from './BrandCommon'
 import { Link } from 'react-router-dom'
 
@@ -50,6 +50,18 @@ const categories = ['ALL STORIES', 'DESIGN', 'CRAFT', 'LIVING']
 
 export const Journal = () => {
   const [slide, setSlide] = useState(1)
+  const [direction, setDirection] = useState(0)
+  const moving = useRef(false)
+  const timer = useRef(null)
+  useEffect(() => () => clearTimeout(timer.current), [])
+  const finishMove = () => {
+    if (!moving.current) return
+    clearTimeout(timer.current)
+    moving.current = false
+    setSlide(i => (i + movingDelta.current + featured.length) % featured.length)
+    setDirection(0)
+  }
+  const movingDelta = useRef(0)
   const [category, setCategory] = useState(categories[0])
   const [sort, setSort] = useState('latest')
   const [page, setPage] = useState(1)
@@ -73,7 +85,21 @@ export const Journal = () => {
       move(dx < 0 ? 1 : -1)
     }
   }
-  const move = delta => setSlide(i => (i + delta + featured.length) % featured.length)
+  const move = delta => {
+    if (moving.current || !delta) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setSlide(i => (i + delta + featured.length) % featured.length)
+      return
+    }
+    moving.current = true
+    movingDelta.current = delta
+    setDirection(delta)
+    timer.current = setTimeout(finishMove, 950)
+  }
+  const goTo = i => {
+    if (i === slide) return
+    move((i - slide + featured.length) % featured.length === 1 ? 1 : -1)
+  }
   const filtered = stories.filter(item =>
     category === 'ALL STORIES' || item.category === category)
 
@@ -96,6 +122,13 @@ export const Journal = () => {
     <BrandHeading title="매거진" />
     <section className="brand-featured" aria-label="추천 매거진">
       <div className="brand-featured__track"
+        style={{
+          transform: `translateX(calc(-50% - ${direction} * (var(--slide-width) + var(--slide-gap))))`,
+          transition: direction ? 'transform 850ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
+        }}
+        onTransitionEnd={e => {
+          if (e.target === e.currentTarget && e.propertyName === 'transform') finishMove()
+        }}
         onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
         onTouchCancel={() => { swipeStart.current = null }}
         onClickCapture={e => {
@@ -104,9 +137,9 @@ export const Journal = () => {
             e.preventDefault()
             e.stopPropagation()
           }
-        }}>{[-1, 0, 1].map(offset => {
+        }}>{[-2, -1, 0, 1, 2].map(offset => {
         const item = featured[(slide + offset + featured.length) % featured.length]
-        return <article key={item.id} className="brand-featured__slide" aria-hidden={offset !== 0}>
+        return <article key={offset} className="brand-featured__slide" style={{ flexShrink: 0, pointerEvents: offset === 0 && !direction ? undefined : 'none' }} aria-hidden={offset !== 0}>
           <div className="brand-featured__image">
             <BrandPhoto key={item.image} src={item.image} fallback={item.fallback} />
           </div>
@@ -127,20 +160,21 @@ export const Journal = () => {
       </div>
       <button className="brand-featured__prev"
         type="button"
-        onClick={() => move(-1)} aria-label="이전 추천 이야기">
+        disabled={!!direction} onClick={() => move(-1)} aria-label="이전 추천 이야기">
         <img src="/images/icon/promotion-arrow.svg" alt="" />
       </button>
       <button className="brand-featured__next"
         type="button"
-        onClick={() => move(1)} aria-label="다음 추천 이야기">
+        disabled={!!direction} onClick={() => move(1)} aria-label="다음 추천 이야기">
         <img src="/images/icon/promotion-arrow.svg" alt="" />
       </button>
       <nav className="brand-featured__pagination" aria-label="추천 이야기 선택">
         {featured.map((item, i) => (
           <button key={item.id} type="button"
             aria-label={`${i + 1}번째 추천 이야기`}
+            disabled={!!direction}
             aria-current={slide === i ? 'true' : undefined}
-            onClick={() => setSlide(i)} />
+            onClick={() => goTo(i)} />
         ))}
       </nav>
     </section>

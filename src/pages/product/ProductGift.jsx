@@ -1,20 +1,26 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ProductIntro } from './ProductIntro'
 import { ProductNav } from './ProductNav'
 import { ProductGiftCard, ProductGiftSort } from './ProductGiftCard'
 import { giftProducts } from './product-gift-data'
+import './scss/product-gift.scss'
 
 const sortProducts = {
   newest: () => 0,
   name: (first, second) => first.name.localeCompare(second.name, 'ko'),
   lowest: (first, second) => first.price - second.price,
-  highest: (first, second) => second.price - first.price
+  highest: (first, second) => second.price - first.price,
 }
+
+const priceOptions = ['전체', '1~5만원대', '5~10만원대', '10~20만원대', '20만원 이상']
+const purposeOptions = ['전체', '결혼', '집들이', '선물', '명절']
 
 export const ProductGift = () => {
   const [price, setPrice] = useState(0)
   const [purpose, setPurpose] = useState('전체')
   const [sort, setSort] = useState('newest')
+
   const visibleProducts = giftProducts
     .filter(item => !price || item.priceGroups?.includes(price))
     .filter(item => purpose === '전체' || item.purposes?.includes(purpose))
@@ -25,21 +31,39 @@ export const ProductGift = () => {
       <ProductIntro breadcrumb="선물세트">
         <ProductGiftBanner />
       </ProductIntro>
+
       <ProductNav />
+
       <section className="product-gift__section" aria-labelledby="gift-heading">
         <div className="product-gift__heading">
           <h1 id="gift-heading">선물세트</h1>
           <p>전통의 깊이부터 현대의 감각까지, 광주요가 담아낸 아름다움.</p>
         </div>
+
         <div id="gift-products">
-          <ProductGiftFilter price={price} purpose={purpose} onPrice={setPrice} onPurpose={setPurpose} />
-          <ProductGiftSort sort={sort} count={visibleProducts.length} onSort={setSort} />
+          <ProductGiftFilter
+            price={price}
+            purpose={purpose}
+            onPrice={setPrice}
+            onPurpose={setPurpose}
+          />
+
+          <ProductGiftSort
+            sort={sort}
+            count={visibleProducts.length}
+            onSort={setSort}
+          />
+
           {visibleProducts.length > 0 ? (
             <div className="product-gift__grid">
-              {visibleProducts.map(item => <ProductGiftCard key={item.id} item={item} />)}
+              {visibleProducts.map(item => (
+                <ProductGiftCard key={item.id} item={item} />
+              ))}
             </div>
           ) : (
-            <p className="product-gift__empty">선택한 조건에 맞는 상품이 없어요.</p>
+            <p className="product-gift__empty">
+              선택한 조건에 맞는 상품이 없어요.
+            </p>
           )}
         </div>
       </section>
@@ -49,25 +73,39 @@ export const ProductGift = () => {
 
 export const ProductGiftBanner = () => (
   <div className="product-gift-banner">
-    <div className="product-gift-banner__offers" aria-label="연말 선물 추천">
+    <Link className="product-gift-banner__offers" to="/products/gift/year-end">
       <strong>연말 GIFT 추천</strong>
-      <div className="product-gift-banner__offer">추천 GIFT 제품 <span>~24%</span></div>
-      <div className="product-gift-banner__offer">담 시리즈 <span>~20%</span></div>
-      <div className="product-gift-banner__offer">선 시리즈 <span>~35%</span></div>
-    </div>
-    <img className="product-gift-banner__snow" src="/images/product/gift/snow.svg" alt="" />
+
+      <div className="product-gift-banner__offer">
+        추천 GIFT 제품 <span>~24%</span>
+      </div>
+      <div className="product-gift-banner__offer">
+        담 시리즈 <span>~20%</span>
+      </div>
+      <div className="product-gift-banner__offer">
+        선 시리즈 <span>~35%</span>
+      </div>
+    </Link>
+
+    <img
+      className="product-gift-banner__snow"
+      src="/images/product/gift/snow.svg"
+      alt=""
+    />
+
     <div className="product-gift-banner__boxes" aria-hidden="true">
       <img src="/images/product/gift/boxes.png" alt="" />
+
       {Array.from({ length: 18 }, (_, index) => (
         <span
           className="product-gift-banner__box-flake"
           key={index}
           style={{
-            '--flake-left': (5 + index * 31 % 89) + '%',
-            '--flake-size': (2 + index % 3) + 'px',
-            '--flake-top': (4 + index * 23 % 91) + '%',
-            '--flake-duration': (2.5 + index % 3 * 0.5) + 's',
-            '--flake-delay': (-index * 0.43) + 's',
+            '--flake-left': `${5 + (index * 31) % 89}%`,
+            '--flake-size': `${2 + index % 3}px`,
+            '--flake-top': `${4 + (index * 23) % 91}%`,
+            '--flake-duration': `${2.5 + (index % 3) * 0.5}s`,
+            '--flake-delay': `${-index * 0.43}s`,
           }}
         />
       ))}
@@ -75,21 +113,35 @@ export const ProductGiftBanner = () => (
   </div>
 )
 
-const priceOptions = ['전체', '1~5만원대', '5~10만원대', '10~20만원대', '20만원 이상']
-const purposeOptions = ['전체', '결혼', '집들이', '선물', '명절']
-
 export const ProductGiftFilter = ({ price, purpose, onPrice, onPurpose }) => (
   <div className="product-gift-filter">
     <div className="product-gift-filter__row" role="group" aria-label="가격대">
       <strong>가격대</strong>
+
       {priceOptions.map((label, index) => (
-        <button key={label} type="button" aria-pressed={price === index} onClick={() => onPrice(index)}>{label}</button>
+        <button
+          key={label}
+          type="button"
+          aria-pressed={price === index}
+          onClick={() => onPrice(index)}
+        >
+          {label}
+        </button>
       ))}
     </div>
+
     <div className="product-gift-filter__row" role="group" aria-label="선물 목적">
       <strong>선물 목적</strong>
+
       {purposeOptions.map(label => (
-        <button key={label} type="button" aria-pressed={purpose === label} onClick={() => onPurpose(label)}>{label}</button>
+        <button
+          key={label}
+          type="button"
+          aria-pressed={purpose === label}
+          onClick={() => onPurpose(label)}
+        >
+          {label}
+        </button>
       ))}
     </div>
   </div>

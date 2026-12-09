@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useLayoutEffect, useRef } from 'react'
 import { BrandBreadcrumb } from './BrandCommon'
 import { RollingText } from '../../components/layout/RollingText';
 
@@ -104,8 +105,47 @@ function Photo({ name, alt = '', className = '' }) {
   return <img className={`about-photo ${className}`} src={`/images/brand/about/${name}`} alt={alt} loading="lazy" />
 }
 export const About = () => {
+  const aboutRef = useRef(null)
+
+  useLayoutEffect(() => {
+    const root = aboutRef.current
+    if (!root || !('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const targets = root.querySelectorAll([
+      '.about-heritage .about-split', '.about-heritage__gallery',
+      '.about-history__heading', '.about-history__track',
+      '.about-research > h2', '.about-process__header h2',
+      '.about-process__row', '.about-design > .brand-inner > h2',
+      '.about-closing > h2', '.about-closing__copy',
+    ].join(', '))
+
+    const makeObserver = (bottom) => new IntersectionObserver((entries, observer) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return
+        target.classList.add('motion-visible')
+        observer.unobserve(target)
+      })
+    }, { threshold: 0, rootMargin: `0px 0px -${bottom}px 0px` })
+
+    const earlyObserver = makeObserver(Math.round(window.innerHeight * .08))
+    const observer = makeObserver(Math.round(window.innerHeight * .22))
+
+    targets.forEach(target => {
+      target.classList.add('motion-ready')
+      const early = target.closest('.about-heritage')
+      ;(early ? earlyObserver : observer).observe(target)
+    })
+
+    return () => {
+      earlyObserver.disconnect()
+      observer.disconnect()
+      targets.forEach(target => target.classList.remove('motion-ready', 'motion-visible'))
+    }
+  }, [])
+
   return (
-    <main className="about-page">
+    <main className="about-page" ref={aboutRef}>
       <section className="about-hero" aria-labelledby="about-title">
         <img src={`/images/brand/about/${assets.hero}`} alt="" />
         <div className="about-hero__text">

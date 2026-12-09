@@ -69,12 +69,16 @@
   }
 
   .faq-answer {
+    box-sizing: border-box;
+    max-width: calc(1310px + var(--faq-category-width) + 2 * var(--faq-row-inset));
     margin: 0;
     padding: 14px var(--faq-row-inset) 22px calc(var(--faq-row-inset) + var(--faq-category-width));
     font-size: 20px;
     font-weight: 500;
     line-height: 30px;
     white-space: pre-line;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   .faq-empty {

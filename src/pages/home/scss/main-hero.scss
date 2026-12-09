@@ -75,3 +75,63 @@
   font-weight: 600;
   text-align: center;
 }
+
+@media (min-width: 1201px) {
+  .main-hero__controls {
+    bottom: 28px;
+    width: 520px;
+    height: 92px;
+
+    .story-timeline__chapters,
+    .story-timeline__track {
+      left: 76px;
+      width: 368px;
+    }
+
+    .story-timeline__track {
+      top: 33px;
+      height: 1.5px;
+    }
+
+    .story-timeline__dot {
+      top: 33.5px;
+      width: 7px;
+      height: 7px;
+    }
+
+    .story-timeline__chapter button {
+      top: 0;
+      padding: 0 10px 20px;
+      font: 500 16px / 24px 'Pretendard', sans-serif;
+    }
+
+    .play-toggle,
+    .sound-toggle {
+      top: 56px;
+      width: 36px;
+      height: 36px;
+    }
+
+    .play-toggle {
+      display: grid;
+      left: 50%;
+      place-items: center;
+      transform: translateX(-50%);
+
+      img {
+        height: 16px;
+        width: auto;
+      }
+    }
+
+    .sound-toggle {
+      right: 58px;
+      background-size: 22px;
+    }
+
+    .sound-toggle[data-muted='true']::after {
+      left: 7px;
+      right: 7px;
+    }
+  }
+}

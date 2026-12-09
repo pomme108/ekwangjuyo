@@ -7,7 +7,7 @@
   h1 {
     margin: 40px 0 0;
     padding-bottom: 24px;
-    border-bottom: 2px solid #a1a1a1;
+    border-bottom: 2px solid var(--color-neutral-light-gray);
     font: 600 clamp(32px, 4vw, 48px) / 1.17 var(--kw-serif-family, "Noto Serif KR", serif);
     letter-spacing: -1px;
     text-align: center;
@@ -34,6 +34,11 @@
 .dinnerware-sets__breadcrumb {
   font-size: 14px;
   text-align: right;
+  color: var(--color-neutral-medium-gray-2);
+
+  [aria-current="page"] {
+    color: var(--color-neutral-black);
+  }
 }
 
 .dinnerware-sets__sizes {
@@ -44,7 +49,7 @@
   button {
     padding: 11px 0;
     color: #767676;
-    font-family: Pretendard, sans-serif;
+    font-family: $font-main;
     font-size: 20px;
     font-weight: 500;
     line-height: 30px;
@@ -68,10 +73,10 @@
   font-size: 12px;
 }
 
+// 사진 하단에 인쇄된 색상 원을 가립니다.
 .dinnerware-sets .product-gift-card__variant-image[src$="/migak-color-2in-12p-white.jpg"],
 .dinnerware-sets .product-gift-card__variant-image[src$="/migak-color-4in-20p-mix.jpg"],
 .dinnerware-sets .product-gift-card__variant-image[src$="/baekhap-2in-12p-white.jpg"] {
-  // These product photos include printed swatches in the bottom margin.
   clip-path: inset(0 0 16% 0);
 }
 
@@ -121,7 +126,6 @@
   clip-path: inset(0 0 16% 0);
 }
 
-// Hide color dots printed on the bowl listing photos.
 .dinnerware-sets .product-gift-card__variant-image[src*="/images/product/bowl/"][src$="-products.jpg"],
 .dinnerware-sets .product-gift-card__variant-image[src*="/images/product/sauce-dish/"][src$="-products.jpg"],
 .dinnerware-sets .product-gift-card__variant-image[src*="/images/product/side-dish/"][src$="-products.jpg"],
@@ -138,5 +142,64 @@
   &:focus-visible {
     outline: 2px solid #0e3324;
     outline-offset: -2px;
+  }
+}
+
+// 백합·한결 대표 사진에 포함된 색상 원을 가립니다.
+.dinnerware-sets .product-gift-card__variant-image:is(
+  [src$="0f052ce3f80567589cd405f7ddaff1bc.jpg"],
+  [src$="59ffd1f0a09d7f0fca5fb93f28c2b352.jpg"]
+) {
+  clip-path: inset(0 0 18% 0);
+}
+
+.dinnerware-sets .product-gift-card__variant-image[src$="/hwadam-products/8155.jpg"] {
+  clip-path: inset(0 0 18% 0);
+}
+
+.dinnerware-sets--sets .product-gift-card h2 {
+  font: 500 12px / 20px 'Pretendard', sans-serif;
+}
+
+.dinnerware-sets.dinnerware-sets--sets .product-gift-sort__count {
+  min-width: 65px;
+  margin-left: auto;
+  color: #111;
+  font: 500 14px / 24px 'Pretendard', sans-serif;
+  text-align: right;
+  text-transform: lowercase;
+  white-space: nowrap;
+
+  span {
+    color: #7e6d48;
+    font-weight: 700;
+  }
+}
+
+@media (800px < width <= 1200px) {
+  .dinnerware-sets--sets .product-gift-card del {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  .dinnerware-sets--sets .product-gift-card > p > :is(.product-gift-card__discount, strong) {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .dinnerware-sets--sets .product-gift-card__discount {
+    color: #ff1e22;
+  }
+
+  .dinnerware-sets--sets .product-gift-card > p > strong {
+    color: #222;
+  }
+
+  .dinnerware-sets--sets .product-gift-card > small {
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 16px;
   }
 }

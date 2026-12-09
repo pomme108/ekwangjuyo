@@ -1,5 +1,5 @@
 import { catalog, swatchColor, optionImage, shouldHideColorChip } from './product-catalog-data'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAccount } from '../account/AccountContext'
@@ -9,6 +9,8 @@ import { ProductCatalogCard } from './ProductCatalogCard'
 import { categoryItems } from './product-categories'
 import './scss/product-detail.scss'
 import './scss/product-list.scss'
+
+const ProductShowroom = lazy(() => import('./ProductShowroom'))
 
 const money = n => `${Number(n || 0).toLocaleString('ko-KR')}원`
 const unique = a => [...new Set(a.filter(Boolean))]
@@ -256,10 +258,89 @@ function Detail({ p }) {
             ))}
           </div>
         </div>
-        <div className="pd-quantity"><p>{p.name}{color && ` / ${selectedColor?.label || color}`}</p><div><button onClick={() => setQty(q => Math.max(1, q - 1))} aria-label="수량 감소">−</button><span>{qty}</span><button onClick={() => setQty(q => q + 1)} aria-label="수량 증가">+</button><div className="pd-quantity-price"><strong>{money(price * qty)}</strong><small>적립금 {money(Math.floor(price * qty / 100))} (1%)</small></div></div></div>
-        <div className="pd-benefits"><dl className="pd-shipping"><dt>적립금</dt><dd>{p.product_fields?.['적립금'] || '—'}</dd><dt>배송비</dt><dd>{p.shipping?.label || p.product_fields?.['배송비'] || '상품별 안내'}</dd></dl><button className="pd-coupon" onClick={() => setNotice("쿠폰 서비스 준비 중입니다.")}>쿠폰 받기 ↓</button></div>
-        {colors.length > 0 && <select aria-label="색상 선택" value={color} onChange={e => { const c = colors.find(x => x.value === e.target.value); if (c) choose(c); else { setColor(''); setImage(p.main_image) } }}><option value="">색상 선택</option>{colors.map(c => <option key={c.value} value={c.value} disabled={c.disabled}>{c.label}</option>)}</select>}
-        <details className="pd-extras" open><summary><b>추가 구성 · 선물포장</b><small>추가로 구매를 원할시 선택</small></summary><p className="pd-wrap-note">[선물 포장] 배송메시지에 선물 포장 원하는 품목 기재 필수! (미기재시 품목 임의 포장)</p>{addOns.map(x => <label key={x.name}><input type="checkbox" checked={extras.includes(x.name)} onChange={e => setExtras(a => e.target.checked ? [...a, x.name] : a.filter(v => v !== x.name))} />{x.name}<span>{money(x.price)}</span></label>)}</details>
+        <div className="pd-quantity">
+          <p>{p.name}{color && ` / ${selectedColor?.label || color}`}</p>
+          <div>
+            <button onClick={() =>
+              setQty(q => Math.max(1, q - 1))} aria-label="수량 감소">−</button>
+            <span>{qty}</span>
+            <button
+              onClick={() => setQty(q => q + 1)} aria-label="수량 증가">+</button>
+            <div className="pd-quantity-price">
+              <strong>{money(price * qty)}</strong>
+              <small>적립금 {money(Math.floor(price * qty / 100))} (1%)</small>
+            </div>
+          </div>
+        </div>
+        <div className="pd-benefits">
+          <dl className="pd-shipping">
+            <dt>적립금</dt>
+            <dd>{p.product_fields?.['적립금'] || '—'}</dd>
+            <dt>배송비</dt>
+            <dd>{p.shipping?.label || p.product_fields?.['배송비'] || '상품별 안내'}</dd>
+          </dl>
+          <button
+            className="pd-coupon"
+            onClick={() => setNotice("쿠폰 서비스 준비 중입니다.")}>쿠폰 받기 ↓</button>
+        </div>
+        {colors.length > 0 && (
+          <div className="pd-color-select">
+            <select aria-label="색상 선택" value={color} onChange={e => {
+            const c = colors.find(x => x.value === e.target.value);
+            if (c) choose(c); else { setColor(''); setImage(p.main_image) }
+          }}>
+            <option value="">색상 선택</option>
+            {colors.map(c =>
+              <option key={c.value} value={c.value} disabled={c.disabled}>{c.label}</option>)}
+            </select>
+          </div>
+        )}
+        <details className="pd-extras">
+          <summary>
+            <b>추가 구성 · 선물포장</b>
+            <small>추가로 구매를 원할 시 선택</small>
+          </summary>
+
+          <div className="pd-extras__content">
+            <img
+              className="pd-extras__image"
+              src="/images/product/gift-wrap.png"
+              alt="광주요 선물포장"
+            />
+
+            <div className="pd-extras__info">
+              <p className="pd-wrap-note">
+                [선물 포장] ★배송메시지에 선물 포장 원하는 품목
+                기재 필수! (미기재시 품목 임의 포장)
+              </p>
+
+              <div className="pd-extras__options">
+                {addOns.map(x => (
+                  <label
+                    key={x.name}
+                    className="pd-extras__option"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={extras.includes(x.name)}
+                      onChange={e =>
+                        setExtras(prev =>
+                          e.target.checked
+                            ? [...prev, x.name]
+                            : prev.filter(v => v !== x.name)
+                        )
+                      }
+                    />
+                    <span>{x.name}</span>
+                    <span className="pd-extras__price">
+                      {money(x.price)}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          </div>
+        </details>
         <div className="pd-dispatch"><b>오늘출발 · 출고 안내</b><p>출고 마감 시간과 발송 예정일은 주문 시 확인해 주세요.</p></div>
         <div className="pd-total"><span>총 상품금액</span><strong>{money(total)}</strong></div>
         <div className="pd-actions"><button onClick={purchase} disabled={sold}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13" /><path d="M12 8C3 8 5 0 9 3l3 5c9 0 7-8 3-5z" /></svg>선물하기</button><button onClick={addCart} disabled={sold}>장바구니</button><button onClick={buyNow} disabled={sold}>{sold ? '일시품절' : '구매하기'}</button></div>
@@ -308,7 +389,7 @@ function Detail({ p }) {
           {<button
             className="pd-expand"
             aria-expanded={expanded}
-            onClick={() => { if (expanded) detailRef.current?.scrollIntoView({ block: 'start' }); setExpanded(v => !v) }}>{expanded ? '상세정보 접기' : '상세정보 펼치기'}</button>}{expanded && !images.length && <p>등록된 상세 이미지가 없습니다.</p>}</div> : <div className="pd-3d" />}
+            onClick={() => { if (expanded) detailRef.current?.scrollIntoView({ block: 'start' }); setExpanded(v => !v) }}>{expanded ? '상세정보 접기' : '상세정보 펼치기'}</button>}{expanded && !images.length && <p>등록된 상세 이미지가 없습니다.</p>}</div> : <Suspense fallback={<p role="status">3D 광주요 소품을 불러오는 중입니다.</p>}><ProductShowroom productName={p.name} productColor={selectedColor?.label || color} /></Suspense>}
         {recommendations.length > 0 &&
           <section className="pd-related">
             <h2>고객님을 위한 추천상품</h2>

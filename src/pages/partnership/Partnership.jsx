@@ -22,8 +22,8 @@ function PartnerCard({ partner }) {
       <div className="pt-card-image">
         <img src={`/images/partnership/cards/${partner.id}.png`} alt="" loading="lazy" draggable={false} />
       </div>
-      <strong>{title}</strong>
-      {partner.year && <span>{partner.year}</span>}
+      <strong data-pt-reveal>{title}</strong>
+      {partner.year && <span data-pt-reveal>{partner.year}</span>}
     </Link>
   );
 }
@@ -37,8 +37,8 @@ function PartnershipContact() {
             <p className="pt-contact-eyebrow">PARTNERSHIP</p>
             <h1>함께하는 가치를<br />아는 광주요</h1>
             <p>전통과 현대, 일상과 예술을 잇는 새로운 만남</p>
-            <p>광주요는 다양한 파트너와의 협업을 통해 새로운 경험을 만들어 갑니다.</p>
-            <p>기업 선물에서 호텔·레스토랑, 아티스트와의 협업까지 경계를 넘는 만남 속에서 새로운 가치가 피어납니다.</p>
+            <p>광주요는 다양한 파트너와의 협업을 통해<br />새로운 경험을 만들어 갑니다.</p>
+            <p>기업 선물에서 호텔·레스토랑, 아티스트와의 협업까지<br />경계를 넘는 만남 속에서 새로운 가치가 피어납니다.</p>
           </div>
           <img src="/images/partnership/contact/contact-ceramic.webp" alt="겹쳐 쌓은 광주요 백색 식기" />
         </div>
@@ -51,7 +51,7 @@ function PartnershipContact() {
             <h3>B2B 문의 / 연락처</h3>
             <p>프로젝트에 담고 싶은 이야기를 들려주세요.<br />광주요와 함께 새로운 가능성을 만들어 갑니다.</p>
             <dl>
-              <div><dt>전화</dt><dd>02-3440-8697 / 02-3440-8672</dd></div>
+              <div><dt>전화</dt><dd>02. 3440. 8697 (8672)</dd></div>
               <div><dt>이메일</dt><dd><a href="mailto:gk.b2b@hwayogroup.com">gk.b2b@hwayogroup.com</a></dd></div>
             </dl>
           </div>
@@ -78,6 +78,7 @@ export function Partnership({ initialContact = false }) {
   const page = Number.isInteger(requestedPage) && requestedPage >= 1 && requestedPage <= pages.length
     ? requestedPage : 1;
   const items = groupIndex === -1 ? pages[page - 1] : partners.filter(p => p.group === groupIndex);
+  const mainRef = useRef(null);
   const listRef = useRef(null);
   const previousPage = useRef(page);
 
@@ -95,24 +96,51 @@ export function Partnership({ initialContact = false }) {
     previousPage.current = page;
   }, [active, page]);
 
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const visibleRatio = 0.6;
+    const targets = main.querySelectorAll('[data-pt-reveal]:not(.pt-text-revealed)');
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting, intersectionRatio } of entries) {
+        if (!isIntersecting || intersectionRatio < visibleRatio) continue;
+        target.classList.remove('pt-text-pending');
+        target.classList.add('pt-text-revealed');
+        observer.unobserve(target);
+      }
+    }, { rootMargin: '0px 0px -48px 0px', threshold: visibleRatio });
+
+    targets.forEach(text => {
+      text.classList.add('pt-text-pending');
+      observer.observe(text);
+    });
+
+    return () => {
+      observer.disconnect();
+      targets.forEach(text => text.classList.remove('pt-text-pending'));
+    };
+  }, [active, initialContact, page]);
+
   if (initialContact) return <PartnershipContact />;
 
   return (
-    <main className="pt-page pt-main-page">
+    <main ref={mainRef} className="pt-page pt-main-page">
       <section className="pt-hero">
         <img src="/images/partnership/figma-main.webp" alt="" fetchPriority="high" />
         <div>
-          <h1>새로운 만남, 새로운 쓰임</h1>
-          <p>다양한 분야와의 창의적인 협업을 통해 전통의 가치를<br className="pt-hero-break" />
+          <h1 data-pt-reveal>새로운 만남, 새로운 쓰임</h1>
+          <p data-pt-reveal>다양한 분야와의 창의적인 협업을 통해 전통의 가치를<br className="pt-hero-break" />
             현대적으로 재해석하고 일상의 풍요로움을 더합니다.</p>
         </div>
       </section>
 
       <div className="pt-content">
-        <nav className="pt-breadcrumb" aria-label="현재 위치">
+        <nav className="pt-breadcrumb" aria-label="현재 위치" data-pt-reveal>
           <Link to="/">홈</Link><span aria-hidden="true">/</span><Link to="/partnership">파트너십</Link><span aria-hidden="true">/</span><span>특별한 만남</span>
         </nav>
-        <header className="pt-heading">
+        <header className="pt-heading" data-pt-reveal>
           <h2>광주요와 함께한 특별한 만남</h2>
           <nav className="pt-tabs" aria-label="파트너십 카테고리">
             {tabs.map(({ key, label }) => (
