@@ -6,6 +6,18 @@ import models from './showroom-models.json'
 import './scss/product-showroom.scss'
 
 const base = `${import.meta.env.BASE_URL}models/product-showroom/`
+const cutlery = {
+  id: 'cutlery-set',
+  name: '숟가락·젓가락 세트',
+  variants: [
+    ['크림화이트', '#f1e2c8', 'cream-white'],
+    ['브라운', '#976943', 'brown'],
+    ['핑크', '#e790a0', 'pink'],
+    ['그레이', '#818a93', 'gray'],
+  ].map(([name, color, finish]) => ({
+    name, color, url: `cutlery-${finish}.glb`, thumb: `cutlery-${finish}.webp`,
+  })),
+}
 const defaultTable = models.tables.find(table => table.key === 'oak')
 const surface = 0.7435
 const tablePlane = new Plane(new Vector3(0, 1, 0), -surface)
@@ -246,7 +258,7 @@ function SeriesShowroom({ productName, productColor, series }) {
         <h3>02. 그릇과 접시 놓기</h3>
         <p>식기를 선택하면 식탁 위에 놓을 수 있어요.</p>
         <div className="kw3d-item-list" aria-label="식탁에 놓을 식기">
-          {series.map(item => <button key={item.id} type="button"
+          {[cutlery, ...series].map(item => <button key={item.id} type="button"
             onClick={() => add(item)} aria-label={`${item.name} 식탁에 놓기`}>
             <Thumb variant={placementVariant(item)} />
             <span>{item.name}</span>
