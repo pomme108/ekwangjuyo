@@ -22,12 +22,12 @@ function shrinkImage(file) {
       const image = new Image()
       image.onerror = reject
       image.onload = () => {
-        const scale = Math.min(1, 800 / Math.max(image.width, image.height))
+        const scale = Math.min(1, 720 / Math.max(image.width, image.height))
         const canvas = document.createElement('canvas')
         canvas.width = Math.round(image.width * scale)
         canvas.height = Math.round(image.height * scale)
         canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height)
-        resolve(canvas.toDataURL('image/jpeg', 0.75))
+        resolve(canvas.toDataURL('image/jpeg', 0.7))
       }
       image.src = reader.result
     }
@@ -142,11 +142,17 @@ export function AccountActivity({ kind }) {
     const body = form.get('body').trim()
     if (!title || !body || !form.get('product') || !Number(form.get('rating'))) return
     const fields = { title, body, productId: String(form.get('product') || ''), rating: Number(form.get('rating') || 0), tags, images: photos }
-    if (editor.id) {
-      setPosts(items => items.map(post => post.id === editor.id ? { ...post, ...fields } : post))
-    } else {
-      const post = { id: crypto.randomUUID(), ...fields, createdAt: new Date().toISOString() }
-      setPosts(items => [post, ...items])
+    try {
+      if (editor.id) {
+        setPosts(items => items.map(post => post.id === editor.id ? { ...post, ...fields } : post))
+      } else {
+        const post = { id: crypto.randomUUID(), ...fields, createdAt: new Date().toISOString() }
+        setPosts(items => [post, ...items])
+      }
+    } catch {
+      // 브라우저 저장 공간이 가득 찬 경우 (사진이 많을 때)
+      setPhotoError('저장 공간이 부족해 게시글을 저장하지 못했습니다. 사진 수를 줄여 다시 저장해 주세요.')
+      return
     }
     setEditor(null)
   }

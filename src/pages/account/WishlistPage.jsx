@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { useAccount } from './AccountContext'
-import { addToCart, money } from '../../service/sampleData'
+import { addToCart, ensureInCart, money } from '../../service/sampleData'
 import { findProduct, itemKey, productColors } from '../../service/accountProducts'
 
 function WishlistDetail({ product, onClose }) {
@@ -150,7 +150,7 @@ export function WishlistPage() {
           document.body,
         )}
         <AccountPopup dialogRef={purchaseDialog} title="구매하시겠습니까?" description="선택한 상품의 구매 페이지로 이동합니다." confirmDisabled={!purchaseIds.length}
-          onConfirm={() => { setCart(cart => addToCart(cart, purchaseIds)); navigate('/purchase', { state: { productIds: purchaseIds } }) }} />
+          onConfirm={() => { setCart(cart => ensureInCart(cart, purchaseIds)); navigate('/purchase', { state: { productIds: purchaseIds } }) }} />
         {detail && <WishlistDetail product={detail} onClose={() => setDetail(null)} />}
         <AccountPopup
           dialogRef={colorDialog}

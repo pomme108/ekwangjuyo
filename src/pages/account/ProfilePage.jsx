@@ -3,6 +3,7 @@ import { Action, FormMessage, Page, myCrumbs } from './ui'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AccountPopup } from './AccountPopup'
+import { AddressSearch } from './AddressSearch'
 import { useAccount } from './AccountContext'
 import { MemberExtraFields, PhoneField, readMemberExtra, readPhone } from './MemberFields'
 import { authError, emailWillChange, saveProfile, usesGoogleReauth } from '../../service/authActions'
@@ -20,6 +21,9 @@ export function ProfilePage() {
   const [message, setMessage] = useState(null)
   const [busy, setBusy] = useState(false)
   const nameInput = useRef(null)
+  const detailInput = useRef(null)
+  // 주소: 회원가입 때 입력한 주소(회원정보) · 수정 중에는 주소 입력 버튼으로 변경
+  const [place, setPlace] = useState(null)
 
   useEffect(() => {
     if (editing) nameInput.current?.focus()
@@ -37,6 +41,7 @@ export function ProfilePage() {
   const name = profile.name || user.displayName || ''
   const phone = profile.phone || (user.phoneNumber ?? '').replace(/^\+82/, '0').replace(/[^0-9]/g, '')
   const email = isDemoUser ? member.email ?? '' : user.email ?? ''
+  const shownPlace = place ?? { postcode: profile.postcode ?? '', address: profile.address ?? '' }
 
   function startEdit() {
     setMessage(null)
@@ -46,6 +51,7 @@ export function ProfilePage() {
   function cancelEdit() {
     setEditing(false)
     setMessage(null)
+    setPlace(null)
     setFormVersion(version => version + 1) // 입력값을 저장된 값으로 되돌림
   }
 
@@ -70,21 +76,21 @@ export function ProfilePage() {
     if (!/^[0-9]{10,11}$/.test(nextPhone)) return flag('mobileMiddle', '휴대전화 번호를 확인해 주세요.')
     if (extraInput.error) return setMessage({ error: true, text: extraInput.error })
     const { landline } = extraInput.values
+    const nextAddress = { postcode: shownPlace.postcode, address: shownPlace.address, detail: String(form.get('detail') ?? '').trim() }
+    if (!onboarding && !nextAddress.address) return setMessage({ error: true, text: '주소 입력 버튼을 눌러 주소를 선택해 주세요.' })
     // 주소가 아직 없으면(구글 가입) Firestore 규칙상 users 문서를 저장할 수 없으므로
-    // 이름·전화번호는 임시로 들고 있다가 배송지 단계에서 주소와 함께 저장
-    const draftOnly = Boolean(onboarding)
+    // 이름·전화번호는 임시로 들고 있다가 배송지 단계에서 주소와 함께 저장 (주소를 함께 입력하면 바로 저장)
+    const draftOnly = Boolean(onboarding) && !nextAddress.address
     const emailChanged = !isDemoUser && emailWillChange(user, nextEmail)
-    if (emailChanged && !googleReauth && !form.get('password'))
-      return setMessage({ error: true, text: '이메일을 변경하려면 현재 비밀번호를 입력해 주세요.' })
 
     setBusy(true)
     setMessage(null)
     try {
-      const nextProfile = { ...profile, name: nextName, phone: nextPhone, landline }
+      const nextProfile = { ...profile, name: nextName, phone: nextPhone, landline, ...(nextAddress.address ? nextAddress : {}) }
       if (isDemoUser) {
         setMember({ profile: nextProfile, extra: extraInput.values, email: nextEmail })
       } else {
-        await saveProfile({ name: nextName, email: nextEmail, password: form.get('password') })
+        await saveProfile({ name: nextName, email: nextEmail })
         const savedProfile = draftOnly ? nextProfile : await saveMemberProfile(user.uid, nextProfile)
         const savedExtra = await saveMemberExtra(user.uid, extraInput.values)
         setMember({ profile: savedProfile, extra: savedExtra })
@@ -95,6 +101,7 @@ export function ProfilePage() {
         return
       }
       setEditing(false)
+      setPlace(null)
       setFormVersion(version => version + 1)
       setMessage({
         text: emailChanged
@@ -143,12 +150,22 @@ export function ProfilePage() {
               <span>이메일 *</span>
               <input name="email" type="email" defaultValue={email} autoComplete="email" required />
             </label>
-            {editing && !isDemoUser && !googleReauth && (
-              <label className="signup-field member-field">
-                <span>현재 비밀번호</span>
-                <input name="password" type="password" autoComplete="current-password" placeholder="이메일을 변경할 때만 입력해 주세요" />
-              </label>
-            )}
+            {/* 주소: 회원가입 때 저장한 주소 (배송지 관리와 별개인 회원 기본 주소) */}
+            <div className="signup-field member-field member-field--address">
+              <span>주소 *</span>
+              <div className="member-address">
+                <input name="postcode" aria-label="우편번호" placeholder="우편번호" value={shownPlace.postcode} readOnly />
+                {editing && (
+                  <AddressSearch className="account-action" disabled={busy} onSelect={next => {
+                    if (next.address !== shownPlace.address && detailInput.current) detailInput.current.value = ''
+                    setPlace(next)
+                    detailInput.current?.focus()
+                  }} />
+                )}
+              </div>
+              <input name="address" aria-label="기본주소" placeholder="주소 입력 버튼을 눌러 주소를 선택해 주세요" value={shownPlace.address} readOnly />
+              <input ref={detailInput} name="detail" aria-label="상세주소" placeholder="동·호수 등 상세주소" defaultValue={profile.detail ?? ''} maxLength={200} autoComplete="address-line2" />
+            </div>
             {editing && googleReauth && (
               <p className="member-profile__hint">이메일을 변경하면 저장할 때 Google 계정을 다시 확인합니다.</p>
             )}

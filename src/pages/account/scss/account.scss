@@ -1946,3 +1946,14 @@ a.account-product-photo { display: grid; }
 @media (max-width: 800px) {
   .account-post-form textarea { min-height: 240px; }
 }
+
+// 배송지 추가: 맨 위 '내 주소 입력' (회원정보 주소로 채우기)
+.account-address-form__mine { margin-bottom: 20px; }
+.account-address-form__mine .account-check { font-size: 14px; }
+
+// 주문 목록 '구매상품' 펼침: 목록 마지막 상품 ↔ 아래 배송취소·교환 신청 글씨 간격을
+// 위(구매상품 ↔ 목록)와 같게 (링크 버튼 높이 30 안의 여백까지 맞춰 눈에 보이는 간격 동일)
+.account-page--revised .account-orders .account-order-product > div:not(.account-product-photo):not(.account-order-product__actions) > .account-order-items[open] + .account-product-links {
+  margin-top: 10px;
+  padding-top: 0;
+}

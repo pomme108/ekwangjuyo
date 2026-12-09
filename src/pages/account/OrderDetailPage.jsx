@@ -45,7 +45,7 @@ export function OrderDetailPage() {
             <section className="account-panel">
               <h2>배송 정보</h2>
               <p>{order.shipping ? order.shipping.recipient + " · " + displayPhone(order.shipping.phone) : "박민수 · 010-••••-1234"}</p>
-              <p>{order.shipping ? order.shipping.address + " " + order.shipping.detail : "서울특별시 서초구 · 기본 배송지"}</p>
+              <p>{order.shipping ? order.shipping.address + " " + order.shipping.detail : "서울특별시 서초구 (기본)"}</p>
               <p>{order.status === '배송 중' ? '상품 배송 중' : order.status}</p>
             </section>
             <section className="account-panel">

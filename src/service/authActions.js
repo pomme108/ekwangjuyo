@@ -65,7 +65,8 @@ export async function saveProfile({ name, email, password }) {
   const emailChanged = emailWillChange(user, email)
   if (emailChanged) {
     if (usesGoogleReauth(user)) await reauthenticateWithPopup(user, googleProvider())
-    else await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password))
+    else if (password) await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password))
+    // 비밀번호 칸 없이 변경: 최근 로그인 상태면 바로 처리, 아니면 requires-recent-login 안내
     await verifyBeforeUpdateEmail(user, email)
   }
   if (name !== user.displayName) await updateProfile(user, { displayName: name })
@@ -90,7 +91,7 @@ const errors = {
   'auth/popup-blocked': '브라우저에서 로그인 팝업을 허용해 주세요.',
   'auth/popup-closed-by-user': '로그인 창이 닫혔습니다.',
   'auth/account-exists-with-different-credential': '이미 등록된 이메일입니다. 기존 가입 방식으로 로그인해 주세요.',
-  'auth/requires-recent-login': '다시 로그인해 주세요.',
+  'auth/requires-recent-login': '보안을 위해 로그아웃 후 다시 로그인한 다음 변경해 주세요.',
   'auth/missing-password': '이메일을 변경하려면 현재 비밀번호를 입력해 주세요.',
   'permission-denied': '저장할 수 없는 값이 있습니다. 입력 내용을 확인해 주세요.',
 }

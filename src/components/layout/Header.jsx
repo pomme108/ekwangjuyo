@@ -486,8 +486,11 @@ export const Header = () => {
                 alt=""
               />
 
+              {/* 장바구니에 담긴 상품 종류 수 (비어 있으면 숨김) */}
               {Object.keys(cart).length > 0 && (
-                <span aria-hidden="true" />
+                <span className="site-header__cart-count" aria-hidden="true">
+                  {Object.keys(cart).length > 99 ? '99+' : Object.keys(cart).length}
+                </span>
               )}
             </Link>
 

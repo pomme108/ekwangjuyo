@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { auth } from '../../firebase/firebase'
-import { sampleOrderIds, sampleAddressIds, homeAddress } from '../../service/sampleData'
+import { sampleOrderIds, sampleAddressIds } from '../../service/sampleData'
 import { findProduct, knownKeys } from '../../service/accountProducts'
 import { canSaveMemberProfile, loadMemberProfile } from '../../service/memberProfile'
 import { loadMemberExtra } from '../../service/memberExtra'
@@ -151,6 +151,23 @@ export function AccountProvider({ children }) {
       return { ...previous, [cartKey]: typeof update === 'function' ? update(current) : update }
     })
   }
+  // 비회원 때 담은 장바구니는 로그인하면 그 회원 장바구니에 합치고 비회원 장바구니는 비움
+  const signedInUid = ready ? user?.uid : null
+  useEffect(() => {
+    if (!signedInUid) return
+    const guestKey = cartKeyFor(null)
+    const guest = readCart(guestKey)
+    if (!Object.keys(guest).length) return
+    const memberKey = cartKeyFor(signedInUid)
+    setCarts(previous => {
+      const current = previous[memberKey] ?? readCart(memberKey)
+      const merged = { ...current }
+      for (const [id, quantity] of Object.entries(guest)) merged[id] = Math.min(99, (merged[id] || 0) + quantity)
+      return { ...previous, [memberKey]: merged, [guestKey]: {} }
+    })
+    try { localStorage.removeItem(guestKey) } catch { /* 저장소를 사용할 수 없는 경우 */ }
+  }, [signedInUid])
+
   const changedCart = carts[cartKey]
   useEffect(() => {
     if (!changedCart) return
@@ -161,7 +178,6 @@ export function AccountProvider({ children }) {
     }
   }, [cartKey, changedCart])
 
-  const home = homeAddress(member.profile)
   // 위시리스트 · 최근 본 상품은 계정별로 저장 (상품 상세에서 찜하거나 본 상품)
   const [wishlist, updateWishlist] = useAccountActivity(user && 'kwangjuyo-wishlist-' + user.uid, [], false, knownKeys)
   const setWishlist = next => updateWishlist(current => (typeof next === 'function' ? next(current) : next))
@@ -171,10 +187,11 @@ export function AccountProvider({ children }) {
     false,
     knownKeys,
   )
-  const [posts, setPosts] = useAccountActivity(user && 'kwangjuyo-posts-' + user.uid, [])
+  // 게시글(사진 포함)은 저장 실패 시 알 수 있도록 strict
+  const [posts, setPosts] = useAccountActivity(user && 'kwangjuyo-posts-' + user.uid, [], true)
   const [addresses, setAddresses] = useAccountActivity(
     user && 'kwangjuyo-addresses-' + user.uid,
-    home ? [home] : [],
+    [], // 회원가입 때 입력한 주소는 회원정보(기본정보)에만 저장 · 배송지 관리에는 직접 추가한 배송지만
     false,
     list => list.filter(address => !sampleAddressIds.has(address.id)),
   )
