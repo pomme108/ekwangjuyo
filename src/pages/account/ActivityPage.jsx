@@ -1,10 +1,39 @@
-import { Action, Field, Page, ProductPhoto, myCrumbs } from './ui'
+import { Action, Field, Page, ProductPhoto, myCrumbs, productLink } from './ui'
+import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useAccount } from './AccountContext'
-import { money, products } from '../../service/sampleData'
+import { money } from '../../service/sampleData'
+import { findProduct } from '../../service/accountProducts'
 
-const reviewTags = ['손상 없이 배송됐어요', '포장이 꼼꼼해요', '여러 용도로 사용할 수 있어요']
+const reviewTags = [
+  '손상 없이 배송됐어요', '포장이 꼼꼼해요', '여러 용도로 사용할 수 있어요',
+  '사진과 색감이 같아요', '마감이 깔끔해요', '크기가 딱 좋아요', '음식이 돋보여요',
+  '선물용으로 좋아요', '세척이 편해요', '무게감이 적당해요', '배송이 빨라요',
+]
+const maxPhotos = 5
+
+// 첨부 사진은 긴 변 800px JPEG로 줄여 저장 (계정 저장 공간을 넘지 않도록)
+function shrinkImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onerror = reject
+    reader.onload = () => {
+      const image = new Image()
+      image.onerror = reject
+      image.onload = () => {
+        const scale = Math.min(1, 720 / Math.max(image.width, image.height))
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.round(image.width * scale)
+        canvas.height = Math.round(image.height * scale)
+        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height)
+        resolve(canvas.toDataURL('image/jpeg', 0.7))
+      }
+      image.src = reader.result
+    }
+    reader.readAsDataURL(file)
+  })
+}
 const postDate = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul', year: '2-digit', month: '2-digit', day: '2-digit',
 })
@@ -18,10 +47,36 @@ function formatPostDate(value) {
     .join('.') + ' 작성'
 }
 
+// 게시글 사진 확대 보기 (여러 장이면 이전·다음)
+function PhotoViewer({ images, index, onClose, onMove }) {
+  const dialog = useRef(null)
+  useEffect(() => { dialog.current?.showModal() }, [])
+  return (
+    <dialog
+      ref={dialog}
+      className="account-photo-viewer"
+      aria-label="첨부 사진 크게 보기"
+      onClose={onClose}
+      onClick={event => { if (event.target === dialog.current) dialog.current.close() }}
+    >
+      <img src={images[index]} alt={`첨부 사진 ${index + 1} / ${images.length}`} />
+      <button type="button" className="account-photo-viewer__close" aria-label="닫기" onClick={() => dialog.current.close()}>×</button>
+      {images.length > 1 && <>
+        <button type="button" className="account-photo-viewer__prev" aria-label="이전 사진" onClick={() => onMove((index + images.length - 1) % images.length)}>‹</button>
+        <button type="button" className="account-photo-viewer__next" aria-label="다음 사진" onClick={() => onMove((index + 1) % images.length)}>›</button>
+        <p className="account-photo-viewer__count">{index + 1} / {images.length}</p>
+      </>}
+    </dialog>
+  )
+}
+
 export function AccountActivity({ kind }) {
   const { recentProducts, wishlist, setWishlist, orders, posts: postList, setPosts } = useAccount()
   const [editor, setEditor] = useState(null)
   const [tags, setTags] = useState([])
+  const [photos, setPhotos] = useState([])
+  const [photoError, setPhotoError] = useState('')
+  const [viewer, setViewer] = useState(null)
   const editorForm = useRef(null)
   useEffect(() => {
     if (editor) editorForm.current?.elements.namedItem('title')?.focus()
@@ -34,11 +89,14 @@ export function AccountActivity({ kind }) {
     return () => window.clearTimeout(timer)
   }, [notice])
   const posts = kind === 'posts'
-  const purchased = [...new Map(orders.filter(order => order.status === '배송 완료').flatMap(order => (order.items || [{ product: order.product }]).map(({ product }) => [product.id, product]))).values()]
+  // 구매한 상품: 취소·반품하지 않은 주문의 상품 전부 (최근 주문 순, 같은 상품은 한 번만)
+  const purchased = [...new Map(orders
+    .filter(order => !order.cancelled && !['취소', '반품'].includes(order.request?.type))
+    .flatMap(order => (order.items || [{ product: order.product }]).map(({ product }) => [product.id, product]))).values()]
   const title = posts ? '나의 게시글' : '최근 본 상품'
   const items = posts
     ? postList
-    : recentProducts.map((id) => products.find((product) => product.id === id)).filter(Boolean)
+    : recentProducts.map(findProduct).filter(Boolean)
   function toggleWishlist(product) {
     const saved = wishlist.includes(product.id)
     setWishlist(previous => previous.includes(product.id)
@@ -52,7 +110,23 @@ export function AccountActivity({ kind }) {
 
   function openEditor(post = {}) {
     setTags(Array.isArray(post.tags) ? post.tags : [])
+    setPhotos(Array.isArray(post.images) ? post.images : [])
+    setPhotoError('')
     setEditor(post)
+  }
+
+  async function addPhotos(event) {
+    const files = [...event.target.files].filter(file => file.type.startsWith('image/'))
+    event.target.value = ''
+    if (!files.length) return
+    const room = maxPhotos - photos.length
+    setPhotoError(files.length > room ? `사진은 최대 ${maxPhotos}장까지 올릴 수 있습니다.` : '')
+    try {
+      const added = await Promise.all(files.slice(0, Math.max(0, room)).map(shrinkImage))
+      setPhotos(previous => [...previous, ...added].slice(0, maxPhotos))
+    } catch {
+      setPhotoError('사진을 불러오지 못했습니다. 다른 사진을 선택해 주세요.')
+    }
   }
 
   function toggleTag(tag) {
@@ -66,13 +140,19 @@ export function AccountActivity({ kind }) {
     const form = new FormData(event.currentTarget)
     const title = form.get('title').trim()
     const body = form.get('body').trim()
-    if (!title || !body) return
-    const fields = { title, body, productId: String(form.get('product') || ''), rating: Number(form.get('rating') || 0), tags }
-    if (editor.id) {
-      setPosts(items => items.map(post => post.id === editor.id ? { ...post, ...fields } : post))
-    } else {
-      const post = { id: crypto.randomUUID(), ...fields, createdAt: new Date().toISOString() }
-      setPosts(items => [post, ...items])
+    if (!title || !body || !form.get('product') || !Number(form.get('rating'))) return
+    const fields = { title, body, productId: String(form.get('product') || ''), rating: Number(form.get('rating') || 0), tags, images: photos }
+    try {
+      if (editor.id) {
+        setPosts(items => items.map(post => post.id === editor.id ? { ...post, ...fields } : post))
+      } else {
+        const post = { id: crypto.randomUUID(), ...fields, createdAt: new Date().toISOString() }
+        setPosts(items => [post, ...items])
+      }
+    } catch {
+      // 브라우저 저장 공간이 가득 찬 경우 (사진이 많을 때)
+      setPhotoError('저장 공간이 부족해 게시글을 저장하지 못했습니다. 사진 수를 줄여 다시 저장해 주세요.')
+      return
     }
     setEditor(null)
   }
@@ -84,8 +164,11 @@ export function AccountActivity({ kind }) {
     >
       {posts && editor && (
         <form ref={editorForm} key={editor.id ?? 'new'} className="account-panel account-post-form" onSubmit={submit}>
-          <label className="account-field"><span>구매 상품 (선택)</span><select name="product" defaultValue={editor.productId ?? ''}><option value="">일반 게시글</option>{editor.productId && !purchased.some(product => product.id === editor.productId) && <option value={editor.productId}>{products.find(product => product.id === editor.productId)?.name ?? '기존 구매 상품'}</option>}{purchased.map(product => <option key={product.id} value={product.id}>{product.name}</option>)}</select></label>
-          <label className="account-field"><span>별점 (선택)</span><select name="rating" defaultValue={editor.rating ?? 0}><option value="0">선택 안 함</option>{[5,4,3,2,1].map(score => <option key={score} value={score}>{score}점</option>)}</select></label>
+          {/* 구매 상품 · 별점은 필수 */}
+          <div className="account-post-form__row">
+            <label className="account-field"><span>구매 상품</span><select name="product" required defaultValue={editor.productId ?? ''}><option value="" disabled>구매 상품을 선택해 주세요</option>{editor.productId && !purchased.some(product => product.id === editor.productId) && <option value={editor.productId}>{findProduct(editor.productId)?.name ?? '기존 구매 상품'}</option>}{purchased.map(product => <option key={product.id} value={product.id}>{product.name}{product.option ? ` (${product.option})` : ''}</option>)}</select>{!purchased.length && !editor.productId && <small className="account-description">구매한 상품이 있어야 게시글을 쓸 수 있습니다.</small>}</label>
+            <label className="account-field"><span>별점</span><select name="rating" required defaultValue={editor.rating ? String(editor.rating) : ''}><option value="" disabled>별점을 선택해 주세요</option>{[5,4,3,2,1].map(score => <option key={score} value={score}>{score}점</option>)}</select></label>
+          </div>
           <Field label="제목" name="title" defaultValue={editor.title} required maxLength={100} pattern=".*\S.*" />
           <label className="account-field">
             내용
@@ -100,16 +183,45 @@ export function AccountActivity({ kind }) {
               }
             />
           </label>
+          <div className="account-field account-post-form__photos">
+            <span>사진 (선택 · 최대 {maxPhotos}장)</span>
+            <ul>
+              {photos.map((src, index) => (
+                <li key={index}>
+                  <img src={src} alt={`첨부 사진 ${index + 1}`} />
+                  <button type="button" aria-label={`첨부 사진 ${index + 1} 삭제`} onClick={() => setPhotos(previous => previous.filter((_, i) => i !== index))}>×</button>
+                </li>
+              ))}
+              {photos.length < maxPhotos && (
+                <li>
+                  <label className="account-post-form__photo-add">
+                    <input type="file" accept="image/*" multiple onChange={addPhotos} />
+                    <span aria-hidden="true">+</span>
+                    <small>사진 추가</small>
+                  </label>
+                </li>
+              )}
+            </ul>
+            {photoError && <small className="account-message--error" role="status">{photoError}</small>}
+          </div>
           <fieldset className="account-post-form__tags">
             <legend>후기 태그 (선택)</legend>
             {[...new Set([...reviewTags, ...tags])].map(tag => (
               <button key={tag} type="button" aria-pressed={tags.includes(tag)} onClick={() => toggleTag(tag)}>{tag}</button>
             ))}
           </fieldset>
-          <Action type="submit" kind="primary">
-            {editor.id ? '수정 저장' : '저장'}
-          </Action>
+          <div className="account-post-form__actions">
+            {/* 취소: 작성·수정 중인 내용을 저장하지 않고 닫기 */}
+            <Action onClick={() => setEditor(null)}>취소</Action>
+            <Action type="submit" kind="primary">
+              {editor.id ? '수정 저장' : '저장'}
+            </Action>
+          </div>
         </form>
+      )}
+      {viewer && createPortal(
+        <PhotoViewer images={viewer.images} index={viewer.index} onClose={() => setViewer(null)} onMove={index => setViewer(current => ({ ...current, index }))} />,
+        document.body,
       )}
       {!posts && createPortal(
         <div className="account-cart-toast" role="status">
@@ -120,7 +232,7 @@ export function AccountActivity({ kind }) {
       {items.length ? (
         <ul className="account-activity-list">
           {items.map((item) => {
-            const product = posts && (purchased.find(product => product.id === item.productId) ?? products.find(product => product.id === item.productId))
+            const product = posts && (purchased.find(product => product.id === item.productId) ?? findProduct(item.productId))
             const rating = Math.min(5, Math.max(0, Math.trunc(Number(item.rating) || 0)))
             return (
             <li key={item.id} className={posts ? 'account-panel account-post' : 'account-panel account-recent-item'}>
@@ -130,8 +242,9 @@ export function AccountActivity({ kind }) {
                     <summary>
                       {product ? (
                         <span className="account-product-info account-post__product">
-                          <ProductPhoto product={product} inline />
-                          <span><strong>{product.name}</strong><small>{product.option}</small></span>
+                          {/* 상품 사진 · 이름 → 상품 상세 */}
+                          <ProductPhoto product={product} inline to={productLink(product)} />
+                          <span><strong>{productLink(product) ? <Link className="account-product-link" to={productLink(product)}>{product.name}</Link> : product.name}</strong><small>{product.option}</small></span>
                         </span>
                       ) : <strong>{item.title}</strong>}
                       <span className="account-post__toggle-open">펼치기</span>
@@ -146,6 +259,17 @@ export function AccountActivity({ kind }) {
                       {product && <strong>{item.title}</strong>}
                       <p>{item.body}</p>
                     </div>
+                    {Array.isArray(item.images) && item.images.length > 0 && (
+                      <ul className="account-post__photos" aria-label="첨부 사진">
+                        {item.images.map((src, index) => (
+                          <li key={index}>
+                            <button type="button" aria-label={`첨부 사진 ${index + 1} 크게 보기`} onClick={() => setViewer({ images: item.images, index })}>
+                              <img src={src} alt="" loading="lazy" />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     {Array.isArray(item.tags) && item.tags.length > 0 && (
                       <ul className="account-post__tags" aria-label="후기 태그">
                         {item.tags.map(tag => <li key={tag}>{tag}</li>)}

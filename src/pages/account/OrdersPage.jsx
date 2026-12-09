@@ -1,5 +1,5 @@
 import { OrderHistoryTabs } from './AccountSubTabs'
-import { Action, Page, OrderProduct, myCrumbs } from './ui'
+import { Action, Page, OrderProduct, myCrumbs, cancelLike } from './ui'
 import { RequestActions } from './AccountPopup'
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
@@ -41,7 +41,7 @@ export function OrdersPage() {
           {visible.map((order) => (
             <li key={order.id}>
               <p className="order-list-heading">
-                <span className="order-reference">{order.date} · 주문번호 <span className="order-id">{order.id}</span></span><span className={'order-status' + (order.cancelled ? ' order-status--cancel' : '')}>{order.status}</span>
+                <span className="order-reference">{order.date} · 주문번호 <span className="order-id">{order.id}</span></span><span className={'order-status' + (cancelLike(order) ? ' order-status--cancel' : '')}>{order.status}</span>
               </p>
               <OrderProduct order={order} links={<RequestActions order={order} />}>
                 <Action kind="primary" to={`/mypage/orders/${order.id}`}>주문상세</Action>

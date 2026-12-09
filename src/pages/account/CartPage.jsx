@@ -3,7 +3,8 @@ import { Action, Check, Page, SelectAll, ProductInfo, toggle } from './ui'
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAccount } from './AccountContext'
-import { money, products } from '../../service/sampleData'
+import { money } from '../../service/sampleData'
+import { findProduct } from '../../service/accountProducts'
 
 export function CartPage() {
   const { cart, setCart } = useAccount()
@@ -15,7 +16,7 @@ export function CartPage() {
   function openPurchase(ids) { setPurchaseIds(ids); purchaseDialog.current.showModal() }
   const removeDialog = useRef(null)
   const [pendingRemoval, setPendingRemoval] = useState([])
-  const available = products.filter((product) => cart[product.id])
+  const available = Object.keys(cart).map(findProduct).filter(Boolean)
   const domestic = shipment === 'domestic'
   const rows = domestic ? available : []
   const ids = rows.map((product) => product.id)
@@ -52,10 +53,11 @@ export function CartPage() {
         <div className="account-selection account-selection--cart">
           <div className="account-selection__top">
             <SelectAll ids={ids} selection={selection} onChange={(next) => setExcluded(new Set(ids.filter(id => !next.has(id))))} />
-            <nav className="account-cart__shipping" aria-label="배송 유형">
-              <button type="button" aria-pressed={domestic} onClick={() => setShipment('domestic')}>국내배송 {available.length}</button>
-              <button type="button" aria-pressed={!domestic} onClick={() => setShipment('international')}>해외배송 0</button>
-            </nav>
+            {/* 전체삭제 · 선택삭제: 전체 선택 줄 오른쪽 글씨 링크 */}
+            <div className="account-selection__delete-links">
+              <Action disabled={!ids.length} aria-haspopup="dialog" onClick={() => requestRemoval(ids)}>전체삭제</Action>
+              <Action disabled={!selection.size} aria-haspopup="dialog" onClick={() => requestRemoval([...selection])}>선택삭제</Action>
+            </div>
           </div>
           {rows.length ? (
             <ul className="account-selection__rows">
@@ -66,7 +68,7 @@ export function CartPage() {
                     checked={selection.has(product.id)}
                     onChange={() => setExcluded((current) => toggle(current, product.id))}
                   />
-                  <ProductInfo product={product} price={money(product.price * cart[product.id])}>
+                  <ProductInfo product={product} price={money(product.price * cart[product.id])} onOpen={product.link ? () => navigate(product.link) : undefined}>
                     <div className="account-quantity">
                       <button
                         type="button"
@@ -105,9 +107,12 @@ export function CartPage() {
               {domestic ? '장바구니에 담긴 상품이 없습니다.' : '해외배송 상품이 없습니다.'}
             </p>
           )}
-          <div className="account-selection__bulk-delete">
-            <Action disabled={!ids.length} aria-haspopup="dialog" onClick={() => requestRemoval(ids)}>전체삭제</Action>
-            <Action disabled={!selection.size} aria-haspopup="dialog" onClick={() => requestRemoval([...selection])}>선택삭제</Action>
+          {/* 국내배송 · 해외배송: 목록 아래 왼쪽 */}
+          <div className="account-selection__bulk-delete account-cart__shipping-row">
+            <nav className="account-cart__shipping" aria-label="배송 유형">
+              <button type="button" aria-pressed={domestic} onClick={() => setShipment('domestic')}>국내배송 {available.length}</button>
+              <button type="button" aria-pressed={!domestic} onClick={() => setShipment('international')}>해외배송 0</button>
+            </nav>
           </div>
           <p className="account-selection__bottom">장바구니 상품은 7일 동안 보관됩니다.</p>
         </div>
@@ -147,7 +152,7 @@ export function CartPage() {
       <AccountPopup
         dialogRef={removeDialog}
         title="장바구니에서 상품을 삭제하시겠습니까?"
-        description={pendingRemoval.length === 1 ? products.find(p => p.id === pendingRemoval[0])?.name : `상품 ${pendingRemoval.length}개`}
+        description={pendingRemoval.length === 1 ? findProduct(pendingRemoval[0])?.name : `상품 ${pendingRemoval.length}개`}
         confirmLabel="삭제"
         confirmKind="danger-filled"
         confirmDisabled={!pendingRemoval.length}

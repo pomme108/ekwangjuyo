@@ -15,6 +15,8 @@ export function AccountPopup({
   confirmKind = 'primary',
   confirmDisabled = false,
   closeLabel,
+  className = '',
+  validate,
 }) {
   const titleId = useId()
   const descriptionId = useId()
@@ -24,6 +26,8 @@ export function AccountPopup({
   }
 
   function confirm() {
+    // validate가 false를 돌려주면(필수 입력 누락 등) 팝업을 닫지 않음
+    if (validate && validate() === false) return
     close()
     onConfirm()
   }
@@ -31,7 +35,7 @@ export function AccountPopup({
   return (
     <dialog
       ref={dialogRef}
-      className="account-popup"
+      className={'account-popup' + (className ? ' ' + className : '')}
       onClose={onClose}
       aria-labelledby={titleId}
       aria-describedby={description == null ? undefined : descriptionId}
@@ -68,6 +72,14 @@ export function RequestActions({ order, kind = '' }) {
   const navigate = useNavigate()
   const { cancelOrder } = useAccount()
   const cancelling = pending === '주문취소'
+  // 배송취소·교환·반품을 신청한 주문: 신청 버튼 대신 '신청 확인'(요청 내역으로 이동)
+  if (order.request) {
+    return (
+      <Action kind={kind} className="request-link request-link--normal" to={requestsPath}>
+        신청 확인
+      </Action>
+    )
+  }
   return (
     <>
       {(requestOptions[order.status] ?? []).map(([type, label]) => (

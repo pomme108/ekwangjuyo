@@ -349,8 +349,9 @@
 // =====================================================
 
 .site-footer {
+  --footer-background: #FBF8F2;
   margin-top: auto;
-  background-color: #f8f2e4;
+  background-color: var(--footer-background);
   font-family: $font-main;
   color: var(--color-neutral-black);
 }
@@ -480,7 +481,7 @@
   padding: 30px 20px 16px;
   border: 1px solid var(--color-neutral-black);
   border-radius: 0 0 8px 8px;
-  background-color: #f8f2e4;
+  background-color: var(--footer-background);
 
   a {
     display: flex;
@@ -775,10 +776,6 @@
   }
 
   // 모바일 푸터
-  .site-footer {
-    background: #f8f2e4;
-  }
-
   .site-footer__inner {
     display: grid;
     padding: 34px 20px 27px;
@@ -1001,3 +998,28 @@ html { scrollbar-gutter: stable; }
 .site-header__inner .site-header__nav a { font-weight: 500; padding: 0; border: 0; transform: none; }
 .site-header__inner .site-header__nav a:is(:hover, :focus, [data-active='true'], .active) { font-weight: 500; padding: 0; border: 0; transform: none; }
 @media (max-width: 800px) { .site-header__inner { height: 62px; } }
+
+// 장바구니 아이콘 오른쪽 위: 담긴 상품 종류 수
+.site-header__inner .site-header__cart .site-header__cart-count {
+  // 아이콘 오른쪽 위에 살짝 겹치게 · 숫자가 늘어나면 오른쪽으로 넓어짐(왼쪽 끝 고정)
+  // 아이콘 오른쪽 위에 살짝 겹치게
+  top: calc((var(--header-control-height) - var(--header-icon-size)) / 2 - 4px);
+  left: calc((var(--header-control-width) + var(--header-icon-size)) / 2 - 10px);
+  right: auto;
+  bottom: auto;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 16px;
+  width: auto;
+  height: 16px;
+  // 숫자가 동그라미 안에서 위로 떠 보여 1px 내림
+  padding: 1px 4px 0;
+  border-radius: 8px;
+  background: var(--color-celadon-500);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+}

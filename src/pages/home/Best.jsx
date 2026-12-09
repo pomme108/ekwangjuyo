@@ -2,22 +2,23 @@
 import {
   useState,
   useEffect,
+  useMemo,
   useCallback,
   useRef,
   Suspense,
 } from 'react'
 
-import { Canvas, useThree } from '@react-three/fiber'
-import { WebGLRenderTarget } from 'three'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Box3, Vector3 } from 'three'
 
 import {
   OrbitControls,
   useGLTF,
-  Center,
-  Bounds,
-  useBounds,
   Environment,
 } from '@react-three/drei'
+
+import { flushSync } from 'react-dom'
+import { Link } from 'react-router-dom'
 
 import './scss/best.scss'
 
@@ -28,38 +29,86 @@ import './scss/best.scss'
 const bestItems = [
   {
     id: 1,
+    productId: 8864,
     name: '청자 네 쪽 접이 접시 17cm',
-    image: 'jeobi.jpg',
+    label: '청자 네 쪽 접이 접시',
+    featuredImage: 'best-folded-plate.png',
+    featuredStyle: 'folded-plate',
+    description: '독특한 조형과 은은한 청자빛이 어우러져, 반찬과 디저트 등 다양한 음식을 담기 좋은 접시.',
+    price: '90,000원',
+    image: 'best-folded-plate.png',
     model: 'celadon-folded-plate-web.glb',
   },
   {
     id: 2,
+    productId: 8415,
     name: '연화 오목 접시 20cm',
-    image: 'lotus.jpg',
+    label: '연화 오목 접시',
+    rank: 1,
+    featuredImage: 'featured-lotus.jpg',
+    description: '오목한 형태로 불고기, 찜, 샐러드 등 다양한 요리를 담을 수 있는 접시',
+    price: '73,000원',
+    image: 'featured-lotus.jpg',
     model: 'lotus-plate-web.glb',
   },
   {
     id: 3,
+    productId: 8400,
     name: '한결 찬기 17cm',
-    image: 'hangyeol.jpg',
+    rank: 2,
+    label: '한결 찬기',
+    featuredImage: 'best-hangyeol.png',
+    description: '섬세한 직조 무늬와 단정한 형태로, 반찬과 샐러드 등 다양한 요리를 담기 좋은 접시',
+    price: '36,000원',
+    image: 'best-hangyeol.png',
     model: 'hangyeol-side-dish-web.glb',
   },
   {
     id: 4,
+    productId: 8169,
     name: '미 시리즈 구슬잔',
-    image: 'guseul.jpg',
+    label: '미 시리즈 구슬잔',
+    rank: 3,
+    featuredImage: 'featured-bead-cups.png',
+    description: '구슬을 닮은 아담하고 둥근 형태로, 손안에 편안하게 감기며 술자리의 멋을 더하는 술잔.',
+    price: '34,000원',
+    image: 'best-bead-cups.png',
     model: 'mi-bead-cup-web.glb',
   },
   {
     id: 5,
+    productId: 8134,
     name: '미 시리즈 소리잔',
-    image: 'sori.jpg',
+    label: '미 시리즈 소리잔',
+    featuredImage: 'best-sori-cups.png',
+    featuredStyle: 'sori',
+    description: '자연의 은은한 색감과 부드러운 곡선을 담아, 흔들면 맑은 방울 소리가 울리는 특별한 술잔.',
+    price: '43,000원',
+    image: 'best-sori-cups.png',
     model: 'mi-sori-cup-web.glb',
   },
   {
+    id: 7,
+    slot: 2,
+    productId: 8813,
+    name: '작은 각호',
+    label: '작은 각호',
+    featuredImage: 'small-vase.png',
+    featuredStyle: 'vase',
+    description: '곡선과 단정한 각이 어우러진 형태로, 꽃을 꽂거나 공간을 장식하는 오브제로 활용할 수 있는 작은 항아리.',
+    price: '45,000원',
+    image: 'small-vase.png',
+  },
+  {
     id: 6,
-    name: '두 쪽 접이 밥그릇 11cm',
-    image: 'jeobi.jpg',
+    productId: 8160,
+    name: '청자 두 쪽 접이 밥그릇 11cm',
+    label: '청자 두 쪽 접이 밥그릇',
+    featuredImage: 'best-rice-bowl.png',
+    featuredStyle: 'folded-bowl',
+    description: '은은한 청자빛과 양쪽을 접은 듯한 독특한 조형미가 어우러져, 일상의 식탁에 멋을 더하는 밥그릇.',
+    price: '45,000원',
+    image: 'best-rice-bowl.png',
     model: 'folded-rice-bowl-web.glb',
   },
 ]
@@ -68,61 +117,65 @@ const bestItems = [
 // 3D 모델 불러오기
 // ==============================
 
+const featuredItem = bestItems[1]
+const sideItems = bestItems.filter(item => item !== featuredItem)
+const initialCardPositions = Object.fromEntries(bestItems.map(item => [item.id, item]))
+
 const modelPath = model => '/models/' + model
 const previewModel = model => model.replace(/-web\.glb$/, '-preview.glb')
-const previewModels = bestItems.map(({ model }) => previewModel(model))
 const lastModelKey = 'best-seller-last-model'
-
-function getInitialWarmModels() {
-  if (navigator.connection?.saveData) return []
-
-  try {
-    const model = sessionStorage.getItem(lastModelKey)
-    return bestItems.some(item => item.model === model) ? [model] : []
-  } catch {
-    return []
-  }
+const modelDisplaySizes = {
+  'mi-sori-cup-web.glb': 2.28,
+  'mi-bead-cup-web.glb': 2.28,
 }
 
-const ProductModel = ({ asset, fitted, visible = true, onReady }) => {
+const ProductModel = ({ asset, displaySize, visible = true, onReady }) => {
   const { scene } = useGLTF(modelPath(asset))
-  const centeredModel = useRef(null)
-  const bounds = useBounds()
+  const { instance, scale, center } = useMemo(() => {
+    const instance = scene.clone(true)
+    const box = new Box3().setFromObject(instance)
+    const size = box.getSize(new Vector3())
+    const center = box.getCenter(new Vector3()).negate()
+    const scale = displaySize / (Math.max(size.x, size.y, size.z) || 1)
+    return { instance, scale, center }
+  }, [scene, displaySize])
 
-  useEffect(() => {
-    if (!fitted.current) {
-      fitted.current = true
-      bounds.refresh(centeredModel.current).reset().fit().clip()
-    }
-    onReady?.()
-  }, [bounds, fitted, onReady])
+  useEffect(() => { onReady?.() }, [onReady])
 
   return (
-    <Center ref={centeredModel} visible={visible}>
-      <primitive object={scene} />
-    </Center>
+    <group visible={visible} scale={scale}>
+      <group position={center}>
+        <primitive object={instance} />
+      </group>
+    </group>
   )
 }
 
-const ProgressiveProduct = ({ model, onModelReady }) => {
+const ProgressiveProduct = ({ model, isActive }) => {
+  const displaySize = modelDisplaySizes[model] ?? 2.85
+  const [loadDetail, setLoadDetail] = useState(false)
   const [showDetail, setShowDetail] = useState(false)
-  const fitted = useRef(false)
-  const showFullModel = useCallback(() => {
-    setShowDetail(true)
-    onModelReady(model)
-  }, [model, onModelReady])
+  useEffect(() => {
+    if (!isActive || loadDetail) return
+    const timer = window.setTimeout(() => setLoadDetail(true), 150)
+    return () => window.clearTimeout(timer)
+  }, [isActive, loadDetail])
+
+  const showFullModel = useCallback(() => setShowDetail(true), [])
 
   return (
-    <Bounds maxDuration={0.01} margin={1.5}>
+    <>
       {!showDetail && (
         <Suspense fallback={null}>
-          <ProductModel asset={previewModel(model)} fitted={fitted} />
+          <ProductModel asset={previewModel(model)} displaySize={displaySize} />
         </Suspense>
       )}
-      <Suspense fallback={null}>
-        <ProductModel asset={model} fitted={fitted} visible={showDetail} onReady={showFullModel} />
-      </Suspense>
-    </Bounds>
+      {loadDetail && (
+        <Suspense fallback={null}>
+          <ProductModel asset={model} displaySize={displaySize} visible={showDetail} onReady={showFullModel} />
+        </Suspense>
+      )}
+    </>
   )
 }
 
@@ -130,55 +183,29 @@ const ProgressiveProduct = ({ model, onModelReady }) => {
 // 3D 뷰어
 // ==============================
 
-const WarmProductModel = ({ model, defer }) => {
-  const { scene: modelScene } = useGLTF(modelPath(model))
-  const gl = useThree(state => state.gl)
-  const camera = useThree(state => state.camera)
-  const scene = useThree(state => state.scene)
-  const warmed = useRef(false)
-
-  useEffect(() => {
-    if (defer || warmed.current) return
-
-    let cancelled = false
-    const warmScene = scene.clone(false)
-    scene.children.filter(child => child.isLight).forEach(light => warmScene.add(light.clone()))
-    const clone = modelScene.clone()
-    clone.traverse(node => {
-      if (node.isMesh) node.frustumCulled = false
-    })
-    warmScene.add(clone)
-
-    gl.compileAsync(warmScene, camera).then(() => {
-      if (cancelled) return
-
-      const target = new WebGLRenderTarget(1, 1)
-      const previousTarget = gl.getRenderTarget()
-      try {
-        gl.setRenderTarget(target)
-        gl.render(warmScene, camera)
-        warmed.current = true
-      } finally {
-        gl.setRenderTarget(previousTarget)
-        target.dispose()
-      }
-    }).catch(() => {})
-
-    return () => { cancelled = true }
-  }, [camera, defer, gl, modelScene, scene])
-
+const ViewerFrames = () => {
+  const invalidate = useThree(state => state.invalidate)
+  useEffect(() => { invalidate() }, [invalidate])
+  useFrame(() => invalidate())
   return null
 }
 
-const ProductViewer = ({ model, warmModels, readyModel, onModelReady }) => {
+const viewerCamera = { position: [4, 3, 5], fov: 40 }
+
+const ProductViewer = ({ model, isActive }) => {
+  const [loadStudioLight, setLoadStudioLight] = useState(false)
+
+  useEffect(() => {
+    if (!isActive || loadStudioLight) return
+    const timer = window.setTimeout(() => setLoadStudioLight(true), 300)
+    return () => window.clearTimeout(timer)
+  }, [isActive, loadStudioLight])
+
   return (
     <Canvas
-      camera={{
-        position: [4, 3, 5],
-        fov: 40,
-      }}
-      dpr={[1, 2]}
-      frameloop={model ? 'always' : 'demand'}
+      camera={viewerCamera}
+      dpr={[1, 1.25]}
+      frameloop="demand"
     >
       <ambientLight intensity={1.35} />
 
@@ -188,26 +215,25 @@ const ProductViewer = ({ model, warmModels, readyModel, onModelReady }) => {
       />
 
       {model && (
-        <ProgressiveProduct key={model} model={model} onModelReady={onModelReady} />
+        <>
+          {isActive && <ViewerFrames />}
+          <ProgressiveProduct key={model} model={model} isActive={isActive} />
+        </>
       )}
 
-      <Suspense fallback={null}>
-        <Environment files="/models/studio-small-03-1k.hdr" environmentIntensity={0.78} />
-      </Suspense>
-
-      {warmModels.map(path => (
-        <Suspense key={path} fallback={null}>
-          <WarmProductModel model={path} defer={Boolean(model && readyModel !== model)} />
+      {loadStudioLight && (
+        <Suspense fallback={null}>
+          <Environment files="/models/studio-small-03-1k.hdr" environmentIntensity={0.78} />
         </Suspense>
-      ))}
+      )}
 
       <OrbitControls
         makeDefault
-        enabled={Boolean(model)}
+        enabled={isActive}
         enableZoom={true}
         enablePan={false}
         enableRotate={true}
-        autoRotate={Boolean(model)}
+        autoRotate={isActive}
         autoRotateSpeed={1}
       />
 
@@ -223,9 +249,27 @@ export const Best = () => {
 
   // 선택한 상품
   const [activeItem, setActiveItem] = useState(null)
+  const [preparedModel, setPreparedModel] = useState(null)
+  const [cardPositions, setCardPositions] = useState(initialCardPositions)
+  const featuredCard = cardPositions[featuredItem.id]
+  const [showRotationGuide, setShowRotationGuide] = useState(true)
   const [isViewerReady, setIsViewerReady] = useState(false)
-  const [warmModels, setWarmModels] = useState(getInitialWarmModels)
-  const [readyModel, setReadyModel] = useState(null)
+
+  useEffect(() => {
+    if (!activeItem && featuredCard === featuredItem) return
+
+    const closeOnEscape = (event) => {
+      if (event.key !== 'Escape') return
+      if (activeItem) setActiveItem(null)
+      else {
+        setPreparedModel(null)
+        setCardPositions(initialCardPositions)
+      }
+    }
+
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [activeItem, featuredCard])
 
   // 상품 이미지 펼침 상태
   const [isExpanded, setIsExpanded] = useState(false)
@@ -250,29 +294,75 @@ export const Best = () => {
 
   useEffect(() => {
     if (navigator.connection?.saveData) return
-
-    previewModels.forEach(asset => useGLTF.preload(modelPath(asset)))
+    useGLTF.preload(modelPath(previewModel(featuredItem.model)))
+    try {
+      const recent = bestItems.find(item => item.model === sessionStorage.getItem(lastModelKey))
+      if (recent?.model && recent !== featuredItem) useGLTF.preload(modelPath(previewModel(recent.model)))
+    } catch {
+      // Storage can be unavailable in privacy modes.
+    }
   }, [])
 
   useEffect(() => {
-    if (!isViewerReady || navigator.connection?.saveData) return
-    if (activeItem && readyModel !== activeItem.model) return
+    if (!isViewerReady || activeItem || navigator.connection?.saveData) return
 
-    const timers = bestItems.map(({ model }, index) =>
+    const items = [featuredItem, ...bestItems.filter(item => item !== featuredItem && item.model)]
+    const timers = items.map(({ model }, index) =>
       window.setTimeout(() => {
-        setWarmModels(models => models.includes(model) ? models : [...models, model])
-      }, 800 + 300 * index)
+        const preview = previewModel(model)
+        useGLTF.preload(modelPath(preview))
+      }, index * 350)
     )
 
     return () => timers.forEach(timer => window.clearTimeout(timer))
-  }, [activeItem, isViewerReady, readyModel])
+  }, [activeItem, isViewerReady])
 
   function prepareItem(item) {
-    setWarmModels(models => models.includes(item.model) ? models : [...models, item.model])
+    if (!item.model) return
+    const preview = previewModel(item.model)
+    useGLTF.preload(modelPath(preview))
+    setPreparedModel(item.model)
+  }
+
+  function selectSideItem(item, slotId) {
+    if (item.featuredImage) {
+      const swapCards = () => {
+        setCardPositions(positions => {
+          const current = positions[featuredItem.id]
+          const next = positions[slotId]
+          const returnSlot = (!current.rank || !next.rank) && current !== featuredItem
+            ? current.id
+            : slotId
+
+          return {
+            ...positions,
+            [featuredItem.id]: next,
+            [slotId]: positions[returnSlot],
+            [returnSlot]: current,
+          }
+        })
+        setActiveItem(null)
+        setPreparedModel(item.model ?? null)
+      }
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (document.startViewTransition && !reduceMotion) {
+        document.startViewTransition({
+          update: () => flushSync(swapCards),
+          types: ['best-card-swap'],
+        })
+      } else {
+        swapCards()
+      }
+      return
+    }
+
+    selectItem(item)
   }
 
   function selectItem(item) {
-    setActiveItem(item)
+    setShowRotationGuide(true)
+    setPreparedModel(item.model)
+    setActiveItem(current => current?.id === item.id ? null : item)
 
     try {
       sessionStorage.setItem(lastModelKey, item.model)
@@ -344,7 +434,8 @@ export const Best = () => {
         </h3>
 
         <p className="best__description">
-          시간이 흘러도 변함없이 사랑받는
+          베스트셀러를 선택해서 시간이 흘러도 변함없이 사랑받는
+          <br />
           광주요의 그릇을 만나보세요.
         </p>
 
@@ -357,97 +448,122 @@ export const Best = () => {
       >
 
         {/* 가운데 3D 뷰어 */}
-        <div className="best__viewer">
+        <div
+          className={`best__viewer${activeItem ? ' is-viewing' : ''}`}
+          style={activeItem ? undefined : { viewTransitionName: `best-${featuredCard.rank ? 'rank-' + featuredCard.rank : 'product-' + featuredCard.id}` }}
+        >
 
-          {(isViewerReady || warmModels.length > 0 || activeItem) && (
-            <div className="best__canvas" inert={!activeItem}>
-              <ProductViewer model={activeItem?.model} warmModels={warmModels} readyModel={readyModel} onModelReady={setReadyModel} />
+          {(isViewerReady || activeItem) && (
+            <div
+              className="best__canvas"
+              inert={!activeItem}
+              onPointerMove={showRotationGuide ? (event) => {
+                if (event.buttons & 1) setShowRotationGuide(false)
+              } : undefined}
+            >
+              <ProductViewer model={activeItem?.model ?? preparedModel ?? featuredCard.model} isActive={Boolean(activeItem)} />
             </div>
           )}
 
           {activeItem ? (
             <>
-              {/* 선택한 상품 정보 */}
               <div className="best__viewer-info">
-
-                <p className="best__viewer-name">
-                  {activeItem.name}
-                </p>
-
-                <p className="best__viewer-guide">
-                  드래그하여 360°로 살펴보세요.
-                </p>
-
+                <p className="best__viewer-name">{activeItem.label ?? activeItem.name}</p>
+                <p className="best__viewer-guide">360도 회전해보세요</p>
               </div>
 
-              {/* 3D 뷰어 닫기 버튼 */}
-              <button
-                type="button"
-                className="best__close"
-                aria-label="3D 뷰어 닫기"
-                onClick={() => setActiveItem(null)}
-              >
-                ×
-              </button>
+              {showRotationGuide && (
+                <div className="best__viewer-rotation" aria-hidden="true">
+                  <img src="/images/main/best/viewer-rotation-arrows.svg" alt="" />
+                  <img src="/images/main/best/viewer-rotation-label.svg" alt="" />
+                </div>
+              )}
 
+              <Link
+                className="best__viewer-detail"
+                to={`/products/detail/${activeItem.productId}`}
+                aria-label={`${activeItem.name} 상품 상세 보기`}
+              >
+                <img src="/images/main/best/viewer-detail.svg" alt="" />
+                Detail View
+              </Link>
             </>
           ) : (
 
-            /* 초기 3D View 화면 */
-            <div className="best__placeholder">
-
-              <img
-                src="/images/icon/3d-view.svg"
-                alt=""
-              />
-
-              <span>3D View</span>
-
+            <div className={`best__featured best__featured--${featuredCard.featuredStyle ?? featuredCard.rank}`}>
+              <img className="best__featured-image" src={`/images/main/best/${featuredCard.featuredImage}`} alt="" />
+              <div className="best__featured-info">
+                {featuredCard.rank && <span className="best__rank">Best {featuredCard.rank}</span>}
+                <p className="best__featured-name">{featuredCard.label}</p>
+                <p className="best__featured-description">{featuredCard.description}</p>
+                <p className="best__featured-price">{featuredCard.price}</p>
+              </div>
+              {featuredCard.model ? (
+                <button
+                  type="button"
+                  className="best__featured-3d"
+                  onPointerEnter={() => prepareItem(featuredCard)}
+                  onFocus={() => prepareItem(featuredCard)}
+                  onClick={() => selectItem(featuredCard)}
+                  aria-label={`${featuredCard.label} 3D 보기`}
+                >
+                  <img src="/images/main/best/featured-3d.svg" alt="" />
+                  3D View
+                </button>
+              ) : (
+                <Link className="best__featured-3d" to={`/products/detail/${featuredCard.productId}`}>
+                  <img src="/images/main/best/viewer-detail.svg" alt="" />
+                  Detail View
+                </Link>
+              )}
             </div>
-
           )}
 
         </div>
 
         {/* 주변 상품 이미지 6개 */}
-        {bestItems.map((item) => (
-          <button
-            type="button"
-            key={item.id}
-            className={`
-              best__item
-              best__item--${item.id}
-              ${
-                activeItem?.id === item.id
-                  ? 'is-active'
-                  : ''
-              }
-            `}
-            onPointerEnter={() => prepareItem(item)}
-            onFocus={() => prepareItem(item)}
-            onClick={() => selectItem(item)}
-            aria-pressed={activeItem?.id === item.id}
-            aria-label={`${item.name} 3D 보기`}
-            disabled={!isExpanded}
-          >
+        {sideItems.map((slot) => {
+          const item = cardPositions[slot.id]
+          return (
+            <button
+              type="button"
+              key={slot.id}
+              data-best-rank={item.rank}
+              style={item.featuredImage ? { viewTransitionName: `best-${item.rank ? 'rank-' + item.rank : 'product-' + item.id}` } : undefined}
+              className={`
+                best__item
+                best__item--${slot.slot ?? slot.id}
+                ${
+                  activeItem?.id === item.id
+                    ? 'is-active'
+                    : ''
+                }
+              `}
+              onPointerEnter={() => prepareItem(item)}
+              onFocus={() => prepareItem(item)}
+              onClick={() => selectSideItem(item, slot.id)}
+              aria-pressed={(activeItem ?? featuredCard).id === item.id}
+              aria-label={`${item.name} ${item.featuredImage ? '베스트셀러 카드 보기' : '3D 보기'}`}
+              disabled={!isExpanded}
+            >
 
-            <img
-              src={`/images/main/best/${item.image}`}
-              alt={item.name}
-              draggable={false}
-            />
+              <img
+                src={`/images/main/best/${item.image}`}
+                alt={item.name}
+                draggable={false}
+              />
 
-            {/* 상품 호버 시 이름 표시 */}
-            <div className="best__overlay">
+              {/* 상품명과 순위 */}
+              <div className="best__overlay">
 
-              <span>
-                {item.name}
-              </span>
+                {item.rank && <span className="best__rank">Best {item.rank}</span>}
+                <span>{item.label ?? item.name}</span>
 
-            </div>
+              </div>
 
-          </button>
-        ))}
+            </button>
+          )
+        })}
 
       </div>
 
