@@ -1,0 +1,27 @@
+.product-gift-sort {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  min-height: 56px;
+  margin-top: 33px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.product-gift-sort__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+}
+.product-gift-sort__options button {
+  color: #54565a;
+}
+.product-gift-sort__options button[aria-pressed=true] {
+  color: #111;
+  font-weight: 600;
+}
+.product-gift-sort__options button:disabled {
+  cursor: default;
+}

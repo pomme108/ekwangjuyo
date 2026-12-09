@@ -34,8 +34,10 @@
 }
 .product-nav .product-nav-item .product-nav-icon img {
   display: block;
-  width: 100px;
-  height: 100px;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
 }
 .product-nav .product-nav-item span {
@@ -49,7 +51,11 @@
   background-color: #ddd;
 }
 .product-nav .product-nav-item.product-nav-item--all.active .product-nav-icon {
-  background-color: #a1a1a1;
+  background-color: transparent;
+}
+.product-nav .product-nav-item.product-nav-item--all.active .product-nav-icon img {
+  width: 100%;
+  height: auto;
 }
 .product-nav .product-nav-item.product-nav-item--collection .product-nav-icon {
   background-color: #e8d8c2;

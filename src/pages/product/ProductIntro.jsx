@@ -16,7 +16,7 @@ export const ProductIntro = ({ children, breadcrumb = '전체보기' }) => {
         <span>/</span>
         <span>제품</span>
         <span>/</span>
-        <span>{breadcrumb}</span>
+        <span aria-current="page">{breadcrumb}</span>
       </div>
     </section>
   )

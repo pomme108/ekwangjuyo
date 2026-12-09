@@ -148,6 +148,12 @@ function App() {
             element={<ProductList />}
           />
 
+          {/* 연말 GIFT 추천 */}
+          <Route
+            path="products/year-end-gift"
+            element={<ProductYearEndGift />}
+          />
+
           {/* ==============================
               브랜드
           ============================== */}

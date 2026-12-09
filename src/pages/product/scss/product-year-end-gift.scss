@@ -7,7 +7,10 @@
     font-weight: 600;
   }
 
-  h2 { font-size: 24px; line-height: 32px; }
+  h2 {
+    font-size: 24px;
+    line-height: 32px;
+  }
 
   &__hero {
     position: relative;
@@ -19,8 +22,13 @@
     color: #fff;
     background: #240805;
 
-    @media (800px < width <= 1024px) { margin-top: -62px; }
-    @media (width > 1024px) { margin-top: -68px; }
+    @media (800px < width <= 1024px) {
+      margin-top: -62px;
+    }
+
+    @media (width > 1024px) {
+      margin-top: -68px;
+    }
 
     > img:first-child {
       position: absolute;
@@ -34,8 +42,18 @@
 
     > div { padding: 60px 20px 0; }
 
-    h1 { font-size: clamp(25px, 3.125vw, 48px); line-height: 1.25; font-weight: 500; }
-    p { margin-top: 24px; font-size: 16px; line-height: 24px; color: #ddd; }
+    h1 {
+      font-size: clamp(25px, 3.125vw, 48px);
+      line-height: 1.25;
+      font-weight: 500;
+    }
+
+    p {
+      margin-top: 24px;
+      font-size: 16px;
+      line-height: 24px;
+      color: #ddd;
+    }
   }
 
   &__snow-left,
@@ -45,6 +63,7 @@
     width: min(25.7vw, 263px);
     z-index: -1;
     pointer-events: none;
+
     img { display: block; width: 100%; }
   }
 
@@ -53,6 +72,7 @@
 
   &__featured {
     padding: 60px 0;
+
     > p { margin-top: 12px; color: #54565a; }
   }
 
@@ -96,7 +116,13 @@
     aspect-ratio: 472 / 320;
     overflow: hidden;
 
-    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     span {
       position: absolute;
       top: 0;
@@ -112,7 +138,13 @@
   &__feature-copy {
     display: grid;
     gap: 16px;
-    h3 { font-size: clamp(16px, 2.46vw, 28px); line-height: 1.25; color: #3a3b3e; }
+
+    h3 {
+      font-size: clamp(16px, 2.46vw, 28px);
+      line-height: 1.25;
+      color: #3a3b3e;
+    }
+
     p { color: #54565a; }
     strong { color: #ad2028; margin-right: 6px; }
     a { color: #111; font-size: 13px; }
@@ -123,10 +155,19 @@
     align-content: center;
     min-height: 320px;
     padding: 32px 20px;
-    background: url('/images/product/gift/year-end-imgGroup59.svg') right top / 205px auto no-repeat,
-      url('/images/product/gift/year-end-imgGroup60.svg') left bottom / 192px auto no-repeat, #f8f2e4;
+    background:
+      url('/images/product/gift/year-end-imgGroup59.svg') right top / 205px auto no-repeat,
+      url('/images/product/gift/year-end-imgGroup60.svg') left bottom / 192px auto no-repeat,
+      #f8f2e4;
+
     > p { margin-top: 12px; color: #54565a; }
-    > div { display: flex; justify-content: center; gap: clamp(8px, 2.9vw, 30px); margin-top: 24px; }
+
+    > div {
+      display: flex;
+      justify-content: center;
+      gap: clamp(8px, 2.9vw, 30px);
+      margin-top: 24px;
+    }
 
     button {
       display: grid;
@@ -139,7 +180,9 @@
       cursor: pointer;
     }
 
-    button[aria-pressed='true'], button:hover { opacity: 1; }
+    button[aria-pressed='true'],
+    button:hover { opacity: 1; }
+
     strong { color: #9f3026; }
   }
 
@@ -150,7 +193,15 @@
     height: 80px;
 
     picture img { width: 100%; height: 100%; object-fit: contain; }
-    > img { position: absolute; top: -12px; left: 22px; width: 40px; height: 40px; object-fit: contain; }
+
+    > img {
+      position: absolute;
+      top: -12px;
+      left: 22px;
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
   }
 
   &__products {
@@ -173,7 +224,11 @@
       }
     }
 
-    .product-gift__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 52px 28px; }
+    .product-gift__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 52px 28px;
+    }
+
     .product-gift-card h2 { font: 500 12px / 20px 'Pretendard', sans-serif; }
     .product-gift-card del { font-size: 12px; }
     .product-gift-card p { font-size: 14px; }
@@ -200,17 +255,32 @@
       background: #fff;
       cursor: pointer;
     }
-    button[aria-current='page'] { background: #0e3324; border-color: #0e3324; color: #fff; }
+
+    button[aria-current='page'] {
+      background: #0e3324;
+      border-color: #0e3324;
+      color: #fff;
+    }
+
     button:disabled { opacity: .45; cursor: default; }
   }
 
   @media (width < 640px) {
-    &__featured { padding-block: 44px; > p { padding-inline: 16px; } }
+    &__featured {
+      padding-block: 44px;
+
+      > p { padding-inline: 16px; }
+    }
+
     &__carousel { margin-top: 32px; }
     &__feature { grid-template-columns: 1fr; gap: 12px; }
     &__feature-copy { gap: 8px; }
     &__products { width: calc(100% - 32px); margin-top: 42px; }
-    &__products .product-gift__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
+
+    &__products .product-gift__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 12px;
+    }
   }
 
   @media (width > 1200px) {
@@ -218,12 +288,20 @@
       height: 800px;
 
       > div { padding-top: 72px; }
-      h1 { font-size: 48px; line-height: 56px; font-weight: 600; letter-spacing: -1px; }
+
+      h1 {
+        font-size: 48px;
+        line-height: 56px;
+        font-weight: 600;
+        letter-spacing: -1px;
+      }
+
       p { margin-top: 30px; font-size: 20px; line-height: 30px; }
     }
 
     &__snow-left,
     &__snow-right { top: 68px; width: min(21.72vw, 417px); }
+
     &__snow-left { left: 2.76%; }
     &__snow-right { left: calc(20% + 129px); }
 
@@ -234,6 +312,7 @@
 
     &__featured {
       padding-block: 100px;
+
       > p { margin-top: 13px; font-size: 20px; line-height: 30px; }
     }
 
@@ -243,7 +322,10 @@
       margin-top: 80px;
     }
 
-    &__feature { gap: clamp(36px, 3.125vw, 60px); grid-template-columns: 55.76% minmax(0, 1fr); }
+    &__feature {
+      gap: clamp(36px, 3.125vw, 60px);
+      grid-template-columns: 55.76% minmax(0, 1fr);
+    }
 
     &__feature-photo span {
       display: grid;
@@ -260,6 +342,7 @@
 
     &__feature-copy {
       gap: clamp(20px, 2vw, 38px);
+
       h3 { font-size: clamp(32px, 2.5vw, 48px); line-height: 1.17; }
       p { font-size: 24px; line-height: 30px; }
       .year-end-gift__feature-intro { font-size: 18px; line-height: 24px; }
@@ -270,9 +353,11 @@
       min-height: 600px;
       align-content: start;
       padding-top: 97px;
-      background-image: url('/images/product/gift/year-end-desktop-corner-right.svg'),
+      background-image:
+        url('/images/product/gift/year-end-desktop-corner-right.svg'),
         url('/images/product/gift/year-end-desktop-corner-left.svg');
       background-size: min(19.75vw, 379px) auto, min(26.46vw, 508px) auto;
+
       > p { margin-top: 20px; font-size: 18px; line-height: 24px; }
       > div { margin-top: 90px; gap: clamp(32px, 3.125vw, 60px); }
       button { width: min(16vw, 280px); gap: 8px; font-size: 32px; line-height: 40px; }
@@ -283,6 +368,7 @@
       width: 150px;
       height: 150px;
       margin-bottom: 12px;
+
       > img { width: 85px; height: 84px; left: 33px; top: -24px; }
     }
 
@@ -298,6 +384,7 @@
       .product-gift-sort__count {
         font-size: 20px;
         line-height: 30px;
+
         span { color: #a69267; }
       }
 

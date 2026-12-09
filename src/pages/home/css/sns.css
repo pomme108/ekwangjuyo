@@ -88,6 +88,17 @@
   grid-column: 4/6;
   grid-row: 3/5;
 }
+.sns__grid--animate {
+  opacity: 0;
+  transform: translate3d(0, 60px, 0);
+  transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.sns__grid--animate.is-revealed {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
 .sns__overlay {
   position: absolute;
   inset: 0;
@@ -177,5 +188,11 @@
   }
   .sns__skeleton {
     animation: none;
+  }
+  .sns__grid--animate,
+  .sns__grid--animate.is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

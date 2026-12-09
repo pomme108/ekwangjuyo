@@ -1,0 +1,154 @@
+.promotion-page {
+  max-width: 1600px;
+  width: calc(100% - 64px);
+  margin-inline: auto;
+  padding: 120px 0 100px;
+  color: var(--color-neutral-black, #111);
+}
+
+.promotion-page__breadcrumb {
+  margin-bottom: 40px;
+  color: #767676;
+  font-size: 14px;
+  text-align: right;
+}
+
+.promotion-page__title {
+  margin: 0 0 80px;
+  padding-bottom: 28px;
+  border-bottom: 2px solid #a1a1a1;
+  font-family: var(--kw-serif-family, "Noto Serif KR", serif);
+  font-size: 48px;
+  line-height: 56px;
+}
+
+.promotion-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 64px 32px;
+}
+
+.promotion-card__image {
+  width: 100%;
+  aspect-ratio: 32/25;
+  overflow: hidden;
+  background: var(--color-ivory-gold-100);
+}
+.promotion-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.promotion-card__meta {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid #a69267;
+  color: #0f452f;
+}
+
+.promotion-card__meta time {
+  color: #767676;
+}
+
+.promotion-card__title {
+  margin: 16px 0 0;
+  font-family: var(--kw-serif-family, "Noto Serif KR", serif);
+  font-size: 24px;
+}
+
+.promotion-card__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.promotion-card__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.promotion-card__heading .promotion-card__title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.promotion-card__heading > span {
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .promotion-card__image img {
+    transition: transform 0.5s ease;
+  }
+  .promotion-card__heading > span {
+    transition: transform 0.3s ease;
+  }
+  .promotion-card__link:hover .promotion-card__image img {
+    transform: scale(1.06);
+  }
+  .promotion-card__link:hover .promotion-card__heading > span {
+    transform: translate(3px, -3px);
+  }
+}
+.promotion-page__pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 48px;
+}
+.promotion-page__pagination button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+}
+.promotion-page__pagination button[aria-current=page] {
+  border-color: #0f452f;
+  background: #0f452f;
+  color: #fff;
+}
+
+@media (max-width: 1024px) {
+  .promotion-page {
+    width: calc(100% - 48px);
+    padding: 80px 0;
+  }
+  .promotion-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 24px;
+  }
+}
+@media (max-width: 767px) {
+  .promotion-page {
+    width: calc(100% - 32px);
+    padding: 48px 0 64px;
+  }
+  .promotion-page__breadcrumb {
+    margin-bottom: 24px;
+  }
+  .promotion-page__title {
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .promotion-page__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .promotion-card__title {
+    font-size: 20px;
+  }
+}
