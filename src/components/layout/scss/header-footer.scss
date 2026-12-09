@@ -349,8 +349,9 @@
 // =====================================================
 
 .site-footer {
+  --footer-background: #FBF8F2;
   margin-top: auto;
-  background-color: #f8f2e4;
+  background-color: var(--footer-background);
   font-family: $font-main;
   color: var(--color-neutral-black);
 }
@@ -480,7 +481,7 @@
   padding: 30px 20px 16px;
   border: 1px solid var(--color-neutral-black);
   border-radius: 0 0 8px 8px;
-  background-color: #f8f2e4;
+  background-color: var(--footer-background);
 
   a {
     display: flex;
@@ -775,10 +776,6 @@
   }
 
   // 모바일 푸터
-  .site-footer {
-    background: #f8f2e4;
-  }
-
   .site-footer__inner {
     display: grid;
     padding: 34px 20px 27px;
