@@ -144,3 +144,27 @@
 }
 @media(max-width:1024px){.product-collection .product-collection-inner{width:calc(100% - 2 * clamp(20px,7.8125vw,80px));}.product-collection .collection-list{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(max-width:600px){.product-collection .product-collection-inner{width:calc(100% - 40px);}.product-collection .collection-list{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.product-collection .product-intro .collection-banner {
+  height: clamp(180px, 29.296875vw, 500px);
+  background-image: url('/images/product/collection/collection-visual.png');
+  background-size: cover;
+  background-position: center bottom;
+}
+
+@media (800px < width <= 1024px) {
+  .product-collection .product-intro {
+    margin-top: -62px;
+  }
+
+  .product-collection .product-intro .collection-banner {
+    background-size: 100% 100%;
+  }
+}
+.collection-detail .collection-detail-banner--heritage {
+  height: clamp(180px, 29.296875vw, 500px);
+  background-image: url('/images/product/collection/heritage-visual.jpg');
+
+  @media (800px < width <= 1024px) {
+    margin-top: -62px;
+  }
+}

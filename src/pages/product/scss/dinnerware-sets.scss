@@ -140,3 +140,59 @@
     outline-offset: -2px;
   }
 }
+.dinnerware-sets .product-gift-card__variant-image:is(
+  [src$="0f052ce3f80567589cd405f7ddaff1bc.jpg"],
+  [src$="59ffd1f0a09d7f0fca5fb93f28c2b352.jpg"]
+) {
+  // 백합·한결 대표 사진에 포함된 색상 원만 가립니다.
+  clip-path: inset(0 0 18% 0);
+}
+.dinnerware-sets .product-gift-card__variant-image[src$="/hwadam-products/8155.jpg"] {
+  clip-path: inset(0 0 18% 0);
+}
+.dinnerware-sets--sets .product-gift-card h2 {
+  font: 500 12px / 20px 'Pretendard', sans-serif;
+}
+
+.dinnerware-sets.dinnerware-sets--sets .product-gift-sort__count {
+  min-width: 65px;
+  margin-left: auto;
+  color: #111;
+  font: 500 14px / 24px 'Pretendard', sans-serif;
+  text-align: right;
+  text-transform: lowercase;
+  white-space: nowrap;
+
+  span {
+    color: #7e6d48;
+    font-weight: 700;
+  }
+}
+
+@media (800px < width <= 1200px) {
+  .dinnerware-sets--sets .product-gift-card del {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  .dinnerware-sets--sets .product-gift-card > p > :is(.product-gift-card__discount, strong) {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .dinnerware-sets--sets .product-gift-card__discount {
+    color: #ff1e22;
+  }
+
+  .dinnerware-sets--sets .product-gift-card > p > strong {
+    color: #222;
+  }
+
+  .dinnerware-sets--sets .product-gift-card > small {
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+}

@@ -27,7 +27,7 @@ export const ProductCollection = () => {
 
       {/* 상단 배너 */}
       <ProductIntro breadcrumb="컬렉션">
-        <div className="product-intro-banner collection-banner" style={{ backgroundImage: `url(${modernItems[1].image})` }} />
+        <div className="product-intro-banner collection-banner" />
       </ProductIntro>
 
       {/* 카테고리 메뉴 */}

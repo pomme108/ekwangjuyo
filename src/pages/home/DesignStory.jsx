@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { RollingText } from '../../components/layout/RollingText'
 import { StoryTitle } from './StoryTitle'
 import './scss/design-story.scss'
@@ -8,7 +9,7 @@ const designData = {
     {
       id: 1,
       name: '헤리티지 시리즈',
-      title: '접어 만든 선, 부드러운 곡선',
+      title: '헤리티지 시리즈',
       description:
         '1970~80년대 광주요의 초기 작품을 현대적 감각으로 재해석한 프리미엄 도자기 시리즈입니다. 조선 왕실의 목단문과 전통 박지 기법을 통해 고전적인 아름다움과 품격을 전합니다.',
       image: 'heritage.png',
@@ -16,7 +17,6 @@ const designData = {
     {
       id: 2,
       name: '목부용문 시리즈',
-      title: '섬세한 꽃문양에 담긴 아름다움',
       description:
         '간절한 꿈과 소망의 실현을 상징하는 목부용 꽃문양을 담은 광주요의 대표 시리즈입니다. 전통 박지 기법으로 꽃잎과 잎을 섬세하게 표현하여 분청사기 특유의 질감과 우아함을 전합니다.',
       image: 'mokbuyong.jpg',
@@ -169,22 +169,26 @@ const designData = {
 const heritageProducts = [
   {
     name: '헤리티지 목단(현) 소리잔',
+    productId: 8020,
     image: 'sori-cup.jpg',
     price: '200,000원',
   },
   {
     name: '헤리티지 목단 현玄 커피잔 2조 세트 (4p)+\n오동나무 케이스',
+    productId: 6780,
     image: 'coffee-set.jpg',
     price: '640,000원',
     soldOut: true,
   },
   {
     name: '헤리티지 목단 현玄 디저트접시 17+오동나무 케이스',
+    productId: 6785,
     image: 'dessert-plate-17.jpg',
     price: '250,000원',
   },
   {
     name: '헤리티지 목단 현玄 디저트접시 22+오동나무 케이스',
+    productId: 6783,
     image: 'dessert-plate-22.jpg',
     price: '300,000원',
   },
@@ -197,22 +201,26 @@ const seriesCatalogs = {
     products: [
       {
         name: '분청 목부용문 커피포트',
-        image: '6734.webp',
+        productId: 6734,
+        image: '6734.webp', topCrop: 23,
         price: '312,000원',
       },
       {
         name: '분청 목부용문 쟁첩 1조',
-        image: '6790.webp',
+        productId: 6790,
+        image: '6790.webp', topCrop: 28,
         price: '170,000원',
       },
       {
         name: '분청 목부용문 국그릇',
-        image: '6791.webp',
+        productId: 6791,
+        image: '6791.webp', topCrop: 29,
         price: '117,000원',
       },
       {
         name: '분청 목부용문 원형접시 17',
-        image: '7070.webp',
+        productId: 7070,
+        image: '7070.webp', topCrop: 16,
         price: '123,000원',
       },
     ],
@@ -222,22 +230,26 @@ const seriesCatalogs = {
     products: [
       {
         name: '백자 음각 목단문 소리잔',
-        image: '8016.webp',
+        productId: 8016,
+        image: '8016.webp', topCrop: 25,
         price: '150,000원',
       },
       {
         name: '백자 음각 목단문 완형 밥그릇 1조',
-        image: '6788.webp',
+        productId: 6788,
+        image: '6788.webp', topCrop: 28,
         price: '235,000원',
       },
       {
         name: '백자 음각 목단문 완형 국그릇',
-        image: '6796.webp',
+        productId: 6796,
+        image: '6796.webp', topCrop: 32,
         price: '134,000원',
       },
       {
         name: '백자 음각 목단문 원형접시 22',
-        image: '6793.webp',
+        productId: 6793,
+        image: '6793.webp', topCrop: 28,
         price: '201,000원',
       },
     ],
@@ -247,22 +259,26 @@ const seriesCatalogs = {
     products: [
       {
         name: '청자 음각 목단문 십이지신 양 합 1조',
-        image: '8010.webp',
+        productId: 8010,
+        image: '8010.webp', topCrop: 29,
         price: '490,000원',
       },
       {
         name: '청자 음각 목단문 십이지신 토끼 합 1조',
-        image: '7791.webp',
+        productId: 7791,
+        image: '7791.webp', topCrop: 29,
         price: '490,000원',
       },
       {
         name: '청자 음각 목단문 십이지신 용 합 1조',
-        image: '7996.webp',
+        productId: 7996,
+        image: '7996.webp', topCrop: 27,
         price: '490,000원',
       },
       {
         name: '청자 음각 목단문 십이지신 호랑이 합 1조',
-        image: '8002.webp',
+        productId: 8002,
+        image: '8002.webp', topCrop: 28,
         price: '490,000원',
       },
     ],
@@ -272,23 +288,27 @@ const seriesCatalogs = {
     products: [
       {
         name: "월백 원호 20cm",
-        image: '8477.webp',
+        productId: 8477,
+        image: '8477.webp', topCrop: 25,
         price: '450,000원',
       },
       {
         name: "월백 원호 30cm",
-        image: '8478.webp',
+        productId: 8478,
+        image: '8478.webp', topCrop: 18,
         price: '1,400,000원',
       },
       {
         name: "작은 원호 (+목부용 담화 종이꽃)",
-        image: '8814.webp',
+        productId: 8814,
+        image: '8814.webp', topCrop: 21,
         price: '45,000원',
         soldOut: true,
       },
       {
         name: "박미란 작가 컬래버 옻칠 미니 원호_나무",
-        image: '8012.webp',
+        productId: 8012,
+        image: '8012.webp', topCrop: 25,
         price: '가격 문의',
         soldOut: true,
       },
@@ -299,12 +319,14 @@ const seriesCatalogs = {
     products: [
       {
         name: '진사 반달 접시 16cm (안녕인사동점 단독 스페셜 에디션)',
-        image: '8485.webp',
+        productId: 8485,
+        image: '8485.webp', topCrop: 27,
         price: '79,000원',
       },
       {
         name: '진사 한 쪽 접이 물잔 (안녕인사동점 단독 스페셜 에디션)',
-        image: '8486.webp',
+        productId: 8486,
+        image: '8486.webp', topCrop: 24,
         price: '49,000원',
       },
     ],
@@ -314,7 +336,8 @@ const seriesCatalogs = {
     products: [
       {
         name: '십장생문 3단 합',
-        image: '8677.webp',
+        productId: 8677,
+        image: '8677.webp', topCrop: 19,
         price: '800,000원',
         soldOut: true,
       },
@@ -323,123 +346,123 @@ const seriesCatalogs = {
   8: {
     slug: 'wolbaek',
     products: [
-      { name: '월백 달형 국그릇 14cm', image: '8102.jpg', price: '28,800원' },
-      { name: '월백 달형 면기 17cm', image: '8829.jpg', price: '47,000원', hasColorSwatches: true },
-      { name: '월백 배형 볼 11cm', image: '8092.jpg', price: '33,300원' },
-      { name: '월백 달형 종지 8cm', image: '8070.jpg', price: '17,100원' },
+      { name: '월백 달형 국그릇 14cm', productId: 8102, image: '8102.jpg', topCrop: 37, price: '28,800원' },
+      { name: '월백 달형 면기 17cm', productId: 8829, image: '8829.jpg', topCrop: 29, price: '47,000원', hasColorSwatches: true },
+      { name: '월백 배형 볼 11cm', productId: 8092, image: '8092.jpg', topCrop: 36, price: '33,300원' },
+      { name: '월백 달형 종지 8cm', productId: 8070, image: '8070.jpg', topCrop: 33, price: '17,100원' },
     ],
   },
   9: {
     slug: 'hangyeol',
     products: [
-      { name: '한결 비정형 볼 22cm', image: '8569.jpg', price: '99,000원' },
-      { name: '한결 원형 굽 접시 21cm', image: '8484.jpg', price: '120,000원' },
-      { name: '한결 삼단 나눔접시 30cm', image: '8397.jpg', price: '46,000원' },
-      { name: '한결 머그 380ml', image: '8610.jpg', price: '35,000원', hasColorSwatches: true },
+      { name: '한결 비정형 볼 22cm', productId: 8569, image: '8569.jpg', topCrop: 32, price: '99,000원' },
+      { name: '한결 원형 굽 접시 21cm', productId: 8484, image: '8484.jpg', topCrop: 27, price: '120,000원' },
+      { name: '한결 삼단 나눔접시 30cm', productId: 8397, image: '8397.jpg', topCrop: 37, price: '46,000원' },
+      { name: '한결 머그 380ml', productId: 8610, image: '8610.jpg', topCrop: 17, price: '35,000원', hasColorSwatches: true },
     ],
   },
   10: {
     slug: 'baekhap',
     products: [
-      { name: '백합 오목 접시 23cm', image: '8254.jpg', price: '57,000원', hasColorSwatches: true },
-      { name: '백합 직사각 접시 28cm', image: '8249.jpg', price: '55,000원', hasColorSwatches: true },
-      { name: '백합 고배형 볼', image: '8262.jpg', price: '37,000원' },
-      { name: '백합 종지 9cm', image: '8250.jpg', price: '16,000원', hasColorSwatches: true },
+      { name: '백합 오목 접시 23cm', productId: 8254, image: '8254.jpg', topCrop: 30, price: '57,000원', hasColorSwatches: true },
+      { name: '백합 직사각 접시 28cm', productId: 8249, image: '8249.jpg', topCrop: 32, price: '55,000원', hasColorSwatches: true },
+      { name: '백합 고배형 볼', productId: 8262, image: '8262.jpg', topCrop: 29, price: '37,000원' },
+      { name: '백합 종지 9cm', productId: 8250, image: '8250.jpg', topCrop: 36, price: '16,000원', hasColorSwatches: true },
     ],
   },
   11: {
     slug: 'migak',
     products: [
-      { name: '미각 소리잔', image: '8481.jpg', price: '35,000원' },
-      { name: '미각 설빛 12각 평반', image: '7824.jpg', price: '145,000원' },
-      { name: '미각 설빛 볼 17(면그릇)', image: '7819.jpg', price: '43,000원' },
-      { name: '미각 설빛 종지 9', image: '7815.jpg', price: '16,000원' },
+      { name: '미각 소리잔', productId: 8481, image: '8481.jpg', topCrop: 24, price: '35,000원' },
+      { name: '미각 설빛 12각 평반', productId: 7824, image: '7824.jpg', topCrop: 14, price: '145,000원' },
+      { name: '미각 설빛 볼 17(면그릇)', productId: 7819, image: '7819.jpg', topCrop: 28, price: '43,000원' },
+      { name: '미각 설빛 종지 9', productId: 7815, image: '7815.jpg', topCrop: 34, price: '16,000원' },
     ],
   },
   12: {
     slug: 'migak-color',
     products: [
-      { name: '미각 색 일자 머그 380ml', image: '8636.jpg', price: '28,000원', hasColorSwatches: true },
-      { name: '미각 색 참외형 접시 19cm', image: '8647.jpg', price: '33,000원', hasColorSwatches: true },
-      { name: '미각 색 직사각 접시 30cm', image: '8639.jpg', price: '56,000원', hasColorSwatches: true },
-      { name: '미각 색 종지 9cm', image: '8650.jpg', price: '16,000원', hasColorSwatches: true },
+      { name: '미각 색 일자 머그 380ml', productId: 8636, image: '8636.jpg', topCrop: 19, price: '28,000원', hasColorSwatches: true },
+      { name: '미각 색 참외형 접시 19cm', productId: 8647, image: '8647.jpg', topCrop: 31, price: '33,000원', hasColorSwatches: true },
+      { name: '미각 색 직사각 접시 30cm', productId: 8639, image: '8639.jpg', topCrop: 36, price: '56,000원', hasColorSwatches: true },
+      { name: '미각 색 종지 9cm', productId: 8650, image: '8650.jpg', topCrop: 33, price: '16,000원', hasColorSwatches: true },
     ],
   },
   13: {
     slug: 'dam',
     products: [
-      { name: '담 시리즈 소리잔', image: '8140.jpg', price: '19,550원', hasColorSwatches: true },
-      { name: '담 시리즈 낮은 머그 300ML', image: '8609.jpg', price: '18,700원', hasColorSwatches: true },
-      { name: '담 시리즈 원형 턱 접시 20cm', image: '8292.jpg', price: '26,350원', hasColorSwatches: true },
-      { name: '담 시리즈 손잡이 볼', image: '8613.jpg', price: '20,400원', hasColorSwatches: true },
+      { name: '담 시리즈 소리잔', productId: 8140, image: '8140.jpg', topCrop: 26, price: '19,550원', hasColorSwatches: true },
+      { name: '담 시리즈 낮은 머그 300ML', productId: 8609, image: '8609.jpg', topCrop: 33, price: '18,700원', hasColorSwatches: true },
+      { name: '담 시리즈 원형 턱 접시 20cm', productId: 8292, image: '8292.jpg', topCrop: 32, price: '26,350원', hasColorSwatches: true },
+      { name: '담 시리즈 손잡이 볼', productId: 8613, image: '8613.jpg', topCrop: 28, price: '20,400원', hasColorSwatches: true },
     ],
   },
   14: {
     slug: 'su',
     products: [
-      { name: '수 시리즈 국그릇 14cm', image: '8441.jpg', price: '20,000원' },
-      { name: '수 시리즈 원형 접시 17cm', image: '8432.jpg', price: '17,000원' },
-      { name: '수 시리즈 직사각 접시 24cm', image: '8427.jpg', price: '27,000원' },
-      { name: '수 시리즈 물잔 215ml', image: '8438.jpg', price: '12,000원' },
+      { name: '수 시리즈 국그릇 14cm', productId: 8441, image: '8441.jpg', topCrop: 31, price: '20,000원' },
+      { name: '수 시리즈 원형 접시 17cm', productId: 8432, image: '8432.jpg', topCrop: 34, price: '17,000원' },
+      { name: '수 시리즈 직사각 접시 24cm', productId: 8427, image: '8427.jpg', topCrop: 35, price: '27,000원' },
+      { name: '수 시리즈 물잔 215ml', productId: 8438, image: '8438.jpg', topCrop: 29, price: '12,000원' },
     ],
   },
   15: {
     slug: 'seon',
     products: [
-      { name: '선 시리즈 긴 육각 접시 28cm', image: '8664.jpg', price: '36,800원', hasColorSwatches: true },
-      { name: '선 시리즈 오목 접시 24cm', image: '8667.jpg', price: '45,600원', hasColorSwatches: true },
-      { name: '선 시리즈 면기 17cm', image: '8671.jpg', price: '32,800원', hasColorSwatches: true },
-      { name: '선 시리즈 다과 볼 10cm', image: '8665.jpg', price: '16,800원', hasColorSwatches: true },
+      { name: '선 시리즈 긴 육각 접시 28cm', productId: 8664, image: '8664.jpg', topCrop: 28, price: '36,800원', hasColorSwatches: true },
+      { name: '선 시리즈 오목 접시 24cm', productId: 8667, image: '8667.jpg', topCrop: 28, price: '45,600원', hasColorSwatches: true },
+      { name: '선 시리즈 면기 17cm', productId: 8671, image: '8671.jpg', topCrop: 27, price: '32,800원', hasColorSwatches: true },
+      { name: '선 시리즈 다과 볼 10cm', productId: 8665, image: '8665.jpg', topCrop: 26, price: '16,800원', hasColorSwatches: true },
     ],
   },
   16: {
     slug: 'yeonhwa',
     products: [
-      { name: '연화 오목 접시 17cm', image: '8416.jpg', price: '55,000원', hasColorSwatches: true },
-      { name: '연화 접시 21cm', image: '8412.jpg', price: '65,000원', hasColorSwatches: true },
-      { name: '연화 볼 16cm', image: '8419.jpg', price: '165,000원' },
-      { name: '연화 오목 접시 13cm', image: '8417.jpg', price: '39,000원' },
+      { name: '연화 오목 접시 17cm', productId: 8416, image: '8416.jpg', topCrop: 31, price: '55,000원', hasColorSwatches: true },
+      { name: '연화 접시 21cm', productId: 8412, image: '8412.jpg', topCrop: 18, price: '65,000원', hasColorSwatches: true },
+      { name: '연화 볼 16cm', productId: 8419, image: '8419.jpg', topCrop: 28, price: '165,000원' },
+      { name: '연화 오목 접시 13cm', productId: 8417, image: '8417.jpg', topCrop: 32, price: '39,000원' },
     ],
   },
   17: {
     slug: 'hwajomun',
     products: [
-      { name: '화조문 화형 볼 15', image: '5533.jpg', price: '102,000원' },
-      { name: '화조문 화형 볼 20', image: '5534.jpg', price: '129,000원' },
-      { name: '화조문 화형 볼 25', image: '5535.jpg', price: '172,000원' },
+      { name: '화조문 화형 볼 15', productId: 5533, image: '5533.jpg', topCrop: 27, price: '102,000원' },
+      { name: '화조문 화형 볼 20', productId: 5534, image: '5534.jpg', topCrop: 26, price: '129,000원' },
+      { name: '화조문 화형 볼 25', productId: 5535, image: '5535.jpg', topCrop: 21, price: '172,000원' },
     ],
   },
   18: {
     slug: 'jeobi',
     products: [
-      { name: '청자 한 쪽 접이 물잔', image: '8162.jpg', price: '36,000원' },
-      { name: '청자 두 쪽 접이 밥그릇 11cm', image: '8160.jpg', price: '40,500원' },
-      { name: '청자 네 쪽 접이 면기 19cm', image: '8161.jpg', price: '108,000원' },
-      { name: '청자 네 쪽 접이 접시 24cm', image: '8863.jpg', price: '117,000원' },
+      { name: '청자 한 쪽 접이 물잔', productId: 8162, image: '8162.jpg', topCrop: 25, price: '36,000원' },
+      { name: '청자 두 쪽 접이 밥그릇 11cm', productId: 8160, image: '8160.jpg', topCrop: 31, price: '40,500원' },
+      { name: '청자 네 쪽 접이 면기 19cm', productId: 8161, image: '8161.jpg', topCrop: 28, price: '108,000원' },
+      { name: '청자 네 쪽 접이 접시 24cm', productId: 8863, image: '8863.jpg', topCrop: 29, price: '117,000원' },
     ],
   },
   19: {
     slug: 'hwadam',
     products: [
-      { name: '호리형 화병 소', image: '8154.jpg', price: '20,000원', soldOut: true },
-      { name: '호리형 화병 대', image: '8155.jpg', price: '85,000원', soldOut: true, hasColorSwatches: true },
+      { name: '호리형 화병 소', productId: 8154, image: '8154.jpg', topCrop: 24, price: '20,000원', soldOut: true },
+      { name: '호리형 화병 대', productId: 8155, image: '8155.jpg', topCrop: 16, price: '85,000원', soldOut: true, hasColorSwatches: true },
     ],
   },
   20: {
     slug: 'gwiyal',
     products: [
-      { name: '귀얄 소리잔', image: '8309.jpg', price: '38,000원' },
-      { name: '귀얄 일자 머그 240ml', image: '8307.jpg', price: '29,000원' },
-      { name: '귀얄 원형 평 접시 17cm', image: '8311.jpg', price: '39,000원' },
-      { name: '귀얄 원형 평 접시 22cm', image: '8310.jpg', price: '58,000원' },
+      { name: '귀얄 소리잔', productId: 8309, image: '8309.jpg', topCrop: 26, price: '38,000원' },
+      { name: '귀얄 일자 머그 240ml', productId: 8307, image: '8307.jpg', topCrop: 22, price: '29,000원' },
+      { name: '귀얄 원형 평 접시 17cm', productId: 8311, image: '8311.jpg', topCrop: 15, price: '39,000원' },
+      { name: '귀얄 원형 평 접시 22cm', productId: 8310, image: '8310.jpg', topCrop: 13, price: '58,000원' },
     ],
   },
   21: {
     slug: 'collaboration',
     products: [
-      { name: '목부용 담화 원형 턱 접시 2P (15cm, 20cm)', image: '8803.png', price: '61,200원' },
-      { name: '목부용 담화 소리잔 2P', image: '8802.png', price: '56,100원' },
-      { name: '목부용 담화 원형 턱 접시 25cm', image: '8804.jpg', price: '49,300원', soldOut: true },
+      { name: '목부용 담화 원형 턱 접시 2P (15cm, 20cm)', productId: 8803, image: '8803.png', topCrop: 17, price: '61,200원' },
+      { name: '목부용 담화 소리잔 2P', productId: 8802, image: '8802.png', topCrop: 26, price: '56,100원' },
+      { name: '목부용 담화 원형 턱 접시 25cm', productId: 8804, image: '8804.jpg', topCrop: 9, price: '49,300원', soldOut: true },
     ],
   },
 
@@ -490,6 +513,11 @@ export const DesignStory = () => {
     firstThumbnail,
     firstThumbnail + THUMBNAILS_PER_PAGE
   )
+
+  // 모던의 마지막 묶음은 첫 썸네일을 이어 붙여 두 칸을 채웁니다.
+  if (activeTab === 'modern' && visibleThumbnails.length === 1 && otherItems.length > 1) {
+    visibleThumbnails.push(otherItems[0])
+  }
 
   const handleNextThumbnails = () => {
     setThumbnailPage((page) => (page + 1) % thumbnailPageCount)
@@ -560,13 +588,9 @@ export const DesignStory = () => {
 
               <div className="design-story__text">
 
-                <p className="design-story__series">
+                <h4 className="design-story__subtitle">
                   {String(activeIndex + 1).padStart(2, '0')}.
                   {' '}{activeItem.name}
-                </p>
-
-                <h4 className="design-story__subtitle">
-                  {activeItem.title}
                 </h4>
 
                 <p className="design-story__summary">
@@ -592,13 +616,22 @@ export const DesignStory = () => {
 
                     <span>
                       {String(item.index + 1).padStart(2, '0')}.
-                      {item.name} 보기
+                      {item.name}
                     </span>
 
                   </button>
                 ))}
 
                 {thumbnailPageCount > 1 && (
+                  <>
+                  <button
+                    type="button"
+                    className="design-story__next design-story__previous"
+                    onClick={() => setThumbnailPage(page => (page - 1 + thumbnailPageCount) % thumbnailPageCount)}
+                    aria-label="이전 썸네일 목록"
+                  >
+                    <img src="/images/icon/design-next.svg" alt="" />
+                  </button>
                   <button
                     type="button"
                     className="design-story__next"
@@ -610,9 +643,20 @@ export const DesignStory = () => {
                       alt=""
                     />
                   </button>
+                  </>
                 )}
 
               </div>
+
+              {catalog && (
+                <Link
+                  className="design-story__more"
+                  to={`/products/collection/${catalog.slug}`}
+                >
+                  <RollingText>더보기</RollingText>
+                  <img src="/images/icon/review-plus.svg" alt="" width={16} height={16} />
+                </Link>
+              )}
 
             </div>
 
@@ -621,23 +665,6 @@ export const DesignStory = () => {
           <div className="design-story__empty">
             등록된 시리즈가 없습니다.
           </div>
-        )}
-
-        {/* 선택한 시리즈 상품 더보기 버튼 */}
-        {catalog && (
-          <a
-            className="design-story__more"
-            href={`#design-story-${catalog.slug}-catalog`}
-          >
-            <RollingText>더보기</RollingText>
-
-            <img
-              src="/images/icon/review-plus.svg"
-              alt=""
-              width={16}
-              height={16}
-            />
-          </a>
         )}
 
       </div>
@@ -649,23 +676,30 @@ export const DesignStory = () => {
           className="design-story__heritage-catalog"
           aria-label={`${activeItem.name} 상품`}
         >
-          {catalog.products.map(({ name, image, price, soldOut, hasColorSwatches }) => (
+          {catalog.products.map(({ productId, name, image, price, soldOut, hasColorSwatches, topCrop }) => (
             <li
               key={image}
               className="design-story__catalog-item"
             >
-              <img
-                src={`/images/main/${catalog.slug}-products/${image}`}
-                data-color-swatches={hasColorSwatches || undefined}
-                alt=""
-                width={500}
-                height={500}
-                loading="lazy"
-              />
+              <Link className="design-story__catalog-link" to={`/products/detail/${productId}`}>
+                <div
+                  className="design-story__catalog-image"
+                  style={topCrop === undefined ? undefined : { '--catalog-image-top-crop': `-${topCrop}%` }}
+                >
+                  <img
+                    src={`/images/main/${catalog.slug}-products/${image}`}
+                    data-color-swatches={hasColorSwatches || undefined}
+                    alt=""
+                    width={500}
+                    height={500}
+                    loading="lazy"
+                  />
+                </div>
 
-              <p className="design-story__catalog-name">
-                {name}
-              </p>
+                <p className="design-story__catalog-name">
+                  {name}
+                </p>
+              </Link>
 
               <p className="design-story__catalog-price">
                 {price}

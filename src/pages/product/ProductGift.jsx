@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ProductIntro } from './ProductIntro'
 import { ProductNav } from './ProductNav'
 import { ProductGiftCard, ProductGiftSort } from './ProductGiftCard'
@@ -49,12 +50,12 @@ export const ProductGift = () => {
 
 export const ProductGiftBanner = () => (
   <div className="product-gift-banner">
-    <div className="product-gift-banner__offers" aria-label="연말 선물 추천">
+    <Link className="product-gift-banner__offers" to="/products/gift/year-end">
       <strong>연말 GIFT 추천</strong>
       <div className="product-gift-banner__offer">추천 GIFT 제품 <span>~24%</span></div>
       <div className="product-gift-banner__offer">담 시리즈 <span>~20%</span></div>
       <div className="product-gift-banner__offer">선 시리즈 <span>~35%</span></div>
-    </div>
+    </Link>
     <img className="product-gift-banner__snow" src="/images/product/gift/snow.svg" alt="" />
     <div className="product-gift-banner__boxes" aria-hidden="true">
       <img src="/images/product/gift/boxes.png" alt="" />

@@ -19,6 +19,13 @@
   padding: 12px clamp(20px, 18vw, 345px) 19px clamp(20px, 6.82vw, 131px);
   background: #0e3324;
   color: white;
+  z-index: 1;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+  }
 
   strong {
     border-right: 1px solid rgb(255 255 255 / 55%);
@@ -40,6 +47,7 @@
 .product-gift-banner__snow,
 .product-gift-banner__boxes {
   position: absolute;
+  z-index: 2;
   pointer-events: none;
 }
 

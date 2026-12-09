@@ -1,4 +1,3 @@
-
 .notice-page {
   width: 83.333333%;
   max-width: 1600px;
@@ -182,6 +181,14 @@
       text-align: left;
     }
 
+    th:nth-child(2),
+    .notice-item-title,
+    th:nth-child(3),
+    td:nth-child(3) {
+      padding-inline: 16px;
+      text-align: left;
+    }
+
     th:first-child {
       color: #767676;
       line-height: 24px;
@@ -195,7 +202,6 @@
     }
 
     .notice-item-title {
-      text-align: left;
       color: #111;
       overflow: hidden;
       text-overflow: ellipsis;

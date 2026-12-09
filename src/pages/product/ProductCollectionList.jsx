@@ -43,7 +43,12 @@ export const ProductCollectionList = () => {
   })
   const update = (key, value) => { const next = new URLSearchParams(params); next.set(key, value); setParams(next) }
   return <main className="collection-detail">
-    <div className="collection-detail-banner" style={{ backgroundImage: `url(${item.image})` }} role="img" aria-label={`${item.name} 컬렉션`} />
+    <div
+      className={collection === 'heritage' ? 'collection-detail-banner collection-detail-banner--heritage' : 'collection-detail-banner'}
+      style={collection === 'heritage' ? undefined : { backgroundImage: `url(${item.image})` }}
+      role="img"
+      aria-label={`${item.name} 컬렉션`}
+    />
     <div className="product-list collection-detail-inner">
       <nav className="product-list-breadcrumb" aria-label="현재 위치">
         <Link to="/">홈</Link>
