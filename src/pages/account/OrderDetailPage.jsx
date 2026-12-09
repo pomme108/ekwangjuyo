@@ -50,7 +50,7 @@ export function OrderDetailPage() {
             </section>
             <section className="account-panel">
               <h2>결제 내역</h2>
-              <p>상품 {money(order.subtotal ?? order.product.price)} · 배송비 {money(order.deliveryFee ?? 0)}</p>
+              <p>상품 {money(order.subtotal ?? order.product.price)} · 배송비 {order.deliveryFee ? money(order.deliveryFee) : "무료"}</p>
               {order.discount > 0 && <p>쿠폰 할인 −{money(order.discount)}</p>}
               {order.points > 0 && <p>적립금 사용 −{money(order.points)}</p>}
               <strong>결제 금액 {money(order.total ?? order.product.price)}</strong>

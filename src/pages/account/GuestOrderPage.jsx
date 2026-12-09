@@ -1,23 +1,30 @@
-import { Action, FormMessage, AuthPage } from './ui'
+import { Action, FormMessage, AuthPage, secretInput } from './ui'
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { money, orders } from '../../service/sampleData'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { orders } from '../../service/sampleData'
+import { useAccount } from './AccountContext'
 
 import { findGuestOrder } from '../../service/checkoutOrders'
 
 export function GuestOrderPage() {
   const { state } = useLocation()
-  const [result, setResult] = useState(null)
+  const navigate = useNavigate()
+  const { setGuestOrderId } = useAccount()
   const [message, setMessage] = useState(null)
+  const [busy, setBusy] = useState(false)
 
   async function submit(event) {
     event.preventDefault()
     const { name, number, password } = Object.fromEntries(new FormData(event.currentTarget))
+    setBusy(true)
     let found = null
     try { found = await findGuestOrder(name, number, password) } catch { /* lookup unavailable */ }
     if (!found && name.trim() === '박민수' && number.trim() === orders[0].id && password === 'demo2026') found = orders[0]
-    setResult(found)
-    setMessage(found ? null : { error: true, text: '일치하는 주문이 없습니다. 입력값을 확인해 주세요.' })
+    setBusy(false)
+    if (!found) return setMessage({ error: true, text: '일치하는 주문이 없습니다. 입력값을 확인해 주세요.' })
+    // 조회 성공 → 이 탭에서 비회원 배송조회 상태로 두고 배송조회 화면으로 이동
+    setGuestOrderId(found.id)
+    navigate('/guest-order/view')
   }
 
   return (
@@ -34,12 +41,11 @@ export function GuestOrderPage() {
         <input
           aria-label="비회원주문 비밀번호"
           name="password"
-          type="password"
-          autoComplete="off"
+          {...secretInput()}
           placeholder="비회원주문 비밀번호"
           required
         />
-        <Action type="submit" kind="primary">
+        <Action type="submit" kind="primary" disabled={busy}>
           비회원 배송조회
         </Action>
       </form>
@@ -47,15 +53,6 @@ export function GuestOrderPage() {
         회원가입
       </Action>
       <p className="guest-hint">• 비회원의 경우, 주문시의 주문번호로 주문조회가 가능합니다.</p>
-      {result && (
-        <div className="account-panel account-guest-result" role="status">
-          <strong>{result.status}</strong>
-          <p>{result.id}</p>
-          <p>
-            {result.product.name} · {money(result.total ?? result.product.price)}
-          </p>
-        </div>
-      )}
       <FormMessage message={message} />
     </AuthPage>
   )

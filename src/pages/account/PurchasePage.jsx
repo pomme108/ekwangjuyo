@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { Field, ProductPhoto, Action } from './ui'
+import { Field, ProductPhoto, Action, secretInput } from './ui'
 import { AddressSearch } from './AddressSearch'
 import { PhoneInput, displayPhone } from './MemberFields'
 import { AccountPopup } from './AccountPopup'
+import { rememberCompletedOrder } from './GuestPages'
 import { useAccount } from './AccountContext'
 import { formatPhone, money, saveAddress } from '../../service/sampleData'
 import { findProduct } from '../../service/accountProducts'
@@ -82,6 +83,8 @@ export function PurchasePage() {
 
 // 회원별 주문 설정: 마지막 주문 때의 '주문자 정보와 동일' · 배송 요청사항을 다음 주문에도 유지
 const checkoutPrefKey = uid => 'kwangjuyo-checkout-' + uid
+// 예전에 비회원(guest)으로 저장되던 설정은 지움 (비회원은 항상 기본 상태)
+try { localStorage.removeItem(checkoutPrefKey('guest')) } catch { /* 저장소 사용 불가 */ }
 function readCheckoutPref(uid) {
   try { return JSON.parse(localStorage.getItem(checkoutPrefKey(uid))) || {} } catch { return {} }
 }
@@ -91,8 +94,9 @@ function Checkout({ profile, profileError }) {
   const { state } = useLocation()
   const navigate = useNavigate()
   // 이 회원(UID · 비회원은 guest)의 지난 주문 설정
-  const prefOwner = user?.uid || 'guest'
-  const [pref] = useState(() => readCheckoutPref(prefOwner))
+  // 회원만 UID별로 저장 · 비회원은 저장된 설정 없이 항상 기본 상태(선택 안 됨)
+  const prefOwner = user?.uid || null
+  const [pref] = useState(() => (prefOwner ? readCheckoutPref(prefOwner) : {}))
   const saved = user ? addresses.find(a => a.primary) || addresses[0] : null
   const digits = value => value?.includes('•') ? '' : (value || '').replace(/[^0-9]/g, '')
   const [buyer, setBuyer] = useState(() => ({
@@ -179,8 +183,14 @@ function Checkout({ profile, profileError }) {
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyer.email) || buyer.phone.includes('•') || destination.phone.includes('•')) { setMessage('유효한 이메일과 연락처를 입력해 주세요.'); return }
     if (![buyer.phone, destination.phone].every(v => /^0[0-9]{8,10}$/.test(v)) || ![buyer.landline, destination.landline].every(v => !v || /^0[0-9]{8,10}$/.test(v))) { setMessage('휴대전화·일반전화는 숫자로 된 전화번호만 입력해 주세요.'); return }
+    // 비회원 주문조회 비밀번호: 빈 칸 안내처럼 비밀번호 칸 바로 옆에 경고 표시
     if (!user && (!validGuestPassword(password) || password !== passwordConfirm)) {
-      setMessage('비회원 주문조회 비밀번호 조건과 확인 입력을 확인해 주세요.'); return
+      const invalid = !validGuestPassword(password)
+      const field = event.currentTarget.elements.namedItem(invalid ? 'guest-password' : 'guest-password-confirm')
+      setMessage('')
+      field.setCustomValidity(invalid ? '영문·숫자·특수문자 중 2가지 이상 조합, 10~16자로 입력해야 합니다.' : '비밀번호가 일치하지 않습니다. 다시 입력해 주세요.')
+      field.reportValidity()
+      return
     }
     const form = new FormData(event.currentTarget)
     const order = createOrder({ items, buyer: { ...buyer, recipient: buyer.recipient.trim() }, shipping: destination,
@@ -208,17 +218,19 @@ function Checkout({ profile, profileError }) {
         }
 
       } else await saveGuestOrder(pending, password)
-      // 주문 설정 저장 (회원: 주문자 정보와 동일 · 배송 요청사항 / 회원·비회원: 결제수단)
-      try {
+      // 주문 설정 저장 (회원만 UID별: 주문자 정보와 동일 · 배송 요청사항 · 결제수단)
+      if (prefOwner) try {
         const nextPref = { ...readCheckoutPref(prefOwner) }
-        if (user) Object.assign(nextPref, { same, note: pending.note || '' })
+        Object.assign(nextPref, { same, note: pending.note || '' })
         if (rememberMethod) nextPref.payment = { method, cardCompany: method === 'card' ? cardCompany : '', installments: method === 'card' ? installments : '일시불' }
         else delete nextPref.payment
         localStorage.setItem(checkoutPrefKey(prefOwner), JSON.stringify(nextPref))
       } catch { /* 저장 생략 */ }
       setComplete(pending)
       setCart(previous => Object.fromEntries(Object.entries(previous).filter(([id]) => !pending.items.some(item => item.product.id === id))))
-      if (user) navigate('/mypage/orders', { replace: true, state: { orderCompleted: pending.id } })
+      // 주문 완료 화면 (회원: 주문 완료 · 비회원: 비회원 주문 완료)
+      rememberCompletedOrder(pending, Boolean(user))
+      navigate('/order-complete', { replace: true, state: { order: pending, member: Boolean(user) } })
     } catch {
       setMessage('주문 저장에 실패했습니다. 다시 시도해 주세요.')
       lock.current = false
@@ -271,15 +283,15 @@ function Checkout({ profile, profileError }) {
         </Panel>
         {!user && <Panel title="비회원 주문조회 비밀번호">
           <p className="checkout-note">주문번호와 함께 주문·배송 조회에 사용됩니다.</p>
-          <Field label="비밀번호" type="password" autoComplete="new-password" required minLength={10} maxLength={16} value={password} onChange={e => setPassword(e.target.value)}/>
-          <Field label="비밀번호 확인" type="password" autoComplete="new-password" required value={passwordConfirm} onChange={e => setPasswordConfirm(e.target.value)}/>
+          <Field label="비밀번호" name="guest-password" {...secretInput()} required maxLength={16} value={password} onChange={e => { e.target.setCustomValidity(''); setPassword(e.target.value) }}/>
+          <Field label="비밀번호 확인" name="guest-password-confirm" {...secretInput()} required maxLength={16} value={passwordConfirm} onChange={e => { e.target.setCustomValidity(''); setPasswordConfirm(e.target.value) }}/>
           <p className="checkout-note">영문·숫자·특수문자 중 2가지 이상 조합, 10~16자</p>
         </Panel>}
         <Panel title="결제수단">
           <fieldset className="checkout-methods" aria-label="결제수단 선택">{methods.map(([value, label]) => <label key={value} className={'checkout-method checkout-method--' + value}><input type="radio" name="method" value={value} checked={method === value} onChange={() => setMethod(value)}/><PayIcon method={value}/><span className="checkout-method-label">{label}</span></label>)}</fieldset>
           {method === 'card' && <div className="checkout-card-select"><select aria-label="카드사 선택" required value={cardCompany} onChange={e => setCardCompany(e.target.value)}><option value="">카드사 선택</option>{['신한카드','삼성카드','현대카드','KB국민카드','롯데카드','우리카드','하나카드','NH농협카드','BC카드'].map(name => <option key={name}>{name}</option>)}</select><select aria-label="할부 선택" value={installments} onChange={e => setInstallments(e.target.value)}>{['일시불','2개월','3개월','4개월','5개월','6개월'].map(value => <option key={value}>{value}</option>)}</select></div>}
           <p className="checkout-note">결제수단에 따라 결제 가능 금액이 달라질 수 있습니다.</p>
-          <label className="checkout-check"><input type="checkbox" checked={rememberMethod} onChange={e => setRememberMethod(e.target.checked)}/>결제수단을 다음에도 사용</label>
+          <label className="checkout-check"><input type="checkbox" checked={rememberMethod} disabled={!user} onChange={e => setRememberMethod(e.target.checked)}/>결제수단을 다음에도 사용</label>
         </Panel>
         <Panel title="약관 동의">
           {!user && <><label className="checkout-check"><input type="checkbox" required/>[필수] 쇼핑몰 이용약관 동의</label><label className="checkout-check"><input type="checkbox" required/>[필수] 개인정보 수집 및 이용 동의</label></>}

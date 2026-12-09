@@ -101,10 +101,22 @@ function useMemberRecord(uid) {
   return [current, update]
 }
 
+const guestSessionKey = 'kwangjuyo-guest-lookup'
+function readGuestSession() {
+  try { return sessionStorage.getItem(guestSessionKey) || null } catch { return null }
+}
+
 export function AccountProvider({ children }) {
   const [firebaseSession, setFirebaseSession] = useState({ ready: !auth, user: null })
   const [carts, setCarts] = useState({})
   const [language, setLanguage] = useState(readLanguage)
+  // 비회원 배송조회 상태: 조회를 마친 주문번호를 이 탭(sessionStorage)에만 보관
+  // → 탭을 닫기 전까지 유지, 새로 접속하면 조회 전 기본 상태
+  const [guestOrderId, setGuestOrderIdState] = useState(readGuestSession)
+  const setGuestOrderId = id => {
+    try { if (id) sessionStorage.setItem(guestSessionKey, id); else sessionStorage.removeItem(guestSessionKey) } catch { /* 저장 생략 */ }
+    setGuestOrderIdState(id || null)
+  }
 
   useEffect(() => {
     if (!auth) return
@@ -133,6 +145,13 @@ export function AccountProvider({ children }) {
   const isDemoUser = false
   const user = firebaseSession.user
   const ready = firebaseSession.ready
+  // 회원 로그인하면 비회원 조회 상태는 끝냄
+  useEffect(() => {
+    if (!user) return
+    try { sessionStorage.removeItem(guestSessionKey) } catch { /* 저장 생략 */ }
+    setGuestOrderIdState(null)
+  }, [user])
+  const guestLookup = !user && Boolean(guestOrderId)
 
   const [member, setMember] = useMemberRecord(firebaseSession.user?.uid ?? null)
 
@@ -249,6 +268,9 @@ export function AccountProvider({ children }) {
         language,
         setLanguage,
         refreshUser,
+        guestOrderId,
+        setGuestOrderId,
+        guestLookup,
       }}
     >
       {children}

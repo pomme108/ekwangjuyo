@@ -47,6 +47,7 @@ import { RequireAccount } from './pages/account/ui';
 import { LoginPage } from './pages/account/LoginPage';
 import { SignupPage } from './pages/account/SignupPage';
 import { GuestOrderPage } from './pages/account/GuestOrderPage';
+import { GuestDeliveryPage, OrderCompletePage } from './pages/account/GuestPages';
 import { CartPage } from './pages/account/CartPage';
 import { WishlistPage } from './pages/account/WishlistPage';
 import { PurchasePage } from './pages/account/PurchasePage';
@@ -273,6 +274,17 @@ function App() {
           <Route
             path="/guest-order"
             element={<GuestOrderPage />}
+          />
+
+          {/* 비회원 배송조회 결과 (이 탭에서 조회를 마쳤을 때만) · 주문 완료 */}
+          <Route
+            path="/guest-order/view"
+            element={<GuestDeliveryPage />}
+          />
+
+          <Route
+            path="/order-complete"
+            element={<OrderCompletePage />}
           />
 
           {/* ==============================
