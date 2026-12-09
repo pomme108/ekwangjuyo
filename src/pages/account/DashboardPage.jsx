@@ -31,7 +31,7 @@ export function DashboardPage() {
             {statuses.map(([label, count]) => <Link key={label} to="/mypage/orders">{label} {count}</Link>)}
           </div>
           <div className="dashboard-request-grid">
-            {['취소', '교환', '반품'].map(label => <Link key={label} to="/mypage/requests">{label} 0</Link>)}
+            {['취소', '교환', '반품'].map(label => <Link key={label} to="/mypage/requests">{label} {orders.filter(order => order.request?.type === label || (label === '취소' && order.cancelled)).length}</Link>)}
           </div>
         </section>
         <section className="account-recent">

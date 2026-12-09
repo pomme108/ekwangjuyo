@@ -5,7 +5,8 @@ import { AddressSearch } from './AddressSearch'
 import { PhoneInput, displayPhone } from './MemberFields'
 import { AccountPopup } from './AccountPopup'
 import { useAccount } from './AccountContext'
-import { money, products, saveAddress } from '../../service/sampleData'
+import { money, saveAddress } from '../../service/sampleData'
+import { findProduct } from '../../service/accountProducts'
 import { createOrder, saveGuestOrder, validGuestPassword } from '../../service/checkoutOrders'
 import { loadMemberProfile } from '../../service/memberProfile'
 import { availableRegisteredCoupons, welcomeCouponsLeft } from '../../service/coupons'
@@ -91,13 +92,15 @@ function Checkout({ profile, profileError }) {
     email: isDemoUser ? 'checkout-test@example.com' : user?.email || saved?.email || '',
     phone: isDemoUser ? '01000001234' : digits(profile?.phone || user?.phoneNumber || saved?.phone),
     landline: isDemoUser ? '020001234' : digits(profile?.landline ?? saved?.landline),
-    postcode: profile?.postcode || saved?.postcode || (isDemoUser ? '00000' : ''),
-    address: profile?.address || saved?.address || '',
-    detail: profile?.detail ?? saved?.detail ?? '',
+    // 주문자 주소: 배송지 관리에서 정한 기본 배송지(수정한 내용) → 없으면 회원정보 주소
+    postcode: saved?.postcode || profile?.postcode || (isDemoUser ? '00000' : ''),
+    address: saved?.address || profile?.address || '',
+    detail: saved ? saved.detail ?? '' : profile?.detail ?? '',
   }))
   const [editingBuyer, setEditingBuyer] = useState(false)
-  const [shipping, setShipping] = useState(() => ({ ...blank, ...saved, phone: digits(saved?.phone), landline: digits(saved?.landline) }))
-  const [same, setSame] = useState(true)
+  // 배송지(직접입력)는 빈 칸에서 시작 · '최근 배송지'에서 고르거나 '주문자 정보와 동일'로 채움
+  const [shipping, setShipping] = useState(() => ({ ...blank }))
+  const [same, setSame] = useState(false)
   const [addressMode, setAddressMode] = useState('direct')
   const [cardCompany, setCardCompany] = useState('')
   const [installments, setInstallments] = useState('일시불')
@@ -115,7 +118,7 @@ function Checkout({ profile, profileError }) {
   const dialog = useRef(null)
   const lock = useRef(false)
   const ids = Array.isArray(state?.productIds) ? state.productIds : []
-  const items = products.filter(p => ids.includes(p.id) && cart[p.id]).map(product => ({ product, quantity: cart[product.id] }))
+  const items = ids.filter(id => cart[id]).map(id => ({ product: findProduct(id), quantity: cart[id] })).filter(item => item.product)
   const subtotal = items.reduce((sum, { product, quantity }) => sum + product.price * quantity, 0)
   const deliveryFee = subtotal >= 70000 ? 0 : 3000
   // 사용할 수 있는 쿠폰: 신규 회원 5%(기본 지급) + 쿠폰번호로 등록한 쿠폰
@@ -201,7 +204,7 @@ function Checkout({ profile, profileError }) {
             <button type="button" aria-pressed={addressMode === 'recent'} disabled={!user} onClick={() => { setAddressMode('recent') }}>최근 배송지</button>
           </div>
           {addressMode === 'recent' && user && <select aria-label="저장 배송지 선택" value="" onChange={e => { const a = addresses.find(a => a.id === e.target.value); if (a) { setShipping({ ...blank, ...a, phone: digits(a.phone), landline: digits(a.landline) }); setSame(false); setAddressMode('direct') } }}><option value="">저장 배송지 선택</option>{addresses.map(a => <option value={a.id} key={a.id}>{a.label} · {a.address}</option>)}</select>}
-          <label className="checkout-check"><input type="checkbox" checked={same} onChange={e => { if (!e.target.checked) setShipping({ ...buyer }); setSame(e.target.checked) }}/>주문자 정보와 동일</label>
+          <label className="checkout-check"><input type="checkbox" checked={same} onChange={e => { if (!e.target.checked) setShipping({ ...blank }); setSame(e.target.checked) }}/>주문자 정보와 동일</label>
           <Fields contact={destination} setContact={setShipping} shipping same={same}/>
           <select name="delivery-note" aria-label="배송 요청사항" defaultValue=""><option value="">배송 요청사항을 선택해 주세요</option><option>문 앞에 놓아주세요</option><option>배송 전에 연락해 주세요</option><option>경비실에 맡겨주세요</option></select>
           <label className="checkout-check"><input type="checkbox" checked={saveDelivery} disabled={!user} onChange={e => setSaveDelivery(e.target.checked)}/>기본 배송지로 저장</label>

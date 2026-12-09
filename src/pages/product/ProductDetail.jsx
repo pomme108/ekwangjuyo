@@ -1,6 +1,10 @@
 import { catalog, swatchColor, optionImage, shouldHideColorChip } from './product-catalog-data'
 import { useState, useEffect, useRef } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { createPortal } from 'react-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useAccount } from '../account/AccountContext'
+import { AccountPopup } from '../account/AccountPopup'
+import { itemKey } from '../../service/accountProducts'
 import { ProductCatalogCard } from './ProductCatalogCard'
 import { categoryItems } from './product-categories'
 import './scss/product-detail.scss'
@@ -23,10 +27,30 @@ function Detail({ p }) {
   const [tab, setTab] = useState('detail')
   const [expanded, setExpanded] = useState(false)
   const [extras, setExtras] = useState([])
-  const [liked, setLiked] = useState(false)
   const [notice, setNotice] = useState('')
   const detailRef = useRef(null)
+  const loginDialog = useRef(null)
+  const cartDialog = useRef(null)
+  const colorDialog = useRef(null)
+  // 찜하기 결과는 화면 아래 작은 알림으로
+  const [toast, setToast] = useState(null)
+  useEffect(() => {
+    if (!toast) return
+    const timer = window.setTimeout(() => setToast(null), 2000)
+    return () => window.clearTimeout(timer)
+  }, [toast])
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const { user, wishlist, setWishlist, setCart, recordProductView } = useAccount()
+  const productId = String(p.id)
+  const liked = Boolean(user) && wishlist.includes(productId)
   useEffect(() => { window.scrollTo(0, 0) }, [])
+  // 로그인한 회원은 본 상품을 '최근 본 상품'에 기록
+  const signedInUid = user?.uid
+  useEffect(() => {
+    if (signedInUid) recordProductView(productId)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signedInUid, productId])
   const colors = p.options?.find(o => o.name === '색상')?.values || []
   const [gallery, setGallery] = useState(
     [p.main_image].filter(Boolean)
@@ -130,7 +154,35 @@ function Detail({ p }) {
   }
   const reviewCount = parseReviewNumber(p.review_count)
   const rating = parseReviewNumber(p.rating)
-  const purchase = () => setNotice('구매 및 장바구니 연동은 준비 중입니다.')
+  const purchase = () => setNotice('선물하기는 준비 중입니다.')
+  // 장바구니 · 구매하기에 담을 상품(색상이 있으면 색상까지) 확인
+  const cartItem = () => {
+    if (sold) return null
+    if (colors.length && !color) { setNotice(''); colorDialog.current?.showModal(); return null }
+    if (!(price > 0)) { setNotice('가격 문의 상품은 고객센터로 문의해 주세요.'); return null }
+    setNotice('')
+    return itemKey(p.id, color)
+  }
+  // 장바구니: 같은 상품(같은 색상)이면 수량을 더함 → 담은 뒤 장바구니로 이동할지 묻기
+  const addCart = () => {
+    const key = cartItem()
+    if (!key) return
+    setCart(cart => ({ ...cart, [key]: Math.min(99, (cart[key] || 0) + qty) }))
+    cartDialog.current?.showModal()
+  }
+  // 구매하기: 고른 수량으로 담고 바로 주문·결제 페이지로 이동 (비회원은 비회원 주문)
+  const buyNow = () => {
+    const key = cartItem()
+    if (!key) return
+    setCart(cart => ({ ...cart, [key]: Math.min(99, qty) }))
+    navigate('/purchase', { state: { productIds: [key] } })
+  }
+  // 찜하기: 로그인 회원만 (비로그인 → 로그인이 필요합니다 팝업)
+  const toggleLike = () => {
+    if (!user) { loginDialog.current?.showModal(); return }
+    setWishlist(list => (list.includes(productId) ? list.filter(id => id !== productId) : [...list, productId]))
+    setToast({ id: Date.now(), text: liked ? '찜을 해제했습니다.' : '위시리스트에 담았습니다.' })
+  }
   return <main className="pd">
     <div className="pd-layout">
       <section className="pd-gallery" aria-label="상품 이미지">
@@ -173,7 +225,7 @@ function Detail({ p }) {
         >
           {category?.name || '제품'} ›
         </Link>
-        <div className="pd-name"><h1>{p.name}</h1><button aria-label="관심상품" aria-pressed={liked} onClick={() => setLiked(!liked)}>{liked ? '♥' : '♡'}</button><button aria-label="공유" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setNotice('주소를 복사했습니다.') } catch { setNotice('주소창의 링크를 복사해 주세요.') } }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m9 10 6-4m-6 8 6 4" /></svg></button></div>
+        <div className="pd-name"><h1>{p.name}</h1><button aria-label="관심상품" aria-pressed={liked} onClick={toggleLike}>{liked ? '♥' : '♡'}</button><button aria-label="공유" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setNotice('주소를 복사했습니다.') } catch { setNotice('주소창의 링크를 복사해 주세요.') } }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m9 10 6-4m-6 8 6 4" /></svg></button></div>
         {discount > 0 && <del>{money(p.retail_price)}</del>}
         <div className="pd-price">{discount > 0 && <b>{discount}%</b>} <strong>{price > 0 ? money(price) : p.product_fields?.['판매가'] || '가격 문의'}</strong>{sold && <span>일시품절</span>}</div>
         <div className="pd-swatches">{colors.map(c => <button key={c.value} title={c.label} aria-label={c.label} aria-pressed={color === c.value} disabled={c.disabled} onClick={() => choose(c)} style={{ background: swatchColor(c) }} />)}</div>
@@ -210,9 +262,36 @@ function Detail({ p }) {
         <details className="pd-extras" open><summary><b>추가 구성 · 선물포장</b><small>추가로 구매를 원할시 선택</small></summary><p className="pd-wrap-note">[선물 포장] 배송메시지에 선물 포장 원하는 품목 기재 필수! (미기재시 품목 임의 포장)</p>{addOns.map(x => <label key={x.name}><input type="checkbox" checked={extras.includes(x.name)} onChange={e => setExtras(a => e.target.checked ? [...a, x.name] : a.filter(v => v !== x.name))} />{x.name}<span>{money(x.price)}</span></label>)}</details>
         <div className="pd-dispatch"><b>오늘출발 · 출고 안내</b><p>출고 마감 시간과 발송 예정일은 주문 시 확인해 주세요.</p></div>
         <div className="pd-total"><span>총 상품금액</span><strong>{money(total)}</strong></div>
-        <div className="pd-actions"><button onClick={purchase} disabled={sold}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13" /><path d="M12 8C3 8 5 0 9 3l3 5c9 0 7-8 3-5z" /></svg>선물하기</button><button onClick={purchase} disabled={sold}>장바구니</button><button onClick={purchase} disabled={sold}>{sold ? '일시품절' : '구매하기'}</button></div>
+        <div className="pd-actions"><button onClick={purchase} disabled={sold}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13" /><path d="M12 8C3 8 5 0 9 3l3 5c9 0 7-8 3-5z" /></svg>선물하기</button><button onClick={addCart} disabled={sold}>장바구니</button><button onClick={buyNow} disabled={sold}>{sold ? '일시품절' : '구매하기'}</button></div>
         <button className="pd-npay" onClick={() => setNotice("네이버페이 연동 준비 중입니다.")} disabled={sold}><b>Ⓝ pay</b> 결제하기</button>
         {notice && <p role="status">{notice}</p>}
+        {/* 팝업은 상품 상세 스타일(.pd button 등)이 섞이지 않도록 body에 띄움 */}
+        {createPortal(<>
+        <AccountPopup
+          dialogRef={loginDialog}
+          title="로그인이 필요합니다"
+          description="찜하기는 로그인 후 이용할 수 있습니다."
+          confirmLabel="로그인"
+          onConfirm={() => navigate('/login', { state: { from: pathname } })}
+        />
+        <AccountPopup
+          dialogRef={colorDialog}
+          title="색상을 선택해 주세요"
+          description="이 상품은 색상별로 판매됩니다. 가격 아래 색상 버튼이나 색상 선택칸에서 원하는 색상을 먼저 고른 뒤, 장바구니 또는 구매하기를 다시 눌러 주세요."
+          closeLabel="확인"
+        />
+        <div className="account-cart-toast" role="status">
+          {toast && <span key={toast.id}>{toast.text}</span>}
+        </div>
+        <AccountPopup
+          dialogRef={cartDialog}
+          title="장바구니에 담았습니다"
+          description="장바구니로 이동하시겠습니까?"
+          closeLabel="쇼핑 계속하기"
+          confirmLabel="장바구니 보기"
+          onConfirm={() => navigate('/cart')}
+        />
+        </>, document.body)}
       </section>
       <section className="pd-content" ref={detailRef}>
         <div className="pd-tabs" role="tablist"><button role="tab" aria-selected={tab === 'detail'} onClick={() => setTab('detail')}>상세정보</button><button role="tab" aria-selected={tab === '3d'} onClick={() => setTab('3d')}>3D 광주요 소품</button></div>

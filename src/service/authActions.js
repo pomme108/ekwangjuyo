@@ -3,6 +3,7 @@ import {
   sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, updateProfile, verifyBeforeUpdateEmail,
 } from 'firebase/auth'
 import { auth } from '../firebase/firebase'
+import { saveMemberProfile } from './memberProfile'
 
 function getConfiguredAuth() {
   if (!auth) throw Object.assign(new Error('Firebase 설정 필요'), { code: 'app/auth-not-configured' })
@@ -19,6 +20,29 @@ function googleProvider() {
 export const loginWithGoogle = () => signInWithPopup(getConfiguredAuth(), googleProvider())
 export const usesGoogleReauth = user => user?.providerData?.some(provider => provider.providerId === GoogleAuthProvider.PROVIDER_ID)
   && !user.providerData.some(provider => provider.providerId === EmailAuthProvider.PROVIDER_ID)
+
+// 테스트 계정: 로그인 화면에 미리 채워 둔 아이디·비밀번호 (Firebase에 일반 회원으로 저장)
+export const testAccount = { email: 'demo@example.test', password: 'GJ-e752c4cfb5ce2bbd!' }
+const testProfile = { name: 'test', phone: '01000001234', landline: '', postcode: '06500', address: '서울특별시 서초구', detail: '상세주소 예시' }
+export const isTestAccount = (email, password) => email.trim().toLowerCase() === testAccount.email && password === testAccount.password
+
+// 테스트 계정으로 로그인 · Firebase에 아직 없으면 일반 회원가입처럼 만들고 회원정보(users/{uid})를 저장
+export async function loginTestAccount() {
+  const configured = getConfiguredAuth()
+  try {
+    await signInWithEmailAndPassword(configured, testAccount.email, testAccount.password)
+    return null
+  } catch (error) {
+    if (!['auth/invalid-credential', 'auth/user-not-found', 'auth/invalid-login-credentials'].includes(error?.code)) throw error
+  }
+  const { user } = await createUserWithEmailAndPassword(configured, testAccount.email, testAccount.password)
+  try { await updateProfile(user, { displayName: testProfile.name }) } catch { /* 이름은 회원정보에도 저장 */ }
+  try {
+    return { uid: user.uid, profile: await saveMemberProfile(user.uid, testProfile) }
+  } catch {
+    return null // 저장하지 못하면 일반 회원처럼 회원정보 입력 안내
+  }
+}
 
 export const resetPassword = email => sendPasswordResetEmail(getConfiguredAuth(), email)
 
