@@ -1,0 +1,233 @@
+.year-end-gift {
+  color: var(--color-neutral-black, #222);
+  background: #fff;
+  word-break: keep-all;
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h2 {
+    font-size: clamp(22px, 1.67vw, 32px);
+    font-weight: 600;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+
+  &__hero {
+    min-height: clamp(300px, 38vw, 740px);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: #fff;
+    background: radial-gradient(ellipse at 75% 80%, #671d1c, #200707 65%);
+    background-image: url('/images/product/gift/year-end-hero.png'), radial-gradient(ellipse at 75% 80%, #671d1c, #200707 65%);
+    background-size: cover;
+    background-position: center;
+    padding: 32px 20px;
+
+    h1 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(26px, 2.6vw, 50px);
+      font-weight: 500;
+    }
+
+    p {
+      margin-top: 20px;
+      font-size: clamp(13px, 1vw, 19px);
+    }
+  }
+
+  &__featured,
+  &__categories {
+    text-align: center;
+    padding: clamp(48px, 5.2vw, 100px) 0;
+
+    >p {
+      margin-top: 12px;
+      color: var(--color-neutral-medium-gray-2);
+      font-size: clamp(13px, .94vw, 18px);
+    }
+  }
+
+  &__slider {
+    position: relative;
+    overflow: hidden;
+    margin-top: clamp(32px, 4.2vw, 80px);
+  }
+
+  &__track {
+    display: flex;
+    width: 81%;
+    margin-inline: auto;
+    transition: transform .5s ease;
+  }
+
+  &__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 58% 1fr;
+    gap: clamp(24px, 3.1vw, 60px);
+    align-items: center;
+    text-align: left;
+    padding-inline: clamp(12px, 1.6vw, 30px);
+    box-sizing: border-box;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.48;
+      object-fit: contain;
+      background: #faf8f5;
+    }
+
+    h3 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(23px, 2.6vw, 50px);
+      font-weight: $font-w-M-500;
+      margin: 18px 0 30px;
+    }
+
+    p,
+    small {
+      color: #777;
+    }
+
+    strong {
+      display: block;
+      font-size: clamp(18px, 1.67vw, 32px);
+      margin: 40px 0;
+    }
+
+    em {
+      color: #d33;
+      font-style: normal;
+    }
+  }
+
+  &__prev,
+  &__next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #222;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 26px;
+  }
+
+  &__prev {
+    left: 2%;
+  }
+
+  &__next {
+    right: 2%;
+  }
+
+  &__categories {
+    background: #f6f0e3 url('/images/product/gift/year-end-category-bg.webp') center/cover no-repeat;
+
+    >div {
+      display: flex;
+      justify-content: center;
+      gap: clamp(20px, 8vw, 150px);
+      margin: clamp(28px, 3vw, 58px) auto 0;
+      padding: 0 20px;
+    }
+
+    button {
+      border: 0;
+      background: none;
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      color: inherit;
+      padding: 0;
+    }
+
+    img {
+      width: clamp(70px, 8vw, 150px);
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      opacity: .65;
+    }
+
+    button[aria-pressed=true] img {
+      border: 2px dashed #86362c;
+      opacity: 1;
+    }
+
+    span {
+      font-size: clamp(13px, 1.35vw, 26px);
+      font-weight: 600;
+    }
+
+    strong {
+      color: #86362c;
+      font-size: clamp(15px, 1.56vw, 30px);
+    }
+  }
+
+  &__products.product-list {
+    padding-top: clamp(48px, 7.3vw, 140px);
+    padding-bottom: 140px;
+    min-height: 0;
+
+    .product-gift-sort {
+      margin-bottom: 32px;
+    }
+  }
+
+  @media(max-width:1024px) {
+    &__products.product-list {
+      padding-bottom: 80px;
+    }
+  }
+
+  @media(max-width:600px) {
+    &__track {
+      width: 88%;
+    }
+
+    &__slide {
+      grid-template-columns: 1fr;
+      gap: 20px;
+
+      h3 {
+        margin: 10px 0;
+      }
+
+      strong {
+        margin: 16px 0;
+      }
+    }
+
+    &__products.product-list {
+      padding-bottom: 60px;
+    }
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    &__track {
+      transition: none;
+    }
+  }
+}

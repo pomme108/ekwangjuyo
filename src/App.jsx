@@ -65,6 +65,7 @@ import {
 import './pages/account/scss/account.scss';
 import './pages/account/scss/auth.scss';
 import { ProductDetail } from './pages/product/ProductDetail';
+import { ProductYearEndGift } from './pages/product/ProductYearEndGift';
 
 
 // 상품 검색 결과 페이지
@@ -144,6 +145,12 @@ function App() {
           <Route
             path="/products/:category"
             element={<ProductList />}
+          />
+
+          {/* 연말 GIFT 추천 */}
+          <Route
+            path="products/year-end-gift"
+            element={<ProductYearEndGift />}
           />
 
           {/* ==============================
