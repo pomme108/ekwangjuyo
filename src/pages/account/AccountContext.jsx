@@ -237,7 +237,7 @@ export function AccountProvider({ children }) {
       : item)))
   }
   const recordProductView = (id) =>
-    setRecentProducts((items) => [id, ...items.filter((item) => item !== id)].slice(0, 20))
+    setRecentProducts((items) => [id, ...items.filter((item) => item !== id)])
 
   return (
     <AccountContext.Provider

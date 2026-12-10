@@ -1185,8 +1185,8 @@ body:has(.site-search[open]) { overflow: hidden; }
   }
 }
 
-.account-page--revised .account-activity-list { gap: 0; border: 1px solid var(--account-line); border-radius: 4px; }
-.account-page--revised .account-activity-list > li { background: #fff; border-radius: 0; padding: 18px 48px; min-height: 152px; position: relative; }
+.account-page--revised .account-activity-list { gap: 0; border-block: 1px solid var(--account-line); border-inline: 0; border-radius: 0; }
+.account-page--revised .account-activity-list > li { background: #fff; border: 0; border-radius: 0; padding: 18px 48px; min-height: 152px; position: relative; }
 .account-page--revised .account-activity-list > li + li { border-top: 1px solid var(--account-line); }
 .account-page--revised .account-activity-list > .account-recent-item { display: flex; align-items: flex-start; padding-right: 92px; }
 .account-page--revised .account-recent-item .account-product-info { min-width: 0; gap: 43px; align-items: flex-start; }
@@ -1848,7 +1848,7 @@ button.account-product-photo { padding: 0; border: 0; background: none; cursor: 
 }
 
 // 마이페이지 적립금·예치금 안내문: 줄 간격 8 · 가운데 정렬 (모바일은 왼쪽 정렬)
-.account-page--revised .dashboard-points > p { text-align: center; }
+.account-page--revised .dashboard-points > p { text-align: left; }
 @media (max-width: 800px) {
   .account-page--revised .dashboard-points > p { text-align: left; }
 }
@@ -2206,3 +2206,38 @@ dialog.account-popup.account-guest-request-popup .account-popup__actions > .acco
     small { margin-top: 12px; font-size: 9px; line-height: 14px; }
   }
 }
+
+// 마이페이지 · 주문 완료 · 상품 목록: 최신 피그마 정렬 및 선 스타일
+.account-page--revised .account-dashboard__benefits {
+  gap: 0;
+  a, a:first-child { padding-inline: 8px; text-align: left; }
+  a + a { border-left: 1px solid #c2cfca; }
+}
+.account-page--revised .dashboard-info-grid a { text-align: left; }
+.account-page--revised .dashboard-points > p { text-align: left; }
+.account-page--revised .account-orders .account-order-product,
+.account-page--revised .account-order-detail .order-detail-product {
+  border-inline: 0;
+  border-radius: 0;
+}
+.account-page.account-page--guest .order-recommend + .account-guest__actions { margin-top: 80px; }
+@media (max-width: 1200px) {
+  .account-page.account-page--guest .order-recommend + .account-guest__actions { margin-top: 64px; }
+}
+@media (max-width: 800px) {
+  .account-page--revised .account-dashboard .account-recent .account-order-product {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px;
+  }
+  .account-page--revised .account-dashboard .account-recent .account-order-product__actions {
+    grid-column: 1 / -1; margin: 12px 0 0; justify-items: center;
+  }
+
+
+}
+
+/* 혜택 제목은 왼쪽, 수량·금액만 중앙 */
+.account-page--revised .account-dashboard__benefits a strong { text-align: center; }
+.account-page--revised .account-activity-list { scroll-margin-top: 100px; }
+
+/* 상품 목록의 기존 페이지네이션 스타일 재사용: 많은 페이지는 줄바꿈 */
+.account-page--revised .dinnerware-sets__pagination { flex-wrap: wrap; }
