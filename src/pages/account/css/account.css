@@ -3734,6 +3734,85 @@ body:has(.site-search[open]) {
 .account-page .account-content > :last-child:not(dialog) > :last-child:not(dialog) {
   margin-bottom: 0;
 }
+/* 최신 피그마 정렬 및 선 스타일 */
+.account-page--revised .account-dashboard__benefits { gap: 0; }
+.account-page--revised .account-dashboard__benefits a, .account-page--revised .account-dashboard__benefits a:first-child { padding-inline: 8px; text-align: left; }
+.account-page--revised .account-dashboard__benefits a + a { border-left: 1px solid #c2cfca; }
+.account-page--revised .dashboard-info-grid a { text-align: left; }
+.account-page--revised .dashboard-points > p { text-align: left; }
+.account-page--revised .account-activity-list { gap: 0; border-block: 1px solid var(--account-line); border-inline: 0; border-radius: 0; }
+.account-page--revised .account-activity-list > li { border: 0; }
+.account-page--revised .account-activity-list > li + li { border-top: 1px solid var(--account-line); }
+.account-page--revised .account-orders .account-order-product, .account-page--revised .account-order-detail .order-detail-product { border-inline: 0; border-radius: 0; }
+.account-page.account-page--guest .order-recommend + .account-guest__actions { margin-top: 80px; }
+@media (max-width: 1200px) { .account-page.account-page--guest .order-recommend + .account-guest__actions { margin-top: 64px; } }
+@media (max-width: 800px) {
+ .account-page--revised .account-dashboard .account-recent .account-order-product { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+ .account-page--revised .account-dashboard .account-recent .account-order-product__actions { grid-column: 1 / -1; margin: 12px 0 0; justify-items: center; }
+
+
+}
+
+/* 혜택 제목은 왼쪽, 수량·금액만 중앙 */
+.account-page--revised .account-dashboard__benefits a strong { text-align: center; }
+.account-page--revised .account-activity-list { scroll-margin-top: 100px; }
+
+/* 상품 목록의 기존 페이지네이션 스타일 재사용: 많은 페이지는 줄바꿈 */
+.account-page--revised .dinnerware-sets__pagination { flex-wrap: wrap; }
+
+/* 계정 공통 버튼: 마이페이지 주문상세 기준 (모든 해상도) */
+:is(.account-page:not(.account-page--guest), .checkout, .account-popup) .account-action:not(.account-action--soft):not(.account-action--danger-filled):not(.account-product-links .account-action):not(.account-selection__delete-links .account-action):not(.account-auth__social .account-action):not(.signup-social .account-action):not(.account-address-search .account-action):not(.member-address .account-action):not(.signup-address .account-action),
+.account-page .account-post__actions button,
+.checkout :is(.checkout-card__heading > button, .checkout-benefit-row button, .checkout-back, .checkout-delivery button, .checkout-submit) {
+  box-sizing: border-box;
+  border-radius: 4px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
+  padding-block: 0 !important;
+  align-items: center;
+}
+
+
+/* Account-owned controls: no detached second focus border. */
+:is(.account-page, .account-auth, .checkout, dialog.account-popup) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea):focus {
+  outline: none;
+  border-color: var(--account-navy, #222);
+  box-shadow: inset 0 0 0 1px var(--account-navy, #222);
+}
+:is(.account-page, .account-auth, .checkout, dialog.account-popup) :is(button, .account-action, summary):focus-visible {
+  outline: 2px solid var(--account-navy, #222);
+  outline-offset: -2px;
+}
+:is(.account-page, .account-auth, .checkout, dialog.account-popup) :is(.account-action--primary, .account-action--danger-filled, .checkout-submit):focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 800px) {
+  :is(.account-page:not(.account-page--guest), .checkout, .account-popup) .account-action:not(.account-action--soft):not(.account-action--danger-filled):not(.account-product-links .account-action):not(.account-selection__delete-links .account-action):not(.account-auth__social .account-action):not(.signup-social .account-action):not(.account-address-search .account-action):not(.member-address .account-action):not(.signup-address .account-action),
+  .account-page .account-post__actions button,
+  .checkout :is(.checkout-card__heading > button, .checkout-benefit-row button, .checkout-back, .checkout-delivery button, .checkout-submit) {
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    font-size: 12px !important;
+    line-height: 18px !important;
+  }
+}
+
+
+/* Keep mixed-height controls centered without changing action button sizing. */
+.account-page--revised .account-coupon-register form { align-items: center; }
+.account-page--revised .account-address-search,
+.account-page--revised .member-address { align-items: stretch; }
+.account-page--revised .member-address > .account-action { align-self: stretch; }
+.checkout .checkout-postcode { align-items: center; }
+.checkout .checkout-postcode > button { height: 50px; min-height: 50px; box-sizing: border-box; }
+@media (max-width: 800px) {
+  .checkout .checkout-postcode { align-items: end; }
+}
 
 .account-page--revised .dashboard-points {
   min-height: 0;

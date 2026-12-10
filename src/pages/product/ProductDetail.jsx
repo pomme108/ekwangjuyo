@@ -160,6 +160,7 @@ function Detail({ p }) {
   const loginDialog = useRef(null)
   const cartDialog = useRef(null)
   const colorDialog = useRef(null)
+  const guestPurchaseDialog = useRef(null)
   // 찜하기 결과는 화면 아래 작은 알림으로
   const [toast, setToast] = useState(null)
   useEffect(() => {
@@ -169,7 +170,7 @@ function Detail({ p }) {
   }, [toast])
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const { user, wishlist, setWishlist, setCart, recordProductView } = useAccount()
+  const { user, ready, wishlist, setWishlist, setCart, recordProductView } = useAccount()
   const productId = String(p.id)
   const liked = Boolean(user) && wishlist.includes(productId)
   useEffect(() => { window.scrollTo(0, 0) }, [])
@@ -310,7 +311,13 @@ function Detail({ p }) {
   }
   // 구매하기: 고른 수량으로 담고 바로 주문·결제 페이지로 이동 (비회원은 비회원 주문)
   const buyNow = () => {
+    if (!ready) return
     const key = cartItem()
+    if (!key) return
+    if (!user) { guestPurchaseDialog.current?.showModal(); return }
+    completePurchase(key)
+  }
+  const completePurchase = key => {
     if (!key) return
     setCart(cart => ({ ...cart, [key]: Math.min(99, qty) }))
     navigate('/purchase', { state: { productIds: [key] } })
@@ -492,6 +499,14 @@ function Detail({ p }) {
             description="찜하기는 로그인 후 이용할 수 있습니다."
             confirmLabel="로그인"
             onConfirm={() => navigate('/login', { state: { from: pathname } })}
+          />
+          <AccountPopup
+            dialogRef={guestPurchaseDialog}
+            title="비회원으로 결제하시겠습니까?"
+            description="비회원 구매 시 할인 및 적립 혜택이 없습니다. 결제를 진행하시겠습니까?"
+            confirmLabel="비회원 구매"
+            onLogin={() => navigate('/login', { state: { from: pathname } })}
+            onConfirm={() => completePurchase(cartItem())}
           />
           <AccountPopup
             dialogRef={colorDialog}
