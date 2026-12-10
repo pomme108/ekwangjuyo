@@ -52,6 +52,7 @@
   // 더보기 버튼
   &__more {
     position: absolute;
+    z-index: 1;
     top: 37px;
     right: 6.5%;
 
@@ -152,7 +153,7 @@
 
     // 호버 효과
     &:hover,
-    &:focus-visible {
+    &:focus-within {
       .review__overlay {
         opacity: 0.6;
       }
@@ -161,6 +162,22 @@
         opacity: 1;
         transform: translateY(0);
       }
+    }
+  }
+
+  &__card-trigger {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: inherit;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
     }
   }
 
@@ -372,7 +389,7 @@
 // 모바일 반응형
 // =============================
 
-@media (max-width: 767px) {
+@media (width < 744px) {
   .review {
     --review-gallery-width: 59.6875%;
 

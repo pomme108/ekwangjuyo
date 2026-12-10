@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { ProductColorGallery } from '../product/ProductColorGallery'
 import { ReviewPhotoModal } from './ReviewPhotoModal'
@@ -7,6 +8,7 @@ export const ReviewProductCard = ({ product, giftProduct, onOpenReview }) => {
   const colorVariants = product.colorVariants ?? giftProduct?.colorVariants
   const image = product.image ?? giftProduct?.image
   const imagePath = '/images/community/review/'
+  const reviewPath = `/community/review?product=${product.productId}`
 
   return (
     <article className="review-product-card">
@@ -15,9 +17,11 @@ export const ReviewProductCard = ({ product, giftProduct, onOpenReview }) => {
       {(image || colorVariants?.length > 0) && (
         <div className="review-product-image">
           {colorVariants?.length ? (
-            <ProductColorGallery name={product.productName} colors={colorVariants} />
+            <ProductColorGallery name={product.productName} colors={colorVariants} imageLink={reviewPath} />
           ) : (
-            <img src={image} alt={product.productName} loading="lazy" />
+            <Link className="review-product-image__link" to={reviewPath} aria-label={`${product.productName} 상품별 후기 보기`}>
+              <img src={image} alt={product.productName} loading="lazy" />
+            </Link>
           )}
         </div>
       )}
@@ -25,7 +29,7 @@ export const ReviewProductCard = ({ product, giftProduct, onOpenReview }) => {
       {/* 상품 정보 */}
       <div className="review-product-info">
         <h2 className="review-product-name" title={product.productName}>
-          <span>{product.productName}</span>
+          <Link to={reviewPath}><span>{product.productName}</span></Link>
         </h2>
 
         <p className="review-product-price">

@@ -1,0 +1,24 @@
+.community-breadcrumb {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 40px;
+  color: #767676;
+  font: 500 14px / 24px Pretendard, sans-serif;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  strong {
+    color: #111;
+    font-weight: 500;
+  }
+
+  @media (max-width: 767px) {
+    margin-bottom: 24px;
+    font-size: 12px;
+  }
+}

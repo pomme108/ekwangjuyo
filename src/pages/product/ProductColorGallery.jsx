@@ -1,8 +1,9 @@
 import { shouldHideColorChip } from './product-catalog-data'
 import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import './scss/product-color-gallery.scss'
 
-export const ProductColorGallery = ({ name, colors }) => {
+export const ProductColorGallery = ({ name, colors, imageLink }) => {
   const [selection, setSelection] = useState({ current: null, previous: null })
   const images = useRef(new Map())
   const lastRequest = useRef(0)
@@ -21,6 +22,27 @@ export const ProductColorGallery = ({ name, colors }) => {
     if (request !== lastRequest.current) return
     setSelection(({ current }) => ({ current: name, previous: current ?? colors[0].name }))
   }
+
+  const photos = colors.map(color => {
+    const selected = color.name === activeColor.name
+
+    return (
+      <img
+        key={color.name}
+        className={`product-gift-card__variant-image${selected ? ' is-active' : color.name === selection.previous ? ' is-previous' : ''}`}
+        ref={node => {
+          if (node) images.current.set(color.name, node)
+          else images.current.delete(color.name)
+        }}
+        src={color.image}
+        alt={selected ? `${name} ${color.name}` : ''}
+        aria-hidden={!selected}
+        loading="lazy"
+        width="366"
+        height="366"
+      />
+    )
+  })
 
   return (
     <div className={`product-gift-card__gallery${colors.length === 2 ? " product-gift-card__gallery--two-colors" : ""}`}>

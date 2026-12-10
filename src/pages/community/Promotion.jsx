@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import { CommunityBreadcrumb } from './CommunityBreadcrumb'
+import { useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import './scss/promotion.scss'
 
@@ -22,17 +23,27 @@ export const promotions = [
     { id: '26059', title: 'Happy Holidays! 광주요 연말 기획전', date: '2025-11-28', image: 'event-26059.jpg' },
     { id: '26048', title: '신세계 X 광주요 담 시리즈 특별 LIVE 프로모션', date: '2025-11-14', image: 'event-26048.jpg' },
 ]
+const tabletViewport = '(744px <= width <= 1024px)'
+const isTabletViewport = () => window.matchMedia(tabletViewport).matches
+
+function subscribeToViewport(onChange) {
+    const query = window.matchMedia(tabletViewport)
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+}
+
 export const Promotion = () => {
-    const [page, setPage] = useState(1)
-    const pageSize = 9
+    const isTablet = useSyncExternalStore(subscribeToViewport, isTabletViewport, () => false)
+    const [firstItem, setFirstItem] = useState(0)
+    const pageSize = isTablet ? 8 : 9
     const pageCount = Math.ceil(promotions.length / pageSize)
+    const page = Math.floor(firstItem / pageSize) + 1
     const start = (page - 1) * pageSize
+    const setPage = number => setFirstItem((number - 1) * pageSize)
     const visiblePromotions = promotions.slice(start, start + pageSize)
     return (
         <main className="promotion-page">
-            <nav className="promotion-page__breadcrumb" aria-label="현재 위치">
-                홈 / 커뮤니티 / 프로모션
-            </nav>
+            <CommunityBreadcrumb current="프로모션" />
 
             <h1 className="promotion-page__title">프로모션</h1>
 
@@ -58,6 +69,7 @@ export const Promotion = () => {
             </div>
             {pageCount > 1 && (
                 <nav className="promotion-page__pagination" aria-label="프로모션 페이지">
+                    <button className="promotion-page__pagination-arrow" type="button" aria-label="이전 페이지" disabled={page === 1} onClick={() => setPage(page - 1)}>‹</button>
                     {Array.from({ length: pageCount }, (_, index) => {
                         const number = index + 1
 
@@ -72,6 +84,7 @@ export const Promotion = () => {
                             </button>
                         )
                     })}
+                    <button className="promotion-page__pagination-arrow" type="button" aria-label="다음 페이지" disabled={page === pageCount} onClick={() => setPage(page + 1)}>›</button>
                 </nav>
             )}
         </main>

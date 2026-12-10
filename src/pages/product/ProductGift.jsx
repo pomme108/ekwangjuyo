@@ -18,7 +18,16 @@ const sortProducts = {
 
 export const ProductGift = () => {
   const [price, setPrice] = useState(0)
-  const [purpose, setPurpose] = useState('전체')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const requestedPurpose = searchParams.get('purpose')
+  const purpose = purposeOptions.includes(requestedPurpose) ? requestedPurpose : '전체'
+
+  const setPurpose = value => {
+    const next = new URLSearchParams(searchParams)
+    if (value === '전체') next.delete('purpose')
+    else next.set('purpose', value)
+    setSearchParams(next)
+  }
   const [sort, setSort] = useState('newest')
   const [page, setPage] = useState(1)
   const width = useProductWidth()

@@ -70,11 +70,14 @@
     align-items: flex-start;
     gap: 42px;
     width: 43.125%;
-    padding: 0 40px 0 75px;
+    container-type: inline-size;
+    min-width: 0;
+    padding: 0 clamp(12px, calc(12px + 28 * (100vw - 1024px) / 896), 40px) 0 clamp(20px, calc(20px + 55 * (100vw - 1024px) / 896), 75px);
     box-sizing: border-box;
   }
 
   &__text {
+    width: 100%;
     display: flex;
     flex-direction: column;
     gap: 28px;
@@ -84,15 +87,22 @@
   &__title {
     margin: 0;
     font-family: 'Noto Serif KR', serif;
-    font-size: 48px;
+    font-size: clamp(24px, calc(24px + 24 * (100vw - 1024px) / 896), 48px);
     font-weight: 600;
-    line-height: 56px;
+    line-height: clamp(32px, calc(32px + 24 * (100vw - 1024px) / 896), 56px);
     color: #111;
 
     span {
       display: block;
     }
     letter-spacing: -1px;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+
+    @media (width > 1024px) {
+      font-size: min(7.4cqi, clamp(24px, calc(24px + 24 * (100vw - 1024px) / 896), 48px));
+    }
   }
 
   // 할인 문구
@@ -117,20 +127,27 @@
   &__more {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    width: 220px;
-    height: 68px;
-    padding: 0 24px;
+    justify-content: center;
+    --more-scale: clamp(0px, calc((100vw - 1024px) / 896), 1px);
+    width: calc(140px + 80 * var(--more-scale));
+    gap: calc(40px + 48 * var(--more-scale));
+    height: calc(44px + 24 * var(--more-scale));
+    padding: 0 calc(20px + 4 * var(--more-scale));
     box-sizing: border-box;
     border: 1px solid #e4e6ea;
     border-radius: 3px;
     background: #fff;
     color: #111;
     font-family: 'Pretendard', sans-serif;
-    font-size: 18px;
+    font-size: calc(14px + 4 * var(--more-scale));
     font-weight: 500;
     text-decoration: none;
     transition: background 0.3s;
+
+    @media (width >= 1920px) {
+      border-color: #ddd;
+      white-space: nowrap;
+    }
 
     img {
       width: 16px;
@@ -152,16 +169,18 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 77px;
-    height: 77px;
+    --arrow-desktop-scale: clamp(0px, (100vw - 1024px) / 896, 1px);
+    --arrow-tablet-scale: clamp(0px, (100vw - 744px) / 280, 1px);
+    width: calc(44px + 33 * var(--arrow-desktop-scale));
+    height: calc(44px + 33 * var(--arrow-desktop-scale));
     padding: 0;
     border: 0;
     background: transparent;
     cursor: pointer;
 
     img {
-      width: 24px;
-      height: 73px;
+      width: calc(14px + 10 * var(--arrow-tablet-scale));
+      height: calc(36px + 4 * var(--arrow-tablet-scale) + 33 * var(--arrow-desktop-scale));
       object-fit: contain;
     }
 
@@ -215,27 +234,26 @@
     }
 
     &__content {
-      padding: 30px;
+      padding-block: 30px;
       gap: 24px;
-    }
-
-    &__title {
-      font-size: 30px;
-      line-height: 1.4;
     }
 
     &__discount {
       font-size: 20px;
     }
 
-    &__arrow {
-      width: 50px;
-    }
+  }
+}
+
+@media (width <= 1024px) {
+  .promotion-banner__more {
+    width: 140px;
+    height: 44px;
   }
 }
 
 // 모바일
-@media (max-width: 767px) {
+@media (width < 744px) {
   .promotion-banner {
     margin-top: 80px;
 
@@ -266,22 +284,8 @@
       font-size: 18px;
     }
 
-    &__more {
-      width: 180px;
-      height: 52px;
-      font-size: 16px;
-    }
-
     &__arrow {
-      top: 0;
-      height: auto;
-      aspect-ratio: 1;
-      transform: none;
-
-      img {
-        width: 14px;
-        height: 36px;
-      }
+      display: none;
     }
 
     &__pagination {

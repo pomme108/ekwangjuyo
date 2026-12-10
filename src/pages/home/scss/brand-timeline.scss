@@ -139,10 +139,10 @@
 
     // 목부용 담화
     &--12 img {
-      width: 180px;
-      height: 186px;
-      left: 4px;
-      top: 3px;
+      width: 95.7447%;
+      height: 98.9362%;
+      left: 2.1277%;
+      top: 1.5957%;
     }
   }
 
@@ -196,7 +196,7 @@
   // 모바일 반응형
   // ==============================
 
-  @media (max-width: 767px) {
+  @media (width < 744px) {
     padding-top: 48px;
 
     &__title {
