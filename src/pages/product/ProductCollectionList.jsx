@@ -1,3 +1,4 @@
+import { useProductWidth, ProductPagination } from './ProductPagination'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { catalog } from './product-catalog-data'
 import { collectionItems, classicItems } from './product-collections'
@@ -35,6 +36,7 @@ const sorts = [
 const price = product => product.price > 0 ? product.price : Infinity
 
 export const ProductCollectionList = () => {
+  const width = useProductWidth()
   const { collection } = useParams()
   const [params, setParams] = useSearchParams()
   const item = collectionItems.find(candidate => candidate.id === collection)
@@ -85,9 +87,13 @@ export const ProductCollectionList = () => {
   const update = (key, value) => {
     const next = new URLSearchParams(params)
     next.set(key, value)
+    if (key !== "page") next.delete("page")
     setParams(next)
   }
 
+  const pageSize = width <= 1024 ? 12 : Math.max(1, products.length)
+  const pageCount = Math.max(1, Math.ceil(products.length / pageSize))
+  const page = Math.min(pageCount, Math.max(1, Number(params.get("page")) || 1))
   return (
     <main className="collection-detail">
       <div
@@ -152,11 +158,12 @@ export const ProductCollectionList = () => {
         )}
 
         <ul className="product-catalog-grid">
-          {products.map(product => (
+          {products.slice((page - 1) * pageSize, page * pageSize).map(product => (
             <ProductCatalogCard key={product.id} product={product} />
           ))}
         </ul>
 
+        <ProductPagination page={page} count={pageCount} onPage={n => update("page", String(n))} />
         {!products.length && (
           <p className="product-list-empty">등록된 상품이 없습니다.</p>
         )}

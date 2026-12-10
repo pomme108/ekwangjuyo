@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { maskAuthor, reviewAge, reviewToday } from './review-format'
 import { ReviewPagination } from './ReviewPagination'
 import { useEffect, useRef, useState } from 'react'
 import reviewData from './review-data.json'
@@ -27,30 +29,6 @@ const sorts = {
   리뷰순: (a, b) => (b.product.reviewCount ?? b.product.reviews.length) - (a.product.reviewCount ?? a.product.reviews.length) || byName(a, b),
 }
 
-const seoulDate = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
-})
-const dayMs = 86_400_000
-
-function maskAuthor(author) {
-  if (!author || author === '비회원' || author.startsWith('네이버 페이 ')) return author
-  const chars = Array.from(author)
-  const firstMask = chars.indexOf('*')
-  const visibleLength = Math.min(4, firstMask < 0 ? chars.length : firstMask)
-  return chars.slice(0, visibleLength).join('') + '*'.repeat(Math.max(1, chars.length - visibleLength))
-}
-
-function reviewAge(review, today) {
-  const sourceDate = review.observedAge?.date ?? review.date
-  if (!sourceDate) return ''
-  const elapsed = (today - Date.parse(sourceDate)) / dayMs
-  if (!Number.isFinite(elapsed)) return ''
-  const days = Math.max(0, elapsed + (review.observedAge?.weeks ?? 0) * 7)
-  if (days === 0) return '오늘 작성'
-  if (days < 7) return days + '일 전 작성'
-  return Math.floor(days / 7) + '주 전 작성'
-}
-
 export const ReviewList = ({ selectedReview }) => {
   const targetIndex = selectedReview ? rowsByNewest.findIndex(row => row.id === selectedReview) : -1
   const targetRow = targetIndex >= 0 ? rowsByNewest[targetIndex] : null
@@ -65,7 +43,7 @@ export const ReviewList = ({ selectedReview }) => {
   const [sort, setSort] = useState('최신순')
   const [page, setPage] = useState(() => Math.max(1, Math.floor(targetIndex / pageSize) + 1))
 
-  const today = Date.parse(seoulDate.format(new Date()))
+  const today = reviewToday()
   const keyword = query.trim().toLocaleLowerCase()
   const matches = rows.filter(({ product, review }) =>
     product.productName.toLocaleLowerCase().includes(keyword) || review.summary.toLocaleLowerCase().includes(keyword),
@@ -131,7 +109,7 @@ export const ReviewList = ({ selectedReview }) => {
                     ))}
                   </div>
                 )}
-                <a className="review-list-product" href={product.officialProductUrl}>
+                <Link className="review-list-product" to={`/products/detail/${product.productId}`}>
                   {review.videoUrl ? (
                     <span className="review-list-video-preview">
                       <video
@@ -152,7 +130,7 @@ export const ReviewList = ({ selectedReview }) => {
                     {series && <span>{series}</span>}
                     <h2>{product.productName} <span aria-hidden="true">›</span></h2>
                   </div>
-                </a>
+                </Link>
                 <div className="review-list-body">
                   <p>{review.summary}</p>
                 </div>

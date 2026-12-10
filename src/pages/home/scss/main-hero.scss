@@ -66,6 +66,24 @@
 // 영어 전환 시 메인 문구
 // ==============================
 
+.main-hero__caption {
+  --caption-scale: (100vw - 1024px) / 896;
+
+  position: absolute;
+  inset: 50% 16px auto;
+  z-index: 2;
+  margin: 0;
+  transform: translateY(-50%);
+  color: #fff;
+  font-family: Pretendard, sans-serif;
+  font-size: clamp(20px, calc(20px + 12 * var(--caption-scale)), 32px);
+  font-weight: 400;
+  line-height: clamp(30px, calc(30px + 10 * var(--caption-scale)), 40px);
+  text-align: center;
+  word-break: keep-all;
+  pointer-events: none;
+}
+
 .main-hero__english {
   position: absolute;
   inset: 43% 20px auto;

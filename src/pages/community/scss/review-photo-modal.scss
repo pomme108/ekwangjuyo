@@ -262,6 +262,17 @@ body:has(.review-photo-modal[open]) {
     border-radius: 50%;
     background: #fff;
 
+    &[data-product-id="8139"] {
+      display: grid;
+      place-items: center;
+
+      img {
+        width: 70%;
+        height: 70%;
+        object-fit: contain;
+      }
+    }
+
     img {
       display: block;
       width: 100%;

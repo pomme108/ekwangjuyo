@@ -1,19 +1,21 @@
 .brand-timeline {
   width: 100%;
-  padding-top: 100px;
+  padding-top: 129px;
   box-sizing: border-box;
   overflow: hidden;
   font-family: "Pretendard", sans-serif;
 }
 .brand-timeline__title {
-  margin: 0;
-  padding-left: 5.15625%;
+  display: flex;
+  align-items: center;
+  min-height: 43px;
+  margin: 0 0 35px;
+  padding-left: 4.0104167%;
   font-family: "Noto Serif KR", serif;
   font-size: 32px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 40px;
-  letter-spacing: 0;
-  color: #000;
+  color: #111;
 }
 .brand-timeline__viewport {
   width: 100%;
@@ -118,24 +120,22 @@
   text-align: center;
   color: var(--color-neutral-gray);
 }
-.brand-timeline__name {
+.brand-timeline__name, .brand-timeline__description {
   margin: 0;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 24px;
 }
 .brand-timeline__year {
   margin: 0;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 30px;
 }
-.brand-timeline__description {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
-  word-break: keep-all;
+@media (min-width: 1201px) {
+  .brand-timeline__description {
+    white-space: nowrap;
+  }
 }
 @media (max-width: 1024px) {
   .brand-timeline {

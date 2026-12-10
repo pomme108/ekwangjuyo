@@ -1,3 +1,15 @@
+import { objets } from './objet-data'
+import { spoonRests } from './spoon-rest-data'
+import { teaSets } from './tea-set-data'
+import { wonhoProducts } from './wonho-data'
+import { giftProducts } from './product-gift-data'
+import detailColors0 from './bowl-data.json'
+import detailColors1 from './cup-mug-data.json'
+import detailColors2 from './cup-series-data.json'
+import detailColors3 from './plate-data.json'
+import detailColors4 from './rice-bowl-set-data.json'
+import detailColors5 from './sauce-dish-data.json'
+import detailColors6 from './side-dish-data.json'
 import { catalog, swatchColor, optionImage, shouldHideColorChip } from './product-catalog-data'
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { createPortal } from 'react-dom'
@@ -14,6 +26,117 @@ const ProductShowroom = lazy(() => import('./ProductShowroom'))
 
 const money = n => `${Number(n || 0).toLocaleString('ko-KR')}원`
 const unique = a => [...new Set(a.filter(Boolean))]
+
+const detailChipImageKeys = new Set([
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/1a08ef81c3456d49027cce47d4e46ddf.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/2911ab386cdd09c2cb1ab6989a0bfbe4.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/36faf1048976529601a184022209fe62.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/4582bc3a1e7a8715a81a1b89252096ff.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/48a1481d11a9db9385fc1c9a503349c0.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/49e0d8bbbc8880279f00b97abf4b1b07.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/4ddc5db6b0ba278d9ee4177efb2470b2.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/5c641923b07ecc9edecda82198453a10.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/6974f28bb8a94e9950479ed8d93d0081.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/6a2c701b794d2a523067822c4c7a51ca.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/7c863489444d1c6a9d6dededd52e8396.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/83da301ab9119ab4a89194b1e10f80f5.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/ca99ba67a841906520864ff0d685af4e.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/cb7a1cad87ccf317b8e475b3f53f6698.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/ceeb34fe7cc8bbc9622ff20c1cb447bf.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/d457a95abbc5cc69c9fcb04cd6f93873.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/ea0e26d48072b18f8baf266268fd0271.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/ea71ba97eb2a071abc1651ca1f91cc0f.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/f26dec746dd0d63aee6efceeaadd2ff2.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/f6d34a816fd2e2f073dd9eb87b1a51d6.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/fcbcf4486feec14fc81c51b1f4c5a584.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/05a6f7099f78b6f21683d045859871ac.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/08b05a34803d710a88bcb1e088735556.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/104b70c6725f129aefc7e383ebfed6be.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/1af198d5e255c4337f0d55b9f7907f1a.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/1e419f990fff7b31d55a495d7cc5ba4a.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/2587781fbf6d4635474c35c575d42008.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/25ad6016cc934ad247adb0d19ff9d79f.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/2708c23d518d350b97a2ba48f57746c8.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/2822617d9fd9640f69dfbb520cffde5d.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/2f25409594f263a1438b720faa03804e.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/3070cae3d57729d61689d26bf4d2c3e2.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/313ebaceb4db339db453f1cc3b573bf2.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/43eb322fba3366f8b447e3ca10167f02.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/4afc66ea8af9f8048fd5de3c99bfee69.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/4c1c7843b6f747976326546447c5f11d.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/545f7ea99279451d9e0c92d7f1cd7a23.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/55ecd7056d89c19fb9568cbfef164a9c.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/5a34c0b663099cd271aaff6463c10a91.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/5f048607e10e4d084723be13fda794c8.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/5fd6ea4adf131af1d46134e115343769.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/62a77746bdb32efaf789ef788a24b92c.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/64a8f167fd4df93d9808c40f1d5652c0.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/693e29149bdb59ad575308cad9a95326.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/6ca0df1af8eb4bb2e9a8b9d060f8fba9.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/6eee2a578c353f48a30a2d54394cde2b.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/6ffb6d7f8e12dd2bb144a30ca3797b9e.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/707ec89a61561d5193f49f3ac57bac2a.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/74b769f12f983fb71d53e69d774342e1.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/7d2379bcd64d702c9c50b676b593d788.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/7db4f8f8a4ad561ce20024c1d8e8b74d.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/84ef2ba3f4b98ef91f54151053469b3c.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/8e98054dd40605931f400ac6c6df0d91.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/98403392df647cd9a8f62e92da29d46c.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/98fa4ec0d3b6b11605210ef1115cdb6e.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/9a71a7c7352bbec96a82ebd2ebf2a6d9.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/9c61da8866a830dcb76518a3a00666ba.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/9d64ae21b9b30ae45329de497126c5c9.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/a80769d143bbd0a8dc7332a4b43fe4a6.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/adcda5ebd909458846f06db435f0a212.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/ae2dcab32d0ba597ae15d16b5b59427f.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/ae3f086a085133cd70259c6830ed7936.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/af6179cd56cc4ad29c22eabcdc29af39.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/b0a8e1514c71a038433a26ddcb52606e.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/b27b66486b2c29c95988f101f5df7e21.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/c62a7c850d73a7c81e2f29f156815bf3.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/ce04cd88962857344c55513a6bd24389.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/d513bd61f2b16548d8f3116a0ca532b4.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/db2d862030dc3f785b20cd5cda953d03.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/dcd36fef15de3bc19bc6303a55e9ba30.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/e04a12b91807730aceecba25d623be1b.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/e20af09905e6810336f6a15837bb6d18.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/eb4e525b3dbff312e216d639ece7f889.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/ed2de7a77c9376c2c7fac2e3e8191b49.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/ee52a0a7bd6dab9b4477f7640e3a6527.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/f3727d1a6eda33cd8675c4e59ea1f828.jpg",
+  "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/f4cd55e8a0a7391cffeeea145a93c89c.jpg"
+])
+const detailImageKey = url => String(url || '').split(/[?#]/)[0]
+  .replace(/\/web\/product\/(?:big|medium|small)\//i, '/web/product/size/')
+
+const detailColorRows = [detailColors0, detailColors1, detailColors2, detailColors3, detailColors4, detailColors5, detailColors6, spoonRests, teaSets, wonhoProducts, objets, giftProducts].flatMap(data => Array.isArray(data) ? data : data.products || [])
+const detailOptions = p => {
+  const options = p.options?.find(o => o.name === '색상')?.values || []
+  const row = detailColorRows.find(r => String(r.id) === String(p.id) && r.colorVariants?.length)
+  const variants = row?.colorVariants || []
+  const matched = options.map(c => {
+    const v = variants.find(v => v.name.trim() === String(c.label || c.value).trim())
+    return v ? { ...c, swatch_color: v.swatch || c.swatch_color, image: v.image || c.image, detailPath: v.detailPath } : c
+  })
+  if (!variants.length) return matched
+  const mapped = variants.map(v => {
+    const c = matched.find(c => String(c.label || c.value).trim() === v.name.trim())
+    return { ...c, label: c?.label || v.name, value: c?.value || v.name, swatch_color: v.swatch || c?.swatch_color, image: v.image || c?.image, detailPath: v.detailPath, previewOnly: !c }
+  })
+  return String(p.id) === '8260' ? mapped : [...mapped, ...matched.filter(c => !mapped.some(v => v.value === c.value))]
+}
+
+const detailHasColorChip = (p, url) => {
+  if (!url) return false
+  if (shouldHideColorChip(p, url)) return true
+  const row = detailColorRows.find(r => String(r.id) === String(p.id) && r.colorVariants?.length)
+  if (detailImageKey(url) === detailImageKey(p.main_image) && row?.image && shouldHideColorChip(p, row.image)) return true
+  if (['8260', '8295'].includes(String(p.id)) && detailImageKey(url) === detailImageKey(p.main_image)) return true
+  if (detailChipImageKeys.has(detailImageKey(url))) return true
+  return detailImageKey(url) === detailImageKey(p.main_image) &&
+    Boolean(p.listing_image && shouldHideColorChip(p, p.listing_image))
+}
+
 export function ProductDetail() {
   const { id } = useParams()
   const product = catalog.products.find(p => String(p.id) === String(id))
@@ -29,6 +152,9 @@ function Detail({ p }) {
   const [tab, setTab] = useState('detail')
   const [expanded, setExpanded] = useState(false)
   const [extras, setExtras] = useState([])
+  const shareDialog = useRef(null)
+  const shareUrl = window.location.href
+  const [shareNotice, setShareNotice] = useState('')
   const [notice, setNotice] = useState('')
   const detailRef = useRef(null)
   const loginDialog = useRef(null)
@@ -54,7 +180,8 @@ function Detail({ p }) {
     if (signedInUid) recordProductView(productId)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signedInUid, productId])
-  const colors = p.options?.find(o => o.name === '색상')?.values || []
+  const colors = detailOptions(p)
+  const purchaseColors = colors.filter(c => !c.previewOnly && !c.detailPath)
   const [gallery, setGallery] = useState(
     [p.main_image].filter(Boolean)
   )
@@ -74,16 +201,23 @@ function Detail({ p }) {
       const result = []
       const signatures = []
 
+      const seenKeys = new Set()
+
       for (const url of preferred) {
+        const key = detailImageKey(url)
+
+        if (seenKeys.has(key)) continue
+
         const signature = await getImageSignature(url)
 
-        const duplicated = !protectedImages.has(url) && signatures.some(
+        const duplicated = signatures.some(
           prev => isSameImage(prev, signature)
         )
 
         if (!duplicated) {
           result.push(url)
           signatures.push(signature)
+          seenKeys.add(key)
         }
       }
 
@@ -130,7 +264,7 @@ function Detail({ p }) {
       diff += Math.abs(a[i] - b[i])
     }
 
-    return diff / a.length < 1.5
+    return diff / a.length < 2.5
   }
 
   const variant = p.variants?.find(v => v.color === color)
@@ -144,6 +278,8 @@ function Detail({ p }) {
   const addOns = [{ name: '쇼핑백', price: 1000 }, { name: '선물포장 (쇼핑백+종이 패키지+리본)', price: 5000 }]
   const total = (price + addOns.filter(x => extras.includes(x.name)).reduce((s, x) => s + x.price, 0)) * qty
   const choose = c => {
+    if (c.detailPath && c.detailPath !== `/products/detail/${p.id}`) { navigate(c.detailPath); return }
+    if (c.previewOnly) { setImage(c.image || p.main_image); return }
     const nextImage = optionImage(p, c)
 
     setColor(c.value)
@@ -161,7 +297,7 @@ function Detail({ p }) {
   // 장바구니 · 구매하기에 담을 상품(색상이 있으면 색상까지) 확인
   const cartItem = () => {
     if (sold) return null
-    if (colors.length && !color) { setNotice(''); colorDialog.current?.showModal(); return null }
+    if (purchaseColors.length && !color) { setNotice(''); colorDialog.current?.showModal(); return null }
     if (!(price > 0)) { setNotice('가격 문의 상품은 고객센터로 문의해 주세요.'); return null }
     setNotice('')
     return itemKey(p.id, color)
@@ -205,8 +341,9 @@ function Detail({ p }) {
               <img
                 src={url}
                 alt="상품 이미지 선택"
+                style={detailHasColorChip(p, url) ? { clipPath: 'inset(0 0 20% 0)' } : undefined}
                 className={
-                  shouldHideColorChip(p, url)
+                  detailHasColorChip(p, url)
                     ? 'hide-color-chip'
                     : ''
                 }
@@ -219,8 +356,9 @@ function Detail({ p }) {
           <img
             src={image || gallery[0]}
             alt={p.name}
+            style={detailHasColorChip(p, image || gallery[0]) ? { clipPath: 'inset(0 0 20% 0)' } : undefined}
             className={
-              shouldHideColorChip(p, image || gallery[0])
+              detailHasColorChip(p, image || gallery[0])
                 ? 'hide-color-chip'
                 : ''
             }
@@ -234,10 +372,10 @@ function Detail({ p }) {
         >
           {category?.name || '제품'} ›
         </Link>
-        <div className="pd-name"><h1>{p.name}</h1><button aria-label="관심상품" aria-pressed={liked} onClick={toggleLike}>{liked ? '♥' : '♡'}</button><button aria-label="공유" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setNotice('주소를 복사했습니다.') } catch { setNotice('주소창의 링크를 복사해 주세요.') } }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m9 10 6-4m-6 8 6 4" /></svg></button></div>
+        <div className="pd-name"><h1>{p.name}</h1><button aria-label="관심상품" aria-pressed={liked} onClick={toggleLike}>{liked ? '♥' : '♡'}</button><button aria-label="공유" onClick={() => { setShareNotice(''); shareDialog.current?.showModal() }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m9 10 6-4m-6 8 6 4" /></svg></button></div>
         {discount > 0 && <del>{money(p.retail_price)}</del>}
         <div className="pd-price">{discount > 0 && <b>{discount}%</b>} <strong>{price > 0 ? money(price) : p.product_fields?.['판매가'] || '가격 문의'}</strong>{sold && <span>일시품절</span>}</div>
-        <div className="pd-swatches">{colors.map(c => <button key={c.value} title={c.label} aria-label={c.label} aria-pressed={color === c.value} disabled={c.disabled} onClick={() => choose(c)} style={{ background: swatchColor(c) }} />)}</div>
+        <div className="pd-swatches">{colors.filter(c => c.swatch_color).map(c => <button key={c.value} title={c.label} aria-label={c.label} aria-pressed={color === c.value || (!color && image === c.image)} disabled={c.disabled} onClick={() => choose(c)} style={{ background: swatchColor(c) }} />)}</div>
         <div className="pd-review">
           <span className="pd-review-star">★</span>
 
@@ -290,15 +428,15 @@ function Detail({ p }) {
             className="pd-coupon"
             onClick={() => setNotice("쿠폰 서비스 준비 중입니다.")}>쿠폰 받기 ↓</button>
         </div>
-        {colors.length > 0 && (
+        {purchaseColors.length > 0 && (
           <div className="pd-color-select">
             <select aria-label="색상 선택" value={color} onChange={e => {
-            const c = colors.find(x => x.value === e.target.value);
-            if (c) choose(c); else { setColor(''); setImage(p.main_image) }
-          }}>
-            <option value="">색상 선택</option>
-            {colors.map(c =>
-              <option key={c.value} value={c.value} disabled={c.disabled}>{c.label}</option>)}
+              const c = colors.find(x => x.value === e.target.value);
+              if (c) choose(c); else { setColor(''); setImage(p.main_image) }
+            }}>
+              <option value="">색상 선택</option>
+              {purchaseColors.map(c =>
+                <option key={c.value} value={c.value} disabled={c.disabled}>{c.label}</option>)}
             </select>
           </div>
         )}
@@ -355,38 +493,59 @@ function Detail({ p }) {
         {notice && <p role="status">{notice}</p>}
         {/* 팝업은 상품 상세 스타일(.pd button 등)이 섞이지 않도록 body에 띄움 */}
         {createPortal(<>
-        <AccountPopup
-          dialogRef={loginDialog}
-          title="로그인이 필요합니다"
-          description="찜하기는 로그인 후 이용할 수 있습니다."
-          confirmLabel="로그인"
-          onConfirm={() => navigate('/login', { state: { from: pathname } })}
-        />
-        <AccountPopup
-          dialogRef={guestPurchaseDialog}
-          title="비회원으로 결제하시겠습니까?"
-          description="비회원 구매 시 할인 및 적립 혜택이 없습니다. 결제를 진행하시겠습니까?"
-          confirmLabel="비회원 구매"
-          onLogin={() => navigate('/login', { state: { from: pathname } })}
-          onConfirm={() => completePurchase(cartItem())}
-        />
-        <AccountPopup
-          dialogRef={colorDialog}
-          title="색상을 선택해 주세요"
-          description="이 상품은 색상별로 판매됩니다. 원하는 색상을 선택한 후 장바구니 또는 구매하기를 눌러 주세요."
-          closeLabel="확인"
-        />
-        <div className="account-cart-toast" role="status">
-          {toast && <span key={toast.id}>{toast.text}</span>}
-        </div>
-        <AccountPopup
-          dialogRef={cartDialog}
-          title="장바구니에 담았습니다"
-          description="장바구니로 이동하시겠습니까?"
-          closeLabel="쇼핑 계속하기"
-          confirmLabel="장바구니 보기"
-          onConfirm={() => navigate('/cart')}
-        />
+          <AccountPopup
+            dialogRef={loginDialog}
+            title="로그인이 필요합니다"
+            description="찜하기는 로그인 후 이용할 수 있습니다."
+            confirmLabel="로그인"
+            onConfirm={() => navigate('/login', { state: { from: pathname } })}
+          />
+          <AccountPopup
+            dialogRef={guestPurchaseDialog}
+            title="비회원으로 결제하시겠습니까?"
+            description="비회원 구매 시 할인 및 적립 혜택이 없습니다. 결제를 진행하시겠습니까?"
+            confirmLabel="비회원 구매"
+            onLogin={() => navigate('/login', { state: { from: pathname } })}
+            onConfirm={() => completePurchase(cartItem())}
+          />
+          <AccountPopup
+            dialogRef={colorDialog}
+            title="색상을 선택해 주세요"
+            description="이 상품은 색상별로 판매됩니다. 가격 아래 색상 버튼이나 색상 선택칸에서 원하는 색상을 먼저 고른 뒤, 장바구니 또는 구매하기를 다시 눌러 주세요."
+            closeLabel="확인"
+          />
+          <dialog ref={shareDialog} className="pd-share-dialog" aria-label="상품 공유하기" onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
+            <div className="pd-share-panel">
+              <button type="button" className="pd-share-close" aria-label="닫기" onClick={() => shareDialog.current.close()}>×</button>
+              <div className="pd-share-grid">
+                {[
+                  ['카카오톡', 'TALK', '#fee500', null],
+                  ['페이스북', 'f', '#1877f2', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`],
+                  ['트위터', '𝕏', '#000', `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(p.name)}`],
+                  ['네이버', 'N', '#03c75a', `https://share.naver.com/web/shareView?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(p.name)}`],
+                  ['밴드', 'BAND', '#53645a', `https://band.us/plugin/share?body=${encodeURIComponent(p.name + ' ' + shareUrl)}`],
+                  ['라인', 'LINE', '#06c755', `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}`]
+                ].map(([label, mark, bg, url]) => <button key={label} type="button" onClick={() => {
+                  if (url) window.open(url, '_blank', 'noopener,noreferrer')
+                  else if (window.Kakao?.isInitialized?.() && window.Kakao.Share) window.Kakao.Share.sendDefault({ objectType: 'feed', content: { title: p.name, imageUrl: new URL(p.main_image, shareUrl).href, link: { mobileWebUrl: shareUrl, webUrl: shareUrl } } })
+                  else setShareNotice('카카오톡 공유는 카카오 SDK 설정이 필요합니다. 아래 주소를 복사해 주세요.')
+                }}><span style={{ background: bg, color: label === '카카오톡' ? '#352000' : '#fff' }}>{mark}</span>{label}</button>)}
+              </div>
+              <div className="pd-share-copy"><input aria-label="상품 주소" readOnly value={shareUrl} onFocus={e => e.target.select()} /><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(shareUrl); setShareNotice('상품 링크를 복사했습니다.') } catch { setShareNotice('주소를 선택하여 직접 복사해 주세요.') } }}>주소 복사</button></div>
+              <p role="status">{shareNotice}</p>
+            </div>
+          </dialog>
+          <div className="account-cart-toast" role="status">
+            {toast && <span key={toast.id}>{toast.text}</span>}
+          </div>
+          <AccountPopup
+            dialogRef={cartDialog}
+            title="장바구니에 담았습니다"
+            description="장바구니로 이동하시겠습니까?"
+            closeLabel="쇼핑 계속하기"
+            confirmLabel="장바구니 보기"
+            onConfirm={() => navigate('/cart')}
+          />
         </>, document.body)}
       </section>
       <section className="pd-content" ref={detailRef}>

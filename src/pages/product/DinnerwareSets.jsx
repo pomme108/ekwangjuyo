@@ -1,3 +1,4 @@
+import { useProductWidth } from './ProductPagination'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import reviewData from '../community/review-data.json'
@@ -119,10 +120,11 @@ export const DinnerwareSets = ({ isCupSeries = false, isRiceBowlSet = false, isB
     : compare[sort]
   if (comparator) visibleProducts.sort(comparator)
 
-  const pageCount = isCupSeries ? Math.ceil(visibleProducts.length / cupPageSize) : 1
-  const pageProducts = isCupSeries
-    ? visibleProducts.slice((page - 1) * cupPageSize, page * cupPageSize)
-    : visibleProducts
+  const width = useProductWidth()
+  const pageSize = width <= 1024 || isCupSeries ? cupPageSize : Math.max(1, visibleProducts.length)
+  const pageCount = Math.max(1, Math.ceil(visibleProducts.length / pageSize))
+  const currentPage = Math.min(page, pageCount)
+  const pageProducts = visibleProducts.slice((currentPage - 1) * pageSize, currentPage * pageSize)
 
   return (
     <main className={isCupSeries ? 'dinnerware-sets dinnerware-sets--cups'
@@ -143,14 +145,14 @@ export const DinnerwareSets = ({ isCupSeries = false, isRiceBowlSet = false, isB
         {pageProducts.map(item => <ProductGiftCard key={item.id} item={item} showColorCount detailPath={`/products/detail/${item.id}`} />)}
       </div>
       {pageCount > 1 && (
-        <nav className="dinnerware-sets__pagination" aria-label="잔 시리즈 페이지">
-          <button type="button" aria-label="이전 페이지" disabled={page === 1} onClick={() => setPage(page - 1)}>‹</button>
+        <nav className="dinnerware-sets__pagination" aria-label="상품 목록 페이지">
+          <button type="button" aria-label="이전 페이지" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>‹</button>
           {Array.from({ length: pageCount }, (_, index) => (
-            <button key={index + 1} type="button" aria-current={page === index + 1 ? 'page' : undefined} onClick={() => setPage(index + 1)}>
+            <button key={index + 1} type="button" aria-current={currentPage === index + 1 ? 'page' : undefined} onClick={() => setPage(index + 1)}>
               {index + 1}
             </button>
           ))}
-          <button type="button" aria-label="다음 페이지" disabled={page === pageCount} onClick={() => setPage(page + 1)}>›</button>
+          <button type="button" aria-label="다음 페이지" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)}>›</button>
         </nav>
       )}
     </main>

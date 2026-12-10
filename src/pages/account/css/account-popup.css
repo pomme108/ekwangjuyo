@@ -2,6 +2,12 @@
   --popup-button-width: 155px;
   --popup-button-gap: 12px;
   --popup-content-width: calc(2 * var(--popup-button-width) + var(--popup-button-gap));
+  --account-ink: #21252b;
+  --account-muted: var(--color-neutral-medium-gray-2);
+  --account-line: #d4d7dc;
+  --account-navy: var(--color-navy-300);
+  --account-soft: #e7efeb;
+
   box-sizing: border-box;
   width: calc(var(--popup-content-width) + 74px);
   max-width: calc(100% - 40px);
@@ -16,14 +22,24 @@
   font-size: 16px;
   text-align: center;
 }
+
+dialog.account-popup[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+}
+
 .account-popup::backdrop {
   background: rgba(0, 0, 0, 0.45);
 }
-.account-popup__title, .account-popup__description {
+
+.account-popup__title,
+.account-popup__description {
   max-width: var(--popup-content-width);
   letter-spacing: 0.02em;
   overflow-wrap: anywhere;
 }
+
 .account-popup > .account-popup__title {
   max-width: 440px;
   margin: 0 auto;
@@ -33,56 +49,33 @@
   font-weight: 700;
   line-height: 1.35;
 }
+
 .account-popup__description {
   margin: 20px auto 0;
   font-size: 14px;
 }
+
+.account-popup .account-popup__description {
+  width: 100%;
+  max-width: min(100%, var(--popup-content-width));
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+  text-wrap: balance;
+  line-height: 1.5;
+}
+
 .account-popup__body {
   display: grid;
   justify-items: center;
   gap: 6px;
   margin-top: 20px;
 }
+
 .account-popup__body .account-product-photo {
   width: 64px;
 }
-.account-popup__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--popup-button-gap);
-  margin-top: 24px;
-}
-.account-popup__actions > .account-action {
-  box-sizing: border-box;
-  width: var(--popup-button-width);
-  height: 48px;
-  min-height: 48px;
-  padding: 4px 8px;
-  font-size: 18px;
-  font-weight: 600;
-}
 
-@media (max-width: 800px) {
-  dialog.account-popup {
-    width: min(100% - 32px, 400px);
-    max-width: none;
-    padding: 24px 20px;
-  }
-  dialog.account-popup .account-popup__actions {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-  dialog.account-popup .account-popup__actions > .account-action {
-    width: 100%;
-    min-width: 0;
-    font-size: 14px;
-  }
-}
-/* 공통 팝업: 문장 단위 줄바꿈, 비회원 로그인 텍스트 버튼 */
-.account-popup .account-popup__description { white-space: pre-line; word-break: keep-all; text-wrap: balance; }
 .account-popup .account-popup__login {
   display: block;
   margin: 16px auto 0;
@@ -97,19 +90,52 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.account-popup .account-popup__login + .account-popup__actions { margin-top: 16px; }
+
+.account-popup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--popup-button-gap);
+  margin-top: 24px;
+}
+
+.account-popup .account-popup__login + .account-popup__actions {
+  margin-top: 16px;
+}
+
+.account-popup__actions > .account-action {
+  box-sizing: border-box;
+  width: var(--popup-button-width);
+  height: 48px;
+  min-height: 48px;
+  padding: 4px 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
 .account-popup .account-popup__actions > .account-action {
   height: 42px;
   min-height: 42px;
   font-size: 14px;
 }
 
-/* Keep complete Korean words and balance long descriptions without orphaned endings. */
-.account-popup .account-popup__description {
-  width: 100%;
-  max-width: min(100%, var(--popup-content-width));
-  overflow-wrap: break-word;
-  word-break: keep-all;
-  text-wrap: balance;
-  line-height: 1.5;
+@media (max-width: 800px) {
+  dialog.account-popup {
+    width: min(100% - 32px, 400px);
+    max-width: none;
+    padding: 24px 20px;
+  }
+
+  dialog.account-popup .account-popup__actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  dialog.account-popup .account-popup__actions > .account-action {
+    width: 100%;
+    min-width: 0;
+    font-size: 14px;
+  }
 }

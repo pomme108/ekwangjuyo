@@ -54,10 +54,10 @@ export default function PromotionBanner() {
           onClick={() => move(-1)}
           aria-label="이전 프로모션"
         >
-          <img
-            src="/images/icon/promotion-arrow.svg"
-            alt=""
-          />
+          <picture>
+            <source media="(744px <= width <= 1024px)" srcSet="/images/icon/promotion-tablet-prev.svg" />
+            <img src="/images/icon/promotion-arrow.svg" alt="" />
+          </picture>
         </button>
 
         {/* 프로모션 콘텐츠 */}
@@ -121,10 +121,10 @@ export default function PromotionBanner() {
           onClick={() => move(1)}
           aria-label="다음 프로모션"
         >
-          <img
-            src="/images/icon/promotion-arrow.svg"
-            alt=""
-          />
+          <picture>
+            <source media="(744px <= width <= 1024px)" srcSet="/images/icon/promotion-tablet-next.svg" />
+            <img src="/images/icon/promotion-arrow.svg" alt="" />
+          </picture>
         </button>
 
       </div>

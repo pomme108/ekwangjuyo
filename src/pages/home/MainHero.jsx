@@ -7,12 +7,19 @@ import { PlayToggle } from './PlayToggle'
 
 import './scss/main-hero.scss'
 
+const captions = [
+  { start: 0, end: 2, text: '전통의 아름다움에' },
+  { start: 2.5, end: 4, text: '현대적인 쓰임을 더해' },
+  { start: 4, end: 6, text: '일상의 식탁에 품격을 전합니다.' },
+]
+
 export const MainHero = () => {
   const { language } = useAccount()
 
   const [videoEl, setVideoEl] = useState(null)
   const [time, setTime] = useState(0)
   const [isMuted, setIsMuted] = useState(true)
+  const caption = captions.find(({ start, end }) => time >= start && time < end)
 
   // 재생 상태 관리
   const [isPlaying, setIsPlaying] = useState(false)
@@ -64,7 +71,10 @@ export const MainHero = () => {
           Korean ceramics for everyday rituals
         </h1>
       ) : (
-        <h1 className="main-hero__sr-title">광주요</h1>
+        <>
+          <h1 className="main-hero__sr-title">광주요</h1>
+          {caption && <p className="main-hero__caption">{caption.text}</p>}
+        </>
       )}
 
       {/* 영상 위 컨트롤 */}

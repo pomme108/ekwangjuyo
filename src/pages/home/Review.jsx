@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { RollingText } from '../../components/layout/RollingText';
+import { ReviewPhotoModal } from '../community/ReviewPhotoModal';
 import reviewData from '../community/review-data.json';
 import './scss/review.scss';
 
@@ -12,6 +13,8 @@ const reviewItems = reviewData.products
     return [{
       id: `${product.productId}-${index}`,
       image,
+      product,
+      review,
       title: review.title || product.productName,
       description: review.summary,
       rating: review.rating ?? product.averageRating,
@@ -41,6 +44,7 @@ export default function Review() {
     offsetX: 0,
   });
 
+  const [activeReview, setActiveReview] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [canScroll, setCanScroll] = useState(false);
@@ -94,17 +98,11 @@ export default function Review() {
 
     if (!slider || !canScroll) return;
 
-    e.preventDefault();
-
     dragRef.current = {
       isDown: true,
       startX: e.clientX,
       scrollLeft: slider.scrollLeft,
     };
-
-    slider.setPointerCapture(e.pointerId);
-
-    setIsDragging(true);
   };
 
   const handlePointerMove = (e) => {
@@ -116,6 +114,11 @@ export default function Review() {
 
     const distance =
       e.clientX - dragRef.current.startX;
+    if (!slider.hasPointerCapture(e.pointerId)) {
+      if (Math.abs(distance) < 5) return;
+      slider.setPointerCapture(e.pointerId);
+      setIsDragging(true);
+    }
 
     slider.scrollLeft =
       dragRef.current.scrollLeft - distance;
@@ -300,6 +303,7 @@ export default function Review() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
+          onPointerLeave={handlePointerUp}
           onLostPointerCapture={handlePointerUp}
           onScroll={handleScroll}
           tabIndex={0}
@@ -309,8 +313,15 @@ export default function Review() {
             <article
               key={item.id}
               className="review__card"
-              tabIndex={0}
             >
+
+              <button
+                type="button"
+                className="review__card-trigger"
+                aria-haspopup="dialog"
+                aria-label={item.title + ' 리뷰 열기'}
+                onClick={() => setActiveReview(item)}
+              />
 
               {/* 리뷰 이미지 */}
               <img
@@ -377,6 +388,14 @@ export default function Review() {
         </div>
 
       </div>
+      {activeReview && (
+        <ReviewPhotoModal
+          product={activeReview.product}
+          productImage={activeReview.product.image ?? activeReview.product.colorVariants?.[0]?.image}
+          initialReview={activeReview.review}
+          onClose={() => setActiveReview(null)}
+        />
+      )}
     </section>
   );
 }

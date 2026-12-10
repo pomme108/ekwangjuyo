@@ -1,18 +1,22 @@
 import { useRef, useState } from 'react'
+import { catalog, colorOptions, shouldHideColorChip } from './product-catalog-data'
 import { Link } from 'react-router-dom'
 import './scss/product-gift.scss'
+import './scss/product-color-gallery.scss'
 
 const formatPrice = new Intl.NumberFormat('ko-KR')
 
 export const ProductGiftCard = ({ item, showColorCount = false, detailPath }) => {
   const colors = item.colorVariants
+  const original = catalog.products.find(p => String(p.id) === String(item.id))
+  const count = colors?.length || (original ? new Set(colorOptions(original).flatMap(o => o.values || []).map(c => c.value || c.label).filter(Boolean)).size : item.colors || 0)
   const hasColorVariants = Boolean(colors?.length)
-  const photo = item.image && <img src={item.image} alt="" loading="lazy" width="366" height="366" />
+  const photo = item.image && <img className={shouldHideColorChip(item, item.image) ? 'hide-color-chip' : ''} src={item.image} alt="" loading="lazy" width="366" height="366" />
 
   return (
     <article className="product-gift-card">
       {hasColorVariants ? (
-        <ProductColorGallery name={item.name} colors={colors} detailPath={detailPath} />
+        <ProductColorGallery name={item.name} item={item} colors={colors} detailPath={detailPath} />
       ) : item.image ? (
         detailPath ? <Link to={detailPath} aria-label={item.name}>{photo}</Link> : photo
       ) : (
@@ -25,12 +29,12 @@ export const ProductGiftCard = ({ item, showColorCount = false, detailPath }) =>
         <strong>{item.priceLabel ?? `${formatPrice.format(item.price)}원`}</strong>
       </p>
       {item.soldOut && <span className="product-gift-card__sold-out">일시품절</span>}
-      {(!hasColorVariants || showColorCount) && item.colors && <small>+{item.colors}Colors</small>}
+      {(!hasColorVariants || showColorCount) && count > 0 && <small>+{count}Colors</small>}
     </article>
   )
 }
 
-export const ProductColorGallery = ({ name, colors, detailPath }) => {
+export const ProductColorGallery = ({ name, item, colors, detailPath }) => {
   const [selection, setSelection] = useState({ current: null, previous: null })
   const images = useRef(new Map())
   const lastRequest = useRef(0)
@@ -58,7 +62,7 @@ export const ProductColorGallery = ({ name, colors, detailPath }) => {
         return (
           <img
             key={color.name}
-            className={`product-gift-card__variant-image${selected ? ' is-active' : color.name === selection.previous ? ' is-previous' : ''}`}
+            className={`product-gift-card__variant-image${selected ? ' is-active' : color.name === selection.previous ? ' is-previous' : ''}${shouldHideColorChip(item, color.image) ? ' hide-color-chip' : ''}`}
             ref={node => {
               if (node) images.current.set(color.name, node)
               else images.current.delete(color.name)
@@ -93,23 +97,4 @@ export const ProductColorGallery = ({ name, colors, detailPath }) => {
   )
 }
 
-const sortOptions = [
-  ['newest', '신상품순'],
-  ['name', '상품명순'],
-  ['lowest', '낮은 가격순'],
-  ['highest', '높은 가격순'],
-  ['reviews', '리뷰순']
-]
-
-export const ProductGiftSort = ({ sort, count, onSort, supportsReviewSort = false }) => (
-  <div className="product-gift-sort">
-    <div className="product-gift-sort__options" role="group" aria-label="상품 정렬">
-      {sortOptions.map(([id, label]) => (
-        <button key={id} type="button" aria-pressed={sort === id} disabled={id === 'reviews' && !supportsReviewSort} onClick={() => onSort(id)}>
-          {label}
-        </button>
-      ))}
-    </div>
-    <p className="product-gift-sort__count" aria-live="polite"><span>{count}</span> Items</p>
-  </div>
-)
+export { ProductGiftSort } from './ProductGiftSort'
