@@ -13,7 +13,7 @@
   }
 
   // 스크롤 시 배경 이미지 고정 효과
-  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  @media (width >= 744px) and (prefers-reduced-motion: no-preference) {
     &__background {
       background-attachment: fixed;
     }
@@ -152,7 +152,7 @@
 // 모바일 반응형
 // ==============================
 
-@media (max-width: 767px) {
+@media (width < 744px) {
   .my-table {
     height: 500px;
     margin-top: 80px;

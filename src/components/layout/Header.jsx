@@ -116,10 +116,10 @@ const mainMenu = [
     path: '/brand',
     class: 'brand',
     children: [
-      { id: 21, name: '브랜드 소개', path: '/brand/about' },
+      { id: 21, name: '브랜드 소개', tabletName: '브랜드 스토리', path: '/brand/about' },
       { id: 22, name: '저널', path: '/brand/journal' },
       { id: 23, name: '뉴스', path: '/brand/news' },
-      { id: 24, name: '매장 안내', path: '/brand/store' },
+      { id: 24, name: '매장 안내', tabletName: '오시는 길', path: '/brand/store' },
     ],
   },
   {
@@ -147,12 +147,15 @@ const mainMenu = [
   },
 ]
 
+const tabletHeader = '(744px <= width <= 1024px)'
 const englishMenu = ['Products', 'About', 'Community', 'Partnership']
 
 export const Header = () => {
   const [menu, setMenu] = useState({ id: null, open: false })
   const [previewImage, setPreviewImage] = useState(null)
   const [utility, setUtility] = useState(null)
+  const [mobileSection, setMobileSection] = useState(0)
+  const mobileMenu = mainMenu[mobileSection]
   const [logoutError, setLogoutError] = useState(false)
   const [isHomeScrolled, setIsHomeScrolled] = useState(false)
 
@@ -339,10 +342,14 @@ export const Header = () => {
         <button
           type="button"
           className="site-header__mobile-menu"
-          aria-label={english ? 'Menu' : '메뉴'}
+          aria-label={utility === 'mobile' ? (english ? 'Close menu' : '메뉴 닫기') : (english ? 'Menu' : '메뉴')}
+          aria-controls={utility === 'mobile' ? 'mobile-menu' : undefined}
           data-utility-trigger="mobile"
           aria-expanded={utility === 'mobile'}
-          onClick={() => toggle('mobile')}
+          onClick={() => {
+            setMobileSection(0)
+            toggle('mobile')
+          }}
         >
           <span aria-hidden="true" />
         </button>
@@ -357,6 +364,14 @@ export const Header = () => {
               key={id}
               to={path}
               data-active={active === id ? 'true' : undefined}
+              onClick={event => {
+                const isTouch = event.nativeEvent.pointerType === 'touch'
+                  || (event.detail > 0 && window.matchMedia('(hover: none)').matches)
+                if (isTouch && window.matchMedia(tabletHeader).matches) {
+                  event.preventDefault()
+                  openMenu(id)
+                }
+              }}
               onMouseEnter={() => {
                 if (!utility) openMenu(id)
               }}
@@ -376,7 +391,7 @@ export const Header = () => {
           aria-label={english ? 'KWANGJUYO home' : '광주요 홈'}
         >
           <picture>
-            <source media="(min-width: 1025px)" srcSet="/images/header-footer/logo-figma-desktop.png" />
+            <source media="(width > 1024px)" srcSet="/images/header-footer/logo-figma-desktop.png" />
             <img src="/images/header-footer/logo.png" alt={english ? 'KWANGJUYO' : '광주요'} />
           </picture>
         </Link>
@@ -425,13 +440,13 @@ export const Header = () => {
             {/* 계정 메뉴 */}
             <div
               className="site-header__account"
-              onPointerEnter={event => { if (!window.matchMedia('(min-width: 801px) and (max-width: 1200px)').matches) hoverUtility(event, 'account') }}
-              onPointerLeave={event => { if (!window.matchMedia('(min-width: 801px) and (max-width: 1200px)').matches) leaveUtility(event, 'account') }}
+              onPointerEnter={event => { if (!window.matchMedia(tabletHeader).matches) hoverUtility(event, 'account') }}
+              onPointerLeave={event => { if (!window.matchMedia(tabletHeader).matches) leaveUtility(event, 'account') }}
             >
               <Link to={user ? '/mypage' : guestLookup ? accountPath : '/login'} aria-label={user || guestLookup ? accountLabel : loginLabel}
                 data-utility-trigger="account" aria-expanded={utility === 'account'}
                 onClick={event => {
-                  if (user && window.matchMedia('(min-width: 801px) and (max-width: 1200px)').matches) {
+                  if (user && window.matchMedia(tabletHeader).matches) {
                     event.preventDefault()
                     toggle('account')
                   }
@@ -502,33 +517,51 @@ export const Header = () => {
 
       {/* 모바일 메뉴 */}
       {utility === 'mobile' && (
-        <nav
-          className="site-header__mobile-panel"
-          aria-label={english ? 'Menu' : '메뉴'}
-        >
-          {mainMenu.map(({ id, menu, path }, index) => (
-            <Link key={id} to={path}>
-              {english ? englishMenu[index] : menu}
-            </Link>
-          ))}
-
-          {!user && (
-            <Link to="/login">{loginLabel}</Link>
-          )}
-
-          {accountLink}
-          {logoutButton}
-
-          <Link to="/wishlist">
-            {english ? 'Wishlist' : '찜한 상품'}
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => toggle('lang')}
-          >
-            {english ? 'Language · EN' : '언어 선택 · KR'}
-          </button>
+        <nav id="mobile-menu" className="site-header__mobile-panel" aria-label={english ? 'Menu' : '메뉴'}>
+          <div className="site-header__mobile-tabs" role="group" aria-label={english ? 'Sections' : '메뉴 카테고리'}>
+            {mainMenu.map(({ id, menu }, index) => (
+              <button key={id} type="button" aria-pressed={mobileSection === index} onClick={() => setMobileSection(index)}>
+                {english ? englishMenu[index] : menu}
+              </button>
+            ))}
+          </div>
+          <div key={mobileSection} className="site-header__mobile-content">
+            {mobileMenu.groups ? mobileMenu.groups.map(group => (
+              <section key={group.id}>
+                <Link className="site-header__mobile-group" to={group.path}>{group.title}</Link>
+                {group.items.length > 0 && (
+                  <div className="site-header__mobile-grid">
+                    {group.items.map(item => (
+                      <Link key={item.id} to={item.path}>
+                        <img src={item.image} alt="" />
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </section>
+            )) : mobileMenu.children.map(item => (
+              <Link className="site-header__mobile-group" key={item.id} to={item.path}>{item.name}</Link>
+            ))}
+          </div>
+          <div className="site-header__mobile-actions">
+            <details>
+              <summary aria-label={accountLabel}>
+                <img src={user ? '/images/header-footer/account-signed-in.svg' : '/images/header-footer/account.svg'} alt="" />
+              </summary>
+              <div className="site-header__mobile-options">
+                {user ? logoutButton : <Link to="/login">{loginLabel}</Link>}
+                {accountLink}
+                <Link to="/wishlist">{english ? 'Wishlist' : '찜한 상품'}</Link>
+              </div>
+            </details>
+            <details>
+              <summary aria-label={english ? 'Language' : '언어 선택'}>{english ? 'EN' : 'KR'}</summary>
+              <div className="site-header__mobile-options">
+                <button type="button" onClick={() => setLanguage(english ? 'ko' : 'en')}>{english ? 'KR' : 'EN'}</button>
+              </div>
+            </details>
+          </div>
         </nav>
       )}
 
@@ -584,6 +617,7 @@ export const Header = () => {
                           onMouseEnter={() => setPreviewImage(image)}
                           onFocus={() => setPreviewImage(image)}
                         >
+                          <img className="site-header__category-image" src={image} alt="" loading="lazy" width="210" height="109" />
                           {name}
                         </Link>
                       </li>
@@ -595,9 +629,16 @@ export const Header = () => {
             </div>
           ) : (
             <ul className="site-header__sub-list">
-              {activeMenu.children.map(({ id, name, path }, index) => (
+              {activeMenu.children.map(({ id, name, tabletName, path }, index) => (
                 <li key={id} style={{ '--header-item-order': index }}>
-                  <Link to={path}>{name}</Link>
+                  <Link to={path}>
+                    {tabletName ? (
+                      <>
+                        <span className="site-header__regular-label">{name}</span>
+                        <span className="site-header__tablet-label">{tabletName}</span>
+                      </>
+                    ) : name}
+                  </Link>
                 </li>
               ))}
             </ul>

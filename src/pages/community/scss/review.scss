@@ -10,24 +10,6 @@
     box-sizing: border-box;
   }
 
-  // 현재 페이지 위치
-  .review-breadcrumb {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 10px;
-    line-height: 24px;
-    font-weight: 500;
-    margin-bottom: 40px;
-    font-size: 14px;
-    color: #767676;
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-  }
-
   // 페이지 제목
   .review-title {
     margin: 0 0 28px;
@@ -148,11 +130,11 @@
     &[aria-expanded="true"] img { transform: rotate(180deg); }
   }
 
-  .review-pagination {
+  @at-root #{&} .review-pagination, .review-product-detail .review-pagination {
     display: flex;
     justify-content: center;
     gap: 8px;
-    margin-top: 60px;
+    margin-top: var(--review-pagination-margin, 60px);
 
     button {
       width: 48px;
@@ -409,11 +391,6 @@
   @media (max-width: 767px) {
     width: calc(100% - 32px);
     padding: 24px 0 80px;
-
-    .review-breadcrumb {
-      font-size: 12px;
-      margin-bottom: 24px;
-    }
 
     .review-title {
       font-size: 28px;

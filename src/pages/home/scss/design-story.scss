@@ -303,7 +303,7 @@
       margin-top: 34px;
     }
 
-    @media (max-width: 767px) {
+    @media (width < 744px) {
       margin-top: 20px;
     }
   }
@@ -328,7 +328,7 @@
       margin-top: 6px;
     }
 
-    @media (max-width: 767px) {
+    @media (width < 744px) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       width: calc(100% - 40px);
       margin-top: 6px;
@@ -461,7 +461,7 @@
   // 모바일 반응형
   // ==============================
 
-  @media (max-width: 767px) {
+  @media (width < 744px) {
     padding-top: 80px;
 
     &__header {
@@ -533,7 +533,7 @@
   display: none;
 }
 
-@media (width > 1200px) {
+@media (width > 1024px) {
   .design-story {
     &__description { font-size: 24px; }
     &__tabs {
@@ -623,6 +623,75 @@
       right: auto;
       left: -47px;
       img { transform: none; }
+    }
+  }
+}
+
+
+// Keep the thumbnail row above the copy while the desktop grid narrows.
+@media (1024px < width <= 1200px) {
+  .design-story {
+    --desktop-progress: calc((100vw - 1024px) / 176px);
+    padding-top: calc(100px + 60px * var(--desktop-progress));
+
+    &__header {
+      gap: calc(8px + 22px * var(--desktop-progress));
+      margin-bottom: calc(40px + 40px * var(--desktop-progress));
+    }
+    &__heading {
+      font-size: calc(32px + 24px * var(--desktop-progress));
+      line-height: calc(40px + 40px * var(--desktop-progress));
+      margin-bottom: calc(8px * (1 - var(--desktop-progress)));
+    }
+    &__description {
+      max-width: calc(383px + 335px * var(--desktop-progress));
+      font-size: calc(12px + 12px * var(--desktop-progress));
+      line-height: calc(20px + 20px * var(--desktop-progress));
+    }
+    &__tab {
+      padding: calc(6px + 6px * var(--desktop-progress)) calc(13px + 11px * var(--desktop-progress));
+      font-size: calc(16px + 8px * var(--desktop-progress));
+      line-height: calc(24px + 6px * var(--desktop-progress));
+    }
+
+    &__inner { width: calc(878px + (100vw - 1024px) * 1.375); }
+    &__tabs { padding-bottom: calc(20px * var(--desktop-progress)); margin-bottom: calc(20px * (1 - var(--desktop-progress))); }
+    &__content {
+      grid-template-columns: minmax(0, calc(56.95% + 4.55% * var(--desktop-progress))) minmax(0, 1fr);
+    }
+    &__content:has(.design-story__more) .design-story__main-image { width: calc(56.95% + 4.55% * var(--desktop-progress)); }
+    &__detail {
+      padding: calc(36px * var(--desktop-progress)) calc(2px * var(--desktop-progress)) 0 calc(5px * var(--desktop-progress));
+    }
+    &__products {
+      width: calc(100% - 5% * var(--desktop-progress));
+      margin-left: calc(3.6% * var(--desktop-progress));
+      margin-bottom: calc(45px * var(--desktop-progress));
+      padding-inline: calc(8.52% * (1 - var(--desktop-progress)));
+      justify-content: center;
+      gap: calc(32px - 8px * var(--desktop-progress));
+    }
+    &__product {
+      max-width: calc(135px + 100px * var(--desktop-progress));
+      gap: calc(7px + 8px * var(--desktop-progress));
+
+      span {
+        font-size: calc(12.59px + 7.41px * var(--desktop-progress));
+        line-height: calc(21.58px + 8.42px * var(--desktop-progress));
+      }
+    }
+    &__text {
+      width: calc(82.8% + 17.2% * var(--desktop-progress));
+      margin-top: calc(40px * (1 - var(--desktop-progress)));
+      gap: calc(16px + 10.25px * var(--desktop-progress));
+    }
+    &__subtitle {
+      font-size: calc(16px + 20px * var(--desktop-progress));
+      line-height: calc(24px + 16px * var(--desktop-progress));
+    }
+    &__summary {
+      font-size: calc(14px + 10px * var(--desktop-progress));
+      line-height: calc(24px + 16px * var(--desktop-progress));
     }
   }
 }

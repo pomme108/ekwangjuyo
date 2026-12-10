@@ -385,7 +385,7 @@
   // 모바일 반응형
   // ==============================
 
-  @media (max-width: 767px) {
+  @media (width < 744px) {
     margin-top: 80px;
     padding: 48px 0;
 
