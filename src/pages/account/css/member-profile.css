@@ -193,3 +193,42 @@
     grid-column: 1/-1;
   }
 }
+.member-field--address {
+  display: grid;
+  gap: 8px;
+}
+
+.member-address {
+  display: flex;
+  gap: 8px;
+}
+
+.member-address input {
+  flex: 1;
+  min-width: 0;
+}
+
+.member-address .account-action {
+  flex: 0 0 auto;
+  min-width: 120px;
+  min-height: 0;
+  height: auto;
+  font-size: 16px;
+}
+
+.member-profile__body:disabled .member-field--address input,
+.member-field--address input[readonly]:not([name=detail]) {
+  background: #f7f7f7;
+}
+
+@media (min-width: 1201px) {
+  .member-profile__section > .member-field--address {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 800px) {
+  .member-address .account-action {
+    min-width: 96px;
+    font-size: 14px;
+  }
+}

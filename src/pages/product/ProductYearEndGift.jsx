@@ -1,13 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useProductWidth } from './ProductPagination'
+import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import reviewData from '../community/review-data.json'
-import { ProductGiftCard, ProductGiftSort } from './ProductGiftCard'
+import { ProductGiftSort } from './ProductGiftCard'
+import { ProductCatalogCard } from './ProductCatalogCard'
+import './scss/product-list.scss'
 import { catalog } from './product-catalog-data'
-import cupSeries from './cup-series-data.json'
-import cupsAndMugs from './cup-mug-data.json'
-import riceBowlSets from './rice-bowl-set-data.json'
-import plates from './plate-data.json'
-import { teaSets } from './tea-set-data'
 import './scss/product-year-end-gift.scss'
 
 const image = file => `/images/product/gift/year-end-${file}`
@@ -46,72 +44,46 @@ const featured = [
   },
 ]
 
-const designProducts = [
-  [8133, '미 시리즈 소리잔 2P', 46000, 24, 35000],
-  [8812, '[보자기 포장] 미 시리즈 소리잔 2P', 54000, 20, 43000],
-  [8132, '미 시리즈 소리잔 4P', 92000, 24, 70000],
-  [8139, '담 시리즈 소리잔 2P', 46000, 24, 35000],
-  [8811, '[보자기 포장] 담 시리즈 소리잔 2P', 54000, 20, 43000],
-  [8802, '목부용 담화 소리잔 2P', 66000, 15, 56100],
-  [8654, '미 시리즈 여울잔 2P', 54000, 26, 40000],
-  [8621, '매듭잔 2P', 44000, 18, 36000],
-  [8169, '미 시리즈 구슬잔 2P', 42000, 19, 34000],
-  [8168, '미 시리즈 구슬잔 4P', 84000, 19, 68000],
-  [8608, '담 시리즈 낮은 머그 300ML 2P', 44000, 18, 36000],
-  [8422, '미각 사과형 2인 다기 세트 6P', 177000, 18, 145000],
-  [7830, '[NEW] 미각 설백 복주머니형 2인 다관 세트 (6p)+패키지', 177000, 18, 145000],
-  [8813, '작은 각호 (+목부용 담화 종이꽃)', 52000, 13, 45000],
-  [8803, '목부용 담화 원형 턱 접시 2P (15cm, 20cm)', 72000, 15, 61200],
-  [8804, '목부용 담화 원형 턱 접시 25cm', 58000, 15, 49300],
-].map(([id, name, originalPrice, discount, price]) => ({
-  id,
-  name,
-  originalPrice,
-  discount,
-  price,
-}))
-
-const listProductsById = new Map(
-  [...cupSeries.products, ...cupsAndMugs, ...riceBowlSets, ...plates, ...teaSets]
-    .map(item => [item.id, item])
-)
-
-const reviewCounts = new Map(
-  reviewData.products.map(product => [product.productId, product.reviews.length])
-)
-
-const products = [
-  ...designProducts,
-  ...[8663, 8661, 8667].map(id => {
-    const product = catalog.products.find(item => item.id === id)
-    return {
-      id,
-      name: product.name,
-      price: product.selling_price,
-    }
-  }),
-].map(item => {
-  const listItem = listProductsById.get(item.id)
-  const product = catalog.products.find(entry => entry.id === item.id)
-
-  return {
-    ...item,
-    soldOut: item.id === 8804 || product.availability === 'OutOfStock',
-    image: listItem?.image ?? product.listing_image ?? product.main_image,
-    colorVariants: listItem?.colorVariants,
-    colors: listItem?.colorVariants?.length || listItem?.colors,
-  }
-})
+const groupIds = { gift: 1311, dam: 1312, seon: 1313 }
+const products = catalog.products.filter(p => p.category_ids?.includes(1310))
+const reviewCounts = new Map((reviewData.products || []).map(p => [Number(p.productId), p.reviews?.length || 0]))
+const giftImageIds = new Set([7830, 8133, 8139, 8169, 8422, 8608, 8621, 8654, 8813])
+const cardProduct = p => {
+  const fixed = p.year_end_gift?.main_image || (giftImageIds.has(Number(p.id)) ? `/images/product/gift/year-end/gift-${p.id}.png` : null)
+  const main = fixed || p.listing_image || p.main_image
+  const hover = fixed ? null : [p.hover_image, ...(p.hover_images || []), ...(p.gallery_images || [])].find(url => url && url !== main)
+  return { ...p, listing_image: main, hover_image: hover, fixedGiftImage: Boolean(fixed), yearEndCard: true }
+}
 
 const comparators = {
+  newest: (a, b) => Number(b.id) - Number(a.id),
   name: (a, b) => a.name.localeCompare(b.name, 'ko'),
   lowest: (a, b) => a.price - b.price,
   highest: (a, b) => b.price - a.price,
-  reviews: (a, b) => (reviewCounts.get(b.id) ?? 0) - (reviewCounts.get(a.id) ?? 0),
+  reviews: (a, b) => (Number(b.review_count) || reviewCounts.get(b.id) || 0) - (Number(a.review_count) || reviewCounts.get(a.id) || 0),
 }
 
 export const ProductYearEndGift = () => {
   const [active, setActive] = useState(1)
+  const [position, setPosition] = useState(featured.length + 1)
+  const [moving, setMoving] = useState(false)
+  const lock = useRef(false)
+  const move = delta => {
+    if (lock.current || !delta) return
+    const next = (active + delta + featured.length) % featured.length
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setActive(next); setPosition(featured.length + next); return
+    }
+    lock.current = true
+    setMoving(true); setPosition(v => v + delta); setActive(next)
+  }
+  useEffect(() => {
+    if (!moving) return
+    const timer = window.setTimeout(() => {
+      setMoving(false); setPosition(featured.length + active); lock.current = false
+    }, 650)
+    return () => window.clearTimeout(timer)
+  }, [moving, active])
   const [paused, setPaused] = useState(false)
   const [category, setCategory] = useState('gift')
   const [sort, setSort] = useState('newest')
@@ -121,22 +93,20 @@ export const ProductYearEndGift = () => {
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const timer = window.setTimeout(() => {
-      setActive(current => (current + 1) % featured.length)
+      move(1)
     }, 4500)
 
     return () => window.clearTimeout(timer)
   }, [active, paused])
 
-  const filtered = products.filter(item =>
-    category === 'gift'
-      ? designProducts.some(product => product.id === item.id)
-      : item.name.includes(category === 'dam' ? '담 시리즈' : '선 시리즈')
-  )
+  const filtered = products.filter(item => item.category_ids.includes(groupIds[category]))
 
   if (comparators[sort]) filtered.sort(comparators[sort])
 
-  const pageSize = 16
-  const pageCount = Math.ceil(filtered.length / pageSize)
+  const width = useProductWidth()
+  const pageSize = width <= 800 ? Math.max(1, filtered.length) : width <= 1024 ? 12 : 16
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const currentPage = Math.min(page, pageCount)
 
   return (
     <main className="year-end-gift">
@@ -174,72 +144,74 @@ export const ProductYearEndGift = () => {
             }
           }}
         >
-          {[-1, 0, 1].map(offset => {
-            const item = featured[(active + offset + featured.length) % featured.length]
+          <div className="year-end-gift__track" style={{ '--slide-position': position, transition: moving ? 'transform 600ms cubic-bezier(.22,.61,.36,1)' : 'none' }}>
+            {[...featured, ...featured, ...featured].map((item, index) => {
+              const offset = index - position
 
-            return (
-              <article
-                key={item.id}
-                className="year-end-gift__feature"
-                data-position={offset}
-                inert={offset !== 0}
-                aria-hidden={offset !== 0 || undefined}
-              >
-                <div className="year-end-gift__feature-photo">
-                  <img src={image(item.image)} alt="" />
-                  {item.discount && <span>{item.discount}%</span>}
-                </div>
-
-                <div className="year-end-gift__feature-copy">
-                  {item.intro && (
-                    <p className="year-end-gift__feature-intro">{item.intro}</p>
-                  )}
-
-                  <h3>{item.name}</h3>
-                  <p>{item.description}</p>
-                  <p>
-                    {item.discount && <strong>{item.discount}%</strong>} {item.price}
-                  </p>
-
-                  <Link to={detail(item.id)}>자세히 보기 →</Link>
-                </div>
-
-                <div
-                  className="promotion-banner__pagination"
-                  role="group"
-                  aria-label="추천 선물 배너 선택"
+              return (
+                <article
+                  key={`${item.id}-${index}`}
+                  className="year-end-gift__feature"
+                  data-position={offset}
+                  inert={offset !== 0}
+                  aria-hidden={offset !== 0 || undefined}
                 >
-                  {featured.map((gift, index) => (
-                    <button
-                      key={gift.id}
-                      type="button"
-                      className={`promotion-banner__dot${active === index ? ' is-active' : ''}`}
-                      aria-label={`${index + 1}번째 추천 선물`}
-                      aria-current={active === index ? 'true' : undefined}
-                      onClick={() => setActive(index)}
-                    />
-                  ))}
-                </div>
-              </article>
-            )
-          })}
+                  <div className="year-end-gift__feature-photo">
+                    <Link to={detail(item.id)} aria-label={item.name}><img src={image(item.image)} alt="" /></Link>
+                    {item.discount && <span>{item.discount}%</span>}
+                  </div>
+
+                  <div className="year-end-gift__feature-copy">
+                    {item.intro && (
+                      <p className="year-end-gift__feature-intro">{item.intro}</p>
+                    )}
+
+                    <h3>{item.name}</h3>
+                    <p>{item.description}</p>
+                    <p>
+                      {item.discount && <strong>{item.discount}%</strong>} {item.price}
+                    </p>
+
+                    <Link to={detail(item.id)}>자세히 보기 →</Link>
+                  </div>
+
+                </article>
+              )
+            })}
+          </div>
 
           <button
             type="button"
             className="year-end-gift__previous"
             aria-label="이전 추천 선물"
-            onClick={() => setActive(current => (current + featured.length - 1) % featured.length)}
+            onClick={() => move(-1)}
           >
-            ‹
+            <img src="/images/icon/promotion-arrow.svg" alt="" />
           </button>
           <button
             type="button"
             className="year-end-gift__next"
             aria-label="다음 추천 선물"
-            onClick={() => setActive(current => (current + 1) % featured.length)}
+            onClick={() => move(1)}
           >
-            ›
+            <img src="/images/icon/promotion-arrow.svg" alt="" />
           </button>
+        </div>
+        <div
+          className="year-end-gift__pagination"
+          role="group"
+          aria-label="추천 선물 배너 선택"
+        >
+          {featured.map((gift, index) => (
+            <button
+              key={gift.id}
+              type="button"
+              className={`year-end-gift__dot${active === index ? ' is-active' : ''}`}
+              aria-label={`${index + 1}번째 추천 선물`}
+              aria-current={active === index ? 'true' : undefined}
+              onClick={() => move(index - active)}
+            />
+          ))}
         </div>
       </section>
 
@@ -260,11 +232,18 @@ export const ProductYearEndGift = () => {
             >
               <span className="year-end-gift__category-photo">
                 <picture>
-                  <source
-                    media="(width > 1200px)"
-                    srcSet={image(`desktop-category-${item.id}.png`)}
+                  <img
+                    src={image(
+                      item.id === 'gift'
+                        ? category === item.id
+                          ? 'desktop-category-gift.png'
+                          : 'category-gift.png'
+                        : category === item.id
+                          ? `category-${item.id}-line.png`
+                          : `desktop-category-${item.id}.png`
+                    )}
+                    alt=""
                   />
-                  <img src={image(`category-${item.id}.png`)} alt="" />
                 </picture>
                 <img src={image('ribbon.png')} alt="" />
               </span>
@@ -287,33 +266,28 @@ export const ProductYearEndGift = () => {
           supportsReviewSort
         />
 
-        <div className="product-gift__grid">
-          {filtered.slice((page - 1) * pageSize, page * pageSize).map(item => (
-            <ProductGiftCard
-              key={item.id}
-              item={item}
-              detailPath={detail(item.id)}
-              showColorCount
-            />
+        <ul className="product-catalog-grid product-gift__grid">
+          {filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize).map(item => (
+            <ProductCatalogCard key={item.id} product={cardProduct(item)} />
           ))}
-        </div>
+        </ul>
 
         {pageCount > 1 && (
           <nav className="year-end-gift__pages" aria-label="연말 선물 목록 페이지">
             <button
               type="button"
               aria-label="이전 페이지"
-              disabled={page === 1}
-              onClick={() => setPage(page - 1)}
+              disabled={currentPage === 1}
+              onClick={() => setPage(currentPage - 1)}
             >
-              ›
+              ‹
             </button>
 
             {Array.from({ length: pageCount }, (_, index) => (
               <button
                 key={index}
                 type="button"
-                aria-current={page === index + 1 ? 'page' : undefined}
+                aria-current={currentPage === index + 1 ? 'page' : undefined}
                 onClick={() => setPage(index + 1)}
               >
                 {index + 1}
@@ -323,8 +297,8 @@ export const ProductYearEndGift = () => {
             <button
               type="button"
               aria-label="다음 페이지"
-              disabled={page === pageCount}
-              onClick={() => setPage(page + 1)}
+              disabled={currentPage === pageCount}
+              onClick={() => setPage(currentPage + 1)}
             >
               ›
             </button>

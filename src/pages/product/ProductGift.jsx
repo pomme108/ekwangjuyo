@@ -1,5 +1,7 @@
+import { useProductWidth, ProductPagination } from './ProductPagination'
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { ProductGiftBanner } from './ProductGiftBanner'
+import { ProductGiftFilter } from './ProductGiftFilter'
 import { ProductIntro } from './ProductIntro'
 import { ProductNav } from './ProductNav'
 import { ProductGiftCard, ProductGiftSort } from './ProductGiftCard'
@@ -13,8 +15,6 @@ const sortProducts = {
   highest: (first, second) => second.price - first.price,
 }
 
-const priceOptions = ['전체', '1~5만원대', '5~10만원대', '10~20만원대', '20만원 이상']
-const purposeOptions = ['전체', '결혼', '집들이', '선물', '명절']
 
 export const ProductGift = () => {
   const [price, setPrice] = useState(0)
@@ -29,12 +29,17 @@ export const ProductGift = () => {
     setSearchParams(next)
   }
   const [sort, setSort] = useState('newest')
+  const [page, setPage] = useState(1)
+  const width = useProductWidth()
 
   const visibleProducts = giftProducts
     .filter(item => !price || item.priceGroups?.includes(price))
     .filter(item => purpose === '전체' || item.purposes?.includes(purpose))
     .sort(sortProducts[sort])
 
+  const pageSize = width <= 1024 ? 12 : Math.max(1, visibleProducts.length)
+  const pageCount = Math.max(1, Math.ceil(visibleProducts.length / pageSize))
+  const currentPage = Math.min(page, pageCount)
   return (
     <main className="product product-gift">
       <ProductIntro breadcrumb="선물세트">
@@ -53,20 +58,20 @@ export const ProductGift = () => {
           <ProductGiftFilter
             price={price}
             purpose={purpose}
-            onPrice={setPrice}
-            onPurpose={setPurpose}
+            onPrice={v => { setPrice(v); setPage(1) }}
+            onPurpose={v => { setPurpose(v); setPage(1) }}
           />
 
           <ProductGiftSort
             sort={sort}
             count={visibleProducts.length}
-            onSort={setSort}
+            onSort={v => { setSort(v); setPage(1) }}
           />
 
           {visibleProducts.length > 0 ? (
             <div className="product-gift__grid">
-              {visibleProducts.map(item => (
-                <ProductGiftCard key={item.id} item={item} />
+              {visibleProducts.slice((currentPage - 1) * pageSize, currentPage * pageSize).map(item => (
+                <ProductGiftCard key={item.id} item={item} detailPath={`/products/detail/${item.id}`} />
               ))}
             </div>
           ) : (
@@ -74,84 +79,12 @@ export const ProductGift = () => {
               선택한 조건에 맞는 상품이 없어요.
             </p>
           )}
+          <ProductPagination page={currentPage} count={pageCount} onPage={setPage} />
         </div>
       </section>
     </main>
   )
 }
 
-export const ProductGiftBanner = () => (
-  <div className="product-gift-banner">
-    <Link className="product-gift-banner__offers" to="/products/gift/year-end">
-      <strong>연말 GIFT 추천</strong>
 
-      <div className="product-gift-banner__offer">
-        추천 GIFT 제품 <span>~24%</span>
-      </div>
-      <div className="product-gift-banner__offer">
-        담 시리즈 <span>~20%</span>
-      </div>
-      <div className="product-gift-banner__offer">
-        선 시리즈 <span>~35%</span>
-      </div>
-    </Link>
-
-    <img
-      className="product-gift-banner__snow"
-      src="/images/product/gift/snow.svg"
-      alt=""
-    />
-
-    <div className="product-gift-banner__boxes" aria-hidden="true">
-      <img src="/images/product/gift/boxes.png" alt="" />
-
-      {Array.from({ length: 18 }, (_, index) => (
-        <span
-          className="product-gift-banner__box-flake"
-          key={index}
-          style={{
-            '--flake-left': `${5 + (index * 31) % 89}%`,
-            '--flake-size': `${2 + index % 3}px`,
-            '--flake-top': `${4 + (index * 23) % 91}%`,
-            '--flake-duration': `${2.5 + (index % 3) * 0.5}s`,
-            '--flake-delay': `${-index * 0.43}s`,
-          }}
-        />
-      ))}
-    </div>
-  </div>
-)
-
-export const ProductGiftFilter = ({ price, purpose, onPrice, onPurpose }) => (
-  <div className="product-gift-filter">
-    <div className="product-gift-filter__row" role="group" aria-label="가격대">
-      <strong>가격대</strong>
-
-      {priceOptions.map((label, index) => (
-        <button
-          key={label}
-          type="button"
-          aria-pressed={price === index}
-          onClick={() => onPrice(index)}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-
-    <div className="product-gift-filter__row" role="group" aria-label="선물 목적">
-      <strong>선물 목적</strong>
-
-      {purposeOptions.map(label => (
-        <button
-          key={label}
-          type="button"
-          aria-pressed={purpose === label}
-          onClick={() => onPurpose(label)}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-  </div>
-)
+export { ProductGiftBanner, ProductGiftFilter }

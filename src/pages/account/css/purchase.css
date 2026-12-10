@@ -901,3 +901,6 @@
     padding-bottom: 80px;
   }
 }
+.checkout-delivery button:disabled {
+  cursor: not-allowed;
+}

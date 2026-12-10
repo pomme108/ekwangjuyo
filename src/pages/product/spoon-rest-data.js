@@ -1,6 +1,6 @@
 import reviewData from '../community/review-data.json'
 import { catalog } from './product-catalog-data'
-import { colorOptions } from './product-color-utils'
+import { colorOptions } from './product-catalog-data'
 
 const productIds = [8091, 8255, 8295, 8402, 8666, 8698, 6797]
 const officialIvoryImage = 'https://cafe24img.poxo.com/kwangjuyo2012/web/product/extra/small/20261109/9810ff33ee5b6ff4b3ac86693d7975c1.jpg'
