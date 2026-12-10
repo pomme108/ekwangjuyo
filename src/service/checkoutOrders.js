@@ -1,13 +1,15 @@
-// Frontend demo orders. Real payment and order authorization require a backend.
+// 데모 주문: 실제 결제·주문 승인은 백엔드가 있어야 함 (지금은 브라우저에만 저장)
+import { todayKST } from './sampleData'
+
 const guestKey = 'kwangjuyo-guest-orders-v1'
 export const orderTotal = order => order.total ?? order.product.price
 export const orderItems = order => order.items ?? [{ product: order.product, quantity: 1 }]
-export function createOrder({ items, buyer, shipping, subtotal, deliveryFee, discount, couponId, points, total, method, cardCompany, installments, note, gift }) {
-  const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date())
+export function createOrder({ items, buyer, shipping, subtotal, deliveryFee, discount, couponId, points, earnedPoints = 0, total, method, cardCompany, installments, note, gift }) {
+  const date = todayKST()
   return {
-    id: date.replaceAll('-', '') + '-' + crypto.randomUUID().slice(0, 8).toUpperCase(),
-    date: date.replaceAll('-', '.'), product: items[0].product, items,
-    buyer, shipping, subtotal, deliveryFee, discount, ...(couponId ? { couponId } : {}), points, total, method, cardCompany, installments, note, gift,
+    id: date.replaceAll('.', '') + '-' + crypto.randomUUID().slice(0, 8).toUpperCase(),
+    date, product: items[0].product, items,
+    buyer, shipping, subtotal, deliveryFee, discount, ...(couponId ? { couponId } : {}), points, earnedPoints, total, method, cardCompany, installments, note, gift,
     status: method === 'deposit' ? '입금 전' : '배송 중', demo: true,
   }
 }
@@ -22,6 +24,33 @@ function readGuestRecord(id) {
     if (saved) return saved
   } catch { /* 저장소를 읽을 수 없음 */ }
   return readGuestOrders().find(o => o.id === String(id).trim()) || null
+}
+// 시연용: 현재 브라우저에 저장된 비회원 주문만 검색 (실서비스는 서버 본인인증 필요).
+export function findGuestOrderNumbers(name, phone) {
+  const normalizePhone = value => String(value || '').replace(/\D/g, '')
+  const recipient = String(name || '').trim()
+  const digits = normalizePhone(phone)
+  if (!recipient || !/^0[0-9]{8,10}$/.test(digits)) return []
+  const records = new Map(readGuestOrders().filter(order => order?.id).map(order => [order.id, order]))
+  const prefix = 'kwangjuyo-guest-order-'
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i)
+    if (!key?.startsWith(prefix)) continue
+    const order = readGuestRecord(key.slice(prefix.length))
+    if (order?.id) records.set(order.id, order)
+  }
+  return [...records.values()]
+    .reverse()
+    .filter(order => order.buyer?.recipient?.trim() === recipient && normalizePhone(order.buyer?.phone) === digits)
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+    .map(order => ({
+      id: order.id,
+      date: order.date,
+      products: orderItems(order).filter(item => item?.product?.name).map(item => ({
+        name: item.product.name,
+        quantity: item.quantity,
+      })),
+    }))
 }
 async function passwordDigest(password, salt) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits'])

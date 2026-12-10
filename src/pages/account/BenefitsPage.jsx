@@ -1,14 +1,15 @@
-import { Action, Page, myCrumbs } from './ui'
+import { Action, CopyButton, Page, SummaryBar, myCrumbs } from './ui'
 import { useRef, useState } from 'react'
 import { AccountPopup } from './AccountPopup'
 import { useAccount } from './AccountContext'
 import { money } from '../../service/sampleData'
-import { couponUsed, demoCouponCode, loadRegisteredCoupons, registerCoupon, welcomeCouponsLeft } from '../../service/coupons'
+import { pointsSummary } from '../../service/points'
+import { couponCatalog, couponUsed, demoCouponCode, loadRegisteredCoupons, registerCoupon, welcomeCouponsLeft } from '../../service/coupons'
 
 export function BenefitsPage() {
   const { user, orders, isDemoUser } = useAccount()
   const usedCoupons = 2 - welcomeCouponsLeft(orders)
-  const points = Math.max(0, 3200 - orders.reduce((sum, o) => sum + (o.cancelled ? 0 : o.points || 0), 0))
+  const { balance: points, history: pointHistory } = pointsSummary(orders)
   const [message, setMessage] = useState(null)
   const [registered, setRegistered] = useState(() => loadRegisteredCoupons(user?.uid))
   const registeredLeft = registered.filter(coupon => !couponUsed(coupon, orders)).length
@@ -48,15 +49,21 @@ export function BenefitsPage() {
             <Action type="submit" kind="primary">쿠폰등록</Action>
           </form>
           <p role="status" className={message?.error ? 'account-message--error' : undefined}>{message?.text || '반드시 쇼핑몰에서 발행한 쿠폰번호만 입력해주세요. (10~35자 일련번호 "-" 제외)'}</p>
+          {/* 시연용: 등록 가능한 쿠폰 코드 (누르면 복사) */}
+          <div className="account-coupon-demo">
+            <p>시연용 코드입니다 · 누르면 쿠폰 코드가 복사됩니다</p>
+            {Object.entries(couponCatalog).map(([code, coupon]) => (
+              <CopyButton key={code} text={code} className="account-coupon-demo__code">
+                <strong>{code}</strong>
+                <span>{coupon.name} · {coupon.minimum / 10000}만원 이상 주문 시</span>
+              </CopyButton>
+            ))}
+          </div>
         </section>
-        <div className="account-columns">
-          <div className="account-benefit">
-            보유 쿠폰<strong>{Math.max(0, 2 - usedCoupons) + registeredLeft}장</strong>
-          </div>
-          <div className="account-benefit">
-            사용 가능 적립금<strong>{money(points)}</strong>
-          </div>
-        </div>
+        <SummaryBar items={[
+          { label: '보유 쿠폰', value: Math.max(0, 2 - usedCoupons) + registeredLeft + '장' },
+          { label: '사용 가능 적립금', value: money(points) },
+        ]} />
         <section>
           <h2>쿠폰</h2>
           {coupons.map(coupon => (
@@ -70,15 +77,12 @@ export function BenefitsPage() {
         <section>
           <h2>적립금 내역</h2>
           <ul className="account-points">
-            {orders.filter(o => o.points > 0 && !o.cancelled).map(o => <li key={o.id}><span>{o.date} 주문 적립금 사용</span><strong>− {money(o.points)}</strong></li>)}
-            <li>
-              <span>2026.11.23&nbsp;&nbsp;구매 적립 · 월백 달항아리</span>
-              <strong>+ 540원</strong>
-            </li>
-            <li>
-              <span>2026.11.05&nbsp;&nbsp;회원가입 적립</span>
-              <strong>+ 2,660원</strong>
-            </li>
+            {pointHistory.map(entry => (
+              <li key={entry.key}>
+                <span>{entry.date}&nbsp;&nbsp;{entry.label}</span>
+                <strong>{entry.amount > 0 ? '+ ' : '− '}{money(Math.abs(entry.amount))}</strong>
+              </li>
+            ))}
           </ul>
         </section>
       </div>

@@ -51,6 +51,10 @@ function SupportChat({ user, ready }) {
   const dialog = useRef(null)
   const input = useRef(null)
   const log = useRef(null)
+  const backdropPress = useRef(false)
+  const resizeDrag = useRef(null)
+  const resizeMoved = useRef(false)
+  const [chatHeight, setChatHeight] = useState(544)
   const titleId = useId()
   const [chatting, setChatting] = useState(true)
   const [draft, setDraft] = useState('')
@@ -63,6 +67,28 @@ function SupportChat({ user, ready }) {
   useEffect(() => {
     if (chatting) input.current?.focus()
   }, [chatting])
+
+  function maxChatHeight() {
+    return window.matchMedia('(max-width: 600px)').matches ? 848 : 928
+  }
+
+  function startResize(event) {
+    if (event.button !== 0 || event.target.closest('button:not(.home-support__resize)')) return
+    resizeMoved.current = false
+    resizeDrag.current = { y: event.clientY, height: dialog.current.getBoundingClientRect().height, id: event.pointerId };
+    (event.target.closest('.home-support__resize') || event.currentTarget).setPointerCapture(event.pointerId)
+  }
+
+  function moveResize(event) {
+    const start = resizeDrag.current
+    if (!start || start.id !== event.pointerId) return
+    if (Math.abs(start.y - event.clientY) > 3) resizeMoved.current = true
+    setChatHeight(Math.min(maxChatHeight(), Math.max(544, start.height + start.y - event.clientY)))
+  }
+
+  function finishResize(event) {
+    if (resizeDrag.current?.id === event.pointerId) resizeDrag.current = null
+  }
 
   function sendMessage(message) {
     setMessages(items => [...items, { message, reply: replyTo(message) }])
@@ -86,20 +112,40 @@ function SupportChat({ user, ready }) {
       onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>
       <span aria-hidden="true" />
     </button>
-    <dialog ref={dialog} className="home-support__dialog" aria-labelledby={titleId}>
-      <header className="home-support__header">
+    <dialog ref={dialog} className="home-support__dialog" aria-labelledby={titleId} style={{ '--chat-height': chatHeight + 'px' }}
+      onPointerDown={event => { backdropPress.current = event.target === event.currentTarget }}
+      onClick={event => {
+        if (backdropPress.current && event.target === event.currentTarget) {
+          const rect = event.currentTarget.getBoundingClientRect()
+          if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+            event.currentTarget.close()
+          }
+        }
+        backdropPress.current = false
+      }}>
+      <header className="home-support__header"
+        onPointerDown={startResize} onPointerMove={moveResize}
+        onPointerUp={finishResize} onPointerCancel={finishResize} onLostPointerCapture={finishResize}>
+        <button type="button" className="home-support__resize" aria-label="채팅 높이 조절"
+          onClick={() => { if (!resizeMoved.current) setChatHeight(height => height > 544 ? 544 : maxChatHeight()); resizeMoved.current = false }}
+          onKeyDown={event => {
+            if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+              event.preventDefault()
+              setChatHeight(height => Math.min(maxChatHeight(), Math.max(544, height + (event.key === 'ArrowUp' ? 20 : -20))))
+            }
+          }}><span aria-hidden="true" /></button>
         <h2 id={titleId}>광주요 채널톡</h2>
         <button type="button" autoFocus onClick={() => dialog.current.close()} aria-label="채팅 닫기">×</button>
       </header>
       {chatting ? <>
-        <div className="home-support__conversation" ref={log} role="log" aria-label="상담 대화">
-          <article className="home-support__bubble"><strong className="home-support__brand"><img src={chatLogo} alt="광주요" /></strong><p>안녕하세요, 고객님! 광주요입니다.<br/>무엇을 도와드릴까요?<br/><br/>궁금하신 내용에 맞춰<br/>아래 버튼을 클릭해주세요.</p></article>
           <div className="home-support__topics">
             {topics.map(([label, message]) => <button type="button" key={label} onClick={() => {
               sendMessage(message)
               input.current?.focus()
             }}>{label}</button>)}
           </div>
+        <div className="home-support__conversation" ref={log} role="log" aria-label="상담 대화">
+          <article className="home-support__bubble"><strong className="home-support__brand"><img src={chatLogo} alt="광주요" /></strong><p>안녕하세요, 고객님! 광주요입니다.<br/>무엇을 도와드릴까요?</p></article>
           {messages.map(({ message, reply }, index) => <div className="home-support__exchange" key={index}>
             <article className="home-support__bubble home-support__bubble--mine" aria-label="내 메시지"><p>{message}</p></article>
             <article className="home-support__bubble"><strong className="home-support__brand"><img src={chatLogo} alt="광주요" /></strong><p>{reply.text}</p>

@@ -160,9 +160,7 @@ export const Header = () => {
   const [isHomeScrolled, setIsHomeScrolled] = useState(false)
 
   const { pathname, key, state } = useLocation()
-  const { user, language, setLanguage, cart, logout, guestLookup } = useAccount()
-  // 비회원 배송조회 상태(이 탭에서 조회 완료): 마이페이지 대신 조회한 주문의 배송조회 화면으로
-  const accountPath = user ? '/mypage' : guestLookup ? '/guest-order/view' : '/mypage'
+  const { user, language, setLanguage, cart, logout } = useAccount()
 
   const navigate = useNavigate()
   const header = useRef(null)
@@ -300,8 +298,8 @@ export const Header = () => {
   const loginLabel = english ? 'Log in / Sign up' : '로그인/회원가입'
   const logoutLabel = english ? 'Log out' : '로그아웃'
 
-  const accountLink = user || guestLookup
-    ? <Link to={accountPath}>{accountLabel}</Link>
+  const accountLink = user
+    ? <Link to="/mypage">{accountLabel}</Link>
     : (
       <span
         className="site-header__account-disabled"
@@ -443,7 +441,7 @@ export const Header = () => {
               onPointerEnter={event => { if (!window.matchMedia(tabletHeader).matches) hoverUtility(event, 'account') }}
               onPointerLeave={event => { if (!window.matchMedia(tabletHeader).matches) leaveUtility(event, 'account') }}
             >
-              <Link to={user ? '/mypage' : guestLookup ? accountPath : '/login'} aria-label={user || guestLookup ? accountLabel : loginLabel}
+              <Link to={user ? '/mypage' : '/login'} aria-label={user ? accountLabel : loginLabel}
                 data-utility-trigger="account" aria-expanded={utility === 'account'}
                 onClick={event => {
                   if (user && window.matchMedia(tabletHeader).matches) {
@@ -460,7 +458,7 @@ export const Header = () => {
               {utility === 'account' && (
                 <div className="site-header__account-panel">
                   {user ? logoutButton : <Link to="/login">{loginLabel}</Link>}
-                  <Link to={accountPath}>{accountLabel}</Link>
+                  <Link to="/mypage">{accountLabel}</Link>
                 </div>
               )}
             </div>
@@ -503,10 +501,10 @@ export const Header = () => {
                 alt=""
               />
 
-              {/* 장바구니에 담긴 상품 종류 수 (비어 있으면 숨김) */}
+              {/* 장바구니에 담긴 상품 종류 수 (비어 있으면 숨김 · 10개 이상은 9+) */}
               {Object.keys(cart).length > 0 && (
                 <span className="site-header__cart-count" aria-hidden="true">
-                  {Object.keys(cart).length > 99 ? '99+' : Object.keys(cart).length}
+                  {Object.keys(cart).length > 9 ? '9+' : Object.keys(cart).length}
                 </span>
               )}
             </Link>
