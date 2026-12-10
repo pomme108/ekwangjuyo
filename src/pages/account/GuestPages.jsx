@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
-import { Action, OrderProduct, ProductPhoto, productLink, requestOptions, requestLabels, cancelLike } from './ui'
+import { Action, CollapsibleList, CopyButton, OrderProduct, ProductPhoto, productLink, requestOptionsFor, requestLabels, dangerRequestTypes, cancelLike } from './ui'
 import { AccountPopup } from './AccountPopup'
 import { useAccount } from './AccountContext'
 import { displayPhone } from './MemberFields'
 import { getGuestOrder, orderItems, updateGuestOrder } from '../../service/checkoutOrders'
-import { money, orders as sampleOrders } from '../../service/sampleData'
+import { money, todayKST, orders as sampleOrders } from '../../service/sampleData'
 import { catalog } from '../product/product-catalog-data'
 import { ProductCatalogCard } from '../product/ProductCatalogCard'
 import '../product/scss/product-list.scss'
@@ -87,8 +87,8 @@ function OrderSummary({ order, heading = '주문 상품', actions }) {
         <span className={'order-status' + (cancelLike(order) ? ' order-status--cancel' : '')}>{order.status}</span>
         {actions && <div className="account-product-links order-detail-heading__links" aria-label="주문 요청">{actions}</div>}
       </div>
-      <section className="account-panel order-detail-product">
-        {orderItems(order).map(({ product, quantity }, index) => {
+      <CollapsibleList as="section" items={orderItems(order)} id={'order-items-' + order.id} className="account-panel order-detail-product" label="주문 상품">
+        {({ product, quantity }, index) => {
           const to = productLink(product)
           return (
             <div key={product.id + '-' + index} className="account-order-product order-detail-item">
@@ -100,8 +100,8 @@ function OrderSummary({ order, heading = '주문 상품', actions }) {
               </div>
             </div>
           )
-        })}
-      </section>
+        }}
+      </CollapsibleList>
       {/* 신청한 내용 (비회원은 요청 내역 페이지가 없어 여기서 확인) */}
       {order.request && (
         <section className="account-panel account-guest-request" id="guest-request">
@@ -139,7 +139,6 @@ function OrderSummary({ order, heading = '주문 상품', actions }) {
 }
 
 // 비회원 배송취소 · 교환 · 반품 · 주문취소: 팝업에서 사유를 적어 바로 신청 → 'OO 요청 중'
-const dangerTypes = new Set(['주문취소', '취소', '반품'])
 function GuestRequestActions({ order, onChange }) {
   const dialog = useRef(null)
   const reasonInput = useRef(null)
@@ -147,11 +146,11 @@ function GuestRequestActions({ order, onChange }) {
   const [reason, setReason] = useState('')
   // 신청을 마친 주문은 오른쪽 위 링크 없이 아래 '신청 내용'으로만 확인
   if (order.request || order.cancelled) return null
-  const options = requestOptions[order.status] ?? []
+  const options = requestOptionsFor(order)
   if (!options.length) return null
   const cancelling = type === '주문취소'
   function submit() {
-    const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date()).replaceAll('-', '.')
+    const date = todayKST()
     const change = cancelling
       ? { status: '주문취소 중', cancelled: true, cancelledAt: date, request: { type, reason: reason.trim(), date, previousStatus: order.status } }
       : { status: `${type} 요청 중`, request: { type, reason: reason.trim(), date, previousStatus: order.status } }
@@ -161,7 +160,7 @@ function GuestRequestActions({ order, onChange }) {
   return (
     <>
       {options.map(([value, label]) => (
-        <Action key={value} className={'request-link request-link--' + (dangerTypes.has(value) ? 'danger' : 'normal')} aria-haspopup="dialog"
+        <Action key={value} className={'request-link request-link--' + (dangerRequestTypes.has(value) ? 'danger' : 'normal')} aria-haspopup="dialog"
           onClick={() => { setType(value); setReason(''); dialog.current.showModal() }}>
           {label}
         </Action>
@@ -204,11 +203,7 @@ export function OrderCompletePage() {
   const saved = state?.order ? state : readCompletedOrder()
   const order = saved?.order
   const member = Boolean(saved?.member)
-  const [copied, setCopied] = useState(false)
   if (!order) return <Navigate to="/" replace />
-  async function copy() {
-    try { await navigator.clipboard.writeText(order.id); setCopied(true) } catch { setCopied(false) }
-  }
   if (member) return (
     <GuestShell title="주문 완료" description="주문이 정상적으로 접수되었습니다. 주문 내역은 마이페이지 주문·배송 조회에서도 확인할 수 있습니다.">
       <OrderSummary order={order} />
@@ -225,7 +220,7 @@ export function OrderCompletePage() {
         <h2 id="guest-code-title">주문번호</h2>
         <div className="account-guest-code__row">
           <strong className="order-id">{order.id}</strong>
-          <button type="button" className="account-guest-code__copy" onClick={copy}>{copied ? '복사됨' : '복사하기'}</button>
+          <CopyButton text={order.id} className="account-guest-code__copy" label="복사하기" />
         </div>
         <p>비회원 배송조회 때 <b>주문자명 · 주문번호 · 주문 시 설정한 비밀번호</b>가 필요합니다.<br />주문번호를 꼭 메모해 두세요.</p>
       </section>

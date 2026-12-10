@@ -1,9 +1,11 @@
 import { useId, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Action, requestOptions, requestLabels, requestsPath } from './ui'
+import { Action, requestOptionsFor, requestLabels, requestsPath, dangerRequestTypes } from './ui'
 import { useAccount } from './AccountContext'
 import './scss/account-popup.scss'
 
+// 공통 팝업: 제목 · 설명 · 본문(children) · 로그인 링크 · 버튼 1~2개
+// onConfirm이 없으면 닫기 버튼 하나만 표시 / 피그마 '민수 / 공통 팝업'과 같은 구성
 export function AccountPopup({
   dialogRef,
   title,
@@ -17,6 +19,7 @@ export function AccountPopup({
   closeLabel,
   className = '',
   validate,
+  onLogin,
 }) {
   const titleId = useId()
   const descriptionId = useId()
@@ -45,10 +48,11 @@ export function AccountPopup({
       </h2>
       {description != null && (
         <p className="account-popup__description" id={descriptionId}>
-          {description}
+          {typeof description === 'string' ? description.replace(/\. +(?=\S)/g, '.\n') : description}
         </p>
       )}
       {children && <div className="account-popup__body">{children}</div>}
+      {onLogin && <button type="button" className="account-popup__login" onClick={() => { close(); onLogin() }}>로그인하러가기</button>}
       <div className="account-popup__actions">
         <Action autoFocus onClick={close}>
           {closeLabel ?? (onConfirm ? '취소' : '닫기')}
@@ -62,9 +66,6 @@ export function AccountPopup({
     </dialog>
   )
 }
-
-// 주문취소 · 배송취소 · 반품은 붉은 글씨로 표시
-const dangerTypes = new Set(['주문취소', '취소', '반품'])
 
 export function RequestActions({ order, kind = '' }) {
   const [pending, setPending] = useState(null)
@@ -82,11 +83,11 @@ export function RequestActions({ order, kind = '' }) {
   }
   return (
     <>
-      {(requestOptions[order.status] ?? []).map(([type, label]) => (
+      {requestOptionsFor(order).map(([type, label]) => (
         <Action
           key={type}
           kind={kind}
-          className={'request-link request-link--' + (dangerTypes.has(type) ? 'danger' : 'normal')}
+          className={'request-link request-link--' + (dangerRequestTypes.has(type) ? 'danger' : 'normal')}
           aria-haspopup="dialog"
           onClick={() => {
             setPending(type)

@@ -57,6 +57,8 @@ export function homeAddress(profile) {
 }
 export const blankAddress = { label: '', recipient: '', phone: '', postcode: '', address: '', detail: '', primary: false }
 export const money = value => new Intl.NumberFormat('ko-KR').format(value) + '원'
+// 오늘 날짜(한국 시간) 2026.12.10 형식 — 주문일 · 신청일 · 취소일에 공통으로 사용
+export const todayKST = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date()).replaceAll('-', '.')
 
 // 장바구니 담기: 이미 담긴 상품(같은 색상)이면 수량 +1 (최대 99)
 export function addToCart(cart, ids) {

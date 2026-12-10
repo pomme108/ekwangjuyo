@@ -8,7 +8,7 @@ const demoEmail = testAccount.email
 const demoPassword = testAccount.password
 
 export function LoginPage() {
-  const { user, ready, firebaseConfigured, setMember, guestLookup } = useAccount()
+  const { user, ready, firebaseConfigured, setMember } = useAccount()
   const { state } = useLocation()
   const [mode, setMode] = useState('login')
   const [busy, setBusy] = useState(false)
@@ -73,7 +73,7 @@ export function LoginPage() {
             로그인
           </Link>
           {/* 비회원 배송조회 상태면 조회한 주문의 배송조회 화면으로 바로 이동 */}
-          <Link to={guestLookup ? '/guest-order/view' : '/guest-order'}>비회원 배송조회</Link>
+          <Link to="/guest-order">비회원 배송조회</Link>
         </nav>
       )}
       <form key={mode} onSubmit={submit}>

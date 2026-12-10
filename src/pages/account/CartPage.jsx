@@ -7,13 +7,13 @@ import { money } from '../../service/sampleData'
 import { findProduct } from '../../service/accountProducts'
 
 export function CartPage() {
-  const { cart, setCart } = useAccount()
+  const { cart, setCart, user, ready } = useAccount()
   const [shipment, setShipment] = useState('domestic')
   const [excluded, setExcluded] = useState(new Set())
   const navigate = useNavigate()
   const purchaseDialog = useRef(null)
   const [purchaseIds, setPurchaseIds] = useState([])
-  function openPurchase(ids) { setPurchaseIds(ids); purchaseDialog.current.showModal() }
+  function openPurchase(ids) { if (!ready || !ids.length) return; setPurchaseIds(ids); purchaseDialog.current.showModal() }
   const removeDialog = useRef(null)
   const [pendingRemoval, setPendingRemoval] = useState([])
   const available = Object.keys(cart).map(findProduct).filter(Boolean)
@@ -163,8 +163,10 @@ export function CartPage() {
       />
       <AccountPopup
         dialogRef={purchaseDialog}
-        title="구매하시겠습니까?"
-        description="선택한 상품의 구매 페이지로 이동합니다."
+        title={user ? "구매하시겠습니까?" : "비회원으로 결제하시겠습니까?"}
+        description={user ? "선택한 상품의 구매 페이지로 이동합니다." : "비회원으로 주문하면 회원 할인 및 적립 혜택을 받을 수 없습니다. 비회원으로 결제를 진행하시겠습니까?"}
+        confirmLabel={user ? "확인" : "비회원 구매"}
+        onLogin={!user ? () => navigate('/login', { state: { from: '/cart' } }) : undefined}
         confirmDisabled={!purchaseIds.length}
         onConfirm={() => navigate('/purchase', { state: { productIds: purchaseIds } })}
       />

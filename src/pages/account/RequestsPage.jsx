@@ -1,5 +1,5 @@
 import { OrderHistoryTabs } from './AccountSubTabs'
-import { Action, Page, OrderProduct, orderCrumbs, requestOptions, requestLabels, requestsPath } from './ui'
+import { Action, Page, OrderProduct, orderCrumbs, requestOptionsFor, requestLabels, requestsPath, dangerRequestTypes } from './ui'
 import { useSearchParams, useOutletContext } from 'react-router-dom'
 import { useAccount } from './AccountContext'
 
@@ -63,14 +63,13 @@ export function RequestsPage() {
     ...orders.filter(entry => entry.cancelled).map(entry => ({ id: entry.id + '-주문취소', order: entry, type: '주문취소', status: '주문취소 중', reason: null, date: entry.cancelledAt })),
     ...requests,
   ]
-  if (order && requestOptions[order.status]?.some(([option]) => option === type)) {
+  if (order && requestOptionsFor(order).some(([option]) => option === type)) {
     return <RequestForm key={order.id + type} order={order} type={type} onRequest={onRequest} />
   }
   return (
     <Page
       title="취소·교환·반품 요청 내역"
       crumbs={orderCrumbs}
-     
     >
       <OrderHistoryTabs requests />
       <section className="account-inset account-detail account-request-list">
@@ -81,7 +80,7 @@ export function RequestsPage() {
         {entries.map(({ id, order, type, status, reason, date }) => (
           <div key={id} className="account-panel account-request">
             <OrderProduct order={order} caption={id === 'sample' ? '접수일 2026.11.24' : date ? '접수일 ' + date : undefined}>
-              <span className={'request-status' + (['주문취소', '취소', '반품'].includes(type) ? ' request-status--cancel' : '')}>{id === 'sample' ? '교환 검토 중' : status}</span>
+              <span className={'request-status' + (dangerRequestTypes.has(type) ? ' request-status--cancel' : '')}>{id === 'sample' ? '교환 검토 중' : status}</span>
             </OrderProduct>
             <div className="account-request__receipt">
               <strong>{id === 'sample' ? '교환 요청 접수' : status}</strong>

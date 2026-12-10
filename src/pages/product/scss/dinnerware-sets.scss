@@ -1,3 +1,4 @@
+@use './product-spacing';
 .dinnerware-sets {
   width: min(100% - 40px, 1600px);
   margin-inline: auto;
@@ -8,21 +9,22 @@
     margin: 40px 0 0;
     padding-bottom: 24px;
     border-bottom: 2px solid var(--color-neutral-light-gray);
-    font: 600 clamp(32px, 4vw, 48px) / 1.17 var(--kw-serif-family, "Noto Serif KR", serif);
+    font: $font-w-SB-600 clamp(2rem, 4vw, 3rem) / 1.17 var(--kw-serif-family, "Noto Serif KR", serif);
     letter-spacing: -1px;
     text-align: center;
   }
 
   .product-gift-sort__count {
-    color: #111;
-    font-size: 20px;
-    font-weight: 500;
-    line-height: 30px;
+    color: var(--color-neutral-black);
+    font-size: clamp(0.75rem, 1.04vw, 1.25rem);
+    font-weight: $font-w-M-500;
+    line-height: 1.5;
     text-transform: lowercase;
+    white-space: nowrap;
 
     span {
-      color: #a69267;
-      font-weight: 700;
+      color: var(--color-ivory-gold-400);
+      font-weight: $font-w-B-700;
     }
   }
 
@@ -32,7 +34,7 @@
 }
 
 .dinnerware-sets__breadcrumb {
-  font-size: 14px;
+  font-size: 0.875rem;
   text-align: right;
   color: var(--color-neutral-medium-gray-2);
 
@@ -50,13 +52,13 @@
     padding: 11px 0;
     color: #767676;
     font-family: $font-main;
-    font-size: 20px;
-    font-weight: 500;
+    font-size: 1.25em;
+    font-weight: $font-w-M-500;
     line-height: 30px;
 
     &[aria-pressed='true'] {
-      box-shadow: inset 0 -2px #111;
-      color: #111;
+      box-shadow: inset 0 -2px var(--color-neutral-black);
+      color: var(--color-neutral-black);
     }
   }
 }
@@ -69,8 +71,8 @@
   align-self: flex-start;
   padding-inline: 10px;
   background: #3a3b3e;
-  color: #fff;
-  font-size: 12px;
+  color: var(--color-neutral-white);
+  font-size: 0.75rem;
 }
 
 // 사진 하단에 인쇄된 색상 원을 가립니다.
@@ -87,10 +89,8 @@
   }
 }
 
-.dinnerware-sets--cups .product-gift-card__variant-image:is(
-  [src$="/cup-series/8134-1.jpg"],
-  [src$="/cup-series/8140-1.jpg"]
-) {
+.dinnerware-sets--cups .product-gift-card__variant-image:is([src$="/cup-series/8134-1.jpg"],
+  [src$="/cup-series/8140-1.jpg"]) {
   clip-path: inset(0 0 16% 0);
 }
 
@@ -103,13 +103,13 @@
   button {
     width: 44px;
     min-height: 44px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-neutral-light-gray);
     border-radius: 8px;
 
     &[aria-current='page'] {
-      border-color: #0e3324;
-      background: #0e3324;
-      color: #fff;
+      border-color: var(--color-celadon-600);
+      background: var(--color-celadon-600);
+      color: var(--color-neutral-white);
     }
 
     &:disabled {
@@ -119,10 +119,8 @@
   }
 }
 
-.dinnerware-sets .product-gift-card__variant-image:is(
-  [src$="/rice-bowl-set/8645-products.jpg"],
-  [src$="/rice-bowl-set/8300-products.jpg"]
-) {
+.dinnerware-sets .product-gift-card__variant-image:is([src$="/rice-bowl-set/8645-products.jpg"],
+  [src$="/rice-bowl-set/8300-products.jpg"]) {
   clip-path: inset(0 0 16% 0);
 }
 
@@ -140,16 +138,14 @@
   z-index: 2;
 
   &:focus-visible {
-    outline: 2px solid #0e3324;
+    outline: 2px solid var(--color-celadon-600);
     outline-offset: -2px;
   }
 }
 
 // 백합·한결 대표 사진에 포함된 색상 원을 가립니다.
-.dinnerware-sets .product-gift-card__variant-image:is(
-  [src$="0f052ce3f80567589cd405f7ddaff1bc.jpg"],
-  [src$="59ffd1f0a09d7f0fca5fb93f28c2b352.jpg"]
-) {
+.dinnerware-sets .product-gift-card__variant-image:is([src$="0f052ce3f80567589cd405f7ddaff1bc.jpg"],
+  [src$="59ffd1f0a09d7f0fca5fb93f28c2b352.jpg"]) {
   clip-path: inset(0 0 18% 0);
 }
 
@@ -158,34 +154,34 @@
 }
 
 .dinnerware-sets--sets .product-gift-card h2 {
-  font: 500 12px / 20px 'Pretendard', sans-serif;
+  font: $font-w-M-500 0.75rem / 1.25rem $font-main;
 }
 
 .dinnerware-sets.dinnerware-sets--sets .product-gift-sort__count {
   min-width: 65px;
   margin-left: auto;
-  color: #111;
-  font: 500 14px / 24px 'Pretendard', sans-serif;
+  color: var(--color-neutral-black);
+  font: $font-w-M-500 0.875rem / 1.5rem $font-main;
   text-align: right;
   text-transform: lowercase;
   white-space: nowrap;
 
   span {
-    color: #7e6d48;
-    font-weight: 700;
+    color: var(--color-ivory-gold-500);
+    font-weight: $font-w-B-700;
   }
 }
 
-@media (800px < width <= 1200px) {
+@media (800px < width <=1200px) {
   .dinnerware-sets--sets .product-gift-card del {
-    font-size: 12px;
-    font-weight: 500;
+    font-size: 0.75rem;
+    font-weight: $font-w-M-500;
     line-height: 20px;
   }
 
-  .dinnerware-sets--sets .product-gift-card > p > :is(.product-gift-card__discount, strong) {
-    font-size: 14px;
-    font-weight: 600;
+  .dinnerware-sets--sets .product-gift-card>p> :is(.product-gift-card__discount, strong) {
+    font-size: 0.875rem;
+    font-weight: $font-w-SB-600;
     line-height: 24px;
   }
 
@@ -193,13 +189,60 @@
     color: #ff1e22;
   }
 
-  .dinnerware-sets--sets .product-gift-card > p > strong {
+  .dinnerware-sets--sets .product-gift-card>p>strong {
     color: #222;
   }
 
-  .dinnerware-sets--sets .product-gift-card > small {
-    font-size: 10px;
-    font-weight: 500;
+  .dinnerware-sets--sets .product-gift-card>small {
+    font-size: 0.625rem;
+    font-weight: $font-w-M-500;
     line-height: 16px;
+  }
+}
+
+.dinnerware-sets {
+  padding-bottom: var(--product-footer-gap, 140px);
+}
+
+.dinnerware-sets .product-gift-sort .product-gift-sort__count span {
+  color: var(--color-ivory-gold-400);
+}
+
+@media (max-width: 1024px) {
+  .dinnerware-sets {
+    width: calc(100% - 2 * clamp(20px, 7.91vw, 81px));
+  }
+
+  .dinnerware-sets h1 {
+    font-size: var(--product-title-size);
+  }
+
+  .dinnerware-sets .product-gift__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 20px;
+  }
+
+  .dinnerware-sets--sets .product-gift-card h2 {
+    font-size: var(--product-name-size);
+  }
+}
+
+@media (max-width: 800px) {
+  .dinnerware-sets {
+    width: calc(100% - 40px);
+  }
+
+  .dinnerware-sets .product-gift__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 10px;
+  }
+
+  .dinnerware-sets__sizes button {
+    font-size: 1rem;
+  }
+
+  .dinnerware-sets .product-gift-sort .product-gift-sort__count {
+    font-size: 0.75rem;
+    min-width: 0;
   }
 }

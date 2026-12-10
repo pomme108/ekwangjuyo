@@ -2,34 +2,34 @@
   width: 100%;
 }
 .product-collection .product-collection-inner {
-  width: calc(100% - 40px);
+  width: var(--product-inner-width);
   max-width: 1600px;
   margin: 0 auto;
-  padding-bottom: 140px;
+  padding-bottom: var(--product-footer-gap, 140px);
 }
 .product-collection .collection-title {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  margin-bottom: 104px;
+  gap: clamp(12px, 1.46vw, 28px);
+  margin-bottom: clamp(48px, 5.42vw, 104px);
 }
 .product-collection .collection-title h2 {
   margin: 0;
   font-family: "Noto Serif KR", serif;
-  font-size: 48px;
+  font-size: clamp(28px, 2.5vw, 48px);
   font-weight: 600;
-  line-height: 56px;
+  line-height: 1.2;
   color: #111;
 }
 .product-collection .collection-title p {
   margin: 0;
-  font-size: 24px;
+  font-size: clamp(15px, 1.25vw, 24px);
   font-weight: 400;
-  line-height: 40px;
+  line-height: 1.6;
   color: #a1a1a1;
 }
 .product-collection .collection-section {
-  margin-bottom: 160px;
+  margin-bottom: clamp(64px, 8.33vw, 160px);
 }
 .product-collection .collection-section:last-child {
   margin-bottom: 0;
@@ -37,34 +37,35 @@
 .product-collection .collection-section-title {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  margin-bottom: 60px;
+  gap: clamp(12px, 1.25vw, 24px);
+  margin-bottom: clamp(24px, 3.125vw, 60px);
 }
 .product-collection .collection-section-title h3 {
   margin: 0;
-  padding-bottom: 24px;
+  padding-bottom: clamp(12px, 1.25vw, 24px);
   border-bottom: 1px solid #cdcfc5;
-  font-size: 36px;
+  font-size: clamp(22px, 1.875vw, 36px);
   font-weight: 500;
-  line-height: 40px;
+  line-height: 1.3;
   color: #111;
 }
 .product-collection .collection-section-title p {
   margin: 0;
-  font-size: 20px;
+  font-size: clamp(14px, 1.04vw, 20px);
   font-weight: 500;
-  line-height: 30px;
+  line-height: 1.5;
   color: #a1a1a1;
 }
 .product-collection .collection-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 20px;
-  row-gap: 60px;
+  gap: var(--product-row-gap) var(--product-column-gap);
 }
 .product-collection .collection-card {
+  display: block;
   width: 100%;
   min-width: 0;
+  text-decoration: none;
 }
 .product-collection .collection-card .collection-card-image {
   width: 100%;
@@ -79,11 +80,11 @@
   transition: transform 0.5s ease;
 }
 .product-collection .collection-card h4 {
-  margin: 20px 0 0;
+  margin: clamp(10px, 1.04vw, 20px) 0 0;
   font-family: "Noto Serif KR", serif;
-  font-size: 24px;
+  font-size: clamp(16px, 1.25vw, 24px);
   font-weight: 500;
-  line-height: 32px;
+  line-height: 1.4;
   text-align: center;
   color: #2b302b;
 }
@@ -92,53 +93,33 @@
     transform: scale(1.05);
   }
 }
-
-.product-collection .product-collection-inner {
-  width: calc(100% - 2 * clamp(20px, 8.333vw, 160px));
-  padding-bottom: clamp(60px, 7.3vw, 140px);
+.product-collection .product-intro .collection-banner {
+  height: min(26.041667vw, 500px);
+  background-image: url("/images/product/collection/collection-visual-pc.png");
+  background-size: 100% auto;
+  background-position: center bottom -14px;
+  background-repeat: no-repeat;
 }
-.product-collection .collection-title {
-  gap: clamp(12px, 1.46vw, 28px);
-  margin-bottom: clamp(48px, 5.42vw, 104px);
+@media (max-width: 1024px) {
+  .product-collection .product-collection-inner {
+    width: var(--product-inner-width);
+  }
+  .product-collection .collection-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
-.product-collection .collection-title h2 {
-  font-size: clamp(28px, 2.5vw, 48px);
-  line-height: 1.2;
+@media (max-width: 800px) {
+  .product-collection .product-collection-inner {
+    width: calc(100% - 40px);
+  }
+  .product-collection .collection-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
-.product-collection .collection-title p {
-  font-size: clamp(15px, 1.25vw, 24px);
-  line-height: 1.6;
-}
-.product-collection .collection-section {
-  margin-bottom: clamp(64px, 8.33vw, 160px);
-}
-.product-collection .collection-section:last-child {
-  margin-bottom: 0;
-}
-.product-collection .collection-section-title {
-  gap: clamp(12px, 1.25vw, 24px);
-  margin-bottom: clamp(24px, 3.125vw, 60px);
-}
-.product-collection .collection-section-title h3 {
-  font-size: clamp(22px, 1.875vw, 36px);
-  line-height: 1.3;
-  padding-bottom: clamp(12px, 1.25vw, 24px);
-}
-.product-collection .collection-section-title p {
-  font-size: clamp(14px, 1.04vw, 20px);
-  line-height: 1.5;
-}
-.product-collection .collection-list {
-  gap: clamp(24px, 3.125vw, 60px) clamp(12px, 1.04vw, 20px);
-}
-.product-collection .collection-card {
-  display: block;
-  text-decoration: none;
-}
-.product-collection .collection-card h4 {
-  font-size: clamp(16px, 1.25vw, 24px);
-  line-height: 1.4;
-  margin-top: clamp(10px, 1.04vw, 20px);
+@media (800px < width <= 1024px) {
+  .product-collection .product-intro {
+    margin-top: -62px;
+  }
 }
 
 .collection-detail-banner {
@@ -150,6 +131,15 @@
 @media (min-width: 801px) {
   .collection-detail-banner {
     margin-top: -68px;
+  }
+}
+.collection-detail .collection-detail-banner--heritage {
+  height: clamp(180px, 29.296875vw, 500px);
+  background-image: url("/images/product/collection/heritage-visual.jpg");
+}
+@media (800px < width <= 1024px) {
+  .collection-detail .collection-detail-banner--heritage {
+    margin-top: -62px;
   }
 }
 .collection-detail .collection-detail-inner {
@@ -166,21 +156,4 @@
 }
 .collection-detail .product-catalog-colors:empty {
   display: none;
-}
-
-@media (max-width: 1024px) {
-  .product-collection .product-collection-inner {
-    width: calc(100% - 2 * clamp(20px, 7.8125vw, 80px));
-  }
-  .product-collection .collection-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 600px) {
-  .product-collection .product-collection-inner {
-    width: calc(100% - 40px);
-  }
-  .product-collection .collection-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }

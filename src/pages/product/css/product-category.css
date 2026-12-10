@@ -70,29 +70,42 @@
 
 @media (max-width: 1024px) {
   .product-category {
-    width: calc(100% - 2 * clamp(20px, 7.8125vw, 80px));
+    width: var(--product-inner-width);
   }
   .product-category .product-category-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px 16px;
+    gap: 40px 20px;
+  }
+  .product-category .product-category-title {
+    gap: 12px;
   }
   .product-category .product-category-title h2 {
-    font-size: 32px;
+    font-size: var(--product-title-size);
+    line-height: 40px;
+  }
+  .product-category .product-category-title p {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .product-category .product-category-card-name {
+    font-size: 16px;
+    line-height: 24px;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 800px) {
   .product-category {
     width: calc(100% - 40px);
   }
   .product-category .product-category-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--product-row-gap) var(--product-column-gap);
   }
   .product-category .product-category-title {
     gap: 12px;
     margin-bottom: 32px;
   }
   .product-category .product-category-title h2 {
-    font-size: 26px;
+    font-size: var(--product-title-size);
   }
   .product-category .product-category-title p {
     font-size: 16px;

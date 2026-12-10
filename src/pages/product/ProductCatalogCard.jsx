@@ -13,8 +13,8 @@ export const ProductCatalogCard = ({ product: p }) => {
         loading="lazy"
         className={shouldHideColorChip(p, image) ? 'hide-color-chip' : ''}
       />
-      {p.hover_image &&
-        <img className="product-catalog-hover" src={p.hover_image} alt="" loading="lazy" />}
+      {!p.fixedGiftImage && p.hover_image &&
+        <img className={`product-catalog-hover${shouldHideColorChip(p, p.hover_image) ? ' hide-color-chip' : ''}`} src={p.hover_image} alt="" loading="lazy" />}
     </Link>
     <Link to={`/products/detail/${p.id}`}>
       <h2>{p.name}</h2>
@@ -22,7 +22,7 @@ export const ProductCatalogCard = ({ product: p }) => {
     {!!discount && <del>{money(p.retail_price)}</del>}
     <p className="product-catalog-price">
       {!!discount && <strong>{discount}%</strong>} {p.price > 0 ? money(p.price) : (p.product_fields?.['판매가'] || '가격 문의')}</p>
-    {colors.length > 0 && <small>+{new Set(colors.map(c => c.swatch_color)).size}Colors</small>}
+    {colors.length > 0 && <small>+{new Set(colors.map(c => String(c.value || c.label || c.swatch_color || "").trim()).filter(Boolean)).size}Colors</small>}
     {p.availability === 'OutOfStock' &&
       <span className="product-catalog-soldout">일시품절</span>}
   </li>

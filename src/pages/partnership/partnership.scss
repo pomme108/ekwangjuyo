@@ -36,7 +36,7 @@
   isolation: isolate;
   text-align: center;
   color: #fff;
-  background: #28251f;
+  background: var(--color-neutral-black);
 }
 
 .pt-hero>img,
@@ -438,19 +438,19 @@
   }
 
   .pt-heading {
-    --pt-tabs-divider-gap: 28px;
+    --pt-title-divider-gap: 28px;
     --pt-divider-image-gap: 83px;
     --pt-divider-height: 2px;
     position: relative;
-    gap: 40px;
-    margin-bottom: calc(var(--pt-tabs-divider-gap) + var(--pt-divider-height) + var(--pt-divider-image-gap));
+    gap: 0;
+    margin-bottom: var(--pt-divider-image-gap);
   }
 
   .pt-heading::after {
     content: '';
-    position: absolute;
-    inset-inline: 0;
-    top: calc(100% + var(--pt-tabs-divider-gap));
+    grid-row: 2;
+    width: 100%;
+    margin-top: var(--pt-title-divider-gap);
     height: var(--pt-divider-height);
     background-color: #DDDDDD;
   }
@@ -461,6 +461,8 @@
   }
 
   .pt-tabs {
+    grid-row: 3;
+    margin-top: 40px;
     width: 100%;
     justify-content: center;
     gap: 40px;
@@ -543,7 +545,7 @@
 
     .pt-heading {
       --pt-divider-image-gap: 42px;
-      gap: 20px;
+      gap: 0;
     }
 
     .pt-heading h2 {
@@ -552,6 +554,7 @@
     }
 
     .pt-tabs {
+      margin-top: 20px;
       gap: 30px;
       font-size: 16px;
       line-height: 24px;
@@ -624,9 +627,9 @@
     }
 
     .pt-heading {
-      --pt-tabs-divider-gap: 14px;
+      --pt-title-divider-gap: 14px;
       --pt-divider-image-gap: 30px;
-      gap: 30.8px;
+      gap: 0;
     }
 
     .pt-heading h2 {
@@ -635,6 +638,7 @@
     }
 
     .pt-tabs {
+      margin-top: 30.8px;
       width: 100%;
       max-width: 100%;
       justify-content: flex-start;
@@ -713,5 +717,22 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Contact introduction only — preserve eyebrow and contact details. */
+.pt-contact-hero .pt-contact-shell > div > p:not(.pt-contact-eyebrow) {
+  font-size: 24px;
+}
+
+@media (max-width: 1100px) {
+  .pt-contact-hero .pt-contact-shell > div > p:not(.pt-contact-eyebrow) {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .pt-contact-hero .pt-contact-shell > div > p:not(.pt-contact-eyebrow) {
+    font-size: 14px;
   }
 }

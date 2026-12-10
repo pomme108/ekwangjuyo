@@ -2,10 +2,12 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { auth } from '../../firebase/firebase'
-import { sampleOrderIds, sampleAddressIds } from '../../service/sampleData'
+import { sampleOrderIds, sampleAddressIds, todayKST } from '../../service/sampleData'
 import { findProduct, knownKeys } from '../../service/accountProducts'
 import { canSaveMemberProfile, loadMemberProfile } from '../../service/memberProfile'
 import { loadMemberExtra } from '../../service/memberExtra'
+import { testAccount } from '../../service/authActions'
+import { reshapeTestOrders, testOrdersVersion } from '../../service/testOrders'
 
 const AccountContext = createContext(null)
 
@@ -111,12 +113,20 @@ export function AccountProvider({ children }) {
   const [carts, setCarts] = useState({})
   const [language, setLanguage] = useState(readLanguage)
   // 비회원 배송조회 상태: 조회를 마친 주문번호를 이 탭(sessionStorage)에만 보관
-  // → 탭을 닫기 전까지 유지, 새로 접속하면 조회 전 기본 상태
+  // → 조회 화면 새로고침은 유지, 다른 화면으로 나가면 아래에서 끊음
   const [guestOrderId, setGuestOrderIdState] = useState(readGuestSession)
   const setGuestOrderId = id => {
     try { if (id) sessionStorage.setItem(guestSessionKey, id); else sessionStorage.removeItem(guestSessionKey) } catch { /* 저장 생략 */ }
     setGuestOrderIdState(id || null)
   }
+  // 비회원 배송조회는 조회 화면에 있는 동안만 유지: 다른 화면으로 넘어가면 바로 연결을 끊고
+  // 다시 보려면 로그인 > 비회원 배송조회에서 주문 정보를 다시 입력
+  const { pathname } = useLocation()
+  useEffect(() => {
+    if (pathname === '/guest-order/view') return
+    try { sessionStorage.removeItem(guestSessionKey) } catch { /* 저장 생략 */ }
+    setGuestOrderIdState(null)
+  }, [pathname])
 
   useEffect(() => {
     if (!auth) return
@@ -151,7 +161,6 @@ export function AccountProvider({ children }) {
     try { sessionStorage.removeItem(guestSessionKey) } catch { /* 저장 생략 */ }
     setGuestOrderIdState(null)
   }, [user])
-  const guestLookup = !user && Boolean(guestOrderId)
 
   const [member, setMember] = useMemberRecord(firebaseSession.user?.uid ?? null)
 
@@ -220,24 +229,37 @@ export function AccountProvider({ children }) {
     true,
     list => list.filter(order => !sampleOrderIds.has(order.id)),
   )
+  // 테스트 계정: 시연용 주문 내역(3월 · 7월, 반품·취소·교환 완료 등)으로 한 번만 정리
+  useEffect(() => {
+    if (!user || user.email?.toLowerCase() !== testAccount.email || !orders.length) return
+    const flag = testOrdersVersion + user.uid
+    try {
+      if (localStorage.getItem(flag)) return
+      localStorage.setItem(flag, '1')
+    } catch {
+      return
+    }
+    setOrders(list => reshapeTestOrders(list))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, orders.length])
   function addOrder(order) {
     if (!user) throw new Error('로그인 상태를 확인해 주세요.')
     setOrders(items => [order, ...items.filter(item => item.id !== order.id)])
   }
   // 배송 전(입금 전 · 결제 완료 · 배송 준비 중) 주문은 바로 취소 → 사용한 쿠폰·적립금은 다시 사용 가능
   function cancelOrder(id) {
-    const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date()).replaceAll('-', '.')
+    const date = todayKST()
     setOrders(items => items.map(item => (item.id === id ? { ...item, status: '주문취소 중', cancelled: true, cancelledAt: date } : item)))
   }
   // 배송취소·교환·반품 신청: 주문 상태를 'OO 요청 중'으로 바꾸고 신청 내용을 주문에 함께 저장
   function requestOrder(id, type, reason) {
-    const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date()).replaceAll('-', '.')
+    const date = todayKST()
     setOrders(items => items.map(item => (item.id === id && !item.request
       ? { ...item, request: { type, reason, date, previousStatus: item.status }, status: `${type} 요청 중` }
       : item)))
   }
   const recordProductView = (id) =>
-    setRecentProducts((items) => [id, ...items.filter((item) => item !== id)].slice(0, 20))
+    setRecentProducts((items) => [id, ...items.filter((item) => item !== id)])
 
   return (
     <AccountContext.Provider
@@ -270,7 +292,6 @@ export function AccountProvider({ children }) {
         refreshUser,
         guestOrderId,
         setGuestOrderId,
-        guestLookup,
       }}
     >
       {children}
@@ -303,7 +324,7 @@ function MemberSession() {
   // 요청 내역 = 신청이 저장된 주문 (새로고침해도 유지)
   const requests = orders.filter(order => order.request).map(order => ({
     id: `${order.id}-${order.request.type}`, order, type: order.request.type, reason: order.request.reason,
-    status: `${order.request.type} 요청 접수 중`, date: order.request.date,
+    status: order.request.done ? order.status : `${order.request.type} 요청 접수 중`, date: order.request.date,
   }))
 
   function onRequest(order, type, reason) {
