@@ -119,8 +119,11 @@ export function CollapsibleList({ items, limit = 3, as: Tag = 'ul', className = 
       setLayout({ height, space, fade })
     }
     measure()
+    // 상품 사진이 늦게 뜨면 항목 높이가 바뀌므로, 화면 크기뿐 아니라 항목 크기가 바뀔 때마다 다시 계산
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null
+    if (observer) for (const child of listRef.current?.children ?? []) observer.observe(child)
     window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
+    return () => { observer?.disconnect(); window.removeEventListener('resize', measure) }
   }, [collapsed, limit, items.length])
   return <>
     <Tag ref={listRef} id={id} className={['account-collapsible', className, collapsed && 'is-collapsed'].filter(Boolean).join(' ')} style={collapsed && layout ? { maxHeight: layout.height, '--collapsible-fade': layout.fade + 'px' } : undefined}>
