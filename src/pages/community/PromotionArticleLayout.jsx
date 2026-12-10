@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
+import { CommunityBreadcrumb } from './CommunityBreadcrumb'
 import './scss/promotion-holiday.scss'
 
 export const PromotionArticleLayout = ({ item, previous, next, children }) => (
   <main className="promotion-holiday">
+    <CommunityBreadcrumb current="프로모션" />
     <article>
       <header className="promotion-holiday__heading">
-        <p>EVENT</p>
         <h1>{item.title}</h1>
         <time dateTime={item.date}>{item.date.replaceAll('-', '.')}</time>
       </header>

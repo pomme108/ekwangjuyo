@@ -2,26 +2,32 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  min-height: 56px;
-  margin-top: 33px;
-  font-size: 16px;
-  line-height: 24px;
+  gap: 12px;
+  margin: clamp(20px, 2vw, 33px) 0;
+  font-size: clamp(12px, 0.85vw, 16px);
+  min-width: 0;
 }
-
+.product-gift-sort__count {
+  white-space: nowrap;
+  margin: 0;
+}
+.product-gift-sort__count span {
+  color: var(--color-ivory-400, #b19968);
+}
 .product-gift-sort__options {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 30px;
+  gap: clamp(8px, 1.5vw, 30px);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 .product-gift-sort__options button {
+  font: inherit;
+  white-space: nowrap;
   color: #54565a;
+  padding: 0;
 }
 .product-gift-sort__options button[aria-pressed=true] {
   color: #111;
   font-weight: 600;
-}
-.product-gift-sort__options button:disabled {
-  cursor: default;
 }

@@ -1,7 +1,7 @@
 import { OrderHistoryTabs } from './AccountSubTabs'
-import { Action, Page, OrderProduct, myCrumbs, cancelLike } from './ui'
+import { Action, Page, OrderProduct, Pagination, myCrumbs, cancelLike } from './ui'
 import { RequestActions } from './AccountPopup'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useAccount } from './AccountContext'
 
@@ -9,9 +9,20 @@ export function OrdersPage() {
   const { orders } = useAccount()
   const { state } = useLocation()
   const [months, setMonths] = useState(3)
+  const [page, setPage] = useState(1)
+  const listRef = useRef(null)
   const exampleNow = new Date()
   const cutoff = new Date(exampleNow.getFullYear(), exampleNow.getMonth() - months, exampleNow.getDate())
   const visible = orders.filter((order) => new Date(order.date.replaceAll('.', '-') + 'T00:00:00') >= cutoff)
+  // 주문이 8건을 넘으면 페이지로 나눔 (최근 본 상품과 같은 페이지 버튼)
+  const pageSize = 8
+  const pageCount = Math.max(1, Math.ceil(visible.length / pageSize))
+  const currentPage = Math.min(page, pageCount)
+  const pageOrders = visible.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+  function changePage(next) {
+    setPage(next)
+    listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
   return (
     <Page title="주문·배송 조회" crumbs={myCrumbs}>
       <OrderHistoryTabs />
@@ -30,15 +41,15 @@ export function OrdersPage() {
               key={value}
               kind={months === value ? 'primary' : ''}
               aria-pressed={months === value}
-              onClick={() => setMonths(value)}
+              onClick={() => { setMonths(value); setPage(1) }}
             >
               {label}
             </Action>
           ))}
         </div>
         {!visible.length && <p className="account-empty">조회 기간 내 주문 내역이 없습니다.</p>}
-        <ul className="account-orders">
-          {visible.map((order) => (
+        <ul className="account-orders" ref={listRef}>
+          {pageOrders.map((order) => (
             <li key={order.id}>
               <p className="order-list-heading">
                 <span className="order-reference">{order.date} · 주문번호 <span className="order-id">{order.id}</span></span><span className={'order-status' + (cancelLike(order) ? ' order-status--cancel' : '')}>{order.status}</span>
@@ -49,6 +60,7 @@ export function OrdersPage() {
             </li>
           ))}
         </ul>
+        <Pagination page={currentPage} pageCount={pageCount} onChange={changePage} label="주문 내역" />
       </section>
     </Page>
   )

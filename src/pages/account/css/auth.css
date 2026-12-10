@@ -517,3 +517,14 @@
     padding-inline: clamp(20px, 9.23vw, 36px);
   }
 }
+/* 비회원 주문번호 찾기 · 주문별 상품 목록 */
+.guest-number-results { margin-top: 32px; text-align: left; }
+.guest-number-results h2 { font-size: 18px; font-weight: 600; margin: 0 0 16px; }
+.guest-number-results > ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--account-line); }
+.guest-number-results > ul > li { padding: 16px 0; border-bottom: 1px solid var(--account-line); }
+.guest-number-results small { color: var(--account-muted); font-size: 12px; }
+.guest-number-products { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 4px; font-size: 14px; overflow-wrap: anywhere; }
+.guest-number-code { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; min-width: 0; padding: 10px 12px; background: #f8f6f0; color: var(--account-ink); font-size: 14px; text-align: left; cursor: pointer; }
+.guest-number-code strong { overflow-wrap: anywhere; min-width: 0; }
+.guest-number-code > span:last-child { margin-left: auto; }
+.guest-number-code:hover strong { text-decoration: underline; }

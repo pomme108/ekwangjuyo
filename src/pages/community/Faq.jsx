@@ -1,9 +1,10 @@
+import { CommunityBreadcrumb } from './CommunityBreadcrumb'
 import { useEffect, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import './scss/notice.scss'
 import './scss/faq.scss'
 
-const categories = ['전체', '이용정책', '구매', '결제', '상품', '사용·관리']
+const categories = ['전체', '이용정책', '구매', '결제', '배송', '상품', '사용·관리']
 
 const questions = [
   {
@@ -18,6 +19,7 @@ const questions = [
   },
   {
     category: '구매',
+    id: 'gift-wrapping',
     title: '선물 포장을 신청할 수 있나요?',
     answer: '공식몰의 ‘선물 포장’ 메뉴에서 상품에 맞는 포장을 함께 주문할 수 있습니다. 배송 메시지 작성을 요구하는 포장 상품은 주문서에 포장할 품목명을 적어 주세요. 일부 포장은 소리잔·구슬잔 등 지정 상품에만 적용되므로 포장 상품의 상세 안내를 확인해 주세요.',
   },
@@ -33,9 +35,26 @@ const questions = [
   },
   {
     category: '구매',
-    title: '배송비는 어디에서 확인하나요?',
-    answer: '상품 상세 페이지의 배송비 항목에서 확인할 수 있습니다. 공식몰 기본 배송비는 3,000원이며 주문 금액이 70,000원 이상이면 무료입니다. 제주·도서산간 등은 추가 요금이 붙을 수 있으니 최종 배송비는 주문서 하단에서 확인해 주세요.',
+    title: '여러 상품 중 일부만 선물 포장하려면 어떻게 하나요?',
+    answer: '포장할 상품의 이름을 주문서 배송 메시지에 적어 주세요. 공식몰 선물 포장 상품은 품목을 적지 않으면 주문 상품 중 임의로 골라 포장한다고 안내합니다.',
   },
+  {
+    category: '배송',
+    title: '배송비는 어디에서 확인하나요?',
+    answer: '상품 상세의 배송 안내에서 기본 배송비를 확인할 수 있습니다. 공식몰은 기본 배송비를 3,000원으로 안내합니다. 무료배송 적용 여부와 제주·도서산간 추가 요금을 포함한 최종 배송비는 주문서에서 확인해 주세요.',
+  },
+  {
+    category: '배송',
+    id: 'delivery-time',
+    title: '배송은 보통 얼마나 걸리나요?',
+    answer: '공식몰의 안내 배송 기간은 1~4일입니다. 입금 확인 후 택배로 발송되며, 상품에 따라 배송이 다소 늦어질 수 있습니다.',
+  },
+  {
+    category: '배송',
+    title: '제주나 도서산간 지역도 배송되나요?',
+    answer: '전국에 택배로 배송합니다. 제주나 도서산간 지역의 경우 추가 배송비가 발생할 수 있으니 주문 전에 최종 배송비를 확인해 주세요.',
+  },
+
   {
     category: '결제',
     title: '현금영수증은 어떻게 신청하나요?',
@@ -60,19 +79,24 @@ const questions = [
 
 export function Faq() {
   const [params] = useSearchParams()
-  const requestedCategory = categories.includes(params.get('category')) ? params.get('category') : categories[0]
+  const questionId = params.get('question')
+  const requestedQuestion = questionId ? questions.find(question => question.id === questionId) : undefined
+  const categoryParam = params.get('category')
+  const requestedCategory = requestedQuestion?.category ?? (categories.includes(categoryParam) ? categoryParam : categories[0])
+  const requestedTitle = requestedQuestion?.title ??
+    questions.find(question => requestedCategory === categories[0] || question.category === requestedCategory)?.title ?? null
   const [category, setCategory] = useState(requestedCategory)
   const [search, setSearch] = useState('')
   const [keyword, setKeyword] = useState('')
-  const [expanded, setExpanded] = useState(() => (questions.find(q => requestedCategory === categories[0] || q.category === requestedCategory)?.title ?? null))
+  const [expanded, setExpanded] = useState(requestedTitle)
   const input = useRef(null)
 
   useEffect(() => {
     setCategory(requestedCategory)
     setSearch('')
     setKeyword('')
-    setExpanded(questions.find(q => requestedCategory === categories[0] || q.category === requestedCategory)?.title ?? null)
-  }, [requestedCategory])
+    setExpanded(requestedTitle)
+  }, [requestedCategory, requestedTitle])
 
   const matches = questions.filter((question) => {
     const matchesCategory = category === categories[0] || category === question.category
@@ -94,13 +118,7 @@ export function Faq() {
 
   return (
     <main className="notice-page faq-page">
-      <nav className="notice-breadcrumb" aria-label="현재 위치">
-        <Link to="/">홈</Link>
-        <span>/</span>
-        <span>게시판</span>
-        <span>/</span>
-        <strong aria-current="page">자주 찾는 질문</strong>
-      </nav>
+      <CommunityBreadcrumb current="FAQ" />
 
       <h1 className="notice-title">자주 찾는 질문</h1>
 

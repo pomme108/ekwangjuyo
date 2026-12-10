@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ReviewPagination } from './ReviewPagination'
 import React from 'react'
 import reviewData from './review-data.json'
@@ -132,10 +133,10 @@ export const ReviewPhoto = () => {
                                     </p>
                                 )}
                             </div>
-                            <a className='photo-review-card__product' href={product.officialProductUrl}>
+                            <Link className='photo-review-card__product' to={`/products/detail/${product.productId}`}>
                                 {productImage && <img src={productImage} alt="" loading='lazy' />}
                                 <span>{product.productName}</span>
-                            </a>
+                            </Link>
                         </article>
                     )
                 })}

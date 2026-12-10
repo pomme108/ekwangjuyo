@@ -153,6 +153,13 @@
   padding-inline: 18px;
   text-align: left;
 }
+.notice-page .notice-table th:nth-child(2),
+.notice-page .notice-table .notice-item-title,
+.notice-page .notice-table th:nth-child(3),
+.notice-page .notice-table td:nth-child(3) {
+  padding-inline: 16px;
+  text-align: left;
+}
 .notice-page .notice-table th:first-child {
   color: #767676;
   line-height: 24px;
@@ -164,7 +171,6 @@
   line-height: 20px;
 }
 .notice-page .notice-table .notice-item-title {
-  text-align: left;
   color: #111;
   overflow: hidden;
   text-overflow: ellipsis;
