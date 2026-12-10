@@ -43,11 +43,25 @@
   flex-direction: column;
   gap: 10px;
   max-height: clamp(225px, 37vw, 555px);
-  overflow: auto;
-  scrollbar-width: thin;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  cursor: grab;
+  user-select: none;
+  &:active { cursor: grabbing; }
+  img { -webkit-user-drag: none; }
   padding: 3px;
-  button { border: 1px solid transparent; border-radius: 4px; flex-shrink: 0; }
-  button[aria-pressed='true'] { border-color: #555; }
+  button { position: relative; border: 1px solid transparent; border-radius: 4px; flex-shrink: 0; overflow: hidden; isolation: isolate; }
+  button[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid #555;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+  }
   img { display: block; width: 100%; height: auto; }
 }
 
@@ -79,7 +93,7 @@
   white-space: nowrap;
   font-size: 14px;
   line-height: 24px;
-  span { margin-left: 4px; }
+  span { display: inline-flex; width: 16px; height: 16px; flex: 0 0 16px; align-items: center; justify-content: center; margin-left: 4px; font-size: 16px; line-height: 16px; vertical-align: middle; }
 }
 
 .kw3d-card {
@@ -149,7 +163,7 @@
   .kw3d h2 { font-size: 24px; line-height: 30px; }
   .kw3d h3 { font-size: 16px; line-height: 24px; }
   .kw3d .kw3d-intro { font-size: 14px; line-height: 24px; }
-  .kw3d button.kw3d-outline { font-size: 12px; padding: 4px 6px; }
+  .kw3d button.kw3d-outline { font-size: 14px; padding: 4px 6px; }
   .kw3d-viewer { margin-top: 24px; }
   .kw3d-colors button { width: 20px; height: 20px; }
   .kw3d-table-stage { aspect-ratio: 4 / 3; }
@@ -178,4 +192,212 @@
     border-radius: 50%;
     background: var(--swatch);
   }
+}
+
+/* 3D styling reference: single-row dish selector with persistent scrollbar. */
+.kw3d-styling > .kw3d-heading { border-bottom: 0; padding-bottom: 0; }
+.kw3d-styling .kw3d-card { border-radius: 8px; min-width: 0; }
+.kw3d-dish-rail { min-width: 0; margin-top: 24px; }
+.kw3d-dish-rail .kw3d-item-list {
+  flex-wrap: nowrap; gap: 12px; padding: 0 0 18px;
+  scrollbar-width: none; cursor: grab; user-select: none;
+  &::-webkit-scrollbar { display: none; }
+  &.is-dragging, &.is-dragging button { cursor: grabbing; }
+  button { flex: 0 0 clamp(90px, 20%, 160px); cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  img { aspect-ratio: 4 / 3; object-fit: contain; -webkit-user-drag: none; }
+  button > span { display: block; min-height: 22px; }
+}
+.kw3d .kw3d-rail-scroll {
+  position: relative; display: block; width: 100%; height: 22px;
+  margin: 4px 0 0; padding: 0; cursor: pointer; touch-action: none;
+  user-select: none;
+  &:focus-visible { outline: 2px solid #225c43; outline-offset: 2px; }
+}
+.kw3d .kw3d-rail-track, .kw3d .kw3d-rail-thumb {
+  position: absolute; display: block; top: 9px; pointer-events: none;
+  border-radius: 2px;
+}
+.kw3d .kw3d-rail-track { left: 0; right: 0; height: 3px; background: #d5d5d5; }
+.kw3d .kw3d-rail-thumb { height: 4px; background: #555; }
+.kw3d, .kw3d-styling, .kw3d-dish-card, .kw3d-dish-rail { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.kw3d .kw3d-dish-rail .kw3d-item-list { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; }
+.kw3d .kw3d-dish-rail .kw3d-item-list > button { flex: 0 0 max(92px, calc((100% - 36px) / 4.5)); }
+@media (max-width: 700px) {
+  .kw3d-dish-rail { margin-top: 16px; }
+  .kw3d-dish-rail .kw3d-item-list { gap: 10px; button { flex-basis: 92px; font-size: 12px; } }
+}
+
+.kw3d-tools { .kw3d-tool-color { flex: 0 1 260px; } button:disabled { opacity: .45; cursor: default; } }
+
+/* Mobile step flow and 360-degree thumbnail navigation */
+.kw3d-thumb-column { min-width: 0; position: relative; align-self: start; }
+.kw3d .kw3d-thumb-next {
+  position: absolute; z-index: 2; left: 50%; bottom: 3px;
+  transform: translateX(-50%); display: grid; place-items: center;
+  width: 42px; height: 30px; border-radius: 4px;
+  background: rgba(255,255,255,.85); cursor: pointer;
+}
+.kw3d-thumb-next img { width: 26px; height: auto; filter: brightness(.35); pointer-events: none; }
+.kw3d .kw3d-thumb-next.is-up { top: 3px; bottom: auto; }
+.kw3d-thumb-next.is-up img { transform: rotate(180deg); }
+.kw3d .kw3d-mobile-nav { display: none; }
+.kw3d-table-choices img { object-fit: cover; }
+@media (max-width: 700px) {
+  .kw3d-styling[data-step='1'] :is(.kw3d-step-two,.kw3d-step-three),
+  .kw3d-styling[data-step='2'] :is(.kw3d-step-one,.kw3d-step-three),
+  .kw3d-styling[data-step='3'] :is(.kw3d-step-one,.kw3d-step-two) { display: none; }
+  .kw3d-styling[data-step='1'] .kw3d-nav-one,
+  .kw3d-styling[data-step='2'] .kw3d-nav-two,
+  .kw3d-styling[data-step='3'] .kw3d-nav-three { display: grid; gap: 8px; margin-top: 18px; }
+  .kw3d .kw3d-mobile-nav button { background: #e8efeb; color: #0e3324; min-height: 48px; font-size: 14px; }
+  .kw3d :is(.kw3d-nav-one,.kw3d-nav-two) button:first-child { background: #0e3324; color: white; }
+  .kw3d-styling .kw3d-card { margin-top: 20px; }
+  .kw3d-table-choices { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; }
+  .kw3d-table-choices button { font-size: 11px; white-space: nowrap; }
+  .kw3d-table-choices :is(img,span) { width: 36px; height: 36px; }
+  .kw3d-styling:not([data-step='3']) .kw3d-outline { display: none; }
+  .kw3d-step-three .kw3d-table-stage { aspect-ratio: 1 / 1; }
+}
+
+/* Center the expanded table in the viewport, independent of page scroll. */
+.kw3d-step-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kw3d-step-heading .kw3d-outline { flex-shrink: 0; white-space: nowrap; }
+.kw3d-dialog[open] {
+  position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+  width: 90vw; height: 90vh; height: 90dvh; max-width: none; max-height: none;
+  display: flex; flex-direction: column; overflow: hidden; gap: 10px;
+  background: #fff;
+  header { flex: 0 0 auto; margin: 0; }
+  .kw3d-tools { flex: 0 0 auto; margin: 0; }
+  .kw3d-table-stage { flex: 1 1 0; min-height: 0; width: 100%; aspect-ratio: auto; }
+}
+@media (max-width: 700px) {
+  .kw3d-dialog[open] { width: 96vw; height: 92vh; height: 92dvh; padding: 12px; }
+  .kw3d-step-heading { gap: 6px; flex-wrap: wrap; }
+}
+
+/* Align both right-hand actions to the same edge. */
+.kw3d .kw3d-tools {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 10px; row-gap: 10px;
+  .kw3d-tool-color { grid-column: 1; min-width: 0; }
+  .kw3d-tool-position { grid-column: 2; display: flex; gap: 10px; justify-content: flex-end; }
+  .kw3d-delete { grid-column: 1; justify-self: start; }
+  .kw3d-reset { grid-column: 2; justify-self: end; margin: 0; }
+  button { white-space: nowrap; }
+}
+.kw3d .kw3d-dialog[open] {
+  background: #f2f2f2; border-radius: 16px; padding: clamp(16px,2.6vw,42px); gap: 24px;
+  .kw3d-expanded-header { position: relative; display: flex; justify-content: center; padding: 8px 40px; }
+  .kw3d-expanded-header h2 { text-align: center; }
+  .kw3d-expanded-header button { position: absolute; right: 0; top: 0; font-size: 38px; line-height: 1; font-weight: 300; }
+  .kw3d-expanded-layout { display: grid; grid-template-columns: minmax(0, 2.12fr) minmax(0, 1fr); gap: 24px; flex: 1; min-height: 0; }
+  .kw3d-expanded-main, .kw3d-expanded-side { background: #fff; padding: clamp(14px,1.5vw,24px); min-width: 0; min-height: 0; }
+  .kw3d-expanded-main { display: flex; flex-direction: column; gap: 12px; }
+  .kw3d-expanded-side { overflow-y: auto; }
+  .kw3d-expanded-side .kw3d-table-choices { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; }
+  .kw3d-expanded-side .kw3d-table-choices button { min-width: 0; font-size: 11px; }
+  .kw3d-expanded-side .kw3d-table-choices :is(img,span) { width: clamp(26px,3vw,44px); height: clamp(26px,3vw,44px); }
+  .kw3d-expanded-divider { border-top: 1px solid #ddd; margin: 20px 0; }
+  .kw3d-expanded-side p { color: #767676; font-size: 13px; line-height: 1.6; margin: 12px 0; }
+  .kw3d-expanded-items { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px 10px; }
+  .kw3d-expanded-items button { min-width: 0; font-size: 12px; }
+  .kw3d-expanded-items button:disabled { opacity: .45; cursor: default; }
+  .kw3d-expanded-items img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: contain; margin-bottom: 8px; }
+}
+@media (max-width: 700px) {
+  .kw3d .kw3d-dialog[open] { padding: 12px; gap: 12px; overflow-y: auto;
+    .kw3d-expanded-layout { display: flex; flex-direction: column; flex: none; gap: 12px; }
+    .kw3d-expanded-main .kw3d-table-stage { flex: none; aspect-ratio: 1/1; }
+    .kw3d-expanded-side { overflow: visible; }
+  }
+  .kw3d .kw3d-tools { font-size: 12px; column-gap: 4px; .kw3d-tool-position { gap: 4px; } }
+}
+
+/* 360° product rotation gesture hint */
+.kw3d-orbit-stage {
+  position: relative;
+  > div { width: 100%; height: 100%; }
+  .kw3d-orbit-hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(64px, 8vw, 112px);
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .65));
+  }
+}
+
+/* Match the dish rail's gray track and thumb in the expanded dialog. */
+.kw3d .kw3d-dialog[open],
+.kw3d .kw3d-dialog[open] .kw3d-expanded-side {
+  scrollbar-width: thin;
+  scrollbar-color: #555 #d5d5d5;
+  @supports selector(::-webkit-scrollbar) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+    &::-webkit-scrollbar { width: 4px; height: 4px; }
+    &::-webkit-scrollbar-track { background: #d5d5d5; border-radius: 2px; }
+    &::-webkit-scrollbar-thumb { background: #555; border-radius: 2px; }
+    &::-webkit-scrollbar-button { display: none; }
+  }
+}
+
+/* Expanded dialog close icon */
+.kw3d .kw3d-dialog[open] .kw3d-expanded-header button {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 8px; background: transparent; border: 0; cursor: pointer;
+  img { display: block; width: 28px; height: 28px; object-fit: contain; }
+}
+@media (max-width: 700px) {
+  .kw3d .kw3d-dialog[open] { border-radius: 12px; }
+  .kw3d .kw3d-dialog[open] .kw3d-expanded-header button img { width: 22px; height: 22px; }
+}
+
+/* Table styling: normal and expanded 3D canvas cursor */
+.kw3d-table-stage {
+  cursor: grab;
+  canvas { cursor: grab; }
+  &:active, &:active canvas { cursor: grabbing; }
+}
+
+/* Consistent product thumbnail framing; preserve original product proportions. */
+.kw3d :is(.kw3d-thumbs, .kw3d-item-list, .kw3d-expanded-items) button > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+  box-sizing: border-box;
+}
+.kw3d :is(.kw3d-thumbs, .kw3d-item-list, .kw3d-expanded-items) button > img:is([src*="%EB%A8%B8%EA%B7%B8"], [src*="머그"], [src*="item-26-"], [src*="cutlery-"]) {
+  padding: 5% 8%;
+  filter: contrast(1.16) brightness(1.025);
+}
+
+/* Expand button: fixed typography and 16px magnifier. */
+.kw3d .kw3d-step-heading button.kw3d-outline {
+  font-size: 14px;
+  span {
+    font-size: 0;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%276.5%27 cy=%276.5%27 r=%274.5%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.5%27/%3E%3Cpath d=%27M10 10l4 4%27 stroke=%27black%27 stroke-width=%271.5%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  }
+}
+
+/* Shared 360-degree viewer dimensions across product series. */
+.kw3d .kw3d-product-stage > .kw3d-orbit-stage { width: 100%; aspect-ratio: 677 / 555; min-width: 0; }
+.kw3d .kw3d-thumbs button { width: 100%; aspect-ratio: 4 / 3; }
+.kw3d .kw3d-thumbs button > img { width: 100%; height: 100%; object-fit: contain; }
+.kw3d .kw3d-colors button { flex-shrink: 0; }
+
+/* No scroll affordance or reserved scrollbar spacing when all dishes fit. */
+.kw3d .kw3d-dish-rail .kw3d-item-list:not(.has-overflow) {
+  cursor: default;
+  padding-bottom: 0;
 }
