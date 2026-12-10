@@ -113,12 +113,20 @@ export function AccountProvider({ children }) {
   const [carts, setCarts] = useState({})
   const [language, setLanguage] = useState(readLanguage)
   // 비회원 배송조회 상태: 조회를 마친 주문번호를 이 탭(sessionStorage)에만 보관
-  // → 탭을 닫기 전까지 유지, 새로 접속하면 조회 전 기본 상태
+  // → 조회 화면 새로고침은 유지, 다른 화면으로 나가면 아래에서 끊음
   const [guestOrderId, setGuestOrderIdState] = useState(readGuestSession)
   const setGuestOrderId = id => {
     try { if (id) sessionStorage.setItem(guestSessionKey, id); else sessionStorage.removeItem(guestSessionKey) } catch { /* 저장 생략 */ }
     setGuestOrderIdState(id || null)
   }
+  // 비회원 배송조회는 조회 화면에 있는 동안만 유지: 다른 화면으로 넘어가면 바로 연결을 끊고
+  // 다시 보려면 로그인 > 비회원 배송조회에서 주문 정보를 다시 입력
+  const { pathname } = useLocation()
+  useEffect(() => {
+    if (pathname === '/guest-order/view') return
+    try { sessionStorage.removeItem(guestSessionKey) } catch { /* 저장 생략 */ }
+    setGuestOrderIdState(null)
+  }, [pathname])
 
   useEffect(() => {
     if (!auth) return
@@ -153,7 +161,6 @@ export function AccountProvider({ children }) {
     try { sessionStorage.removeItem(guestSessionKey) } catch { /* 저장 생략 */ }
     setGuestOrderIdState(null)
   }, [user])
-  const guestLookup = !user && Boolean(guestOrderId)
 
   const [member, setMember] = useMemberRecord(firebaseSession.user?.uid ?? null)
 
@@ -285,7 +292,6 @@ export function AccountProvider({ children }) {
         refreshUser,
         guestOrderId,
         setGuestOrderId,
-        guestLookup,
       }}
     >
       {children}

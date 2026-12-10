@@ -2268,7 +2268,7 @@ dialog.account-popup.account-guest-request-popup .account-popup__actions {
 .account-page--revised .dinnerware-sets__pagination { flex-wrap: wrap; }
 
 // 계정 공통 버튼: 마이페이지 주문상세 기준 (모든 해상도)
-:is(.account-page:not(.account-page--guest), .checkout, .account-popup) .account-action:not(.account-action--soft):not(.account-action--danger-filled):not(.account-product-links .account-action):not(.account-selection__delete-links .account-action):not(.account-auth__social .account-action):not(.signup-social .account-action):not(.account-address-search .account-action):not(.member-address .account-action):not(.signup-address .account-action),
+:is(.account-page:not(.account-page--guest), .checkout, .account-popup) .account-action:not(.account-action--soft):not(.account-action--danger-filled):not(.account-product-links .account-action):not(.account-selection__delete-links .account-action):not(.account-auth__social .account-action):not(.signup-social .account-action):not(.account-address-search .account-action):not(.member-address .account-action):not(.signup-address .account-action):not(.account-period .account-action),
 .account-page .account-post__actions button,
 .checkout :is(.checkout-card__heading > button, .checkout-benefit-row button, .checkout-back, .checkout-delivery button, .checkout-submit) {
   box-sizing: border-box;
@@ -2298,7 +2298,7 @@ dialog.account-popup.account-guest-request-popup .account-popup__actions {
 }
 
 @media (max-width: 800px) {
-  :is(.account-page:not(.account-page--guest), .checkout, .account-popup) .account-action:not(.account-action--soft):not(.account-action--danger-filled):not(.account-product-links .account-action):not(.account-selection__delete-links .account-action):not(.account-auth__social .account-action):not(.signup-social .account-action):not(.account-address-search .account-action):not(.member-address .account-action):not(.signup-address .account-action),
+  :is(.account-page:not(.account-page--guest), .checkout, .account-popup) .account-action:not(.account-action--soft):not(.account-action--danger-filled):not(.account-product-links .account-action):not(.account-selection__delete-links .account-action):not(.account-auth__social .account-action):not(.signup-social .account-action):not(.account-address-search .account-action):not(.member-address .account-action):not(.signup-address .account-action):not(.account-period .account-action),
   .account-page .account-post__actions button,
   .checkout :is(.checkout-card__heading > button, .checkout-benefit-row button, .checkout-back, .checkout-delivery button, .checkout-submit) {
     height: 34px !important;
@@ -2337,3 +2337,194 @@ dialog.account-popup.account-guest-request-popup .account-popup__actions {
   font: inherit; font-size: 14px; font-weight: 700; letter-spacing: 1px; line-height: 1; cursor: pointer;
 }
 .account-more-toggle button[type=button]:hover { border-color: #111; color: #111; }
+
+// 조회 기간 버튼: PC는 공통 버튼과 같은 42px, 태블릿·모바일은 아래에서 34px
+.account-page--revised .account-actions.account-period .account-action {
+  box-sizing: border-box; height: 42px; min-height: 42px; padding-block: 0; border-radius: 4px;
+  font-size: 14px; line-height: 20px; align-items: center;
+}
+
+// ── 태블릿·모바일: 피그마 반응형 기준 (글씨 크기 · 굵기 · 버튼 폭) ──
+// 태블릿 801~1200px(피그마 1024 프레임) · 모바일 800px 이하(피그마 390 프레임)
+@media (min-width: 801px) and (max-width: 1200px) {
+  .account-page.account-page--revised {
+    h1 { font-size: 32px; line-height: 40px; font-weight: 700; }
+    .account-order-tabs a { font-size: 18px; }
+
+    // 마이페이지 대시보드
+    .dashboard-heading h2, .account-recent > h2 { font-size: 20px; font-weight: 600; }
+    .dashboard-status-grid a { font-size: 14px; }
+    .account-dashboard .account-order-product strong { font-size: 14px; font-weight: 600; }
+    .account-dashboard .account-order-product p { font-size: 12px; }
+    .dashboard-info-grid strong { font-size: 14px; font-weight: 600; }
+
+    // 주문·배송 조회
+    .account-order-history .account-section-heading h2 { font-size: 20px; font-weight: 600; }
+    .account-actions.account-period .account-action { height: 34px; min-height: 34px; font-size: 12px; line-height: 18px; }
+    .order-list-heading .order-reference, .order-list-heading .order-id { font-size: 14px; font-weight: 400; }
+    .order-list-heading .order-status { font-size: 14px; font-weight: 600; }
+    .account-order-history .account-order-product p { font-size: 14px; font-weight: 400; }
+
+    // 주문 상세
+    .order-detail-heading .order-status { font-size: 12px; font-weight: 600; }
+    .order-detail-item strong { font-size: 14px; font-weight: 600; }
+    .account-order-detail .order-detail-item p { font-size: 12px; font-weight: 400; }
+    .account-order-detail .account-panel h2 { font-size: 14px; font-weight: 600; }
+    .account-order-detail .account-panel p { font-size: 12px; }
+    .account-order-detail .account-panel strong { font-size: 14px; font-weight: 600; }
+    .order-list-link { font-size: 14px; }
+
+    // 요청 내역
+    .account-request-list .account-section-heading .account-description { font-size: 14px; font-weight: 600; }
+
+    // 위시리스트 · 장바구니
+    .account-selection--wish .account-selection__top .account-check { font-weight: 600; }
+    .account-selection--wish .account-product-info__name { font-size: 14px; font-weight: 600; }
+    .account-selection--cart .account-product-info__name { font-size: 16px; font-weight: 700; }
+    .account-selection__bottom > span { font-size: 12px; }
+    .account-selection--wish .account-selection__bottom .account-action { width: 258px; }
+    .account-quantity output { font-size: 14px; }
+    .account-cart__shipping button { font-size: 14px; }
+    .account-cart__shipping button[aria-pressed='true'] { font-weight: 600; }
+    .account-cart__summary h2 { font-size: 20px; font-weight: 600; }
+    .account-cart__summary dt, .account-cart__summary dd { font-size: 14px; }
+    .account-cart__total dt { font-weight: 600; }
+    .account-cart__total dd { font-size: 20px; font-weight: 600; }
+    .account-cart__summary .account-link { font-size: 14px; }
+
+    // 쿠폰·적립금
+    .account-coupon-register h2 { font-size: 18px; font-weight: 500; }
+    .account-benefits > section:not(.account-coupon-register) > h2 { font-size: 20px; font-weight: 600; }
+    .account-coupon strong { font-size: 14px; font-weight: 600; }
+    .account-coupon span, .account-coupon p { font-size: 12px; }
+    .account-points span { font-size: 12px; }
+    .account-points strong { font-size: 14px; font-weight: 600; }
+
+    // 회원정보 수정 · 배송지
+    .member-profile__actions .account-action { width: 184px; }
+    .account-addresses__empty { font-size: 14px; font-weight: 600; }
+    .account-address-search .account-action { font-size: 14px; font-weight: 500; }
+
+    // 최근 본 상품 · 나의 게시글
+    .account-recent-item .account-product-info strong { font-size: 14px; font-weight: 500; }
+    .account-page__heading .account-actions .account-action { min-width: 148px; }
+    .account-activity-empty { font-size: 14px; font-weight: 500; }
+  }
+}
+
+@media (max-width: 800px) {
+  .account-page.account-page--revised {
+    h1 { font-weight: 600; }
+    .account-order-tabs a { min-height: 40px; font-size: 14px; }
+    .account-order-tabs a[aria-current='page'] { font-weight: 600; }
+
+    // 마이페이지 대시보드
+    .dashboard-heading h2, .account-recent > h2 { font-size: 18px; font-weight: 700; }
+    .dashboard-heading span { font-size: 12px; }
+    .account-dashboard .account-order-product strong { font-size: 12px; font-weight: 600; }
+    .account-dashboard .account-order-product p { font-size: 12px; }
+    .account-dashboard .account-order-product__actions .account-action { width: 116px; min-width: 0; }
+    .dashboard-info-grid span { font-size: 12px; }
+    .dashboard-info-grid strong { font-size: 12px; font-weight: 600; }
+
+    // 주문·배송 조회: 기간 버튼 3개를 한 줄에 같은 폭으로
+    .account-order-history .account-section-heading h2 { font-size: 18px; font-weight: 700; }
+    .account-period { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .account-actions.account-period .account-action { width: auto; height: 34px; min-height: 34px; font-size: 12px; line-height: 18px; }
+    .order-list-heading .order-reference, .order-list-heading .order-id { font-size: 12px; font-weight: 400; }
+    .order-list-heading .order-status { font-size: 12px; font-weight: 600; }
+    .account-order-history .account-product-link { font-size: 14px; font-weight: 600; }
+    .account-order-history .account-order-product p { font-size: 12px; font-weight: 400; }
+    .request-link--normal { font-weight: 600; }
+
+    // 주문 상세
+    .order-detail-heading h2 { font-size: 12px; font-weight: 600; }
+    .order-detail-heading .order-status { font-weight: 600; }
+    .order-detail-item strong, .order-detail-item .account-product-link { font-size: 12px; font-weight: 600; }
+    .account-order-detail .order-detail-item p { font-size: 12px; font-weight: 400; }
+    .account-order-detail .account-panel h2 { font-size: 12px; font-weight: 600; }
+    .account-order-detail .account-panel p { font-size: 12px; }
+    .account-order-detail .account-panel strong { font-size: 12px; font-weight: 600; }
+    .order-list-link { font-size: 14px; }
+
+    // 요청 내역
+    .account-request-list .account-section-heading .account-description { font-weight: 600; }
+
+    // 위시리스트 · 장바구니
+    .account-selection__top .account-check { font-size: 12px; }
+    .account-selection--wish .account-selection__top .account-check { font-weight: 600; }
+    .account-selection__delete-links .account-action { font-weight: 600; }
+    .account-selection--wish .account-product-info__name { font-size: 12px; font-weight: 600; }
+    .account-selection--cart .account-product-info__name { font-size: 14px; font-weight: 700; }
+    .account-product-price { font-size: 14px; }
+    .account-wish-actions .account-action { font-weight: 600; }
+    .account-selection__bottom > span, p.account-selection__bottom { font-size: 12px; }
+    .account-cart__shipping button { font-size: 12px; }
+    .account-cart__shipping button[aria-pressed='true'] { font-size: 14px; }
+    .account-cart__summary h2 { font-size: 14px; font-weight: 700; }
+    .account-cart__summary dt, .account-cart__summary dd { font-size: 12px; }
+    .account-cart__total dt { font-weight: 600; }
+    .account-cart__total dd { font-size: 18px; font-weight: 700; }
+    .account-cart__summary .account-link { font-size: 12px; }
+
+    // 쿠폰·적립금
+    .account-coupon-register h2 { font-size: 18px; font-weight: 500; }
+    .account-coupon-register > p { font-size: 12px; }
+    .account-coupon-demo__code strong { font-size: 14px; }
+    .account-benefits > section:not(.account-coupon-register) > h2 { font-size: 18px; font-weight: 700; }
+    .account-coupon strong { font-size: 12px; font-weight: 600; }
+    .account-coupon span, .account-coupon p { font-size: 12px; }
+    .account-points span { font-size: 12px; }
+    .account-points strong { font-size: 12px; font-weight: 600; }
+
+    // 배송지
+    .account-addresses__empty { font-size: 12px; font-weight: 600; }
+    .account-address-book-actions > .account-action { flex: 0 0 208px; width: 208px; }
+    .account-address-form .account-field > span { font-size: 12px; }
+    .account-address-search .account-action { font-size: 14px; font-weight: 500; }
+    .account-address-form > .account-check { font-size: 12px; }
+    .account-address-form__actions { gap: 8px; }
+    .account-address-form__actions > .account-action { width: auto; flex: 1; }
+
+    // 최근 본 상품 · 나의 게시글
+    .account-recent-item .account-product-info strong { font-size: 12px; font-weight: 600; }
+    .account-page__heading .account-actions .account-action { min-width: 116px; }
+    .account-activity-empty { font-weight: 500; }
+  }
+}
+
+// 주문 완료 · 비회원 배송조회 하단 버튼: 계정 공통 버튼과 같은 42px(모바일 34px)
+.account-page.account-page--guest .account-guest__actions > .account-action {
+  box-sizing: border-box; min-width: 208px; height: 42px; min-height: 42px; padding-block: 0;
+  border-radius: 4px; font-size: 14px; font-weight: 600; line-height: 20px;
+}
+@media (min-width: 801px) and (max-width: 1200px) {
+  .account-page.account-page--guest {
+    > .account-guest__intro { font-size: 14px; }
+    .account-guest__notice { font-size: 12px; }
+    .account-guest__actions > .account-action { min-width: 184px; }
+    .account-guest__notice + .account-guest__actions > .account-action { min-width: 208px; }
+    .account-guest-code h2 { font-size: 14px; font-weight: 600; }
+    .account-guest-code__row strong { font-size: 20px; font-weight: 600; }
+    .account-guest-code p { font-size: 12px; }
+    .account-guest-code__copy { width: 96px; height: 42px; font-size: 14px; font-weight: 600; }
+  }
+  // 배송 정보: 받는 분 14 · 주소 12 · 배송 상태 14 SemiBold
+  .account-page.account-page--revised .account-order-detail .account-columns > .account-panel:first-child {
+    p:first-of-type { font-size: 14px; }
+    p:last-of-type { font-size: 14px; font-weight: 600; }
+  }
+}
+@media (max-width: 800px) {
+  .account-page.account-page--guest {
+    > .account-guest__intro, .account-guest__notice { font-size: 12px; }
+    .account-guest__actions { gap: 8px; }
+    .account-guest__actions > .account-action { min-width: 0; height: 34px; min-height: 34px; font-size: 12px; line-height: 18px; }
+    .account-guest-code h2 { font-size: 12px; font-weight: 600; }
+    .account-guest-code__row strong { font-size: 18px; }
+    .account-guest-code p { font-size: 12px; }
+    .account-guest-code__copy { width: 96px; height: 34px; min-height: 34px; font-size: 12px; font-weight: 600; }
+    .order-recommend .order-recommend__head h2 { font-weight: 700; }
+  }
+  .account-page.account-page--revised .account-order-detail .account-columns > .account-panel:first-child p:last-of-type { font-weight: 600; }
+}

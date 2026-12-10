@@ -260,3 +260,41 @@
 
 // 최근 배송지 버튼: 주문한 적이 없으면 누를 수 없음 표시
 .checkout-delivery button:disabled { cursor: not-allowed; }
+
+// ── 태블릿·모바일: 피그마 반응형 기준 (주문·결제) ──
+@media (max-width: 1200px) {
+  .checkout {
+    .checkout-card .checkout-card__heading > button, .checkout-card .checkout-delivery button,
+    .checkout-main .checkout-back, .checkout-pay .checkout-submit { font-weight: 600; }
+    .checkout-fields .checkout-postcode > button { height: 42px; min-height: 42px; font-size: 14px; font-weight: 600; }
+    .checkout-points__field button { font-size: 14px; font-weight: 500; }
+    .checkout-method-label { font-weight: 500; }
+    .checkout-pay dd { font-size: 14px; }
+    .checkout-total dt { font-size: 14px; font-weight: 500; }
+  }
+}
+@media (min-width: 801px) and (max-width: 1200px) {
+  .checkout {
+    > h1 { font-size: 32px; font-weight: 700; line-height: 40px; }
+    .checkout-postcode > button { width: 102px; }
+    .checkout-total dd { font-size: 20px; font-weight: 600; }
+  }
+}
+@media (max-width: 800px) {
+  .checkout {
+    > h1 { font-weight: 600; }
+    .checkout-card__heading h2, .checkout-pay > h2 { font-weight: 700; }
+    .checkout-products li strong { font-size: 14px; }
+    .checkout-products li p { font-size: 14px; }
+    .checkout-postcode > button { width: 88px; }
+    .checkout-points__info .checkout-check { font-size: 12px; }
+    .checkout-method--kakao .checkout-method-label,
+    .checkout-method--naver .checkout-method-label,
+    .checkout-method--toss .checkout-method-label { font-size: 12px; font-weight: 600; }
+    .checkout-method--card .checkout-method-label,
+    .checkout-method--escrow .checkout-method-label,
+    .checkout-method--deposit .checkout-method-label { font-size: 14px; }
+    .checkout-card__body > .checkout-note { font-size: 12px; }
+    .checkout-total dd { font-size: 18px; font-weight: 700; }
+  }
+}
