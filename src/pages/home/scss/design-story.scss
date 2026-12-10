@@ -313,25 +313,33 @@
   // ==============================
 
   &__heritage-catalog {
+    // Trim the extra space above the dishes while keeping their lower alignment.
+    --catalog-image-ratio: 100 / 80;
+
+    &#design-story-heritage-catalog {
+      --catalog-image-ratio: 100 / 91.5;
+    }
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: clamp(24px, 3.125vw, 60px);
     row-gap: 32px;
     width: calc(100% - 80px);
     max-width: 1644px;
-    margin: 21px auto 0;
+    --catalog-top-gap: 21px;
+    --catalog-gap-adjustment: 12px;
+    margin: calc(var(--catalog-top-gap) - var(--catalog-gap-adjustment)) auto 0;
     padding: 0 0 25px;
     scroll-margin-top: 80px;
     list-style: none;
 
     @media (max-width: 1024px) {
-      margin-top: 6px;
+      --catalog-top-gap: 6px;
     }
 
     @media (width < 744px) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       width: calc(100% - 40px);
-      margin-top: 6px;
+      --catalog-top-gap: 6px;
     }
   }
 
@@ -351,7 +359,7 @@
   }
 
   &__catalog-item img[data-color-swatches] {
-    clip-path: inset(0 0 18%);
+    --catalog-image-bottom-crop: 18%;
   }
 
   &__catalog-link {
@@ -361,11 +369,78 @@
   }
 
   &__catalog-image {
+    position: relative;
+    aspect-ratio: var(--catalog-image-ratio);
     overflow: hidden;
 
     img {
-      margin-top: var(--catalog-image-top-crop, -8.5%);
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      translate: 0 calc(var(--catalog-image-bottom-crop, 0%) + var(--catalog-image-offset, 0%));
+      clip-path: inset(
+        calc(-1 * var(--catalog-image-top-crop, -8.5%))
+        0
+        var(--catalog-image-bottom-crop, 0%)
+      );
     }
+  }
+
+  // Align the dishes in the Yeonhwa photos despite their different bottom margins.
+  &__heritage-catalog#design-story-yeonhwa-catalog .design-story__catalog-image {
+    img[src$="/8416.jpg"] { --catalog-image-offset: -3%; }
+    img[src$="/8412.jpg"] { --catalog-image-offset: -2%; }
+    img[src$="/8419.jpg"] { --catalog-image-offset: 12%; }
+    img[src$="/8417.jpg"] { --catalog-image-offset: 17%; }
+  }
+
+  &__heritage-catalog#design-story-hwadam-catalog .design-story__catalog-image {
+    img[src$="/8154.jpg"] { --catalog-image-offset: 4%; }
+    img[src$="/8155.jpg"] { --catalog-image-offset: -17%; }
+  }
+
+  &__heritage-catalog#design-story-wolbaek-catalog .design-story__catalog-image {
+    img[src$="/8102.jpg"] { --catalog-image-offset: 8%; }
+    img[src$="/8829.jpg"] { --catalog-image-offset: -6%; }
+    img[src$="/8092.jpg"] { --catalog-image-offset: 13%; }
+    img[src$="/8070.jpg"] { --catalog-image-offset: 16%; }
+  }
+
+  &__heritage-catalog#design-story-hangyeol-catalog .design-story__catalog-image {
+    img[src$="/8569.jpg"] { --catalog-image-offset: 13%; }
+    img[src$="/8484.jpg"] { --catalog-image-offset: 12%; }
+    img[src$="/8397.jpg"] { --catalog-image-offset: 23%; }
+    img[src$="/8610.jpg"] { --catalog-image-offset: -8%; }
+  }
+
+  &__heritage-catalog#design-story-baekhap-catalog .design-story__catalog-image {
+    img[src$="/8254.jpg"] { --catalog-image-offset: -6%; }
+    img[src$="/8249.jpg"] { --catalog-image-offset: -5%; }
+    img[src$="/8262.jpg"] { --catalog-image-offset: 9%; }
+    img[src$="/8250.jpg"] { --catalog-image-offset: -1%; }
+  }
+
+  &__heritage-catalog#design-story-migak-catalog .design-story__catalog-image {
+    img[src$="/8481.jpg"] { --catalog-image-offset: 7%; }
+    img[src$="/7824.jpg"] { --catalog-image-offset: 2%; }
+    img[src$="/7819.jpg"] { --catalog-image-offset: 10%; }
+    img[src$="/7815.jpg"] { --catalog-image-offset: 17%; }
+  }
+
+  &__heritage-catalog#design-story-su-catalog .design-story__catalog-image {
+    img:is([src$="/8441.jpg"], [src$="/8432.jpg"]) { --catalog-image-offset: 15%; }
+    img[src$="/8427.jpg"] { --catalog-image-offset: 16%; }
+    img[src$="/8438.jpg"] { --catalog-image-offset: 14%; }
+  }
+
+  &__heritage-catalog#design-story-hwajomun-catalog .design-story__catalog-image {
+    img[src$="/5533.jpg"] { --catalog-image-offset: 12%; }
+    img[src$="/5534.jpg"] { --catalog-image-offset: 11%; }
+    img[src$="/5535.jpg"] { --catalog-image-offset: 6%; }
+  }
+
+  &__heritage-catalog#design-story-gwiyal-catalog .design-story__catalog-image {
+    img[src$="/8310.jpg"] { --catalog-image-offset: 4%; }
   }
 
   &__catalog-name {
@@ -615,7 +690,7 @@
       }
     }
     &__heritage-catalog {
-      margin-top: 4px;
+      --catalog-top-gap: 4px;
     }
     &__next { right: -45px; top: 43%; }
     .design-story__previous {

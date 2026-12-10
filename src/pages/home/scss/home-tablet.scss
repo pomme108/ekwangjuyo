@@ -85,7 +85,7 @@
     }
 
     &__more { margin-top: 16px; gap: 16px; font-size: 14px; line-height: 24px; }
-    &__heritage-catalog { width: 92.58%; margin-top: 28px; gap: 16px 12px; }
+    &__heritage-catalog { width: 92.58%; --catalog-top-gap: 28px; gap: 16px 12px; }
     &__catalog-name, &__catalog-price { font-size: 12px; font-weight: 500; line-height: 20px; }
     &__catalog-price { margin-top: 4px; }
   }

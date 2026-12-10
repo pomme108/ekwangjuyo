@@ -170,7 +170,7 @@ export const Header = () => {
   // 메인 페이지에서만 헤더를 영상 위에 겹침
   const isOverlay = pathname === '/'
   const isProductsPage = useMatch('/products') !== null
-  const isSticky = /^\/(products|brand|community|partnership)(?:\/|$)/.test(pathname)
+  const isSticky = !isOverlay
   const english = language === 'en'
 
   // 활성화된 메뉴 및 제품 미리보기 이미지

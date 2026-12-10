@@ -56,7 +56,7 @@ export function ReviewProductDetail({ product }) {
             {category && <p className="review-product-detail__category">{category.name}</p>}
             <h2>{product.productName}</h2>
             <p className="review-product-detail__caption">이 상품에 대한 구매후기만 모아봤어요.</p>
-            {item && <Link className="review-product-detail__item-link" to={`/products/detail/${product.productId}`}>상품 상세 보기 ›</Link>}
+            {item && <Link className="review-product-detail__item-link" to={`/products/detail/${product.productId}`}>상품 상세 보기</Link>}
           </div>
         </div>
 

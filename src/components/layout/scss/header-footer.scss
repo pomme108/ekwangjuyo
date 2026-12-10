@@ -912,9 +912,9 @@
 .site-header__inner .site-header__shortcuts img { width: var(--header-icon-size); height: var(--header-icon-size); object-fit: contain; }
 .site-header__inner .site-header__shortcuts .site-header__account-icon { width: calc(var(--header-icon-size) * .72); height: calc(var(--header-icon-size) * .76); }
 .site-header__inner .site-header__shortcuts .site-header__account-icon.site-header__account-icon--signed-in {
-  width: 15.8879px;
-  height: 13.8876px;
-  object-fit: fill;
+  width: var(--header-icon-size);
+  height: var(--header-icon-size);
+  object-fit: contain;
 }
 .site-header__inner .site-header__cart span { right: calc((var(--header-control-width) - var(--header-icon-size)) / 2); bottom: calc((var(--header-control-height) - var(--header-icon-size)) / 2 + 1px); }
 .site-header .site-header__inner { color: #111; }

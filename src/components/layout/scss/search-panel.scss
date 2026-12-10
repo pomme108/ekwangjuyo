@@ -102,17 +102,32 @@
     .site-search__history { margin-top: 12px; padding-inline: 0; }
   }
 }
-.site-header[data-utility='search'] { z-index: 110; }
-.site-header[data-utility='search']::before {
-  content: ''; position: absolute; inset: 100% 0 auto; height: 100vh;
-  display: block; background: rgb(0 0 0 / 18%); opacity: 1; pointer-events: none;
+.site-header[data-utility='search'] {
+  --search-backdrop-top: 68px;
+  z-index: 110;
+
+  &:not(.site-header--overlay) { z-index: 110; }
+
+  &::before {
+    content: '';
+    display: block;
+    position: fixed;
+    inset: var(--search-backdrop-top) 0 0;
+    height: auto;
+    pointer-events: auto;
+    transition: none;
+    background: rgb(0 0 0 / 18%);
+    opacity: 1;
+  }
+
+  @media (width <= 1024px) {
+    --search-backdrop-top: 62px;
+  }
 }
 
 @media (744px <= width <= 1024px) {
   .site-header[data-utility='search'] {
     background: var(--header-hover-background);
-
-    &::before { display: none; }
 
     .site-search-dropdown {
       --search-text-size: 16px;
