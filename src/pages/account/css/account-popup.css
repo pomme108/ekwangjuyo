@@ -3,7 +3,7 @@
   --popup-button-gap: 12px;
   --popup-content-width: calc(2 * var(--popup-button-width) + var(--popup-button-gap));
   box-sizing: border-box;
-  width: fit-content;
+  width: calc(var(--popup-content-width) + 74px);
   max-width: calc(100% - 40px);
   max-height: calc(100% - 40px);
   margin: auto;
@@ -80,4 +80,36 @@
     min-width: 0;
     font-size: 14px;
   }
+}
+/* 공통 팝업: 문장 단위 줄바꿈, 비회원 로그인 텍스트 버튼 */
+.account-popup .account-popup__description { white-space: pre-line; word-break: keep-all; text-wrap: balance; }
+.account-popup .account-popup__login {
+  display: block;
+  margin: 16px auto 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--account-navy, #202050);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.account-popup .account-popup__login + .account-popup__actions { margin-top: 16px; }
+.account-popup .account-popup__actions > .account-action {
+  height: 42px;
+  min-height: 42px;
+  font-size: 14px;
+}
+
+/* Keep complete Korean words and balance long descriptions without orphaned endings. */
+.account-popup .account-popup__description {
+  width: 100%;
+  max-width: min(100%, var(--popup-content-width));
+  overflow-wrap: break-word;
+  word-break: keep-all;
+  text-wrap: balance;
+  line-height: 1.5;
 }

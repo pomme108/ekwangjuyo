@@ -1,11 +1,10 @@
-import { Action, Field, Page, ProductPhoto, myCrumbs, productLink } from './ui'
+import { Action, Field, Page, Pagination, ProductPhoto, myCrumbs, productLink } from './ui'
 import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useAccount } from './AccountContext'
 import { money } from '../../service/sampleData'
 import { findProduct } from '../../service/accountProducts'
-import '../product/scss/dinnerware-sets.scss'
 
 const reviewTags = [
   '손상 없이 배송됐어요', '포장이 꼼꼼해요', '여러 용도로 사용할 수 있어요',
@@ -324,17 +323,7 @@ export function AccountActivity({ kind }) {
             </li>
           )})}
         </ul>
-        {pageCount > 1 && (
-          <nav className="dinnerware-sets__pagination" aria-label={title + ' 페이지 이동'}>
-            <button type="button" aria-label="이전 페이지" disabled={currentPage === 1} onClick={() => changePage(currentPage - 1)}>‹</button>
-            {Array.from({ length: pageCount }, (_, index) => (
-              <button key={index + 1} type="button" aria-current={currentPage === index + 1 ? 'page' : undefined} onClick={() => changePage(index + 1)}>
-                {index + 1}
-              </button>
-            ))}
-            <button type="button" aria-label="다음 페이지" disabled={currentPage === pageCount} onClick={() => changePage(currentPage + 1)}>›</button>
-          </nav>
-        )}
+        <Pagination page={currentPage} pageCount={pageCount} onChange={changePage} label={title} />
         </>
       ) : (
         <p className="account-empty account-activity-empty">{posts ? '작성한 게시글이 없습니다.' : '최근 본 상품이 없습니다.'}</p>

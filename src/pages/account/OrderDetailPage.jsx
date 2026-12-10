@@ -1,4 +1,4 @@
-import { Page, ProductPhoto, orderCrumbs, requestOptions, cancelLike, productLink } from './ui'
+import { Page, ProductPhoto, orderCrumbs, requestOptionsFor, cancelLike, productLink } from './ui'
 import { orderItems } from '../../service/checkoutOrders'
 import { RequestActions } from './AccountPopup'
 import { Link, useParams } from 'react-router-dom'
@@ -16,8 +16,8 @@ export function OrderDetailPage() {
         <div className="order-detail-heading">
           <h2>{order ? <>주문 상품 · <span className="order-id">{order.id}</span></> : '주문을 찾을 수 없습니다.'}</h2>
           {order && <span className={'order-status' + (cancelLike(order) ? ' order-status--cancel' : '')}>{order.status}</span>}
-          {/* 주문 상태에 맞는 요청 링크(제목 줄 오른쪽): 입금 전·결제 완료 → 주문취소 / 배송 중 → 배송취소·교환 / 배송 완료 → 반품·교환 */}
-          {order && (requestOptions[order.status] || order.request) && (
+          {/* 주문 상태에 맞는 요청 링크(제목 줄 오른쪽): 입금 전·결제 완료 → 주문취소 / 배송 중 → 배송취소·교환 / 배송 완료 → 반품·교환 (주문 2개월 뒤 반품·교환 숨김) */}
+          {order && (requestOptionsFor(order).length > 0 || order.request) && (
             <div className="account-product-links order-detail-heading__links" aria-label="주문 요청">
               <RequestActions order={order} />
             </div>

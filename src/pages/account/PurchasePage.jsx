@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { Field, ProductPhoto, Action, secretInput } from './ui'
+import { CollapsibleList, Field, ProductPhoto, Action, secretInput } from './ui'
 import { AddressSearch } from './AddressSearch'
 import { PhoneInput, displayPhone } from './MemberFields'
 import { AccountPopup } from './AccountPopup'
@@ -11,6 +11,7 @@ import { findProduct } from '../../service/accountProducts'
 import { createOrder, saveGuestOrder, validGuestPassword } from '../../service/checkoutOrders'
 import { loadMemberProfile, saveMemberProfile } from '../../service/memberProfile'
 import { availableRegisteredCoupons, welcomeCouponsLeft } from '../../service/coupons'
+import { earnedPointsFor, floorTen, pointsSummary } from '../../service/points'
 import './scss/purchase.scss'
 
 const blank = { recipient: '', email: '', phone: '', landline: '', postcode: '', address: '', detail: '' }
@@ -125,7 +126,11 @@ function Checkout({ profile, profileError }) {
   const [rememberMethod, setRememberMethod] = useState(() => Boolean(pref.payment))
   const [method, setMethod] = useState(() => pref.payment?.method || 'card')
   const [coupon, setCoupon] = useState('')
-  const [points, setPoints] = useState(0)
+  // 적립금: 입력칸(숫자만, 10원 단위) · 전액 사용 체크 · 적립금 사용 버튼(눌린 상태 = 적용)
+  const [pointsText, setPointsText] = useState('0')
+  const [pointsOn, setPointsOn] = useState(false)
+  const [fullPoints, setFullPoints] = useState(false)
+  const pointsInput = useRef(null)
   const [password, setPassword] = useState('')
   const [passwordConfirm, setPasswordConfirm] = useState('')
   const [message, setMessage] = useState('')
@@ -144,10 +149,29 @@ function Checkout({ profile, profileError }) {
     ...availableRegisteredCoupons(user.uid, orders).map(c => ({ key: c.id, couponId: c.id, label: Math.round(c.rate * 100) + '% 쿠폰', rate: c.rate, minimum: c.minimum })),
   ] : []
   const selectedCoupon = couponOptions.find(option => option.key === coupon && subtotal >= option.minimum)
-  const availablePoints = Math.max(0, 3200 - orders.reduce((sum, order) => sum + (order.cancelled ? 0 : order.points || 0), 0))
+  const availablePoints = pointsSummary(orders).balance
   const discount = selectedCoupon ? Math.floor(subtotal * selectedCoupon.rate) : 0
-  const maxPoints = user ? Math.min(availablePoints, subtotal - discount + deliveryFee) : 0
-  const appliedPoints = Math.min(maxPoints, Math.max(0, Math.floor(Number(points) || 0)))
+  const maxPoints = user ? floorTen(Math.min(availablePoints, subtotal - discount + deliveryFee)) : 0
+  const pointsValue = fullPoints ? maxPoints : Math.min(maxPoints, Number(pointsText) || 0)
+  const appliedPoints = pointsOn ? pointsValue : 0
+  const pointsDisplay = user ? Number(fullPoints ? maxPoints : pointsText).toLocaleString('ko-KR') : ''
+  // 숫자만 · 보유(사용 가능) 금액을 넘으면 최대 금액으로 고정
+  const typePoints = value => setPointsText(String(Math.min(maxPoints, Number(value.replace(/\D/g, '')) || 0)))
+  // 입력을 마치면 1의 자리는 반올림해서 10원 단위로
+  const roundPoints = () => Math.min(maxPoints, Math.round((Number(pointsText) || 0) / 10) * 10)
+  function togglePoints() {
+    pointsInput.current?.setCustomValidity('')
+    if (pointsOn) { setPointsOn(false); setFullPoints(false); setPointsText('0'); return }
+    const value = roundPoints()
+    setPointsText(String(value))
+    if (value > 0) setPointsOn(true)
+  }
+  function toggleFullPoints(checked) {
+    pointsInput.current?.setCustomValidity('')
+    setFullPoints(checked)
+    setPointsOn(checked)
+    setPointsText(checked ? String(maxPoints) : '0')
+  }
   const total = subtotal + deliveryFee - discount - appliedPoints
   const destination = same ? buyer : shipping
 
@@ -192,9 +216,17 @@ function Checkout({ profile, profileError }) {
       field.reportValidity()
       return
     }
+    // 적립금 금액만 적고 '적립금 사용'을 누르지 않았으면 입력칸 아래에 안내 (다른 입력 경고와 같은 방식)
+    if (user && !pointsOn && (Number(pointsText) || 0) > 0) {
+      const field = pointsInput.current
+      setMessage('')
+      field.setCustomValidity('적립금 사용을 눌러주세요.')
+      field.reportValidity()
+      return
+    }
     const form = new FormData(event.currentTarget)
     const order = createOrder({ items, buyer: { ...buyer, recipient: buyer.recipient.trim() }, shipping: destination,
-      subtotal, deliveryFee, discount, couponId: discount ? selectedCoupon.couponId : undefined, points: appliedPoints, total, method, cardCompany: method === 'card' ? cardCompany : null, installments: method === 'card' ? installments : null, note: form.get('delivery-note') })
+      subtotal, deliveryFee, discount, couponId: discount ? selectedCoupon.couponId : undefined, points: appliedPoints, earnedPoints: user ? earnedPointsFor(total) : 0, total, method, cardCompany: method === 'card' ? cardCompany : null, installments: method === 'card' ? installments : null, note: form.get('delivery-note') })
     setPending(order); setMessage(''); dialog.current.showModal()
   }
 
@@ -250,9 +282,11 @@ function Checkout({ profile, profileError }) {
     <p className="checkout-intro">주문 상품과 배송지를 확인하고 결제수단을 선택해 주세요.</p>
     <form className="checkout-grid" onSubmit={submit}>
       <Panel title="주문 상품" className="checkout-products">
-        <ul className="checkout-items">{items.map(({ product, quantity }) => <li key={product.id}>
-          <ProductPhoto product={product}/><div><strong>{product.name} · 수량 {quantity}</strong><p>{money(product.price * quantity)}</p></div>
-        </li>)}</ul>
+        <CollapsibleList items={items} id="checkout-items" className="checkout-items" label="주문 상품">
+          {({ product, quantity }) => <li key={product.id}>
+            <ProductPhoto product={product}/><div><strong>{product.name} · 수량 {quantity}</strong><p>{money(product.price * quantity)}</p></div>
+          </li>}
+        </CollapsibleList>
       </Panel>
       <div className="checkout-main">
         <Panel title="주문자 정보" action={user && <button type="button" disabled={savingBuyer} onClick={toggleBuyerEdit}>{editingBuyer ? (savingBuyer ? '저장 중' : '완료') : '수정'}</button>}>
@@ -274,12 +308,36 @@ function Checkout({ profile, profileError }) {
           <label className="checkout-check"><input type="checkbox" checked={saveDelivery} disabled={!user} onChange={e => setSaveDelivery(e.target.checked)}/>기본 배송지로 저장</label>
         </Panel>
         <Panel title="할인/부가결제">
-          <div className="checkout-discount-line"><select aria-label="할인 및 부가결제 선택" disabled={!user} value={selectedCoupon ? selectedCoupon.key + (appliedPoints ? '+points' : '') : appliedPoints ? 'points' : 'none'} onChange={e => { const [key, extra] = e.target.value.split('+'); const usePoints = key === 'points' || extra === 'points'; setCoupon(key === 'none' || key === 'points' ? '' : key); setPoints(usePoints ? availablePoints : 0) }}>
-            <option value="none">할인 및 적립금 사용 안 함</option>
-            {couponOptions.map(option => <option key={option.key} value={option.key} disabled={subtotal < option.minimum}>{option.label} 사용</option>)}
-            <option value="points" disabled={!availablePoints}>적립금 전액 사용</option>
-            {couponOptions.map(option => <option key={option.key + '+points'} value={option.key + '+points'} disabled={subtotal < option.minimum || !availablePoints}>{option.label} + 적립금 사용</option>)}
-          </select><strong>−{money(discount + appliedPoints)}</strong></div>
+          {/* 쿠폰: 쿠폰마다 사용 가능한 최소 주문 금액을 같이 표시 */}
+          <div className="checkout-discount-line">
+            <select aria-label="쿠폰 선택" disabled={!couponOptions.length} value={selectedCoupon ? selectedCoupon.key : ''} onChange={e => setCoupon(e.target.value)}>
+              <option value="">{user ? (couponOptions.length ? '쿠폰 사용 안 함' : '사용 가능한 쿠폰이 없습니다') : '쿠폰은 회원만 사용 가능'}</option>
+              {couponOptions.map(option => <option key={option.key} value={option.key} disabled={subtotal < option.minimum}>{option.label} ({option.minimum / 10000}만원 이상 사용 가능){subtotal < option.minimum ? ' · 사용 불가' : ''}</option>)}
+            </select>
+            <strong>−{money(discount)}</strong>
+          </div>
+          {/* 적립금: 버튼으로 전액 사용 / 사용 취소, 보유 적립금 표시 */}
+          <div className="checkout-discount-line checkout-points">
+            <div className="checkout-points__field">
+              {/* '원'이 숫자 바로 뒤에 붙도록 입력칸 폭을 숫자 길이에 맞춤 (테두리는 바깥 label이 그림) */}
+              <label className={'checkout-points__input' + (!maxPoints ? ' is-disabled' : pointsOn ? ' is-locked' : '')}>
+                <input ref={pointsInput} name="points-amount" aria-label="사용할 적립금" inputMode="numeric" autoComplete="off" disabled={!maxPoints || pointsOn}
+                  value={pointsDisplay} placeholder={user ? '0' : '회원만 사용 가능'}
+                  style={user ? { width: (Math.max(1, pointsDisplay.replace(/,/g, '').length) + (pointsDisplay.match(/,/g)?.length ?? 0) * 0.45) + 'ch' } : undefined}
+                  onChange={e => { e.target.setCustomValidity(''); typePoints(e.target.value) }} onBlur={() => setPointsText(String(roundPoints()))}
+                  onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); togglePoints() } }} />
+                {user && <span aria-hidden="true">원</span>}
+              </label>
+              <button type="button" aria-pressed={pointsOn} disabled={!maxPoints} onClick={togglePoints}>
+                {pointsOn ? '사용 취소' : '적립금 사용'}
+              </button>
+            </div>
+            <strong>−{money(appliedPoints)}</strong>
+            <div className="checkout-points__info">
+              <span>{user ? <>보유 적립금 <b>{money(availablePoints)}</b></> : '적립금은 회원만 사용할 수 있습니다.'}</span>
+              <label className="checkout-check"><input type="checkbox" checked={fullPoints} disabled={!maxPoints} onChange={e => toggleFullPoints(e.target.checked)} />전액 사용</label>
+            </div>
+          </div>
         </Panel>
         {!user && <Panel title="비회원 주문조회 비밀번호">
           <p className="checkout-note">주문번호와 함께 주문·배송 조회에 사용됩니다.</p>
@@ -302,7 +360,7 @@ function Checkout({ profile, profileError }) {
       <aside className="checkout-card checkout-pay"><h2>결제 금액</h2>
         <dl><div><dt>상품 금액</dt><dd>{money(subtotal)}</dd></div><div><dt>배송비</dt><dd>{money(deliveryFee)}</dd></div><div><dt>할인 금액</dt><dd>{money(discount + appliedPoints)}</dd></div><div className="checkout-total"><dt>총 결제 금액</dt><dd>{money(total)}</dd></div></dl>
         <button type="submit" className="checkout-submit" disabled={busy}>{money(total)} 결제하기</button>
-        <div className="checkout-applied"><span>적립 혜택</span><strong>{money(user ? Math.floor(total / 100) : 0)}</strong></div><p className="checkout-note">{user ? "구매 확정 후 적립 예정" : "회원 주문 시 적립 혜택을 받을 수 있습니다."}</p><p className="checkout-note">7만원 이상 구매 시 무료배송</p>
+        <div className="checkout-applied"><span>적립 혜택</span><strong>{money(user ? earnedPointsFor(total) : 0)}</strong></div><p className="checkout-note">{user ? "결제 금액의 1% · 주문 완료 시 바로 적립" : "회원 주문 시 적립 혜택을 받을 수 있습니다."}</p><p className="checkout-note">7만원 이상 구매 시 무료배송</p>
         {message && <p className="checkout-error" role="alert">{message}</p>}
       </aside>
     </form>

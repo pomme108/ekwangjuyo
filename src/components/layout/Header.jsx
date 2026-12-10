@@ -488,10 +488,10 @@ export const Header = () => {
                 alt=""
               />
 
-              {/* 장바구니에 담긴 상품 종류 수 (비어 있으면 숨김) */}
+              {/* 장바구니에 담긴 상품 종류 수 (비어 있으면 숨김 · 10개 이상은 9+) */}
               {Object.keys(cart).length > 0 && (
                 <span className="site-header__cart-count" aria-hidden="true">
-                  {Object.keys(cart).length > 99 ? '99+' : Object.keys(cart).length}
+                  {Object.keys(cart).length > 9 ? '9+' : Object.keys(cart).length}
                 </span>
               )}
             </Link>

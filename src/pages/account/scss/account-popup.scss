@@ -1,8 +1,12 @@
+// 공통 팝업 (AccountPopup)
+// 피그마: 컴포넌트 페이지 > 박민수 · 공통 팝업 컴포넌트 > 민수 / 공통 팝업
+// 제목 20px SemiBold · 설명 14px Regular · 버튼 42px(모바일 34px) — 버튼 높이/글씨는 account.scss 계정 공통 버튼 규칙을 따름
+
 .account-popup {
   --popup-button-width: 155px;
   --popup-button-gap: 12px;
   --popup-content-width: calc(2 * var(--popup-button-width) + var(--popup-button-gap));
-  // 계정 화면 밖(상품 상세 등)에서 띄워도 같은 색이 나오도록 계정 공통 색을 팝업에도 지정
+  // 상품 상세처럼 계정 화면 밖에서 띄워도 같은 색이 나오도록 팝업에도 계정 색을 지정
   --account-ink: #21252b;
   --account-muted: var(--color-neutral-medium-gray-2);
   --account-line: #d4d7dc;
@@ -10,41 +14,46 @@
   --account-soft: #e7efeb;
 
   box-sizing: border-box;
-  width: fit-content;
+  width: calc(var(--popup-content-width) + 74px);
   max-width: calc(100% - 40px);
   max-height: calc(100% - 40px);
   margin: auto;
   padding: 36px;
   overflow: auto;
-  border: 1px solid var(--account-line, #d4d7dc);
+  border: 1px solid var(--account-line);
   border-radius: 8px;
   background: #fff;
-  color: var(--account-ink, #191919);
+  color: var(--account-ink);
   font-size: 16px;
   text-align: center;
 
   &::backdrop { background: rgb(0 0 0 / 45%); }
 
+  // 한글은 단어 단위로 줄바꿈하고, 줄 길이를 고르게 맞춰 끝 글자만 남는 줄이 없게 함
   &__title,
   &__description {
-    max-width: var(--popup-content-width);
     letter-spacing: .02em;
-    overflow-wrap: anywhere;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    text-wrap: balance;
   }
 
   & > &__title {
     max-width: 440px;
     margin: 0 auto;
-    word-break: keep-all;
-    text-wrap: balance;
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.35;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
   }
 
+  // 설명은 문장마다 줄을 바꿈 (AccountPopup에서 '. ' 뒤에 줄바꿈을 넣음)
   &__description {
+    width: 100%;
+    max-width: min(100%, var(--popup-content-width));
     margin: 20px auto 0;
     font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-line;
   }
 
   &__body {
@@ -54,6 +63,22 @@
     margin-top: 20px;
 
     .account-product-photo { width: 64px; }
+  }
+
+  // 비회원 결제 확인: 로그인 화면으로 가는 텍스트 버튼
+  &__login {
+    display: block;
+    margin: 16px auto 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--account-navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
   }
 
   &__actions {
@@ -66,33 +91,41 @@
     > .account-action {
       box-sizing: border-box;
       width: var(--popup-button-width);
-      height: 48px;
-      min-height: 48px;
+      height: 42px;
+      min-height: 42px;
       padding: 4px 8px;
-      font-size: 18px;
+      font-size: 14px;
       font-weight: 600;
     }
   }
+
+  &__login + &__actions { margin-top: 16px; }
+}
+
+// 페이지 쪽 여백 규칙이 dialog에 걸려도 항상 화면 한가운데
+dialog.account-popup[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
 }
 
 @media (max-width: 800px) {
-  dialog.account-popup { width: min(100% - 32px, 400px); max-width: none; padding: 24px 20px; }
+  dialog.account-popup {
+    width: min(100% - 32px, 400px);
+    max-width: none;
+    padding: 24px 20px;
+  }
+
+  // 모바일: 버튼 두 개가 팝업 폭을 반씩 나눠 가짐
   dialog.account-popup .account-popup__actions {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     gap: 8px;
-  }
-  dialog.account-popup .account-popup__actions > .account-action {
-    width: 100%;
-    min-width: 0;
-    font-size: 14px;
-  }
-}
 
-// 팝업은 항상 화면 한가운데 (페이지 쪽 여백 규칙이 dialog에 걸려도 위치가 바뀌지 않도록)
-dialog.account-popup[open] {
-  position: fixed;
-  inset: 0;
-  margin: auto;
+    > .account-action {
+      width: 100%;
+      min-width: 0;
+    }
+  }
 }

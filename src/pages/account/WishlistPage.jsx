@@ -155,7 +155,7 @@ export function WishlistPage() {
         <AccountPopup
           dialogRef={colorDialog}
           title="색상을 선택해 주세요"
-          description={colorMissing.length ? `${colorMissing.join(', ')} 상품은 색상별로 판매됩니다. 상품 가격 아래 색상 선택칸에서 원하는 색상을 먼저 고른 뒤 다시 눌러 주세요.` : undefined}
+          description={colorMissing.length ? `${colorMissing.join(', ')} 상품은 색상별로 판매됩니다. 원하는 색상을 선택한 후 다시 시도해 주세요.` : undefined}
           closeLabel="확인"
         />
         <AccountPopup
