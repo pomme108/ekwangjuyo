@@ -1,6 +1,6 @@
 import reviewData from '../community/review-data.json'
 import { catalog } from './product-catalog-data'
-import { colorOptions } from './product-color-utils'
+import { colorOptions } from './product-catalog-data'
 
 const productIds = [
   8154, 8155, 7827, 8001, 8000, 7996, 8005, 8004, 8010,

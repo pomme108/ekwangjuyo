@@ -23,7 +23,7 @@
 .my-table__content {
   position: absolute;
   left: 50%;
-  bottom: 83px;
+  bottom: 53px;
   transform: translateX(-50%);
   z-index: 1;
   display: flex;
@@ -46,16 +46,17 @@
   margin: 0;
   font-family: "Noto Serif KR", serif;
   font-size: 48px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 56px;
   color: #fff;
+  letter-spacing: -1px;
 }
 .my-table__description {
   margin: 0;
   font-family: "Pretendard", sans-serif;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 400;
-  line-height: 32px;
+  line-height: 40px;
   color: #fff;
 }
 .my-table__button {
@@ -84,6 +85,17 @@
   background: rgba(255, 255, 255, 0.25);
 }
 
+@media (min-width: 1201px) {
+  .my-table__button {
+    width: max-content;
+    height: 68px;
+    gap: 120px;
+    padding-inline: 24px;
+    font-family: "Pretendard", sans-serif;
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
 @media (max-width: 1200px) {
   .my-table {
     height: 650px;

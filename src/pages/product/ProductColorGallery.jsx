@@ -1,3 +1,4 @@
+import { shouldHideColorChip } from './product-catalog-data'
 import { useRef, useState } from 'react'
 import './scss/product-color-gallery.scss'
 
@@ -29,7 +30,7 @@ export const ProductColorGallery = ({ name, colors }) => {
         return (
           <img
             key={color.name}
-            className={`product-gift-card__variant-image${selected ? ' is-active' : color.name === selection.previous ? ' is-previous' : ''}`}
+            className={`product-gift-card__variant-image${selected ? ' is-active' : color.name === selection.previous ? ' is-previous' : ''}${shouldHideColorChip(null, color.image) ? ' hide-color-chip' : ''}`}
             ref={node => {
               if (node) images.current.set(color.name, node)
               else images.current.delete(color.name)

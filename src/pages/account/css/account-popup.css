@@ -2,6 +2,11 @@
   --popup-button-width: 155px;
   --popup-button-gap: 12px;
   --popup-content-width: calc(2 * var(--popup-button-width) + var(--popup-button-gap));
+  --account-ink: #21252b;
+  --account-muted: var(--color-neutral-medium-gray-2);
+  --account-line: #d4d7dc;
+  --account-navy: var(--color-navy-300);
+  --account-soft: #e7efeb;
   box-sizing: border-box;
   width: fit-content;
   max-width: calc(100% - 40px);
@@ -80,4 +85,9 @@
     min-width: 0;
     font-size: 14px;
   }
+}
+dialog.account-popup[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
 }
