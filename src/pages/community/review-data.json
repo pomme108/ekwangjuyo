@@ -663,6 +663,7 @@
       "officialProductUrl": "https://ekwangjuyo.com/product/담-시리즈-소리잔-2p/8139/",
       "reviews": [
         {
+          "rating": 5,
           "date": null,
           "attributes": {"usage": "음료용 식기", "tableSetting": "음료", "colors": ["담백색"]},
           "summary": "선물용으로 자주 구입해요 고급스럽고 예뻐요",
@@ -768,6 +769,7 @@
       "reviews": [
         {
           "date": "2026-12-05",
+          "author": "이도****",
           "rating": 5,
           "summary": "받자마자 기분이 좋아졌어요 ㅎㅎ 이걸로 정착할게요",
           "section": "리뷰 목록",
@@ -775,6 +777,7 @@
         },
         {
           "date": "2026-12-04",
+          "author": "김우****",
           "rating": 5,
           "summary": "딱 제가 원하던 거예요! 보는 순간 마음에 쏙 들었어요",
           "section": "리뷰 목록",
@@ -782,6 +785,7 @@
         },
         {
           "date": "2026-11-04",
+          "author": "정상****",
           "rating": 5,
           "summary": "너무 좋아서 주변 사람들한테도 추천하고 싶어요😍",
           "section": "리뷰 목록",
@@ -789,6 +793,7 @@
         },
         {
           "date": "2026-11-04",
+          "author": "정상****",
           "rating": 5,
           "summary": "딱 제가 원하던 거예요! 보는 순간 마음에 쏙 들었어요",
           "section": "리뷰 목록",
@@ -796,6 +801,7 @@
         },
         {
           "date": "2026-10-07",
+          "author": "양진****",
           "rating": 5,
           "summary": "너무 예쁘고 고급진 그릇들 사랑스러워요 \n포장과 배송도 아주 만족해요",
           "section": "리뷰 목록",
@@ -803,6 +809,7 @@
         },
         {
           "date": "2026-10-07",
+          "author": "양진****",
           "rating": 5,
           "summary": "만족할만큼 좋은 제품입니다",
           "section": "리뷰 목록",
@@ -810,6 +817,7 @@
         },
         {
           "date": "2026-10-01",
+          "author": "신성****",
           "rating": 5,
           "summary": "잘 산 것 같아 기분이 좋아요 🌈🌈",
           "section": "리뷰 목록",
@@ -817,6 +825,7 @@
         },
         {
           "date": "2026-09-28",
+          "author": "김지****",
           "rating": 5,
           "summary": "만족할 만큼 좋은 상품이에요🌈 감사합니다.",
           "section": "리뷰 목록",
@@ -824,6 +833,7 @@
         },
         {
           "date": "2026-09-15",
+          "author": "강가****",
           "rating": 5,
           "summary": "잘 산 것 같아 기분이 좋아요 🙂🙂",
           "section": "리뷰 목록",
@@ -831,6 +841,7 @@
         },
         {
           "date": "2026-09-09",
+          "author": "이승****",
           "rating": 5,
           "summary": "이쁘고 소리도 너무 좋아요",
           "section": "리뷰 목록",
@@ -838,6 +849,7 @@
         },
         {
           "date": "2026-09-01",
+          "author": "윤미****",
           "rating": 5,
           "summary": "선물용으로 이것 저것 고민하다 구매했어요.\n막상 받아 보니 색이 은은하니 정말 예쁘고 귀엽더라구요.\n친구가 좋아 할 거 같아요~",
           "section": "리뷰 목록",
@@ -845,6 +857,7 @@
         },
         {
           "date": "2026-08-25",
+          "author": "네이****",
           "rating": 5,
           "summary": "고급진 찻잔입니다 \n명상이나 분위기 타고 싶을때 술이나 차 한모금하면\n좋을듯 합니다.\n\n(2026-08-24 08:23:22 에 등록된 네이버 페이 구매평)",
           "section": "리뷰 목록",
@@ -852,6 +865,7 @@
         },
         {
           "date": "2026-08-17",
+          "author": "김재****",
           "rating": 5,
           "summary": "디자인이나 품질도 만족합니다",
           "section": "리뷰 목록",
@@ -859,6 +873,7 @@
         },
         {
           "date": "2026-07-30",
+          "author": "이수****",
           "rating": 5,
           "summary": "만족할 만큼 좋은 상품이에요🍀 감사합니다.",
           "section": "리뷰 목록",
@@ -866,6 +881,7 @@
         },
         {
           "date": "2026-07-29",
+          "author": "강현****",
           "rating": 5,
           "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😀 감사합니다!",
           "section": "리뷰 목록",
@@ -873,6 +889,7 @@
         },
         {
           "date": "2026-07-28",
+          "author": "오승****",
           "rating": 5,
           "summary": "만족할 만큼 좋은 상품이에요😀 감사합니다.",
           "section": "리뷰 목록",
@@ -880,6 +897,7 @@
         },
         {
           "date": "2026-07-28",
+          "author": "박민****",
           "rating": 5,
           "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😃 감사합니다!",
           "section": "리뷰 목록",
@@ -887,6 +905,7 @@
         },
         {
           "date": "2026-07-27",
+          "author": "서승****",
           "rating": 5,
           "summary": "만족할 만큼 좋은 상품이에요🙂 감사합니다.",
           "section": "리뷰 목록",
@@ -894,6 +913,7 @@
         },
         {
           "date": "2026-07-27",
+          "author": "박정****",
           "rating": 5,
           "summary": "잘 산 것 같아 기분이 좋아요 🌈🌈",
           "section": "리뷰 목록",
@@ -1350,11 +1370,13 @@
       "reviewCount": 0,
       "reviews": [
         {
+          "rating": 5,
           "summary": "깔끔하고 단아합니다! 아주 맘에 듭니다~~",
           "section": "상품별 리뷰",
           "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
         },
         {
+          "rating": 5,
           "summary": "수저받침 2개 더 구매했어요. 넓직해서 좋아요.",
           "section": "상품별 리뷰",
           "sourceUrl": "https://ekwangjuyo.com/board/review/list_photo.html?board_no=4"
@@ -1501,6 +1523,7 @@
       "officialProductUrl": "https://ekwangjuyo.com/product/new-미각-설백-복주머니형-2인-다관-세트-6p패키지/7830/",
       "reviews": [
         {
+          "rating": 2,
           "date": null,
           "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": ["설백"]},
           "summary": "다도가 처음이라 디자인과 가격을 보고 골랐어요. 한 차례 교환했는데 새로 받은 상자에도 칼자국이 있어 선물용이었다면 반품했을 것 같아요. 구성은 아담하고 귀엽지만 유약과 검은 점 등 마감은 가격에 비해 아쉬웠어요.",
@@ -1528,6 +1551,7 @@
           "author": "fkaq***"
         },
         {
+          "rating": 5,
           "date": null,
           "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": ["설백"]},
           "summary": "영국에 보낼 선물로 샀어요. 예상보다 많이 작지만 실물이 예쁘고 고급스러워요.",
@@ -1541,6 +1565,7 @@
           }
         },
         {
+          "rating": 5,
           "date": null,
           "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": ["설백"]},
           "summary": "다기 세트가 여러 개 있지만 이 제품도 사고 싶었고, 실물이 더 예뻐요.",
@@ -1554,6 +1579,7 @@
           }
         },
         {
+          "rating": 5,
           "date": "2026-10-29",
           "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": ["설백"]},
           "summary": "다기가 예뻐서 차 마시는 시간이 즐거워요.",
@@ -1563,6 +1589,7 @@
           "author": "0601*******"
         },
         {
+          "rating": 5,
           "date": "2026-10-23",
           "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": ["설백"]},
           "summary": "파손 없이 잘 배송됐어요.",
@@ -1572,6 +1599,7 @@
           "author": "eekf****"
         },
         {
+          "rating": 5,
           "date": "2026-10-02",
           "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": ["설백"]},
           "summary": "전용 상자에 예쁘게 담겨 왔고 색이 마음에 들며 쓰기도 편해요.",
@@ -1581,6 +1609,7 @@
           "author": "anny*****"
         },
         {
+          "rating": 4,
           "date": "2026-09-16",
           "attributes": {"usage": "차림용 다기", "tableSetting": "티타임", "colors": []},
           "summary": "선물로 주기 좋은 다기지만 추가 비용을 낸 선물 포장은 기대에 못 미쳤어요.",
@@ -1601,6 +1630,7 @@
       "image": "/images/community/review/chrysanthemum-cloud-white-side-dish-17cm.png",
       "reviews": [
         {
+          "rating": 5,
           "date": "2026-10-06",
           "summary": "잘 산 것 같아 기분이 좋아요 😆😆",
           "section": "리뷰 목록",
@@ -1608,6 +1638,7 @@
           "author": "오**"
         },
         {
+          "rating": 5,
           "date": "2026-07-29",
           "summary": "만족할 만큼 좋은 상품이에요😍 감사합니다.",
           "section": "리뷰 목록",
@@ -1626,6 +1657,7 @@
       "image": "/images/community/review/chrysanthemum-milky-white-side-dish-17cm.png",
       "reviews": [
         {
+          "rating": 4,
           "date": "2026-10-06",
           "summary": "잘 산 것 같아 기분이 좋아요 😍😍",
           "section": "리뷰 목록",
@@ -1680,6 +1712,7 @@
           "option": "머그1 담백색 / 머그2 담회색"
         },
         {
+          "rating": 5,
           "date": "2026-11-07",
           "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담녹색", "담회색"]},
           "summary": "물 마실때 사용하기 좋은 컵입니다.",
@@ -1707,6 +1740,7 @@
           }
         },
         {
+          "rating": 5,
           "date": "2026-11-01",
           "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담회색", "담녹색"]},
           "summary": "광주요에서 처음 샀는데 가볍고 예뻐서 좋아요.",
@@ -1716,6 +1750,7 @@
           "author": "kh****"
         },
         {
+          "rating": 5,
           "date": "2026-10-30",
           "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담회색", "담녹색"]},
           "summary": "사진으로 보고 골랐는데 원하던 스타일이고 색과 디자인 모두 만족스러워요.",
@@ -1725,6 +1760,7 @@
           "author": "ss****"
         },
         {
+          "rating": 5,
           "date": "2026-10-29",
           "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담백색", "담회색", "담녹색"]},
           "summary": "큰 컵과 작은 컵을 함께 샀어요. 색이 마음에 들고 튼튼해요.",
@@ -1734,6 +1770,7 @@
           "author": "khj1*****"
         },
         {
+          "rating": 5,
           "date": "2026-10-06",
           "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담백색", "담녹색"]},
           "summary": "컵이 조금 얇지만 손에 잡히는 느낌과 용량은 괜찮아요.",
@@ -1743,6 +1780,7 @@
           "author": "psk4***"
         },
         {
+          "rating": 5,
           "date": "2026-10-02",
           "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담회색", "담녹색"]},
           "summary": "낮은 컵이라 커피나 물 한 잔에 잘 맞아요. 손잡이를 잡는 느낌은 조금 아쉬워요.",
@@ -1752,6 +1790,7 @@
           "author": "yh****"
         },
         {
+          "rating": 5,
           "date": "2026-09-23",
           "attributes": {"usage": "데일리 식기", "tableSetting": "음료", "colors": ["담백색", "담회색"]},
           "summary": "선물로 받아 잘 쓰던 머그를 추석 선물로도 골랐어요. 상자와 쇼핑백이 잘 갖춰져 왔어요.",
@@ -2297,6 +2336,7 @@
           "sourceUrl": "https://ekwangjuyo.com/product/미각-색-면기-17cm/8643/#prd-review"
         },
         {
+          "rating": 5,
           "date": "2026-07-09",
           "summary": "좀더 밝은색인줄 알았는데 회색에 가까워요.",
           "section": "상품 상세 리뷰",
@@ -2581,6 +2621,7 @@
           "author": "nari*****"
         },
         {
+          "rating": 5,
           "date": "2026-11-03",
           "summary": "광주요 유명해서 구매했는데 역시 좋네요 ㅎㅎ",
           "section": "리뷰 목록",
@@ -2693,6 +2734,7 @@
           }
         },
         {
+          "rating": 4,
           "date": null,
           "summary": "고급스럽고 이뻐요 넘 맘에들어요",
           "section": "리뷰 목록",
@@ -4750,6 +4792,7 @@
       "reviews": [
         {
           "date": "2026-07-29",
+          "author": "문수****",
           "rating": 5,
           "summary": "만족해요. 꽤 좋은 선택이었던 것 같아요.😆 감사합니다!",
           "section": "리뷰 목록",
@@ -4757,6 +4800,7 @@
         },
         {
           "date": "2026-03-12",
+          "author": "네이****",
           "rating": 4,
           "summary": "선물했는데 맘에들어하네요\n\n(2026-03-11 09:08:02 에 등록된 네이버 페이 구매평)",
           "section": "리뷰 목록",

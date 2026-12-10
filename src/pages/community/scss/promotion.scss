@@ -6,13 +6,6 @@
     color: var(--color-neutral-black, #111);
 }
 
-.promotion-page__breadcrumb {
-    margin-bottom: 40px;
-    color: #767676;
-    font-size: 14px;
-    text-align: right;
-}
-
 .promotion-page__title {
     margin: 0 0 80px;
     padding-bottom: 28px;
@@ -127,41 +120,175 @@
     }
 }
 
-@media (max-width: 1024px) {
+@media (744px <= width <= 1024px) {
     .promotion-page {
-        width: calc(100% - 48px);
-        padding: 80px 0;
-    }
+        width: 86.328125%;
+        padding: 70px 0 89px;
 
-    .promotion-page__grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 48px 24px;
-    }
-}
-
-@media (max-width:767px) {
-    .promotion-page {
-        width: calc(100% - 32px);
-        padding: 48px 0 64px;
-    }
-
-    .promotion-page__breadcrumb {
-        margin-bottom: 24px;
+        .community-breadcrumb {
+            margin-bottom: 40px;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 24px;
+        }
     }
 
     .promotion-page__title {
-        margin-bottom: 32px;
-        padding-bottom: 16px;
+        margin-bottom: 63px;
+        border-color: #ddd;
         font-size: 32px;
+        font-weight: 600;
         line-height: 40px;
     }
 
     .promotion-page__grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
+        width: 97.85543%;
+        margin-inline: auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 18px;
+        grid-auto-rows: minmax(clamp(360px, 45.3125vw, 464px), auto);
     }
 
-    .promotion-card__title {
-        font-size: 20px;
+    .promotion-card__image {
+        aspect-ratio: 423.041 / 330.991;
     }
+
+    .promotion-card__meta {
+        margin-top: 14.69px;
+        padding: 0 0 10.27px;
+        border-color: #b19968;
+        font: 500 14px / 24px Pretendard, sans-serif;
+
+        time { color: #54565a; }
+    }
+
+    .promotion-card__heading {
+        align-items: flex-start;
+        margin-top: 14.69px;
+
+        .promotion-card__title {
+            overflow: visible;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: keep-all;
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 32px;
+        }
+
+        > span {
+            width: 29.378px;
+            font-size: 20px;
+            line-height: 30px;
+        }
+    }
+
+    .promotion-page__pagination {
+        gap: 6px;
+        margin-top: 21px;
+
+        button {
+            width: 36px;
+            height: 36px;
+            border-radius: 5px;
+            font: 500 14px / 24px Pretendard, sans-serif;
+        }
+
+        button[aria-current='page'] {
+            border-color: #0e3324;
+            background: #0e3324;
+        }
+
+        button:disabled {
+            opacity: .55;
+            cursor: default;
+        }
+    }
+}
+
+@media (width < 744px) {
+    .promotion-page {
+        width: calc(100% - 40px);
+        padding: 24px 0;
+
+        .community-breadcrumb {
+            margin-bottom: 20px;
+            font: 500 12px / 21px Pretendard, sans-serif;
+        }
+    }
+
+    .promotion-page__title {
+        margin-bottom: 23px;
+        padding-bottom: 14px;
+        border-color: #ddd;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 32px;
+    }
+
+    .promotion-page__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .promotion-card__image { aspect-ratio: 350 / 273; }
+
+    .promotion-card__meta {
+        margin-top: 11px;
+        padding: 0 0 6px;
+        border-color: #b19968;
+        font: 500 14px / 24px Pretendard, sans-serif;
+
+        time { color: #54565a; }
+    }
+
+    .promotion-card__heading {
+        align-items: flex-start;
+        margin-top: 11px;
+
+        .promotion-card__title {
+            overflow: visible;
+            white-space: normal;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 30px;
+        }
+
+        > span {
+            width: 39px;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 24px;
+        }
+    }
+
+    .promotion-page__pagination {
+        align-items: center;
+        min-height: 52px;
+        margin-top: 30px;
+        gap: 4px;
+
+        button {
+            width: 28px;
+            height: 28px;
+            border-radius: 5px;
+            font: 500 12px / 20px Pretendard, sans-serif;
+        }
+
+        button[aria-current='page'] {
+            border-color: #0e3324;
+            background: #0e3324;
+        }
+
+        button:disabled {
+            opacity: .55;
+            cursor: default;
+        }
+    }
+}
+
+@media (width > 1024px) {
+    .promotion-page__pagination .promotion-page__pagination-arrow { display: none; }
 }

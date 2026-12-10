@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ReviewVideoPlayer } from './ReviewVideoPlayer'
 import './scss/review-photo-modal.scss'
 
@@ -138,12 +139,12 @@ export const ReviewPhotoModal = ({ product, productImage, initialReview, onClose
           <div className="review-photo-details-intro">
             <header className="review-photo-product">
               {productImage && (
-                <div className="review-photo-product-thumbnail">
-                  <img src={productImage} alt="" />
+                <div className="review-photo-product-thumbnail" data-product-id={product.productId}>
+                  <img src={Number(product.productId) === 8139 ? "/images/search/8139.webp" : productImage} alt="" />
                 </div>
               )}
               <div>
-                <h2>{product.productName}</h2>
+                <h2><Link to={`/products/detail/${product.productId}`} onClick={onClose}>{product.productName}</Link></h2>
                 {review.option && <p>{review.option}</p>}
                 <p>{product.localPriceKrw.toLocaleString()}원 <span>리뷰 {product.reviews.length}</span></p>
               </div>

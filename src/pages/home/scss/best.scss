@@ -26,9 +26,9 @@
 
   &__title {
     margin: 0 0 30px;
-    font-size: 20px;
+    font-size: clamp(12px, 2.857px + .893vw, 20px);
     font-weight: 600;
-    line-height: 30px;
+    line-height: clamp(20px, 8.571px + 1.116vw, 30px);
     color: var(--color-neutral-medium-gray-1);
   }
 
@@ -36,18 +36,18 @@
     margin: 0 0 30px;
 
     font-family: 'Noto Serif KR', serif;
-    font-size: 56px;
+    font-size: clamp(32px, 4.571px + 2.679vw, 56px);
     font-weight: 600;
-    line-height: 80px;
+    line-height: clamp(40px, -5.714px + 4.464vw, 80px);
     color: var(--color-neutral-black);
     word-break: keep-all;
   }
 
   &__description {
     margin: 0;
-    font-size: 24px;
+    font-size: clamp(12px, -1.714px + 1.3393vw, 24px);
     font-weight: 400;
-    line-height: 40px;
+    line-height: clamp(24px, 5.714px + 1.786vw, 40px);
     color: var(--color-neutral-medium-gray-2);
     word-break: keep-all;
   }
@@ -64,7 +64,8 @@
     aspect-ratio: 1920 / 1364;
     container-type: inline-size;
 
-    margin: -250px auto 0;
+    --best-stage-offset: clamp(-250px, 29.64px - 14.565vw, -119.5px);
+    margin: var(--best-stage-offset) auto 0;
   }
 
   // ==============================
@@ -74,31 +75,62 @@
   &__viewer {
     position: absolute;
 
-    top: 25.88%;
+    top: calc(clamp(78px, 18.5714px + 5.80357vw, 130px) - var(--best-stage-offset));
     left: 36.15%;
 
     width: 27.60%;
     height: 52.79%;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--color-neutral-white);
+    perspective: 1400px;
     border-radius: 30px;
+  }
 
-    &.is-viewing {
-      background-color: #FBF8F2;
-      border: 5px solid #e8d8c2;
+  &__flip {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    transform-style: preserve-3d;
+    transition: transform 550ms ease;
+
+    .best__viewer.is-viewing & {
+      transform: rotateY(180deg);
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__featured,
+  &__viewer-face {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    backface-visibility: hidden;
     overflow: hidden;
+  }
+
+  &__viewer-face {
     box-sizing: border-box;
+    border: 5px solid #e8d8c2;
+    background-color: #FBF8F2;
+    transform: rotateY(180deg);
+  }
+
+  &__viewer-back {
+    position: absolute;
+    left: 5%;
+    bottom: 5%;
+    padding: 6px 10px;
+    border: 1px solid #e8d8c2;
+    border-radius: 6px;
+    background: #FBF8F2;
+    color: #54565a;
+    font: 500 clamp(12px, .8333cqw, 16px) / 1.5 Pretendard, sans-serif;
+    cursor: pointer;
   }
 
   &__featured {
-    position: absolute;
-    inset: 0;
     color: white;
     text-align: left;
 
@@ -478,7 +510,7 @@
   // 모바일 반응형
   // ==============================
 
-  @media (max-width: 767px) {
+  @media (width < 744px) {
     padding-top: 60px;
 
     &__title {
@@ -566,7 +598,7 @@
 // Best Seller 스크롤 펼침 애니메이션
 // =====================================
 
-@media (min-width: 768px) {
+@media (width >= 744px) {
   .best {
     &__stage {
       isolation: isolate;
