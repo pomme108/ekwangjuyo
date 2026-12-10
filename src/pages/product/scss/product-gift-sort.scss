@@ -11,7 +11,7 @@
     margin: 0;
     color: var(--color-neutral-black);
     font-size: var(--product-count-size, clamp(0.75rem, calc(0.625rem + 0.52vw), 1.25rem));
-    font-weight: $font-w-M-500;
+    font-weight: 500;
     line-height: 1.5;
     text-transform: lowercase;
     white-space: nowrap;
