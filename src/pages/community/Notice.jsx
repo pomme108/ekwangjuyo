@@ -1,3 +1,4 @@
+import { CommunityBreadcrumb } from './CommunityBreadcrumb'
 
 import { useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
@@ -19,6 +20,38 @@ export const Notice = () => {
 
   const searchInput = useRef(null)
   const itemsPerPage = 10
+
+  const tabDrag = useRef(null)
+
+  function startTabDrag(event) {
+    const tabs = event.currentTarget
+    if (event.pointerType !== 'mouse' || event.button !== 0 ||
+      !window.matchMedia('(width < 744px)').matches ||
+      tabs.scrollWidth <= tabs.clientWidth) return
+
+    tabDrag.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      scrollLeft: tabs.scrollLeft,
+    }
+  }
+
+  function moveTabDrag(event) {
+    const drag = tabDrag.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+
+    const tabs = event.currentTarget
+    const distance = event.clientX - drag.startX
+    if (!tabs.hasPointerCapture(event.pointerId)) {
+      if (Math.abs(distance) < 5) return
+      tabs.setPointerCapture(event.pointerId)
+    }
+    tabs.scrollLeft = drag.scrollLeft - distance
+  }
+
+  function stopTabDrag() {
+    tabDrag.current = null
+  }
 
   // 카테고리 및 검색 필터
   const filteredData = noticeData.filter((item) => {
@@ -81,19 +114,23 @@ export const Notice = () => {
     <section className={`notice-page${pageClass}`}>
 
       {/* 현재 페이지 위치 */}
-      <div className="notice-breadcrumb">
-        <Link to="/">홈</Link>
-        <span>/</span>
-        <span>게시판</span>
-        <span>/</span>
-        <strong>공지사항</strong>
-      </div>
+      <CommunityBreadcrumb current="공지사항" />
 
       {/* 페이지 제목 */}
       <h1 className="notice-title">공지사항</h1>
 
       {/* 카테고리 */}
-      <div className="notice-tabs">
+      <div
+        className="notice-tabs"
+        onPointerDown={startTabDrag}
+        onPointerMove={moveTabDrag}
+        onPointerUp={stopTabDrag}
+        onPointerCancel={stopTabDrag}
+        onLostPointerCapture={stopTabDrag}
+        onPointerLeave={event => {
+          if (!event.currentTarget.hasPointerCapture(event.pointerId)) stopTabDrag()
+        }}
+      >
         {noticeCategories.map((item) => (
           <button
             type="button"

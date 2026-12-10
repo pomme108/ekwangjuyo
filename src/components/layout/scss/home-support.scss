@@ -65,7 +65,7 @@
   box-shadow: 0 12px 36px rgb(0 0 0 / 16%);
 
   &[open] { display: flex; flex-direction: column; }
-  &::backdrop { background: transparent; }
+  &::backdrop { background: rgb(0 0 0 / 45%); }
 }
 .home-support__header {
   display: flex;
@@ -124,7 +124,7 @@
   border: 0;
   border-radius: 20px;
   background: var(--support-ivory);
-  height: min(760px, calc(100dvh - var(--support-bottom) - 72px));
+  height: min(var(--chat-height, 544px), 928px, calc(100dvh - var(--support-bottom) - 72px));
 }
 .home-support__header {
   background: transparent;
@@ -149,7 +149,7 @@
 .home-support__topics { display: flex; flex-wrap: wrap; gap: 12px 8px; margin: 20px 0; }
 .home-support__topics button {
   flex: 1 1 auto;
-  min-height: 50px;
+  min-height: 46px;
   padding: 8px 12px;
   background: white;
   border: 1px solid transparent;
@@ -163,7 +163,7 @@
 .home-support__compose input { border-color: #bacec9; border-radius: 8px; }
 .home-support__compose button { background: #0f452f; border-radius: 8px; }
 @media (max-width: 600px) {
-  .home-support__dialog { height: min(680px, calc(100dvh - var(--support-bottom) - 72px)); }
+  .home-support__dialog { height: min(var(--chat-height, 544px), 848px, calc(100dvh - var(--support-bottom) - 72px)); }
   .home-support__header { padding-inline: 18px 12px; h2 { font-size: 20px; } }
   .home-support__conversation, .home-support__compose { padding-inline: 16px; }
   .home-support__bubble { font-size: 16px; }
@@ -208,4 +208,35 @@
   font-size: 12px;
   line-height: 18px;
   color: #53665c;
+}
+
+/* 채널톡: 고정 문의 메뉴와 양쪽 대화 말풍선 꼬리 */
+.home-support__topics { flex: none; margin: 0 23px 12px; }
+.home-support__conversation { padding-top: 8px; padding-bottom: 20px; overscroll-behavior: contain; }
+.home-support__bubble { position: relative; }
+.home-support__bubble::after { content: ''; position: absolute; width: 25px; height: 25px; left: -10px; bottom: 0; background: #fdfbf6; clip-path: path('M 25 0 L 25 25 L 0 25 C 8 22 12 15 12 8 L 12 0 Z'); pointer-events: none; }
+.home-support__bubble--mine::after { left: auto; right: -10px; background: #0f452f; transform: scaleX(-1); }
+.home-support__exchange { gap: 16px; }
+.home-support__compose, .home-support__caption { flex: none; }
+@media (max-width: 600px) { .home-support__topics { margin-inline: 16px; } }
+@media (max-height: 520px) { .home-support__dialog { inset: 8px var(--support-edge) 8px auto; height: auto; } .home-support__header { padding-block: 8px; } .home-support__topics { gap: 6px 8px; margin-bottom: 6px; } }
+
+/* 제목을 위아래로 드래그해 높이 조절 */
+.home-support__header { position: relative; cursor: default; touch-action: none; user-select: none; }
+.home-support__header > .home-support__resize { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: grid; place-items: center; width: 80px; min-width: 80px; height: 24px; min-height: 24px; background: transparent; cursor: default; padding: 0; }
+.home-support__resize span { width: 32px; height: 4px; border-radius: 4px; background: #b5b0a1; }
+.home-support__header > button:not(.home-support__resize) { cursor: pointer; }
+
+
+/* Single continuous focus border inside the existing control bounds. */
+.home-support .home-support__compose input:focus {
+  outline: none;
+  border-color: #191c57;
+  box-shadow: inset 0 0 0 1px #191c57;
+}
+.home-support button:focus-visible {
+  outline-offset: -2px;
+}
+.home-support__compose button:focus-visible {
+  outline-color: #fff;
 }

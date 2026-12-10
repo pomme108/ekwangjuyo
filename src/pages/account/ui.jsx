@@ -1,8 +1,9 @@
 /* eslint-disable react-refresh/only-export-components */
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { onboardingRedirect, useAccount } from './AccountContext'
 import './scss/member-profile.scss'
+import '../product/scss/dinnerware-sets.scss' // 페이지 번호 버튼(.dinnerware-sets__pagination) 디자인 재사용
 import { money } from '../../service/sampleData'
 import { findProduct } from '../../service/accountProducts'
 
@@ -93,6 +94,101 @@ export function AccountTabs() {
         </MenuLink>
       ))}
     </nav>
+  )
+}
+
+// 접히는 상품 목록: limit개 + 다음 1개는 절반만(아래로 흐려짐) 보이고, 흐려진 곳 가운데 ··· 버튼으로 펼침 · ∧ 버튼으로 접음
+// 주문·결제의 주문 상품, 주문 완료 · 비회원 배송조회의 주문 상품에 같이 사용
+export function CollapsibleList({ items, limit = 3, as: Tag = 'ul', className = '', id, label, children }) {
+  const [open, setOpen] = useState(false)
+  const [layout, setLayout] = useState(null)
+  const listRef = useRef(null)
+  const toggleRef = useRef(null)
+  const collapsible = items.length > limit
+  const collapsed = collapsible && !open
+  useLayoutEffect(() => {
+    if (!collapsed) return setLayout(null)
+    const measure = () => {
+      const list = listRef.current, toggle = toggleRef.current, next = list?.children[limit]
+      if (!list || !toggle || !next) return
+      // 목록은 다음 항목의 절반까지 · 버튼은 목록 아래 원래 자리(부모 간격 포함)에서 흐려진 부분 안으로 올림
+      const height = list.clientTop + next.offsetTop + next.offsetHeight / 2
+      const space = toggle.offsetTop - (list.offsetTop + list.offsetHeight)
+      // 흐려지는 높이: 보이는 절반의 60% (항목이 커도 상품명 글씨까지 덮도록 항목 크기에 맞춤)
+      const fade = Math.round(next.offsetHeight / 2 * 0.6)
+      setLayout({ height, space, fade })
+    }
+    measure()
+    // 상품 사진이 늦게 뜨면 항목 높이가 바뀌므로, 화면 크기뿐 아니라 항목 크기가 바뀔 때마다 다시 계산
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null
+    if (observer) for (const child of listRef.current?.children ?? []) observer.observe(child)
+    window.addEventListener('resize', measure)
+    return () => { observer?.disconnect(); window.removeEventListener('resize', measure) }
+  }, [collapsed, limit, items.length])
+  return <>
+    <Tag ref={listRef} id={id} className={['account-collapsible', className, collapsed && 'is-collapsed'].filter(Boolean).join(' ')} style={collapsed && layout ? { maxHeight: layout.height, '--collapsible-fade': layout.fade + 'px' } : undefined}>
+      {(collapsed ? items.slice(0, limit + 1) : items).map(children)}
+    </Tag>
+    {collapsible && <div ref={toggleRef} className="account-more-toggle"
+      style={collapsed && layout ? { transform: `translateY(${-(layout.space + 31)}px)`, marginBottom: -(layout.space + 28) } : undefined}>
+      <button type="button" aria-expanded={open} aria-controls={id} aria-label={open ? label + ' 접기' : `${label} ${items.length - limit}개 더 보기`} onClick={() => setOpen(value => !value)}>
+        {open
+          ? <svg width="12" height="7" viewBox="0 0 12 7" aria-hidden="true"><path d="M1 6l5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          : <span aria-hidden="true">···</span>}
+      </button>
+    </div>}
+  </>
+}
+
+// 페이지 번호: 상품 목록과 같은 페이지 버튼 (최근 본 상품 · 나의 게시글 · 주문·배송 조회)
+export function Pagination({ page, pageCount, onChange, label }) {
+  if (pageCount <= 1) return null
+  return (
+    <nav className="dinnerware-sets__pagination" aria-label={label + ' 페이지 이동'}>
+      <button type="button" aria-label="이전 페이지" disabled={page === 1} onClick={() => onChange(page - 1)}>‹</button>
+      {Array.from({ length: pageCount }, (_, index) => (
+        <button key={index + 1} type="button" aria-current={page === index + 1 ? 'page' : undefined} onClick={() => onChange(index + 1)}>
+          {index + 1}
+        </button>
+      ))}
+      <button type="button" aria-label="다음 페이지" disabled={page === pageCount} onClick={() => onChange(page + 1)}>›</button>
+    </nav>
+  )
+}
+
+// 요약 박스: 마이페이지 첫 줄(쿠폰 · 적립금 · 찜한 상품)과 쿠폰·적립금 페이지 보유 현황에 같이 사용
+// 제목은 왼쪽 위, 수량·금액은 가운데 / to가 있으면 링크
+export function SummaryBar({ items }) {
+  return (
+    <div className="account-summary">
+      {items.map(({ label, value, to }) =>
+        to ? <Link key={label} to={to}>{label}<strong>{value}</strong></Link>
+          : <div key={label}>{label}<strong>{value}</strong></div>,
+      )}
+    </div>
+  )
+}
+
+// 복사 버튼: 누르면 text를 클립보드에 복사하고 잠깐 '복사됨'으로 바뀜
+export function CopyButton({ text, className = '', label = '복사', children }) {
+  const [copied, setCopied] = useState(false)
+  const timer = useRef(null)
+  useEffect(() => () => clearTimeout(timer.current), [])
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      clearTimeout(timer.current)
+      timer.current = setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setCopied(false)
+    }
+  }
+  return (
+    <button type="button" className={className} onClick={copy} aria-label={`${text} 복사`}>
+      {children}
+      <span className="account-copy__state" aria-live="polite">{copied ? '복사됨' : label}</span>
+    </button>
   )
 }
 
@@ -318,7 +414,20 @@ export const requestOptions = {
   ],
 }
 
+// 주문일로부터 2개월이 지나면 반품 · 교환 신청 불가 (주문취소 · 배송취소는 그대로)
+export const requestLimitMonths = 2
+export function requestOptionsFor(order) {
+  const options = requestOptions[order?.status] ?? []
+  const [y, m, d] = String(order?.date ?? '').split('.').map(Number)
+  const limit = new Date(y, m - 1 + requestLimitMonths, d)
+  const expired = !Number.isNaN(limit.getTime()) && new Date() >= limit
+  return expired ? options.filter(([type]) => type !== '반품' && type !== '교환') : options
+}
+
 export const requestLabels = { 주문취소: '주문취소', 반품: '반품 신청', 취소: '배송취소 신청', 교환: '교환 신청' }
+
+// 주문취소 · 배송취소 · 반품 신청 버튼은 붉은 글씨
+export const dangerRequestTypes = new Set(['주문취소', '취소', '반품'])
 
 export const requestsPath = '/mypage/requests'
 

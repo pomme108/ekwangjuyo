@@ -1,5 +1,8 @@
+import { CommunityBreadcrumb } from './CommunityBreadcrumb'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
+import { ReviewProductDetail } from './ReviewProductDetail'
+import reviewData from './review-data.json'
 import { ReviewNav } from './ReviewNav'
 import { ReviewProduct } from './ReviewProduct'
 import { ReviewPhoto} from './ReviewPhoto'
@@ -7,6 +10,9 @@ import { ReviewList } from './ReviewList'
 import './scss/review.scss'
 
 export const Review = () => {
+  const [params] = useSearchParams()
+  const productId = params.get('product')
+  const product = productId && reviewData.products.find(item => String(item.productId) === productId)
   const [activeTab, setActiveTab] = useState('product')
   const [selectedReview, setSelectedReview] = useState(null)
 
@@ -15,15 +21,11 @@ export const Review = () => {
     setActiveTab('board')
   }
 
+  if (product) return <ReviewProductDetail key={productId} product={product} />
+
   return (
     <section className="community-review">
-      <div className="review-breadcrumb">
-        <Link to="/">홈</Link>
-        <span>/</span>
-        <span>커뮤니티</span>
-        <span>/</span>
-        <span>구매후기</span>
-      </div>
+      <CommunityBreadcrumb current="상품리뷰" />
 
       <h1 className="review-title">구매후기</h1>
 

@@ -95,6 +95,7 @@ const bestItems = [
     label: '작은 각호',
     featuredImage: 'small-vase.png',
     featuredStyle: 'vase',
+    model: 'small-vase.glb',
     description: '곡선과 단정한 각이 어우러진 형태로, 꽃을 꽂거나 공간을 장식하는 오브제로 활용할 수 있는 작은 항아리.',
     price: '45,000원',
     image: 'small-vase.png',
@@ -156,10 +157,10 @@ const ProgressiveProduct = ({ model, isActive }) => {
   const [loadDetail, setLoadDetail] = useState(false)
   const [showDetail, setShowDetail] = useState(false)
   useEffect(() => {
-    if (!isActive || loadDetail) return
+    if (!isActive || loadDetail || previewModel(model) === model) return
     const timer = window.setTimeout(() => setLoadDetail(true), 150)
     return () => window.clearTimeout(timer)
-  }, [isActive, loadDetail])
+  }, [isActive, loadDetail, model])
 
   const showFullModel = useCallback(() => setShowDetail(true), [])
 
@@ -382,7 +383,7 @@ export const Best = () => {
 
     // 모바일 및 모션 감소 설정
     if (
-      window.matchMedia('(max-width: 767px)').matches ||
+      window.matchMedia('(width < 744px)').matches ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
       setIsExpanded(true)
@@ -453,44 +454,54 @@ export const Best = () => {
           style={activeItem ? undefined : { viewTransitionName: `best-${featuredCard.rank ? 'rank-' + featuredCard.rank : 'product-' + featuredCard.id}` }}
         >
 
-          {(isViewerReady || activeItem) && (
-            <div
-              className="best__canvas"
-              inert={!activeItem}
-              onPointerMove={showRotationGuide ? (event) => {
-                if (event.buttons & 1) setShowRotationGuide(false)
-              } : undefined}
-            >
-              <ProductViewer model={activeItem?.model ?? preparedModel ?? featuredCard.model} isActive={Boolean(activeItem)} />
-            </div>
-          )}
-
-          {activeItem ? (
-            <>
-              <div className="best__viewer-info">
-                <p className="best__viewer-name">{activeItem.label ?? activeItem.name}</p>
-                <p className="best__viewer-guide">360도 회전해보세요</p>
-              </div>
-
-              {showRotationGuide && (
-                <div className="best__viewer-rotation" aria-hidden="true">
-                  <img src="/images/main/best/viewer-rotation-arrows.svg" alt="" />
-                  <img src="/images/main/best/viewer-rotation-label.svg" alt="" />
+          <div className="best__flip">
+            <div className="best__viewer-face" inert={!activeItem}>
+              {(isViewerReady || activeItem) && (
+                <div
+                  className="best__canvas"
+                  onPointerMove={showRotationGuide ? (event) => {
+                    if (event.buttons & 1) setShowRotationGuide(false)
+                  } : undefined}
+                >
+                  <ProductViewer model={activeItem?.model ?? preparedModel ?? featuredCard.model} isActive={Boolean(activeItem)} />
                 </div>
               )}
 
-              <Link
-                className="best__viewer-detail"
-                to={`/products/detail/${activeItem.productId}`}
-                aria-label={`${activeItem.name} 상품 상세 보기`}
-              >
-                <img src="/images/main/best/viewer-detail.svg" alt="" />
-                Detail View
-              </Link>
-            </>
-          ) : (
+              {activeItem && (
+                <>
+                  <div className="best__viewer-info">
+                    <p className="best__viewer-name">{activeItem.label ?? activeItem.name}</p>
+                    <p className="best__viewer-guide">360도 회전해보세요</p>
+                  </div>
 
-            <div className={`best__featured best__featured--${featuredCard.featuredStyle ?? featuredCard.rank}`}>
+                  {showRotationGuide && (
+                    <div className="best__viewer-rotation" aria-hidden="true">
+                      <img src="/images/main/best/viewer-rotation-arrows.svg" alt="" />
+                      <img src="/images/main/best/viewer-rotation-label.svg" alt="" />
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    className="best__viewer-back"
+                    onClick={() => setActiveItem(null)}
+                    aria-label="상품 사진으로 돌아가기"
+                  >
+                    사진 보기
+                  </button>
+
+                  <Link
+                    className="best__viewer-detail"
+                    to={`/products/detail/${activeItem.productId}`}
+                    aria-label={`${activeItem.name} 상품 상세 보기`}
+                  >
+                    <img src="/images/main/best/viewer-detail.svg" alt="" />
+                    Detail View
+                  </Link>
+                </>
+              )}
+            </div>
+            <div inert={Boolean(activeItem)} className={`best__featured best__featured--${featuredCard.featuredStyle ?? featuredCard.rank}`}>
               <img className="best__featured-image" src={`/images/main/best/${featuredCard.featuredImage}`} alt="" />
               <div className="best__featured-info">
                 {featuredCard.rank && <span className="best__rank">Best {featuredCard.rank}</span>}
@@ -517,7 +528,7 @@ export const Best = () => {
                 </Link>
               )}
             </div>
-          )}
+          </div>
 
         </div>
 

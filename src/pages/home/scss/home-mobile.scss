@@ -1,0 +1,277 @@
+@media (width < 744px) {
+  .main-hero {
+    height: clamp(500px, 139vw, 620px);
+
+    &__controls {
+      width: min(324px, calc(100% - 32px));
+      height: 57.323px;
+      bottom: 18.677px;
+
+      .story-timeline__chapters,
+      .story-timeline__track {
+        left: 14.62%;
+        width: 70.76%;
+      }
+
+      .story-timeline__track { top: 20.56px; height: 0.935px; }
+      .story-timeline__dot { top: 20.87px; width: 4.362px; height: 4.362px; }
+
+      .story-timeline__chapter button {
+        top: 0;
+        padding: 0 10px 14px;
+        font: 500 10px / 12px Pretendard, sans-serif;
+      }
+
+      .play-toggle,
+      .sound-toggle {
+        top: 34.89px;
+        width: 22.431px;
+        height: 22.431px;
+      }
+
+      .play-toggle {
+        display: grid;
+        place-items: center;
+        left: 50%;
+        transform: translateX(-50%);
+
+        img { width: auto; height: 13.708px; }
+      }
+
+      .sound-toggle {
+        right: 11.15%;
+        background-size: 13.708px;
+
+        &[data-muted='true']::after { inset-inline: 4px; }
+      }
+    }
+  }
+
+  .brand-story {
+    padding-top: 63px;
+
+    &__content { gap: 20px; }
+    &__header { gap: 16px; }
+    &__header .story-title { font-size: 12px; line-height: 20px; }
+    &__heading { font-size: 32px; line-height: 40px; }
+    &__description br { display: none; }
+    &__link { gap: 16px; font-size: 14px; line-height: 24px; }
+    &__image { aspect-ratio: 350 / 263; }
+  }
+
+  .brand-timeline {
+    padding-top: 60px;
+
+    &__title { min-height: 30px; margin-bottom: 16px; font-size: 20px; line-height: 30px; }
+    &__group { gap: 20px; padding-right: 20px; }
+    &__item { width: 120px; gap: 8px; }
+    &__image { width: 120px; height: 120px; margin: 0; transform: none; }
+    &__name, &__year { line-height: 24px; }
+  }
+
+  .design-story {
+    &__header { gap: 8px; margin-bottom: 32px; }
+    &__header .story-title { font-size: 12px; line-height: 20px; }
+    &__heading { font-size: 24px; line-height: 32px; }
+    &__description { margin-top: 8px; font-size: 12px; line-height: 20px; }
+    &__tabs { gap: 8px; margin-bottom: 16px; padding-bottom: 8px; }
+    &__tab { font-size: 14px; line-height: 24px; padding: 4px 12px; }
+    &__content { gap: 16px; }
+    &__main-image { aspect-ratio: 349 / 260; }
+    &__detail { gap: 16px; }
+    &__text { gap: 8px; }
+    &__series, &__summary { font-size: 14px; line-height: 24px; }
+    &__subtitle { font-size: 20px; line-height: 30px; }
+    &__more { gap: 16px; font-size: 14px; line-height: 24px; }
+  }
+
+  .best {
+    margin-top: 80px;
+    padding-top: 0;
+
+    &__title { margin-bottom: 8px; font-size: 12px; line-height: 20px; }
+    &__heading { margin-bottom: 16px; font-size: 24px; line-height: 32px; }
+    &__description { font-size: 12px; line-height: 20px; }
+    &__stage { display: block; width: calc(100% - 20px); max-width: 540px; aspect-ratio: 370 / 453; margin-top: 7px; }
+    &__viewer {
+      position: absolute;
+      z-index: 2;
+      top: 27.48%;
+      left: 28.1%;
+      width: 43%;
+      height: 47.57%;
+      aspect-ratio: auto;
+      margin: 0;
+      border-radius: 8px;
+    }
+
+    &__item {
+      position: absolute;
+      inset: var(--card-top) auto auto var(--card-left);
+      width: var(--card-width);
+      height: var(--card-height);
+      border-radius: 5px;
+    }
+
+    &__item--1 { --card-top: 7.5%; --card-left: 5.7%; --card-width: 27.8%; --card-height: 14.6%; }
+    &__item--2 { --card-top: 0%; --card-left: 67.8%; --card-width: 23.5%; --card-height: 22%; }
+    &__item--3 { --card-top: 44.8%; --card-left: 0%; --card-width: 25.4%; --card-height: 23.9%; }
+    &__item--4 { --card-top: 35.5%; --card-left: 74%; --card-width: 25%; --card-height: 18.7%; }
+    &__item--5 { --card-top: 79.7%; --card-left: 3.2%; --card-width: 27.6%; --card-height: 20.3%; }
+    &__item--6 { --card-top: 76.8%; --card-left: 71.6%; --card-width: 25.1%; --card-height: 23.2%; }
+
+    &__featured-info { max-width: 68%; }
+    &__featured-description { display: none; }
+    &__featured-3d, &__viewer-detail { font-size: 9px; width: auto; }
+    &__viewer-back { font-size: 10px; padding: 3px 4px; }
+  }
+
+  .gift {
+    padding: 56px 0 31px;
+    background-color: #e8f0ec;
+
+    &__inner,
+    &__content,
+    &__header { gap: 24px; }
+
+    &__content { display: grid; grid-template-columns: minmax(0, 1fr); }
+    &__detail { display: contents; }
+    &__header { grid-row: 1; flex-direction: column; align-items: flex-start; }
+    &__text { gap: 8px; }
+    &__heading { font-size: 24px; line-height: 32px; }
+    &__description { font-size: 14px; font-weight: 500; line-height: 24px; }
+    &__more { font-size: 16px; line-height: 24px; color: #111; }
+
+    &__banner { width: 100%; aspect-ratio: 350.116 / 240.378; }
+    &__logo { top: 2.89%; right: 3.53%; width: 17.37%; }
+    &__banner-text { bottom: 0; gap: 3.5px; padding: 5.6px 11.15px; }
+    &__banner-label { font-size: 10px; line-height: 14px; }
+    &__banner-heading { font-size: 17px; font-weight: 500; line-height: 26px; }
+
+    &__products { gap: 12px; }
+    &__product { gap: 10px; }
+    &__product-image {
+      aspect-ratio: 169 / 155;
+
+      img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    }
+    &__product-name { color: #0e3324; font-size: 14px; font-weight: 500; line-height: 24px; }
+
+    &__services {
+      min-height: 47px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 3px 8px;
+      border-top-width: 0.8px;
+    }
+    &__service {
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 20px;
+
+      img { width: 13px; height: 13px; }
+
+      &:first-child {
+        width: auto;
+        padding: 5px clamp(8px, 8vw, 34px) 5px clamp(0px, 2vw, 12px);
+        border-right: 0.8px solid var(--color-celadon-300);
+      }
+    }
+  }
+
+  .promotion-banner {
+    &__inner { min-height: 0; }
+    &__content { order: -1; gap: 16px; padding: 0 0 16px; }
+    &__title { font-size: 24px; line-height: 32px; }
+    &__discount { font-size: 16px; line-height: 24px; }
+    &__image { aspect-ratio: 350 / 230; }
+    &__pagination { margin-top: 16px; }
+  }
+
+  .my-table {
+    height: 500px;
+
+    &__content { bottom: 32px; gap: 20px; }
+    &__text { gap: 8px; }
+    &__title { font-size: 24px; line-height: 32px; }
+    &__description { font-size: 14px; line-height: 24px; }
+  }
+
+  .review {
+    &__heading { gap: 8px; }
+    &__title { font-size: 24px; line-height: 32px; }
+    &__description { font-size: 12px; line-height: 20px; }
+    &__more { width: fit-content; justify-content: flex-start; gap: 16px; margin-top: 16px; }
+    &__gallery { width: calc(100% - 20px); margin-inline: 20px 0; padding-top: 20px; }
+    &__slider { --review-card-gap: 6px; grid-auto-columns: clamp(196px, 55vw, 240px); }
+    &__progress { margin-top: 24px; }
+  }
+
+  .sns {
+    &__heading {
+      margin-bottom: 24px;
+      h2 { font-size: 24px; line-height: 32px; }
+      p { margin-top: 8px; font-size: 12px; line-height: 20px; }
+    }
+
+    &__grid { gap: 14px; }
+  }
+
+  .brand-story {
+    &__content { gap: 32px; }
+    &__description br { display: initial; }
+  }
+
+  .design-story {
+    &__header { gap: 16px; margin-bottom: 24px; }
+    &__description { margin-top: 0; }
+    &__tabs { gap: 6.4px; margin-bottom: 12px; padding-bottom: 10.667px; }
+    &__tab { font-weight: 500; padding: 6.4px 12.8px; }
+    &__main-image { aspect-ratio: 350 / 245; }
+    &__detail { gap: 4px; }
+    &__text { gap: 16px; }
+    &__summary { max-width: 313px; font-weight: 500; }
+    &__subtitle { font-size: 16px; line-height: 24px; }
+    &__products { justify-content: center; gap: 12px; padding-inline: 28px; }
+    &__product {
+      flex: 0 1 135px;
+      gap: 7px;
+
+      span { font-size: 12px; line-height: 22px; }
+    }
+    &__next { right: -8px; }
+    .design-story__previous {
+      display: flex;
+      right: auto;
+      left: -8px;
+
+      img { transform: none; }
+    }
+    &__heritage-catalog { display: none; }
+  }
+
+
+  .promotion-banner {
+    &__inner { gap: 20px; }
+    &__content { order: 0; gap: 20px; padding: 0; }
+  }
+
+  .my-table {
+    &__content { bottom: 49px; gap: 18px; }
+    &__button { height: 39px; font-size: 12px; }
+  }
+
+  .review {
+    &__more { margin-top: 24px; font-size: 15px; }
+    &__gallery { padding-top: 24px; }
+    &__card { aspect-ratio: 214.346 / 293.066; }
+  }
+
+  .sns {
+    &__grid { gap: 20px 14px; }
+    &__item:nth-child(-n + 2) { grid-column: 1 / -1; }
+    &__item:nth-child(n + 5) { display: none; }
+  }
+}

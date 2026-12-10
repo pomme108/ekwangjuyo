@@ -8,6 +8,8 @@ import PromotionBanner from './PromotionBanner'
 import MyTable from './MyTable'
 import Review from './Review'
 import SNS from './SNS'
+import './scss/home-tablet.scss'
+import './scss/home-mobile.scss'
 
 export const Home = () => {
   return (

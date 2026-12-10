@@ -59,7 +59,7 @@ export const BrandStory = () => {
           </p>
 
           <a
-            href="/brand/history"
+            href="/brand"
             className="brand-story__link"
           >
             <RollingText>History</RollingText>

@@ -1,4 +1,4 @@
-import { Action, Field, Page, ProductPhoto, myCrumbs, productLink } from './ui'
+import { Action, Field, Page, Pagination, ProductPhoto, myCrumbs, productLink } from './ui'
 import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -89,6 +89,8 @@ export function AccountActivity({ kind }) {
     return () => window.clearTimeout(timer)
   }, [notice])
   const posts = kind === 'posts'
+  const [pages, setPages] = useState({})
+  const listRef = useRef(null)
   // 구매한 상품: 취소·반품하지 않은 주문의 상품 전부 (최근 주문 순, 같은 상품은 한 번만)
   const purchased = [...new Map(orders
     .filter(order => !order.cancelled && !['취소', '반품'].includes(order.request?.type))
@@ -97,6 +99,14 @@ export function AccountActivity({ kind }) {
   const items = posts
     ? postList
     : recentProducts.map(findProduct).filter(Boolean)
+  const pageSize = posts ? 4 : 12
+  const pageCount = Math.max(1, Math.ceil(items.length / pageSize))
+  const currentPage = Math.min(pages[kind] || 1, pageCount)
+  const visibleItems = items.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+  function changePage(next) {
+    setPages(previous => ({ ...previous, [kind]: next }))
+    listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
   function toggleWishlist(product) {
     const saved = wishlist.includes(product.id)
     setWishlist(previous => previous.includes(product.id)
@@ -148,6 +158,7 @@ export function AccountActivity({ kind }) {
       } else {
         const post = { id: crypto.randomUUID(), ...fields, createdAt: new Date().toISOString() }
         setPosts(items => [post, ...items])
+        setPages(previous => ({ ...previous, [kind]: 1 }))
       }
     } catch {
       // 브라우저 저장 공간이 가득 찬 경우 (사진이 많을 때)
@@ -230,8 +241,9 @@ export function AccountActivity({ kind }) {
         document.body,
       )}
       {items.length ? (
-        <ul className="account-activity-list">
-          {items.map((item) => {
+        <>
+        <ul className="account-activity-list" ref={listRef}>
+          {visibleItems.map((item) => {
             const product = posts && (purchased.find(product => product.id === item.productId) ?? findProduct(item.productId))
             const rating = Math.min(5, Math.max(0, Math.trunc(Number(item.rating) || 0)))
             return (
@@ -311,6 +323,8 @@ export function AccountActivity({ kind }) {
             </li>
           )})}
         </ul>
+        <Pagination page={currentPage} pageCount={pageCount} onChange={changePage} label={title} />
+        </>
       ) : (
         <p className="account-empty account-activity-empty">{posts ? '작성한 게시글이 없습니다.' : '최근 본 상품이 없습니다.'}</p>
       )}

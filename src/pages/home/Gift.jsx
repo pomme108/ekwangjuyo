@@ -7,14 +7,14 @@ const giftItems = [
     id: 1,
     name: '결혼 선물',
     image: 'wedding.png',
-    path: '/products?gift=wedding',
+    path: '/products/gift?purpose=%EA%B2%B0%ED%98%BC',
     type: 'wedding',
   },
   {
     id: 2,
     name: '집들이 선물',
     image: 'housewarming.png',
-    path: '/products?gift=housewarming',
+    path: '/products/gift?purpose=%EC%A7%91%EB%93%A4%EC%9D%B4',
     type: 'housewarming',
   },
 ]
@@ -30,13 +30,13 @@ const giftServices = [
     id: 2,
     name: '포장 안내',
     icon: 'gift-package.svg',
-    path: '/package',
+    path: '/community/faq?question=gift-wrapping',
   },
   {
     id: 3,
     name: '배송 안내',
     icon: 'gift-delivery.svg',
-    path: '/delivery',
+    path: '/community/faq?question=delivery-time',
   },
 ]
 
@@ -50,7 +50,7 @@ export const Gift = () => {
 
           {/* 왼쪽 메인 선물 이미지 */}
           <Link
-            to="/products?category=gift"
+            to="/products/gift"
             className="gift__banner"
           >
             <img
@@ -97,7 +97,7 @@ export const Gift = () => {
               </div>
 
               <Link
-                to="/products?category=gift"
+                to="/products/gift"
                 className="gift__more"
               >
                 <RollingText>선물 고르기</RollingText>

@@ -102,6 +102,8 @@
     form { display: grid; gap: 16px; }
     form > input { width: 100%; min-width: 0; height: 56px; padding: 0 13px; border: 1px solid var(--account-line); border-radius: 8px; font-size: 16px; }
     form > .account-action { margin-top: 8px; font-size: 20px; }
+    // 주문번호 찾기: 마지막 입력칸과 조회 버튼 사이 (폼 간격 16을 그대로 씀)
+    form > .account-auth__links { margin-top: 0; }
     .guest-signup { display: flex; width: 100%; margin-top: 16px; font-size: 20px; color: #111; }
     .guest-hint { margin-top: 24px; font-size: 12px; color: var(--account-muted); }
   }
@@ -211,7 +213,7 @@
   .guest-signup, .signup-address .account-action { height: 56px; min-height: 56px; }
 }
 
-// Keep the desktop underline navigation and centered auth headings at every breakpoint.
+// 로그인·회원가입 탭 밑줄과 가운데 제목은 모든 해상도에서 PC와 같게
 .account-auth__tabs {
   gap: 0;
   a {
@@ -244,10 +246,60 @@
 @media (min-width: 1201px) {
   .account-auth--signup > h1 { font-size: 32px; line-height: 40px; }
 }
-// Match detailed-product responsive margins without changing the desktop form.
+// 태블릿·모바일 좌우 여백은 상품 상세와 같게 (PC 폼은 그대로)
 @media (min-width: 801px) and (max-width: 1200px) {
   .account-auth { padding-inline: clamp(48px, 7.8125vw, 80px); }
 }
 @media (max-width: 800px) {
   .account-auth { padding-inline: clamp(20px, 9.23vw, 36px); }
+}
+
+/* 비회원 주문번호 찾기 · 주문별 상품 목록 */
+.guest-number-results { margin-top: 32px; text-align: left; }
+.guest-number-results h2 { font-size: 18px; font-weight: 600; margin: 0 0 16px; }
+.guest-number-results > ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--account-line); }
+.guest-number-results > ul > li { padding: 16px 0; border-bottom: 1px solid var(--account-line); }
+.guest-number-results small { color: var(--account-muted); font-size: 12px; }
+.guest-number-products { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 4px; font-size: 14px; overflow-wrap: anywhere; }
+.guest-number-code { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; min-width: 0; padding: 10px 12px; background: #f8f6f0; color: var(--account-ink); font-size: 14px; text-align: left; cursor: pointer; }
+.guest-number-code strong { overflow-wrap: anywhere; min-width: 0; }
+.guest-number-code > span:last-child { margin-left: auto; }
+.guest-number-code:hover strong { text-decoration: underline; }
+
+// ── 태블릿·모바일: 피그마 반응형 기준 (로그인 · 회원가입 · 비회원 배송조회) ──
+// 큰 버튼 48px · 글씨 18px Medium / 입력칸·라벨 14px / 간편 로그인 14px SemiBold
+@media (max-width: 1200px) {
+  .account-auth {
+    form > .account-action,
+    .guest-signup,
+    .signup-address .account-action { height: 48px; min-height: 48px; font-size: 18px; font-weight: 500; }
+    .account-field > span { font-size: 14px; }
+    .account-field input,
+    &--guest form > input,
+    .signup-field input:not([type='radio']):not([type='checkbox']),
+    .signup-field select { font-size: 14px; }
+    .account-auth__social .account-action { font-size: 14px; font-weight: 600; }
+    .account-auth__links > * { font-size: 14px; }
+    .account-auth__links a { font-size: 14px; font-weight: 600; }
+    &--guest form > .account-auth__links button { font-weight: 500; }
+  }
+  .account-auth--signup {
+    .signup-field, .signup-section .account-field { font-size: 14px; }
+    .signup-social .account-action { font-weight: 600; }
+    .signup-social .account-auth__naver b { font-weight: 700; }
+    .signup-address { align-items: center; }
+    .signup-agreements > .account-check { font-size: 14px; }
+    .signup-agreement .account-check, .signup-agreement > a, .signup-agreement > button { font-size: 14px; }
+    .signup-section h2 span { font-size: inherit; font-weight: inherit; }
+  }
+}
+@media (min-width: 801px) and (max-width: 1200px) {
+  .account-auth__card, .account-auth > h1 { width: min(100%, 424px); }
+  .account-auth--login, .account-auth--guest, .account-auth--signup {
+    > h1 { font-size: 32px; font-weight: 700; line-height: 40px; }
+  }
+}
+@media (max-width: 800px) {
+  .account-auth--signup .signup-section h2,
+  .account-auth--signup .signup-section h2 span { font-size: 18px; font-weight: 700; }
 }
