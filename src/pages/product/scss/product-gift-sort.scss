@@ -1,5 +1,7 @@
 @use './product-spacing';
- .product-gift-sort {
+@use '../../../scss/variables' as vars;
+
+.product-gift-sort {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -7,27 +9,39 @@
   margin: clamp(20px, 2vw, 33px) 0;
   font-size: clamp(0.75rem, .85vw, 1rem);
   min-width: 0;
+
   &__count {
     margin: 0;
     color: var(--color-neutral-black);
     font-size: var(--product-count-size, clamp(0.75rem, calc(0.625rem + 0.52vw), 1.25rem));
-    font-weight: 500;
+    font-weight: vars.$font-w-M-500;
     line-height: 1.5;
     text-transform: lowercase;
     white-space: nowrap;
+
     span {
       color: var(--color-ivory-gold-400);
-      font-weight: $font-w-B-700;
+      font-weight: vars.$font-w-B-700;
     }
   }
+
   &__options {
     display: flex;
     gap: clamp(8px, 1.5vw, 30px);
     min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
-    button { font: inherit; white-space: nowrap; color: #54565a; padding: 0;
-      &[aria-pressed='true'] { color: var(--color-neutral-black); font-weight: $font-w-SB-600; }
+
+    button {
+      font: inherit;
+      white-space: nowrap;
+      color: #54565a;
+      padding: 0;
+
+      &[aria-pressed='true'] {
+        color: var(--color-neutral-black);
+        font-weight: vars.$font-w-SB-600;
+      }
     }
   }
 }
