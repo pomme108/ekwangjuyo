@@ -14,25 +14,9 @@ export function SearchPanel({ open, onClose, english }) {
   const searchLabel = english ? 'Search' : '검색'
   const closeLabel = english ? 'Close search' : '검색 닫기'
 
-  // 배경에서 누르기 시작한 경우에만 닫기 (챗봇 배경 클릭 닫기와 동일한 방식)
-  const backdropPress = useRef(false)
-
   useEffect(() => {
     if (open) field.current?.focus({ preventScroll: true })
   }, [open])
-
-  // ESC 키로 검색창 닫기 (챗봇 등 다른 모달이 열려 있으면 그쪽이 먼저 닫힘)
-  useEffect(() => {
-    if (!open) return
-
-    function escape(event) {
-      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
-      onClose()
-    }
-
-    document.addEventListener('keydown', escape)
-    return () => document.removeEventListener('keydown', escape)
-  }, [open, onClose])
 
   function search(value) {
     const term = value.trim()
@@ -47,17 +31,6 @@ export function SearchPanel({ open, onClose, english }) {
   if (!open) return null
 
   return (
-    <>
-    {/* 검색창 배경 오버레이 (누르면 검색창 닫힘) */}
-    <div
-      className="site-search-backdrop"
-      aria-hidden="true"
-      onPointerDown={event => { backdropPress.current = event.target === event.currentTarget }}
-      onClick={event => {
-        if (backdropPress.current && event.target === event.currentTarget) onClose()
-        backdropPress.current = false
-      }}
-    />
     <section id="site-search-panel" className="site-search-dropdown" aria-label={english ? 'Search' : '전체 검색'}>
       <div className="site-search__panel">
         <div className="site-search__inner">
@@ -97,6 +70,5 @@ export function SearchPanel({ open, onClose, english }) {
 
       </div>
     </section>
-    </>
   )
 }
