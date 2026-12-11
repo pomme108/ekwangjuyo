@@ -20,6 +20,7 @@ import {
 import { flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
 
+import { StoryIntro } from './StoryTitle'
 import './scss/best.scss'
 
 // ==============================
@@ -427,7 +428,7 @@ export const Best = () => {
     >
 
       {/* 상단 타이틀 */}
-      <div className="best__header">
+      <StoryIntro className="best__header">
 
         <h2 className="best__title">
           Best Seller
@@ -443,7 +444,7 @@ export const Best = () => {
           광주요의 그릇을 만나보세요.
         </p>
 
-      </div>
+      </StoryIntro>
 
       {/* 상품 이미지 및 3D 뷰어 영역 */}
       <div

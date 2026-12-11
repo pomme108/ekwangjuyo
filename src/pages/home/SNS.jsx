@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { getInstagramPosts } from '../../service/instagramService';
 
+import { StoryIntro } from './StoryTitle';
 import './scss/sns.scss';
 
 // Snapshot of the Instagram feed embedded on the official Kwangjuyo shop.
@@ -67,13 +68,13 @@ function SNS() {
       <div className="sns__inner">
 
         {/* 타이틀 */}
-        <div className="sns__heading">
+        <StoryIntro className="sns__heading">
           <h2>당신의 식탁, 당신의 이야기</h2>
 
           <p>
             손끝으로 고유함을 빚는 창작자와 제작자의 이야기
           </p>
-        </div>
+        </StoryIntro>
 
         <div
           ref={gridRef}
