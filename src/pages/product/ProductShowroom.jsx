@@ -1,6 +1,7 @@
-import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { Component, Suspense, useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from 'react'
+import { Canvas, createRoot as createThreeRoot, events as threeEvents, extend, useThree } from '@react-three/fiber'
 import { Html, OrbitControls, useGLTF, useTexture } from '@react-three/drei'
+import * as THREE from 'three'
 import { Box3, Plane, Vector3 } from 'three'
 import models from '../../json/showroom-models.json'
 import { getShowroomProduct } from './showroom-links'
@@ -174,12 +175,88 @@ function PhotoTablecloth({ scene, image, onClothStatus }) {
   return <primitive object={cloth?.scene ?? scene} />
 }
 
+extend(THREE)
+
+// The modal already measures its visible stage. Pass that size directly to R3F.
+function PopupTableCanvas({ size, frameloop, onPointerMissed, onStatus, children }) {
+  const canvas = useRef(null)
+  const root = useRef(null)
+
+  useInsertionEffect(() => () => {
+    root.current?.unmount()
+    root.current = null
+  }, [])
+
+  useEffect(() => {
+    if (!size || !canvas.current) return
+    root.current ??= createThreeRoot(canvas.current)
+    const renderer = root.current
+    let active = true
+
+    renderer.configure({
+      size: { ...size, top: 0, left: 0 },
+      camera,
+      dpr: [1, 1.25],
+      frameloop,
+      events: threeEvents,
+      onPointerMissed,
+    }).then(() => {
+      if (!active) return
+      renderer.render(<SceneBoundary fallback={<TableUnavailable onStatus={onStatus} />}
+        onError={error => console.error('Table styling scene:', error)}>
+        {children}
+      </SceneBoundary>)
+    }).catch(error => {
+      if (!active) return
+      console.error('Table styling renderer:', error)
+      onStatus('error')
+    })
+
+    return () => { active = false }
+  }, [size, frameloop, onPointerMissed, onStatus, children])
+
+  return <canvas ref={canvas} style={{ position: 'absolute', inset: 0, display: 'block' }} />
+}
+
+function TableFrameStatus({ onStatus, status }) {
+  const getSceneState = useThree(state => state.get)
+  useEffect(() => {
+    if (!onStatus) return
+    let timer
+    let remainingAttempts = 12
+
+    function drawFirstFrame() {
+      const { size, gl, scene, camera, invalidate } = getSceneState()
+      if (size.width > 0 && size.height > 0 && !gl.getContext().isContextLost()) {
+        try {
+          gl.render(scene, camera)
+          invalidate()
+          onStatus(status)
+          return
+        } catch (error) {
+          console.error('Table styling first frame:', error)
+        }
+      }
+
+      remainingAttempts -= 1
+      if (remainingAttempts > 0) timer = window.setTimeout(drawFirstFrame, 32)
+      else onStatus('error')
+    }
+
+    timer = window.setTimeout(drawFirstFrame, 0)
+    return () => window.clearTimeout(timer)
+  }, [getSceneState, onStatus, status])
+  return null
+}
+
 function DiningRoom({ table, image, onClothStatus, onStatus }) {
-  const { scene } = useGLTF(base + table.url)
-  useEffect(() => { onStatus?.('ready') }, [onStatus])
-  return image
-    ? <PhotoTablecloth scene={scene} image={image} onClothStatus={onClothStatus} />
-    : <primitive object={scene} />
+  const { scene } = useGLTF(showroomAsset(table.url))
+  return <>
+    {image
+      ? <PhotoTablecloth scene={scene} image={image} onClothStatus={onClothStatus} />
+      : <primitive object={scene} />}
+    <TableFrameStatus onStatus={onStatus} status="ready" />
+  </>
 }
 
 function SceneNotice({ position, children }) {
@@ -218,12 +295,9 @@ function BackupTable({ table }) {
 }
 
 function TableLoadingSurface({ table, failed = false, onStatus }) {
-  useEffect(() => { onStatus?.(failed ? 'backup' : 'loading') }, [failed, onStatus])
   return <>
     <BackupTable table={table} />
-    {!onStatus && !failed && <SceneNotice position={[0, surface + 0.24, 0]}>
-      3D 식탁을 불러오는 중입니다.
-    </SceneNotice>}
+    <TableFrameStatus onStatus={onStatus} status={failed ? "backup" : "preview"} />
   </>
 }
 
@@ -340,6 +414,10 @@ function productSeries(name) {
   if (/(?:^|[\s\]])담(?=\s|$)/.test(name)) return '담'
   if (/소리잔|구슬잔|여울잔|매듭잔/.test(name)) return '잔'
   return null
+}
+
+export function preloadDefaultTable() {
+  useGLTF.preload(showroomAsset(whiteLinenTable.url))
 }
 
 export function TableStylingPopup({ open, onClose }) {
@@ -545,14 +623,30 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
   const nextId = useRef(1)
   const dialog = useRef(null)
   const popupOpen = tablePopup?.open
+  const popupStage = useRef(null)
+  const [popupSize, setPopupSize] = useState(null)
   useEffect(() => {
     if (!popupOpen) return
     const popup = dialog.current
+    const stage = popupStage.current
     if (!popup.open) popup.showModal()
-    const frame = requestAnimationFrame(() => {
-      if (popup.open) setExpanded(true)
-    })
-    return () => cancelAnimationFrame(frame)
+
+    function syncSize() {
+      const { width, height } = stage.getBoundingClientRect()
+      if (!popup.open || width < 1 || height < 1) return
+      setPopupSize(current =>
+        current?.width === width && current.height === height ? current : { width, height })
+      setExpanded(true)
+    }
+
+    const observer = new ResizeObserver(syncSize)
+    observer.observe(stage)
+    syncSize()
+    const frame = requestAnimationFrame(syncSize)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
   }, [popupOpen])
   const preview = previewSeries.find(item => item.id === previewId) ?? previewSeries[0]
   const activeColor = preview?.variants?.[colorIndex ?? Math.max(0,
@@ -696,11 +790,8 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
     const unavailable = <TableUnavailable onStatus={onStatus}>
       <p className="kw3d-status" role="status">3D 화면을 열 수 없습니다.</p>
     </TableUnavailable>
-    return <SceneBoundary key={canvasAttempt} fallback={unavailable}
-      onError={error => console.error('Table styling renderer:', error)}>
-      <Canvas style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-        frameloop="demand" dpr={[1, 1.25]} camera={camera} fallback={unavailable}
-        onPointerMissed={() => setSelectedId(null)}>
+    const onPointerMissed = () => setSelectedId(null)
+    const scene = <>
         <Lighting />
         <SceneBoundary key={activeTable.url + (customImage ? '-photo' : '')}
           fallback={<TableLoadingSurface table={activeTable} failed onStatus={onStatus} />}>
@@ -719,7 +810,17 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
         <OrbitControls makeDefault target={[0, 0.79, 0]} enablePan={false}
           enableRotate={!dragging} minDistance={1.35} maxDistance={3.15}
           minAzimuthAngle={-0.52} maxAzimuthAngle={0.9} minPolarAngle={0.24} maxPolarAngle={1.27} />
-      </Canvas>
+    </>
+    if (tablePopup) {
+      const frameloop = tableStatus === 'loading' || tableStatus === 'preview' ? 'always' : 'demand'
+      return <PopupTableCanvas key={canvasAttempt} size={popupSize} frameloop={frameloop}
+        onPointerMissed={onPointerMissed} onStatus={onStatus}>{scene}</PopupTableCanvas>
+    }
+    return <SceneBoundary fallback={unavailable}>
+      <Canvas style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+        frameloop="demand" dpr={[1, 1.25]} camera={camera}
+        fallback={<p className="kw3d-status" role="status">브라우저에서 3D 캔버스를 표시할 수 없어요.</p>}
+        onPointerMissed={onPointerMissed}>{scene}</Canvas>
     </SceneBoundary>
   }
   if (!tablePopup && (!preview || !activeColor)) return <div className="kw3d"><p className="kw3d-status">3D 모델 정보가 없습니다.</p></div>
@@ -867,7 +968,11 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
     <dialog ref={dialog} className="kw3d-dialog" aria-label="나만의 식탁 꾸미기 확대 보기" onClose={() => {
       setExpanded(false)
       setDragging(false)
-      tablePopup?.onClose()
+      if (tablePopup) {
+        setPopupSize(null)
+        reportTableStatus('loading')
+        tablePopup.onClose()
+      }
     }}>
       {expanded && <input ref={fileInput} type="file" accept="image/*" hidden onChange={registerImage} />}
       <header className="kw3d-expanded-header"><h2>3D 테이블 스타일링</h2><button type="button" aria-label="닫기" onClick={() => dialog.current.close()}><img src="/images/product/showroom/showroom-close.png" alt="" /></button></header>
@@ -875,7 +980,7 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
         <section className="kw3d-expanded-main">
           <h3>나만의 식탁 꾸미기</h3>
           {renderTools()}
-          <div className="kw3d-table-stage">
+          <div className="kw3d-table-stage" ref={tablePopup ? popupStage : undefined}>
             {expanded && tableCanvas()}
             {tablePopup && (tableStatus === 'loading' || tableStatus === 'error') &&
               <div className="kw3d-popup-load-status" role="status" aria-label="열심히 불러오고 있어요.">

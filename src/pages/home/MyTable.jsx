@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import './scss/my-table.scss';
 
+const loadShowroom = () => import('../product/ProductShowroom');
 const TableStylingPopup = lazy(() =>
-  import('../product/ProductShowroom').then(module => ({ default: module.TableStylingPopup }))
+  loadShowroom().then(module => ({ default: module.TableStylingPopup }))
 );
 
 export default function MyTable() {
@@ -16,6 +17,9 @@ export default function MyTable() {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       setMounted(true);
+      loadShowroom().then(module => module.preloadDefaultTable()).catch(() => {
+        // The popup can still show its built-in table when preloading fails.
+      });
       observer.disconnect();
     }, { rootMargin: '600px 0px' });
     observer.observe(banner.current);
