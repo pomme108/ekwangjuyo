@@ -19,6 +19,7 @@ import {
 
 import { flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
+import { showroomDetailPath } from '../product/showroom-links'
 
 import './scss/best.scss'
 
@@ -492,7 +493,7 @@ export const Best = () => {
 
                   <Link
                     className="best__viewer-detail"
-                    to={`/products/detail/${activeItem.productId}`}
+                    to={showroomDetailPath(activeItem.productId)}
                     aria-label={`${activeItem.name} 상품 상세 보기`}
                   >
                     <img src="/images/main/best/viewer-detail.svg" alt="" />
@@ -522,7 +523,7 @@ export const Best = () => {
                   3D View
                 </button>
               ) : (
-                <Link className="best__featured-3d" to={`/products/detail/${featuredCard.productId}`}>
+                <Link className="best__featured-3d" to={showroomDetailPath(featuredCard.productId)}>
                   <img src="/images/main/best/viewer-detail.svg" alt="" />
                   Detail View
                 </Link>

@@ -1,8 +1,11 @@
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls, useGLTF, useTexture } from '@react-three/drei'
-import { Box3, Plane, Vector3, SRGBColorSpace } from 'three'
-import models from './showroom-models.json'
+import { Box3, Plane, Vector3 } from 'three'
+import models from '../../json/showroom-models.json'
+import { getShowroomProduct } from './showroom-links'
+import { applyTableclothPhoto } from './showroom-tablecloth'
+import { normalizeDishThumbnail } from './showroom-thumbnails'
 import './scss/product-showroom.scss'
 
 const base = `${import.meta.env.BASE_URL}models/product-showroom/`
@@ -18,7 +21,21 @@ const cutlery = {
     name, color, url: `cutlery-${finish}.glb`, thumb: `cutlery-${finish}.webp`,
   })),
 }
+const dishCategories = [
+  { id: 'bowls', label: '밥·국그릇', image: new URL('./showroom-categories/bowls.webp', import.meta.url).href },
+  { id: 'plates', label: '접시', image: new URL('./showroom-categories/plates.webp', import.meta.url).href },
+  { id: 'deep-dishes', label: '찬기·종지', image: new URL('./showroom-categories/deep-dishes.webp', import.meta.url).href },
+  { id: 'cups', label: '잔·컵', image: new URL('./showroom-categories/cups.webp', import.meta.url).href },
+  { id: 'cutlery', label: '커트러리', image: new URL('./showroom-categories/cutlery.webp', import.meta.url).href },
+]
+
 const defaultTable = models.tables.find(table => table.key === 'oak')
+const whiteLinenTable = models.tables.find(table => table.key === 'white-linen')
+const stylingSteps = [
+  { id: 1, label: '테이블 선택' },
+  { id: 2, label: '식기 선택' },
+  { id: 3, label: '나만의 식탁구성' },
+]
 const surface = 0.7435
 const tablePlane = new Plane(new Vector3(0, 1, 0), -surface)
 const camera = { position: [1.18, 1.59, 1.74], fov: 34 }
@@ -36,12 +53,31 @@ function roleOf(item) {
   if (/찬기/.test(item.name)) return 'side'
   return 'plate'
 }
+function dishCategoryOf(item) {
+  const role = roleOf(item)
+  if (role === 'rice' || role === 'soup') return 'bowls'
+  if (role === 'sauce' || role === 'side') return 'deep-dishes'
+  if (role === 'cup') return 'cups'
+  if (role === 'cutlery' || role === 'rest') return 'cutlery'
+  return 'plates'
+}
+
+const showroomDishes = [...models.items, cutlery].filter(item => item.variants.some(variant => variant.url))
+
+function dishLabel(item) {
+  return item.group && item.group !== '잔' && item.group !== '인기상품' ? `${item.group} ${item.name}` : item.name
+}
+
 const personal = {
   rice: [-0.095, 0.255], soup: [0.075, 0.255],
   cutlery: [0.205, 0.255], cup: [0.205, 0.105], rest: [0.205, 0.175],
 }
 const sharedRoles = ['sauce', 'side', 'plate']
 const capacity = role => ['side', 'plate'].includes(role) ? 2 : 4
+const roleLabels = {
+  rice: '밥그릇', soup: '국그릇', plate: '접시', side: '찬기', sauce: '종지',
+  cup: '잔·컵', cutlery: '숟가락·젓가락', rest: '수저받침',
+}
 function arrange(entries) {
   const people = Math.max(0, ...entries.filter(e => !sharedRoles.includes(e.role)).map(e => e.seat + 1))
   const compact = people <= 2
@@ -121,18 +157,21 @@ function ProductModel({ variant }) {
   </group>
 }
 
-function CustomTableSurface({ image }) {
+function PhotoTablecloth({ scene, image, onClothStatus }) {
   const texture = useTexture(image)
-  texture.colorSpace = SRGBColorSpace
-  return <mesh position={[0, surface + 0.0004, 0]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
-    <planeGeometry args={[1.58, 0.78]} />
-    <meshStandardMaterial map={texture} roughness={0.75} />
-  </mesh>
+  const cloth = useMemo(() => applyTableclothPhoto(scene, texture, surface), [scene, texture])
+  useEffect(() => {
+    onClothStatus(Boolean(cloth))
+    return () => cloth?.dispose()
+  }, [cloth, onClothStatus])
+  return <primitive object={cloth?.scene ?? scene} />
 }
 
-function DiningRoom({ table }) {
+function DiningRoom({ table, image, onClothStatus }) {
   const { scene } = useGLTF(base + table.url)
-  return <primitive object={scene} />
+  return image
+    ? <PhotoTablecloth scene={scene} image={image} onClothStatus={onClothStatus} />
+    : <primitive object={scene} />
 }
 
 // Choose the outline with the greater contrast against the tabletop.
@@ -221,15 +260,37 @@ function Thumb({ variant }) {
   return <img src={base + variant.thumb} alt="" width="160" height="120" loading="lazy" />
 }
 
+function DishThumb({ variant, compact = false }) {
+  const source = base + variant.thumb
+  const [thumbnail, setThumbnail] = useState(null)
+  const src = thumbnail?.source === source ? thumbnail.url : source
+
+  return <img key={source} src={src} alt="" width="320" height="240" loading="lazy"
+    onLoad={event => {
+      if (src !== source) return
+      const url = normalizeDishThumbnail(event.currentTarget, {
+        fineDetails: compact || variant.thumb.startsWith('cutlery-'),
+        displayScale: compact ? 0.75 : 1,
+      })
+      if (url) setThumbnail({ source, url })
+    }} />
+}
+
 function productSeries(name) {
   if (name.includes('미각')) return '미각'
   if (name.includes('백합')) return '백합'
   if (/(?:^|[\s\]])담(?=\s|$)/.test(name)) return '담'
-  if (/소리잔|구슬잔/.test(name)) return '잔'
+  if (/소리잔|구슬잔|여울잔|매듭잔/.test(name)) return '잔'
   return null
 }
 
-export default function ProductShowroom({ productName = '', productColor = '' }) {
+export default function ProductShowroom({ productId, productName = '', productColor = '' }) {
+  const exactProduct = getShowroomProduct(productId)
+  if (exactProduct) {
+    return <SeriesShowroom key={exactProduct.id} productName={productName} productColor={productColor}
+      previewSeries={[exactProduct]} preferredDish={exactProduct} />
+  }
+
   const group = productSeries(productName)
   const series = models.items.filter(item => item.group === group)
   if (!series.length) {
@@ -238,104 +299,105 @@ export default function ProductShowroom({ productName = '', productColor = '' })
   const previewSeries = group === '잔'
     ? series.filter(item => productName.includes(item.name))
     : series
-  const cupOnly = group === '잔' || /머그|컵/.test(productName)
-  const matchingCups = series.filter(item => roleOf(item) === 'cup' && productName.includes(item.name))
-  const dishSeries = cupOnly ? (matchingCups.length ? matchingCups : series.filter(item => roleOf(item) === 'cup')) : series
-  return <SeriesShowroom cupOnly={cupOnly} dishSeries={dishSeries} key={group === '잔' ? previewSeries[0]?.id ?? group : group} productName={productName} productColor={productColor} series={series} previewSeries={previewSeries.length ? previewSeries : series} />
+  return <SeriesShowroom key={group === '잔' ? previewSeries[0]?.id ?? group : group}
+    productName={productName} productColor={productColor}
+    previewSeries={previewSeries.length ? previewSeries : series} />
 }
 
-function DishRail({ children }) {
-  const rail = useRef(null)
-  const gesture = useRef(null)
-  const suppressClick = useRef(false)
-  const [dragging, setDragging] = useState(false)
-  const [scroll, setScroll] = useState({ value: 0, max: 0, ratio: 1 })
-  function sync() {
-    const el = rail.current
-    if (!el) return
-    setScroll({ value: el.scrollLeft, max: Math.max(0, el.scrollWidth - el.clientWidth), ratio: el.clientWidth / Math.max(1, el.scrollWidth) })
-  }
+function DishPages({ label, items, compact }) {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches)
+  const [page, setPage] = useState(0)
+  const previous = useRef(null)
+  const next = useRef(null)
+  const focusDirection = useRef(null)
+  const pageSize = isMobile ? 2 : compact ? 3 : 4
+  const pageCount = Math.ceil(items.length / pageSize)
+  const currentPage = Math.min(page, pageCount - 1)
+  const hasPrevious = currentPage > 0
+  const hasNext = currentPage < pageCount - 1
+  const arrow = new URL('./showroom-dish-arrow.png', import.meta.url).href
+
   useEffect(() => {
-    const el = rail.current
-    const observer = new ResizeObserver(sync)
-    observer.observe(el)
-    Array.from(el.children).forEach(child => observer.observe(child))
-    sync()
-    return () => observer.disconnect()
+    const media = window.matchMedia('(max-width: 700px)')
+    function sync() {
+      setIsMobile(media.matches)
+      setPage(0)
+    }
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
   }, [])
-  function finish(event) {
-    const g = gesture.current
-    if (!g || g.id !== event.pointerId) return
-    gesture.current = null
-    setDragging(false)
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
-  }
-  return <div className="kw3d-dish-rail">
-    <div ref={rail} className={`kw3d-item-list${scroll.max > 0 ? " has-overflow" : ""}${dragging ? ' is-dragging' : ''}`} aria-label="식탁에 놓을 식기" tabIndex={0}
-      onScroll={sync} onDragStart={event => event.preventDefault()}
-      onPointerDown={event => {
-        suppressClick.current = false
-        if (event.pointerType !== 'mouse' || event.button !== 0 || event.currentTarget.scrollWidth <= event.currentTarget.clientWidth) return
-        gesture.current = { id: event.pointerId, x: event.clientX, left: event.currentTarget.scrollLeft, moved: false }
-      }}
-      onPointerMove={event => {
-        const g = gesture.current
-        if (!g || g.id !== event.pointerId) return
-        if (!(event.buttons & 1)) { finish(event); return }
-        const delta = event.clientX - g.x
-        if (!g.moved && Math.abs(delta) < 6) return
-        if (!g.moved) {
-          g.moved = true
-          suppressClick.current = true
-          event.currentTarget.setPointerCapture(event.pointerId)
-          setDragging(true)
-        }
-        event.currentTarget.scrollLeft = g.left - delta
-      }} onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}
-      onPointerLeave={event => { if (!gesture.current?.moved) finish(event) }}
-      onClickCapture={event => { if (suppressClick.current && event.detail !== 0) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false } }}>
-      {children}
+
+  useEffect(() => {
+    if (focusDirection.current === 'previous') previous.current?.focus()
+    if (focusDirection.current === 'next') next.current?.focus()
+    focusDirection.current = null
+  }, [currentPage])
+
+  return <div className="kw3d-dish-pages" role="group" aria-label={`${label} 상품`}>
+    {hasPrevious && <button ref={previous} className="kw3d-dish-prev" type="button" aria-label="이전 상품 보기"
+      onClick={event => {
+        if (currentPage === 1 && event.detail === 0) focusDirection.current = 'next'
+        setPage(currentPage - 1)
+      }}><img src={arrow} alt="" /></button>}
+    <div className="kw3d-category-products" style={{ '--dish-columns': pageSize }}>
+      {items.slice(currentPage * pageSize, (currentPage + 1) * pageSize)}
     </div>
-    {scroll.max > 0 && <div className="kw3d-rail-scroll" role="scrollbar" aria-label="식기 목록 가로 스크롤"
-      aria-orientation="horizontal" aria-valuemin={0} aria-valuemax={scroll.max} aria-valuenow={Math.min(scroll.max, Math.round(scroll.value))} tabIndex={0}
-      onKeyDown={event => {
-        const el = rail.current
-        const targets = { ArrowLeft: el.scrollLeft - 80, ArrowRight: el.scrollLeft + 80, Home: 0, End: scroll.max }
-        if (!(event.key in targets)) return
-        event.preventDefault(); el.scrollLeft = targets[event.key]; sync()
-      }}
-      onPointerDown={event => {
-        if (event.button !== 0) return
-        event.currentTarget.setPointerCapture(event.pointerId)
-        const rect = event.currentTarget.getBoundingClientRect()
-        const ratio = Math.max(.08, Math.min(1, scroll.ratio))
-        rail.current.scrollLeft = scroll.max * Math.max(0, Math.min(1, (event.clientX - rect.left - rect.width * ratio / 2) / Math.max(1, rect.width * (1 - ratio))))
-        sync()
-      }}
-      onPointerMove={event => {
-        if (!event.currentTarget.hasPointerCapture(event.pointerId)) return
-        const rect = event.currentTarget.getBoundingClientRect()
-        const ratio = Math.max(.08, Math.min(1, scroll.ratio))
-        rail.current.scrollLeft = scroll.max * Math.max(0, Math.min(1, (event.clientX - rect.left - rect.width * ratio / 2) / Math.max(1, rect.width * (1 - ratio))))
-        sync()
-      }}>
-      <span className="kw3d-rail-track" aria-hidden="true" />
-      <span className="kw3d-rail-thumb" aria-hidden="true" style={{ width: `${Math.max(8, Math.min(100, scroll.ratio * 100))}%`, left: `${scroll.max ? (100 - Math.max(8, Math.min(100, scroll.ratio * 100))) * scroll.value / scroll.max : 0}%` }} />
-    </div>}
+    {hasNext && <button ref={next} className="kw3d-dish-next" type="button" aria-label="다음 상품 보기"
+      onClick={event => {
+        if (currentPage === pageCount - 2 && event.detail === 0) focusDirection.current = 'previous'
+        setPage(currentPage + 1)
+      }}><img src={arrow} alt="" /></button>}
   </div>
 }
 
-function SeriesShowroom({ productName, productColor, series, previewSeries = series, dishSeries = series, cupOnly = false }) {
+function MobileDishRail({ label, items }) {
+  const rail = useRef(null)
+  const [indicator, setIndicator] = useState({ width: 100, left: 0 })
+
+  function syncIndicator() {
+    const { clientWidth, scrollWidth, scrollLeft } = rail.current
+    if (!scrollWidth) return
+    const width = 100 * clientWidth / scrollWidth
+    const left = Math.max(0, Math.min(100 - width, 100 * scrollLeft / scrollWidth))
+    setIndicator({ width, left })
+  }
+
+  useEffect(() => {
+    const observer = new ResizeObserver(syncIndicator)
+    observer.observe(rail.current)
+    syncIndicator()
+    return () => observer.disconnect()
+  }, [])
+
+  return <div className="kw3d-mobile-dish-products">
+    <div ref={rail} className="kw3d-mobile-dish-rail" role="group" tabIndex={0}
+      aria-label={`${label} 상품`} onScroll={syncIndicator}>
+      {items}
+    </div>
+    <div className="kw3d-mobile-dish-track" aria-hidden="true">
+      <span style={{ width: `${indicator.width}%`, left: `${indicator.left}%` }} />
+    </div>
+  </div>
+}
+
+function SeriesShowroom({ productName, productColor, previewSeries, preferredDish }) {
   const [previewId, setPreviewId] = useState(() =>
     previewSeries.find(item => productName.includes(item.name))?.id ?? previewSeries[0]?.id)
   const [colorIndex, setColorIndex] = useState(null)
   const [showOrbitHint, setShowOrbitHint] = useState(true)
   const orbitGesture = useRef(null)
-  const [table, setTable] = useState(defaultTable)
+  const [table, setTable] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches ? whiteLinenTable : defaultTable)
   const [step, setStep] = useState(1)
+  const stepNavigation = useRef(null)
+  const [dishCategory, setDishCategory] = useState(() => preferredDish ? dishCategoryOf(preferredDish) : null)
   const [customImage, setCustomImage] = useState(null)
   const [customLuminance, setCustomLuminance] = useState(null)
-  const brightness = customImage ? (customLuminance ?? tableLuminance(table.color)) : tableLuminance(table.color)
+  const [clothMatched, setClothMatched] = useState(null)
+  const imageRequest = useRef(0)
+  const activeTable = customImage ? whiteLinenTable : table
+  const brightness = customImage ? (customLuminance ?? tableLuminance(activeTable.color)) : tableLuminance(table.color)
   const outlineColor = brightness > 0.179 ? "#171717" : "#ffffff"
   const [imageError, setImageError] = useState('')
   const fileInput = useRef(null)
@@ -359,18 +421,41 @@ function SeriesShowroom({ productName, productColor, series, previewSeries = ser
     Array.from(el.children).forEach(child => observer.observe(child))
     syncThumbs()
     return () => observer.disconnect()
-  }, [series])
+  }, [previewSeries])
   function registerImage(event) {
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
     if (!file.type.startsWith('image/')) { setImageError('이미지 파일을 선택해 주세요.'); return }
+    const request = ++imageRequest.current
     const reader = new FileReader()
-    reader.onerror = () => setImageError('사진을 읽을 수 없습니다.')
+    function fail(message) {
+      if (request === imageRequest.current) setImageError(message)
+    }
+    reader.onerror = () => fail('사진을 읽을 수 없습니다.')
     reader.onload = () => {
       const image = new Image()
-      image.onerror = () => setImageError('지원하지 않는 이미지 형식입니다.')
-      image.onload = () => { setCustomLuminance(photoLuminance(image)); setCustomImage(reader.result); setImageError('') }
+      image.onerror = () => fail('지원하지 않는 이미지 형식입니다.')
+      image.onload = () => {
+        if (request !== imageRequest.current) return
+        try {
+          const canvas = document.createElement('canvas')
+          const scale = Math.min(1, 2048 / Math.max(image.naturalWidth, image.naturalHeight))
+          canvas.width = Math.max(1, Math.round(image.naturalWidth * scale))
+          canvas.height = Math.max(1, Math.round(image.naturalHeight * scale))
+          const context = canvas.getContext('2d')
+          context.fillStyle = '#fff'
+          context.fillRect(0, 0, canvas.width, canvas.height)
+          context.drawImage(image, 0, 0, canvas.width, canvas.height)
+          const photo = canvas.toDataURL('image/jpeg', 0.92)
+          setCustomLuminance(photoLuminance(canvas))
+          setClothMatched(null)
+          setCustomImage(photo)
+          setImageError('')
+        } catch {
+          fail('사진을 식탁보에 적용할 수 없습니다.')
+        }
+      }
       image.src = reader.result
     }
     reader.readAsDataURL(file)
@@ -385,6 +470,10 @@ function SeriesShowroom({ productName, productColor, series, previewSeries = ser
   const activeColor = preview?.variants?.[colorIndex ?? Math.max(0,
     preview.variants.findIndex(variant => variant.name === productColor))] ?? preview?.variants?.[0]
   const selected = entries.find(entry => entry.id === selectedId) ?? null
+  const entriesByRole = entries.reduce((groups, entry) => {
+    (groups[entry.role] ??= []).push(entry)
+    return groups
+  }, {})
 
   function placementVariant(item) {
     return item.id === preview?.id
@@ -392,12 +481,22 @@ function SeriesShowroom({ productName, productColor, series, previewSeries = ser
       : item.variants.find(variant => variant.name === productColor) ?? item.variants[0]
   }
 
+  function goToStep(nextStep) {
+    setStep(nextStep)
+    stepNavigation.current?.scrollIntoView({ block: 'nearest' })
+  }
+
+  function removeEntry(id) {
+    setEntries(current => arrange(current.filter(entry => entry.id !== id)))
+    setSelectedId(current => current === id ? null : current)
+  }
+
   function add(item) {
     const variant = placementVariant(item)
     if (!variant) return
     const id = nextId.current++
     const role = roleOf(item)
-    const occupied = entries.filter(e => e.role === role)
+    const occupied = entriesByRole[role] ?? []
     const seat = sharedRoles.includes(role) ? null : seats.findIndex((_, i) => !occupied.some(e => e.seat === i))
     if (seat === -1 || occupied.length >= capacity(role)) return
     setEntries(current => arrange([...current, { id, item, variant, role, seat, manualX:null, manualZ:null, turn:0 }]))
@@ -413,7 +512,7 @@ function SeriesShowroom({ productName, productColor, series, previewSeries = ser
   function renderTableChoices() {
     return <>        <div className="kw3d-table-choices">
           {models.tables.slice(0, 4).map(option => <button key={option.key}
-            type="button" aria-pressed={!customImage && option === table} onClick={() => { setTable(option); setCustomImage(null) }}>
+            type="button" aria-pressed={!customImage && option === table} onClick={() => { imageRequest.current += 1; setTable(option); setCustomImage(null); setImageError('') }}>
             {option.thumb ? <img src={base + option.thumb} alt="" width="44" height="44" />
               : <span style={{ '--swatch': option.color }} aria-hidden="true" />}{option.name}
           </button>)}
@@ -421,20 +520,49 @@ function SeriesShowroom({ productName, productColor, series, previewSeries = ser
             {customImage ? <img src={customImage} alt="" /> : <span aria-hidden="true">+</span>}등록하기
           </button>
         </div>
-        {imageError && <p role="alert">{imageError}</p>}</>
+        {imageError && <p role="alert">{imageError}</p>}
+        {customImage && clothMatched === false && <p role="status">흰천 모델에서 사진을 적용할 식탁보 표면을 찾지 못했어요.</p>}</>
   }
-  function renderDishChoices(grid) {
-    const items = (cupOnly ? dishSeries : [...dishSeries, cutlery]).map(item => <button key={item.id} type="button"
-            disabled={entries.filter(e => e.role === roleOf(item)).length >= capacity(roleOf(item))} onClick={() => add(item)} aria-label={`${item.name} 식탁에 놓기`}>
-            <Thumb variant={placementVariant(item)} />
-            <span>{item.name}</span>
-          </button>)
-    return grid ? <div className="kw3d-expanded-items">{items}</div> : <DishRail>{items}</DishRail>
+  function renderDishChoices({ compact = false, mobile = false } = {}) {
+    const categories = dishCategories.filter(category =>
+      showroomDishes.some(item => dishCategoryOf(item) === category.id))
+    const activeCategory = categories.find(category => category.id === dishCategory) ?? (mobile ? categories[0] : null)
+    const categoryItems = showroomDishes.filter(item => dishCategoryOf(item) === activeCategory?.id)
+    const preferredIndex = categoryItems.indexOf(preferredDish)
+    if (preferredIndex > 0) {
+      categoryItems.splice(preferredIndex, 1)
+      categoryItems.unshift(preferredDish)
+    }
+    const items = categoryItems.map(item => {
+        const role = roleOf(item)
+        const limit = capacity(role)
+        const remaining = limit - (entriesByRole[role]?.length ?? 0)
+        const label = dishLabel(item)
+        return <button key={item.id} type="button" disabled={remaining <= 0}
+          onClick={() => add(item)} aria-label={mobile ? `${label} 식탁에 놓기, ${remaining}개 선택 가능` : `${label} 식탁에 놓기`}>
+          <DishThumb variant={placementVariant(item)} compact={role === 'rest'} />
+          <span>{label}</span>
+          {mobile && <small className="kw3d-dish-availability">{remaining}개 선택 가능</small>}
+        </button>
+      })
+
+    return <>
+      <div className="kw3d-dish-categories" role="group" aria-label="식기 카테고리">
+        {categories.map(category => <button key={category.id} type="button"
+          aria-pressed={category === activeCategory} onClick={() => setDishCategory(category.id)}>
+          <img src={category.image} alt="" width="320" height="320" loading="lazy" />
+          <span>{category.label}</span>
+        </button>)}
+      </div>
+      {activeCategory && (mobile
+        ? <MobileDishRail key={activeCategory.id} label={activeCategory.label} items={items} />
+        : <DishPages key={activeCategory.id} label={activeCategory.label} items={items} compact={compact} />)}
+    </>
   }
 
   function renderTools() {
     return <div className="kw3d-tools">
-          <div className="kw3d-tool-color">{selected && selected.item.variants.length > 1 ? <label>{selected.item.name} 색상 <select aria-label="선택한 식기 색상" value={selected.variant.name}
+          <div className="kw3d-tool-color">{selected && selected.item.variants.length > 1 ? <label>{dishLabel(selected.item)} 색상 <select aria-label="선택한 식기 색상" value={selected.variant.name}
               onChange={event => {
                 if (!selected) return
                 const variant = selected.item.variants.find(value => value.name === event.target.value)
@@ -447,8 +575,7 @@ function SeriesShowroom({ productName, productColor, series, previewSeries = ser
             <button type="button" disabled={!selected} onClick={() => { if (selected) update(selected.id, { manualX:null, manualZ:null, turn:0 }) }}>위치 복원</button></div>
             <button className="kw3d-delete" type="button" disabled={!selected} onClick={() => {
               if (!selected) return
-              setEntries(current => arrange(current.filter(entry => entry.id !== selectedId)))
-              setSelectedId(null)
+              removeEntry(selected.id)
             }}>삭제</button>
           <button type="button" className="kw3d-reset" onClick={() => {
             setEntries([])
@@ -463,11 +590,11 @@ function SeriesShowroom({ productName, productColor, series, previewSeries = ser
     setExpanded(true)
   }
   function tableCanvas() {
-    return <SceneBoundary key={table.url}>
+    return <SceneBoundary key={activeTable.url + (customImage ? "-photo" : "")}>
       <Canvas dpr={[1, 1.6]} camera={camera} fallback={<p className="kw3d-status">브라우저에서 WebGL을 사용할 수 없습니다.</p>}
         onPointerMissed={() => setSelectedId(null)}>
         <Lighting />
-        <Suspense fallback={null}><DiningRoom table={table} />{customImage && <CustomTableSurface image={customImage} />}</Suspense>
+        <Suspense fallback={null}><DiningRoom table={activeTable} image={customImage} onClothStatus={setClothMatched} /></Suspense>
         {entries.map(entry => <Suspense key={entry.id} fallback={null}>
           <TableObject entry={entry} selected={entry.id === selectedId} outlineColor={outlineColor}
             onSelect={setSelectedId} onDragging={setDragging}
@@ -519,7 +646,7 @@ function SeriesShowroom({ productName, productColor, series, previewSeries = ser
             if (!el) return
             if (atThumbEnd) el.scrollTo({ top: 0, behavior: 'smooth' })
             else el.scrollBy({ top: Math.max(80, el.clientHeight * .75), behavior: 'smooth' })
-          }}><img src={new URL('./normal-next.png', import.meta.url).href} alt="" /></button>}
+          }}><img src="/images/product/showroom/normal-next.png" alt="" /></button>}
         </div>
         <div className="kw3d-product-stage">
           <div className="kw3d-orbit-stage"
@@ -545,7 +672,7 @@ function SeriesShowroom({ productName, productColor, series, previewSeries = ser
               <OrbitControls enablePan={false} minDistance={2.25} maxDistance={6} />
             </Canvas>
           </SceneBoundary>
-          {showOrbitHint && <img className="kw3d-orbit-hint" src={new URL('./orbit-hint.webp', import.meta.url).href} alt="" aria-hidden="true" draggable={false} />}
+          {showOrbitHint && <img className="kw3d-orbit-hint" src="/images/product/showroom/orbit-hint.webp" alt="" aria-hidden="true" draggable={false} />}
           </div>
           <div className="kw3d-colors" aria-label="모델 색상">
             {preview.variants.map((variant, index) => <button key={variant.name} type="button"
@@ -560,24 +687,54 @@ function SeriesShowroom({ productName, productColor, series, previewSeries = ser
       <header className="kw3d-heading">
         <h2 id="kw3d-styling-title">3D 테이블 스타일링</h2>
       </header>
-      <p className="kw3d-intro">마음에 드는 식탁을 고르고 광주요 그릇과 잔을 놓아보세요.<br />
+      <p className="kw3d-intro kw3d-desktop-copy">마음에 드는 식탁을 고르고 광주요 그릇과 잔을 놓아보세요.<br />
         식탁에 어우러지는 모습은 물론, 실제 크기와 공간의 분위기까지 살펴볼 수 있어요.</p>
+      <p className="kw3d-intro kw3d-mobile-copy">마음에 드는 식탁 소재와 식기를 순서대로 선택해 보세요.<br />
+        단계별로 나만의 식탁을 완성할 수 있어요.</p>
 
+      <nav ref={stepNavigation} className="kw3d-step-navigation" aria-label="테이블 스타일링 단계">
+        {stylingSteps.map(({ id, label }) => <button key={id} type="button"
+          aria-current={step === id ? 'step' : undefined} onClick={() => goToStep(id)}>{label}</button>)}
+      </nav>
       <div className="kw3d-card kw3d-step-one">
         <h3>01. 식탁 고르기</h3>
         <p>마음에 드는 소재를 선택한 후 다음 단계로 이동하세요.</p>
         {renderTableChoices()}
         <input ref={fileInput} type="file" accept="image/*" hidden onChange={registerImage} />
       </div>
-      <div className="kw3d-mobile-nav kw3d-nav-one"><button type="button" onClick={() => setStep(2)}>다음 단계</button></div>
+      <div className="kw3d-mobile-nav kw3d-nav-one"><button type="button" onClick={() => goToStep(2)}>다음 단계</button></div>
 
       <div className="kw3d-card kw3d-dish-card kw3d-step-two">
         <h3>02. 식기 선택</h3>
-        <p>개인 식기와 종지는 최대 4개, 찬기와 접시는 각각 최대 2개까지 배치할 수 있어요.</p>
-        {renderDishChoices(false)}
+        <p className="kw3d-desktop-copy">카테고리를 고른 뒤 상품을 선택해 식탁에 놓아보세요. 개인 식기와 종지는 최대 4개, 찬기와 접시는 각각 최대 2개까지 배치할 수 있어요.</p>
+        <p className="kw3d-mobile-copy">원하는 식기를 모두 선택한 후 다음 단계로 이동하세요.</p>
+        <div className="kw3d-desktop-dish-choices">{renderDishChoices()}</div>
+        <div className="kw3d-mobile-dish-choices">{renderDishChoices({ mobile: true })}</div>
       </div>
 
-      <div className="kw3d-mobile-nav kw3d-nav-two"><button type="button" onClick={() => setStep(3)}>다음 단계</button><button type="button" onClick={() => setStep(1)}>이전으로</button></div>
+      <section className="kw3d-mobile-selection" aria-labelledby="kw3d-selected-dishes">
+        <header>
+          <h3 id="kw3d-selected-dishes">선택한 식기</h3>
+          <span aria-live="polite">총 {entries.length}개</span>
+        </header>
+        {entries.length === 0 && <p>상품마다 남은 선택 가능 수량을 확인할 수 있어요.</p>}
+        {Object.entries(entriesByRole).map(([role, chosen]) => <div key={role} className="kw3d-selection-group">
+          <div className="kw3d-selection-group-heading">
+            <span>{roleLabels[role]}</span><span>{chosen.length} / {capacity(role)}</span>
+          </div>
+          <div className="kw3d-selection-slots" style={{ '--selection-columns': capacity(role) }}>
+            {chosen.map(entry => <button type="button" key={entry.id}
+              onClick={() => removeEntry(entry.id)} aria-label={`${dishLabel(entry.item)} 선택 해제`}>
+              <DishThumb variant={entry.variant} compact={role === 'rest'} />
+              <span>{dishLabel(entry.item)}</span>
+            </button>)}
+            {Array.from({ length: capacity(role) - chosen.length }, (_, index) =>
+              <span key={index} className="kw3d-empty-slot" aria-hidden="true">+</span>)}
+          </div>
+        </div>)}
+      </section>
+
+      <div className="kw3d-mobile-nav kw3d-nav-two"><button type="button" onClick={() => goToStep(3)}>다음 단계</button><button type="button" onClick={() => goToStep(1)}>이전으로</button></div>
       <div className="kw3d-card kw3d-step-three">
         <div className="kw3d-step-heading">
           <h3>03. 나만의 식탁 꾸미기</h3>
@@ -587,11 +744,11 @@ function SeriesShowroom({ productName, productColor, series, previewSeries = ser
         {renderTools()}
         <div className="kw3d-table-stage">{!expanded && tableCanvas()}</div>
       </div>
-      <div className="kw3d-mobile-nav kw3d-nav-three"><button type="button" onClick={() => setStep(2)}>이전으로</button></div>
+      <div className="kw3d-mobile-nav kw3d-nav-three"><button type="button" onClick={() => goToStep(2)}>이전으로</button></div>
     </section>
 
     <dialog ref={dialog} className="kw3d-dialog" aria-label="나만의 식탁 꾸미기 확대 보기" onClose={() => { setExpanded(false); setDragging(false) }}>
-      <header className="kw3d-expanded-header"><h2>3D 테이블 스타일링</h2><button type="button" aria-label="닫기" onClick={() => dialog.current.close()}><img src={new URL('./showroom-close.png', import.meta.url).href} alt="" /></button></header>
+      <header className="kw3d-expanded-header"><h2>3D 테이블 스타일링</h2><button type="button" aria-label="닫기" onClick={() => dialog.current.close()}><img src="/images/product/showroom/showroom-close.png" alt="" /></button></header>
       <div className="kw3d-expanded-layout">
         <section className="kw3d-expanded-main">
           <h3>나만의 식탁 꾸미기</h3>
@@ -602,9 +759,9 @@ function SeriesShowroom({ productName, productColor, series, previewSeries = ser
           <h3>01. 식탁 고르기</h3>
           {renderTableChoices()}
           <div className="kw3d-expanded-divider" />
-          <h3>02. 그릇과 접시 놓기</h3>
-          <p>그릇을 선택해 식탁에 놓아보세요. 놓은 그릇은 원하는 위치로 옮길 수 있어요.</p>
-          {renderDishChoices(true)}
+          <h3>02. 식기 선택</h3>
+          <p>카테고리를 고른 뒤 상품을 선택해 식탁에 놓아보세요.</p>
+          {renderDishChoices({ compact: true })}
         </aside>
       </div>
     </dialog>

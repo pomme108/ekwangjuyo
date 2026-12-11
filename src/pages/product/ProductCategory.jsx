@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import './scss/product-category.scss'
 
-import { categoryItems } from './product-categories'
+import { categoryItems } from './product-catalog-data'
 
 export const ProductCategory = () => {
   return (
