@@ -38,3 +38,7 @@
 .catalog-search__toolbar { scroll-margin-top:120px; }
 @media(max-width:1200px) { .catalog-search__pagination { gap:6px; margin-top:60px; }.catalog-search__pagination button { width:28px; height:28px; font-size:12px; } }
 @media(max-width:767px) { .catalog-search__pagination { margin-top:40px; } }
+
+/* 상품 카드 영역: 제품페이지(.dinnerware-sets) 카드 스타일만 쓰고, 바깥 여백·폭은 검색 페이지에 맞춤 */
+.catalog-search .catalog-search__products.dinnerware-sets { width:auto; margin:0 32px; padding:0; }
+@media(max-width:1200px) { .catalog-search .catalog-search__products.dinnerware-sets { margin-inline:0; } }

@@ -158,3 +158,6 @@ export const DinnerwareSets = ({ isCupSeries = false, isRiceBowlSet = false, isB
     </main>
   )
 }
+
+// 상품검색 페이지에서 제품페이지와 같은 그릇세트 목록을 쓰기 위해 내보냄
+export { products as dinnerwareSetProducts }
