@@ -137,3 +137,5 @@
 @media (800px < width <= 1024px) {
   .product-nav { gap: 40px; }
 }
+
+@media (max-width: 800px) { .product-nav .product-nav-item .product-nav-icon { font-size: .75rem; line-height: 20px; } }
