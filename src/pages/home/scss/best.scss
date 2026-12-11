@@ -851,3 +851,7 @@ html:active-view-transition-type(best-card-swap) {
     animation-timing-function: cubic-bezier(.22, 1, .36, 1);
   }
 }
+
+@media (width >= 1440px) {
+  .best { margin-top: 185px; }
+}
