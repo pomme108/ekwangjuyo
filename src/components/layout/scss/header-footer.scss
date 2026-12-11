@@ -561,6 +561,12 @@
     width: 220px;
   }
 
+  .site-footer__bottom {
+    bottom: 41px;
+  }
+}
+
+@media (width >= 1201px), (960px <= width <= 1024px) {
   .site-footer__family-toggle {
     box-sizing: border-box;
     height: 50px;
@@ -612,10 +618,6 @@
     background-image: url(/images/header-footer/footer-external-link.svg);
     background-size: auto;
   }
-
-  .site-footer__bottom {
-    bottom: 41px;
-  }
 }
 
 // 태블릿 푸터
@@ -638,6 +640,60 @@
     margin-top: 40px;
     flex-wrap: wrap;
     gap: 12px;
+  }
+}
+
+@media (960px <= width <= 1024px) {
+  .site-footer__inner {
+    min-height: 400px;
+    padding: 22px 0 30px;
+  }
+
+  .site-footer__logo {
+    width: 160px;
+    height: 84.598px;
+    margin-left: 4.296875%;
+  }
+
+  .site-footer__info,
+  .site-footer__cs {
+    margin-left: 6.4453125%;
+  }
+
+  .site-footer__info {
+    max-width: calc(86.62109375% - 220px);
+    margin-top: 13.402px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .site-footer__cs {
+    margin-top: 18px;
+    font-weight: 500;
+
+    dt { font-size: 16px; line-height: 24px; }
+    dd { font-size: 15px; line-height: 20px; }
+  }
+
+  .site-footer__family {
+    position: absolute;
+    top: 120px;
+    right: 6.93359375%;
+    width: 220px;
+    margin: 0;
+  }
+
+  .site-footer__bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 3.80859375%;
+    right: 4.78515625%;
+    margin: 0;
+  }
+
+  .site-footer__copy {
+    font-size: 16px;
+    font-weight: 400;
   }
 }
 
@@ -1329,5 +1385,20 @@ html { scrollbar-gutter: stable; }
     }
 
     .site-header__sub-image { width: min(31vw, 426px); }
+  }
+}
+
+@media (width >= 1800px) {
+  .site-header--overlay .site-header__inner {
+    --header-logo-width: 130px;
+    padding-inline: 80px;
+  }
+
+  .site-header--overlay .site-header__nav {
+    gap: 42px;
+    font-family: Pretendard, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
   }
 }

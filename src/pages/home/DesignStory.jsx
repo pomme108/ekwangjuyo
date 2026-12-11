@@ -611,7 +611,7 @@ export const DesignStory = () => {
                       alt={item.name}
                     />
 
-                    <span>
+                    <span className="design-story__product-label">
                       {String(item.index + 1).padStart(2, '0')}.
                       {item.name}
                     </span>

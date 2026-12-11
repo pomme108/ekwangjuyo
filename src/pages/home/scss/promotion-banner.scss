@@ -316,3 +316,13 @@
     &__content { padding-right: clamp(40px, calc(100vw - 1810px), 110px); }
   }
 }
+
+@media (width >= 1800px) {
+  .promotion-banner {
+    padding-bottom: 24px;
+
+    &__inner {
+      min-height: 560px;
+    }
+  }
+}

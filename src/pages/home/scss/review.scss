@@ -452,3 +452,13 @@
     &__progress { margin-top: 32px; }
   }
 }
+
+@media (width >= 1800px) {
+  .review {
+    --review-gallery-width: 59.6875%;
+
+    &__gallery { margin-left: auto; }
+    &__progress { margin-top: 31px; }
+    &__more { right: 8.1771%; }
+  }
+}
