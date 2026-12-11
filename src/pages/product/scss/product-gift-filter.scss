@@ -49,3 +49,6 @@
     button { flex: 0 0 auto; min-width: 80px; padding-inline: 12px; scroll-snap-align: start; }
   }
 }
+
+@media (max-width: 1024px) { .product-gift-filter__row { font-size: .875rem; line-height: 24px; } .product-gift-filter__row button { font-size: .75rem; line-height: 20px; } }
+@media (max-width: 800px) { .product-gift-filter__row { font-size: .75rem; line-height: 20px; } }

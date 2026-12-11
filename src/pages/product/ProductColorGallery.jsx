@@ -7,7 +7,7 @@ export const ProductColorGallery = ({ name, colors, imageLink }) => {
   const [selection, setSelection] = useState({ current: null, previous: null })
   const images = useRef(new Map())
   const lastRequest = useRef(0)
-  const activeColor = colors.find(color => color.name === selection.current) ?? colors[0]
+  const activeColor = colors.find(color => color.name === selection.current) ?? colors.find(c => c.detailPath === imageLink) ?? colors[0]
 
   async function selectColor(name) {
     const request = ++lastRequest.current
@@ -20,7 +20,7 @@ export const ProductColorGallery = ({ name, colors, imageLink }) => {
     }
 
     if (request !== lastRequest.current) return
-    setSelection(({ current }) => ({ current: name, previous: current ?? colors[0].name }))
+    setSelection(({ current }) => ({ current: name, previous: current ?? activeColor.name }))
   }
 
   const photos = colors.map(color => {

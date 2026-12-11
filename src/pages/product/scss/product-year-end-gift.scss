@@ -4,14 +4,16 @@
   color: var(--color-neutral-black);
   text-align: center;
 
-  h1,
-  h2,
-  h3 {
+  &__hero h1,
+  &__featured h2,
+  &__categories h2,
+  &__feature-copy h3 {
     font-family: 'Noto Serif KR', serif;
     font-weight: $font-w-SB-600;
   }
 
-  h2 {
+  &__featured > h2,
+  &__categories > h2 {
     font-size: 1.5rem;
     line-height: 32px;
   }
@@ -105,24 +107,38 @@
     >button {
       position: absolute;
       top: 50%;
-      z-index: 1;
-      width: 34px;
-      height: 34px;
       transform: translateY(-50%);
-      border: 1px solid var(--color-neutral-light-gray);
-      border-radius: 50%;
-      background: var(--color-neutral-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(40px, 4.01vw, 77px);
+      height: clamp(40px, 4.01vw, 77px);
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
       cursor: pointer;
-      font-size: 1.375rem;
+      z-index: 2;
+
+      img {
+        display: block;
+        width: clamp(14px, 1.25vw, 24px);
+        height: auto;
+        object-fit: contain;
+        transition: opacity 0.3s ease;
+      }
+
+      &:hover img { opacity: 0.6; }
     }
   }
 
   &__previous {
-    left: 12px;
+    left: max(0px, calc((100% - var(--slide-width)) / 2 - 77px));
   }
 
   &__next {
-    right: 12px;
+    right: max(0px, calc((100% - var(--slide-width)) / 2 - 77px));
   }
 
   &__feature {
@@ -534,20 +550,8 @@
   }
 }
 
-.year-end-gift__carousel>button {
-  display: grid;
-  place-items: center;
-}
 
-.year-end-gift__carousel>button img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
 
-.year-end-gift__previous img {
-  transform: rotate(180deg);
-}
 
 .year-end-gift__feature-photo>a {
   display: block;
@@ -579,21 +583,10 @@
   }
 }
 
-.year-end-gift__carousel>button {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  width: 34px;
-  height: 72px;
-}
 
-.year-end-gift__previous img {
-  transform: none;
-}
 
 .year-end-gift__next img {
-  transform: rotate(180deg);
+  transform: scaleX(-1);
 }
 
 .year-end-gift__pagination {
@@ -644,7 +637,7 @@
   display: flex;
   gap: var(--slide-gap);
   width: 100%;
-  transform: translateX(calc((100% - var(--slide-width)) / 2 - var(--slide-position) * (var(--slide-width) + var(--slide-gap))));
+  transform: translateX(calc((100% - var(--slide-width)) / 2 - var(--slide-position) * (var(--slide-width) + var(--slide-gap)) + var(--drag-offset, 0px)));
 }
 
 .year-end-gift__track>.year-end-gift__feature {
@@ -694,9 +687,79 @@
  .year-end-gift__pages { display: none; }
  .year-end-gift__products { width: calc(100% - 40px); }
  .year-end-gift__products .product-catalog-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 10px; }
- .year-end-gift h2 { font-size: 1.25rem; line-height: 28px; }
+ .year-end-gift__featured > h2, .year-end-gift__categories > h2 { font: $font-w-M-500 20px / 30px $font-main; }
  .year-end-gift__categories button { font-size: 0.75rem; }
  .year-end-gift__categories strong { font-size: 0.875rem; }
  .year-end-gift__featured > p, .year-end-gift__categories > p { font-size: 0.8125rem; }
 }
 
+
+@media (max-width: 800px) {
+  .year-end-gift__hero {
+    > div {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      padding-inline: 16px;
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 32px;
+      span { display: block; }
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+
+    p {
+      font: $font-w-M-500 14px / 24px $font-main;
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+  }
+}
+
+.year-end-gift__carousel { touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; }
+.year-end-gift__carousel:active { cursor: grabbing; }
+.year-end-gift__carousel img { -webkit-user-drag: none; }
+.year-end-gift__products .product-catalog-card h2 { font-family: $font-main; font-size: var(--product-name-size); font-weight: $font-w-M-500; line-height: 24px; }
+@media (max-width: 800px) {
+  .year-end-gift__carousel { --slide-width: calc(100% - 40px); --slide-gap: 20px; }
+  .year-end-gift__feature { grid-template-columns: 1fr; gap: 14px; }
+  .year-end-gift__feature-copy { gap: 10px;
+    h3 { font: $font-w-SB-600 20px / 30px 'Noto Serif KR', serif; }
+    p { font: $font-w-M-500 14px / 24px $font-main; }
+    .year-end-gift__feature-intro { font: $font-w-R-400 12px / 20px $font-main; }
+    p:last-of-type { font: $font-w-B-700 16px / 24px $font-main; }
+    a { font: $font-w-M-500 12px / 20px $font-main; }
+  }
+  .year-end-gift__featured > p, .year-end-gift__categories > p { font: $font-w-R-400 14px / 24px $font-main; }
+  .year-end-gift__categories strong { font-size: 12px; }
+  .year-end-gift__products .product-catalog-card h2 { font-size: 14px; line-height: 20px; }
+}
+
+@media (width > 1200px) { .year-end-gift__featured > h2 { font-family: $font-main; font-size: 2.25rem; line-height: 40px; font-weight: $font-w-M-500; } .year-end-gift__featured > p { font-size: 1.125rem; line-height: 24px; } }
+@media (max-width: 800px) { .year-end-gift__products .product-catalog-card h2 { font-family: $font-main; font-size: var(--product-name-size); line-height: 20px; font-weight: $font-w-M-500; } }
+
+// Keep native link/image dragging from competing with carousel gestures.
+.year-end-gift__carousel {
+  -webkit-user-select: none;
+  user-select: none;
+  a, img { -webkit-user-drag: none; }
+  &[data-dragging="true"], &[data-dragging="true"] * { cursor: grabbing; }
+  &[data-dragging="true"] .year-end-gift__track { transition: none !important; }
+}
+
+// Preserve vertical page scrolling while reserving horizontal gestures for the carousel.
+.year-end-gift__carousel,
+.year-end-gift__carousel .year-end-gift__track,
+.year-end-gift__carousel .year-end-gift__feature {
+  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
+}
+
+@media (max-width: 1024px) {
+  .year-end-gift__carousel > button {
+    top: calc((100% - 40px) / 2);
+  }
+}
