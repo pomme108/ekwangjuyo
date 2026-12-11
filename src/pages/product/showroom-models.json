@@ -472,11 +472,10 @@
           "thumb": "item-27-2.webp"
         },
         {
-          "url": "item-27.glb",
+          "url": "popular-sori-cup.glb",
           "name": "미송",
           "color": "#8b9f83",
-          "node": "광주요_미송_",
-          "thumb": "item-27-3.webp"
+          "thumb": "popular-sori-cup.webp"
         },
         {
           "url": "item-27.glb",
@@ -485,7 +484,8 @@
           "node": "광주요_미율_",
           "thumb": "item-27-4.webp"
         }
-      ]
+      ],
+      "productId": 8134
     },
     {
       "id": "item-28",
@@ -493,11 +493,10 @@
       "name": "구슬잔",
       "variants": [
         {
-          "url": "item-28.glb",
+          "url": "popular-bead-cup.glb",
           "name": "미설",
           "color": "#f0eeea",
-          "node": "광주요_청백색_",
-          "thumb": "item-28-1.webp"
+          "thumb": "popular-bead-cup.webp"
         },
         {
           "url": "item-28.glb",
@@ -519,6 +518,101 @@
           "color": "#473c34",
           "node": "광주요_흑유색_",
           "thumb": "item-28-4.webp"
+        }
+      ],
+      "productId": 8169
+    },
+    {
+      "id": "yeoul-cup",
+      "group": "잔",
+      "name": "여울잔",
+      "variants": [
+        {
+          "url": "yeoul-cup-snow.glb",
+          "name": "미설",
+          "color": "#c8d5cd",
+          "thumb": "yeoul-cup-snow.webp"
+        },
+        {
+          "url": "yeoul-cup-cotton.glb",
+          "name": "미솜",
+          "color": "#e3d9bd",
+          "thumb": "yeoul-cup-cotton.webp"
+        }
+      ]
+    },
+    {
+      "id": "knot-cup",
+      "group": "잔",
+      "name": "매듭잔",
+      "variants": [
+        {
+          "url": "knot-cup.glb",
+          "name": "기본색",
+          "color": "#dde0d5",
+          "thumb": "knot-cup.webp"
+        }
+      ]
+    },
+    {
+      "id": "popular-folded-bowl",
+      "productId": 8158,
+      "group": "인기상품",
+      "name": "두 쪽 접이 밥그릇 11cm",
+      "variants": [
+        {
+          "url": "popular-folded-bowl-snow.glb",
+          "name": "설빛",
+          "color": "#eee8da",
+          "thumb": "popular-folded-bowl-snow.webp"
+        },
+        {
+          "url": "popular-folded-bowl-white.glb",
+          "name": "흰빛",
+          "color": "#f5f2eb",
+          "thumb": "popular-folded-bowl-white.webp"
+        }
+      ]
+    },
+    {
+      "id": "popular-lotus-plate",
+      "productId": 8415,
+      "group": "인기상품",
+      "name": "연화 오목 접시 20cm",
+      "variants": [
+        {
+          "url": "popular-lotus-plate.glb",
+          "name": "설빛",
+          "color": "#f3eee3",
+          "thumb": "popular-lotus-plate.webp"
+        }
+      ]
+    },
+    {
+      "id": "popular-folded-plate",
+      "productId": 8864,
+      "group": "인기상품",
+      "name": "청자 네 쪽 접이 접시 17cm",
+      "variants": [
+        {
+          "url": "popular-folded-plate.glb",
+          "name": "청자",
+          "color": "#a7bba6",
+          "thumb": "popular-folded-plate.webp"
+        }
+      ]
+    },
+    {
+      "id": "popular-hangyeol-dish",
+      "productId": 8400,
+      "group": "인기상품",
+      "name": "한결 찬기 17cm",
+      "variants": [
+        {
+          "url": "popular-hangyeol-dish.glb",
+          "name": "설백",
+          "color": "#e8e2cf",
+          "thumb": "popular-hangyeol-dish.webp"
         }
       ]
     }
