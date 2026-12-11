@@ -22,6 +22,8 @@ import { categoryItems } from './product-categories'
 import './scss/product-detail.scss'
 import './scss/product-list.scss'
 
+import { showroomHash } from './showroom-links'
+
 const ProductShowroom = lazy(() => import('./ProductShowroom'))
 
 const money = n => `${Number(n || 0).toLocaleString('ko-KR')}원`
@@ -155,7 +157,6 @@ function Detail({ p }) {
   const [image, setImage] = useState(initialImage)
   const [color, setColor] = useState('')
   const [qty, setQty] = useState(1)
-  const [tab, setTab] = useState('detail')
   const [expanded, setExpanded] = useState(false)
   const [extras, setExtras] = useState([])
   const shareDialog = useRef(null)
@@ -175,7 +176,19 @@ function Detail({ p }) {
     return () => window.clearTimeout(timer)
   }, [toast])
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, search, hash } = useLocation()
+  const tab = hash === showroomHash ? '3d' : 'detail'
+
+  function setTab(nextTab) {
+    if (nextTab === tab) return
+    navigate({ pathname, search, hash: nextTab === '3d' ? showroomHash : '' }, { preventScrollReset: true })
+  }
+
+  useEffect(() => {
+    if (hash !== showroomHash) return
+    const frame = requestAnimationFrame(() => detailRef.current?.scrollIntoView({ block: 'start' }))
+    return () => cancelAnimationFrame(frame)
+  }, [hash])
   const { user, ready, wishlist, setWishlist, setCart, recordProductView } = useAccount()
   const productId = String(p.id)
   const liked = Boolean(user) && wishlist.includes(productId)
@@ -554,8 +567,8 @@ function Detail({ p }) {
           />
         </>, document.body)}
       </section>
-      <section className="pd-content" ref={detailRef}>
-        <div className="pd-tabs" role="tablist"><button role="tab" aria-selected={tab === 'detail'} onClick={() => setTab('detail')}>상세정보</button><button role="tab" aria-selected={tab === '3d'} onClick={() => setTab('3d')}>3D 광주요 소품</button></div>
+      <section id="showroom" className="pd-content" ref={detailRef}>
+        <div className="pd-tabs" role="tablist"><button role="tab" aria-selected={tab === 'detail'} onClick={() => setTab('detail')}>상세정보</button><button role="tab" aria-selected={tab === '3d'} onClick={() => setTab('3d')}>3D 광주요 쇼룸</button></div>
         {tab === 'detail' ? <div className="pd-description"><div className={`pd-description-images ${expanded ? 'is-expanded' : ''}`}><img
           src="/images/product/year-end-gift.webp"
           alt="광주요 연말 선물전"
@@ -569,7 +582,7 @@ function Detail({ p }) {
           {<button
             className="pd-expand"
             aria-expanded={expanded}
-            onClick={() => { if (expanded) detailRef.current?.scrollIntoView({ block: 'start' }); setExpanded(v => !v) }}>{expanded ? '상세정보 접기' : '상세정보 펼치기'}</button>}{expanded && !images.length && <p>등록된 상세 이미지가 없습니다.</p>}</div> : <Suspense fallback={<p role="status">3D 광주요 소품을 불러오는 중입니다.</p>}><ProductShowroom productName={p.name} productColor={selectedColor?.label || color} /></Suspense>}
+            onClick={() => { if (expanded) detailRef.current?.scrollIntoView({ block: 'start' }); setExpanded(v => !v) }}>{expanded ? '상세정보 접기' : '상세정보 펼치기'}</button>}{expanded && !images.length && <p>등록된 상세 이미지가 없습니다.</p>}</div> : <Suspense fallback={<p role="status">3D 광주요 쇼룸을 불러오는 중입니다.</p>}><ProductShowroom productId={productId} productName={p.name} productColor={selectedColor?.label || color} /></Suspense>}
         {recommendations.length > 0 &&
           <section className="pd-related">
             <h2>고객님을 위한 추천상품</h2>
