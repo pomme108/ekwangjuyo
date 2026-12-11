@@ -615,6 +615,20 @@
           "thumb": "popular-hangyeol-dish.webp"
         }
       ]
+    },
+    {
+      "id": "small-vase",
+      "productId": 8813,
+      "name": "작은 각호",
+      "previewOnly": true,
+      "variants": [
+        {
+          "url": "/models/small-vase.glb",
+          "name": "기본색",
+          "color": "#e9e7df",
+          "thumb": "/images/main/best/small-vase.png"
+        }
+      ]
     }
   ],
   "tables": [
