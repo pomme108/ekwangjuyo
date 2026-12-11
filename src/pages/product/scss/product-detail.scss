@@ -1,3 +1,4 @@
+@use './product-spacing';
 .pd {
   width: calc(100% - 2 * clamp(20px, 14.7vw, 282px));
   max-width: 1376px;
@@ -704,15 +705,6 @@
     }
   }
 
-  &-npay {
-    align-self: flex-end;
-    width: calc((100% - 70px)/2);
-    background: #70d86b !important;
-    border: 0 !important;
-    border-radius: 5px;
-    padding: 10px 4px;
-    font-weight: $font-w-SB-600;
-  }
 
   &-related>h2 {
     font-size: clamp(1rem, 1.1vw, 1.3125rem);
@@ -811,7 +803,6 @@
 
 .pd .pd-actions button { min-height: 0; height: 44px; padding: 4px; font-size: 0.875rem; }
 .pd .pd-actions button:first-child { font-size: 0.6875rem; }
-.pd .pd-npay { height: 36px; padding: 4px; font-size: 0.875rem; width: clamp(120px, 28%, 180px); }
 @media (max-width: 1024px) {
  .pd .pd-layout { grid-template-columns: minmax(0, 1fr); gap: 48px; }
  .pd .pd-gallery { width: min(100%, 680px); margin-inline: auto; grid-template-columns: 56px minmax(0, 1fr); gap: 20px; }
@@ -821,12 +812,13 @@
  .pd .pd-name h1 { font-size: 1.125rem; }
  .pd .pd-price { font-size: 1.25rem; }
  .pd .pd-total strong { font-size: 1.5rem; }
- .pd .pd-content { grid-column: 1; }
+ .pd .pd-content { grid-column: 1; margin-top: 52px; }
  .pd .pd-actions { grid-template-columns: 48px 1fr 1fr; }
  .pd .pd-tabs button { font-size: 0.875rem; padding: 10px 4px; }
 }
 @media (max-width: 800px) {
  .pd .pd-layout { gap: 32px; }
+ .pd .pd-content { margin-top: 48px; }
  .pd .pd-gallery { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
  .pd .pd-thumbs button { width: 40px; }
  .pd .pd-buy { font-size: 0.75rem; gap: 8px; }
@@ -836,7 +828,6 @@
  .pd .pd-actions { grid-template-columns: 42px 1fr 1fr; gap: 6px; }
  .pd .pd-actions button { height: 40px; font-size: 0.75rem; }
  .pd .pd-actions button:first-child { font-size: 0.625rem; }
- .pd .pd-npay { height: 30px; width: 126px; font-size: 0.75rem; }
  .pd .pd-tabs button { font-size: 0.75rem; }
 }
 
@@ -850,3 +841,23 @@
   display: block; flex: 0 0 22px; width: 22px; height: 22px;
   min-width: 22px; min-height: 22px; visibility: visible;
 }
+
+ .pd .pd-back { font-size: .9375rem; line-height: 20px; font-weight: $font-w-M-500; }
+ .pd .pd-price { font-size: 1.5rem; line-height: 30px; }
+ .pd .pd-total strong { font-size: 2.25rem; line-height: 40px; font-weight: $font-w-B-700; }
+ .pd .pd-related > h2 { font-size: 1.5rem; line-height: 30px; }
+ .pd .pd-expand { font-size: 1.125rem; line-height: 24px; }
+ @media (max-width: 1024px) {
+ .pd .pd-back, .pd .pd-review { font-size: .875rem; line-height: 24px; }
+ .pd .pd-name h1 { font-size: 1.25rem; line-height: 30px; }
+ .pd .pd-price { font-size: 1.25rem; line-height: 30px; }
+ .pd .pd-total strong { font-size: 1.5rem; line-height: 30px; }
+ .pd .pd-quantity-price { font-size: .875rem; line-height: 24px; }
+ .pd .pd-quantity-price small { font-size: .875rem; line-height: 24px; }
+ }
+ @media (max-width: 800px) {
+ .pd .pd-price { font-size: 1.125rem; line-height: 24px; }
+ .pd .pd-total strong { font-size: 1.25rem; line-height: 30px; }
+ .pd .pd-related > h2 { font-size: 1.125rem; line-height: 30px; }
+ .pd .pd-quantity-price small, .pd .pd-shipping { font-size: .75rem; line-height: 20px; }
+ }

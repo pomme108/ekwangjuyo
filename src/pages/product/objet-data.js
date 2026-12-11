@@ -30,7 +30,7 @@ export const objets = productIds.map(id => {
   const colorVariants = colorOptions(product).flatMap(option =>
     option.values.map(color => ({
       name: color.label,
-      swatch: color.swatch_color,
+      swatch: color.swatch_color || ({ 설빛: '#e8e3d2', 흰빛: '#f0efeb', 홍시: '#81351f' }[color.label]),
       image: color.image === product.main_image ? image
         : (id === 8155 ? largeVaseImages[color.value] : undefined) ?? color.image,
     })).filter(color => color.image)

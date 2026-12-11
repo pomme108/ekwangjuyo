@@ -7,13 +7,20 @@
    --product-name-size: clamp(0.75rem, .84vw + 0.3125rem, 1rem);
    --product-price-size: clamp(0.875rem, .9vw + 0.3125rem, 1.25rem);
    --product-color-size: clamp(0.625rem, .6vw + 0.3125rem, 0.875rem);
-   --product-title-size: clamp(1.5rem, 2.5vw + 0.25rem, 3rem);
+   --product-title-size: 3.5rem;
+   --product-title-line: 80px;
+   --product-body-size: 1.25rem;
+   --product-body-line: 30px;
  }
 
  @media (max-width: 1024px) {
    :root {
      --product-footer-gap: 80px;
      --product-row-gap: 40px;
+     --product-title-size: 2rem;
+     --product-title-line: 40px;
+     --product-body-size: 1rem;
+     --product-body-line: 24px;
    }
  }
 
@@ -21,7 +28,14 @@
    :root {
      --product-inner-width: calc(100% - 40px);
      --product-footer-gap: 60px;
+     --product-mobile-hero-height: clamp(180px, 45vw, 300px);
      --product-row-gap: 24px;
      --product-column-gap: 10px;
+     --product-title-size: 1.5rem;
+     --product-title-line: 32px;
+     --product-body-size: .875rem;
+     --product-body-line: 24px;
+     --product-count-size: .875rem;
+     --product-name-size: .875rem;
    }
  }

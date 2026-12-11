@@ -3,9 +3,9 @@ import { catalog } from './product-catalog-data'
 
 const productIds = [8477, 8478, 8013, 8011, 8012]
 const lacquerFinishes = [
-  { id: 8013, name: '파도', swatch: '#555f65' },
-  { id: 8011, name: '빛', swatch: '#b89654' },
-  { id: 8012, name: '나무', swatch: '#786254' },
+  { id: 8013, name: '파도', swatch: '#68776F' },
+  { id: 8011, name: '빛', swatch: '#9B9589' },
+  { id: 8012, name: '나무', swatch: '#394B52' },
 ]
 const localImages = {
   8477: '/images/main/wonho-products/8477.webp',
@@ -20,7 +20,7 @@ export const wonhoProducts = products.map(product => {
   const { id, name, price } = product
   const review = reviewData.products.find(item => item.productId === id)
   const defaultFinish = lacquerFinishes.find(finish => finish.id === id)
-  const colorVariants = defaultFinish && [defaultFinish, ...lacquerFinishes.filter(finish => finish.id !== id)]
+  const colorVariants = defaultFinish && lacquerFinishes
     .map(finish => ({
       name: finish.name,
       swatch: finish.swatch,
