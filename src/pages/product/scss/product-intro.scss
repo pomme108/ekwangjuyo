@@ -53,7 +53,7 @@
 .product-intro .product-breadcrumb{width:var(--product-inner-width);}
 
 @media (801px <= width <= 1024px) { .product-intro { margin-top: -62px; .product-intro-banner { height: 300px; } .product-breadcrumb { width: calc(100% - 2 * 7.91015625vw); font-size: 0.75rem; } } }
-@media (max-width:800px) { .product-intro .product-intro-banner { height: clamp(180px, 45vw, 300px); } .product-intro .product-breadcrumb { width: calc(100% - 40px); font-size: 0.75rem; } }
+@media (max-width:800px) { .product-intro .product-intro-banner { height: var(--product-mobile-hero-height); } .product-intro .product-breadcrumb { width: calc(100% - 40px); font-size: 0.75rem; } }
 
 .product-gift .product-intro { margin-top: 0; }
 .product-gift .product-breadcrumb { width: var(--product-inner-width); padding-top: clamp(16px, 3vw, 39px); }

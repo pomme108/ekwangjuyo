@@ -1,3 +1,4 @@
+@use './product-spacing';
 
 .product-collection {
   width: 100%;
@@ -18,17 +19,17 @@
     h2 {
       margin: 0;
       font-family: 'Noto Serif KR', serif;
-      font-size: clamp(1.75rem, 2.5vw, 3rem);
+      font-size: var(--product-title-size);
       font-weight: $font-w-SB-600;
-      line-height: 1.2;
+      line-height: var(--product-title-line);
       color: var(--color-neutral-black);
     }
 
     p {
       margin: 0;
-      font-size: clamp(0.9375rem, 1.25vw, 1.5rem);
+      font-size: var(--product-body-size);
       font-weight: $font-w-R-400;
-      line-height: 1.6;
+      line-height: var(--product-body-line);
       color: #a1a1a1;
     }
   }
@@ -96,8 +97,8 @@
       margin: clamp(10px, 1.04vw, 20px) 0 0;
       font-family: 'Noto Serif KR', serif;
       font-size: clamp(1rem, 1.25vw, 1.5rem);
-      font-weight: $font-w-M-500;
-      line-height: 1.4;
+      font-weight: $font-w-SB-600;
+      line-height: 24px;
       text-align: center;
       color: #2b302b;
     }
@@ -128,6 +129,12 @@
   }
 
   @media (max-width: 800px) {
+    .product-intro .collection-banner {
+      height: var(--product-mobile-hero-height);
+      background-size: cover;
+      background-position: center;
+    }
+
     .product-collection-inner {
       width: calc(100% - 40px);
     }
@@ -185,4 +192,16 @@
   .product-catalog-colors:empty {
     display: none;
   }
+}
+
+@media (max-width: 1024px) {
+ .product-collection .collection-section-title { h3 { font-size: 1.25rem; line-height: 30px; } p { font-size: .75rem; line-height: 20px; } }
+ .product-collection .collection-card h4 { font-size: 1rem; }
+ .collection-detail .product-list-tabs { font-size: 1rem; line-height: 24px; }
+}
+@media (max-width: 800px) {
+ .product-collection .collection-title { gap: 8px; margin-bottom: 32px; }
+ .product-collection .collection-section-title { gap: 8px; margin-bottom: 20px; }
+ .product-collection .collection-card h4 { margin-top: 8px; font-size: .875rem; }
+ .product-collection .collection-section { margin-bottom: 60px; }
 }

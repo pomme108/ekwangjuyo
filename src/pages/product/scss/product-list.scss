@@ -51,8 +51,9 @@
          h1 {
              margin: 0;
              font-family: 'Noto Serif KR', serif;
-             font-size: clamp(1.875rem, 2.5vw, 3rem);
-             font-weight: $font-w-M-500;
+             font-size: var(--product-title-size);
+             line-height: var(--product-title-line);
+             font-weight: $font-w-SB-600;
          }
      }
 
@@ -267,3 +268,6 @@
 
 }
 
+
+@media (max-width: 1024px) { .product-list .product-list-sort { font-size: .75rem; line-height: 20px; } }
+@media (max-width: 800px) { .product-list .product-list-toolbar p { font-size: .875rem; line-height: 24px; } }

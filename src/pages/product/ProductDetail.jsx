@@ -113,7 +113,11 @@ const detailColorRows = [detailColors0, detailColors1, detailColors2, detailColo
 const detailOptions = p => {
   const options = p.options?.find(o => o.name === '색상')?.values || []
   const row = detailColorRows.find(r => String(r.id) === String(p.id) && r.colorVariants?.length)
-  const variants = row?.colorVariants || []
+  const variants = String(p.id) === '8666' ? [
+    { name: '연백색', swatch: '#eeede7', image: '/images/community/review/seon-spoon-rest/ivory.png' },
+    { name: '연하늘색', swatch: '#e2e8e7', image: '/images/community/review/seon-spoon-rest/sky-blue.png' },
+    { name: '회청색', swatch: '#bfc2b9', image: '/images/community/review/seon-spoon-rest/gray-blue.png' }
+  ] : row?.colorVariants || []
   const matched = options.map(c => {
     const v = variants.find(v => v.name.trim() === String(c.label || c.value).trim())
     return v ? { ...c, swatch_color: v.swatch || c.swatch_color, image: v.image || c.image, detailPath: v.detailPath } : c
@@ -131,7 +135,7 @@ const detailHasColorChip = (p, url) => {
   if (shouldHideColorChip(p, url)) return true
   const row = detailColorRows.find(r => String(r.id) === String(p.id) && r.colorVariants?.length)
   if (detailImageKey(url) === detailImageKey(p.main_image) && row?.image && shouldHideColorChip(p, row.image)) return true
-  if (['8260', '8295'].includes(String(p.id)) && detailImageKey(url) === detailImageKey(p.main_image)) return true
+  if (['8251', '8252', '8666', '8260', '8295'].includes(String(p.id)) && detailImageKey(url) === detailImageKey(p.main_image)) return true
   if (detailChipImageKeys.has(detailImageKey(url))) return true
   return detailImageKey(url) === detailImageKey(p.main_image) &&
     Boolean(p.listing_image && shouldHideColorChip(p, p.listing_image))
@@ -146,7 +150,9 @@ function Detail({ p }) {
   const category = categoryItems.find(item =>
     p.category_ids?.includes(item.jsonId)
   )
-  const [image, setImage] = useState(p.main_image)
+  const initialImage = ['8251', '8252', '8666', '8154', '8155'].includes(String(p.id))
+    ? detailOptions(p).find(c => c.image)?.image || p.main_image : p.main_image
+  const [image, setImage] = useState(initialImage)
   const [color, setColor] = useState('')
   const [qty, setQty] = useState(1)
   const [tab, setTab] = useState('detail')
@@ -183,7 +189,7 @@ function Detail({ p }) {
   const colors = detailOptions(p)
   const purchaseColors = colors.filter(c => !c.previewOnly && !c.detailPath)
   const [gallery, setGallery] = useState(
-    [p.main_image].filter(Boolean)
+    [initialImage].filter(Boolean)
   )
 
   useEffect(() => {
@@ -192,8 +198,8 @@ function Detail({ p }) {
     const removeDuplicates = async () => {
       const protectedImages = new Set(colors.map(c => optionImage(p, c)).filter(Boolean))
       const candidates = unique([
-        p.main_image,
-        ...(p.gallery_images || []),
+        initialImage,
+        ...(p.gallery_images || []).filter(url => initialImage === p.main_image || detailImageKey(url) !== detailImageKey(p.main_image)),
         ...colors.map(c => optionImage(p, c))
       ]).filter(url => protectedImages.has(url) || !url.includes('/small/') || url.includes('/extra/small/'))
       const preferred = candidates.filter(url => protectedImages.has(url) || !url.includes('/extra/small/') || !candidates.some(other => other === url.replace('/extra/small/', '/extra/big/')))
@@ -279,7 +285,7 @@ function Detail({ p }) {
   const total = (price + addOns.filter(x => extras.includes(x.name)).reduce((s, x) => s + x.price, 0)) * qty
   const choose = c => {
     if (c.detailPath && c.detailPath !== `/products/detail/${p.id}`) { navigate(c.detailPath); return }
-    if (c.previewOnly) { setImage(c.image || p.main_image); return }
+    if (c.previewOnly) { setColor(c.value); setImage(c.image || initialImage); return }
     const nextImage = optionImage(p, c)
 
     setColor(c.value)
@@ -375,7 +381,7 @@ function Detail({ p }) {
         <div className="pd-name"><h1>{p.name}</h1><button aria-label="관심상품" aria-pressed={liked} onClick={toggleLike}>{liked ? '♥' : '♡'}</button><button aria-label="공유" onClick={() => { setShareNotice(''); shareDialog.current?.showModal() }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m9 10 6-4m-6 8 6 4" /></svg></button></div>
         {discount > 0 && <del>{money(p.retail_price)}</del>}
         <div className="pd-price">{discount > 0 && <b>{discount}%</b>} <strong>{price > 0 ? money(price) : p.product_fields?.['판매가'] || '가격 문의'}</strong>{sold && <span>일시품절</span>}</div>
-        <div className="pd-swatches">{colors.filter(c => c.swatch_color).map(c => <button key={c.value} title={c.label} aria-label={c.label} aria-pressed={color === c.value || (!color && image === c.image)} disabled={c.disabled} onClick={() => choose(c)} style={{ background: swatchColor(c) }} />)}</div>
+        <div className="pd-swatches">{colors.filter(c => c.swatch_color).map(c => <button key={c.value} title={c.label} aria-label={c.label} aria-pressed={color === c.value || (!color && (c.detailPath === `/products/detail/${p.id}` || image === c.image))} disabled={c.disabled} onClick={() => choose(c)} style={{ background: swatchColor(c) }} />)}</div>
         <div className="pd-review">
           <span className="pd-review-star">★</span>
 
@@ -489,7 +495,7 @@ function Detail({ p }) {
         <div className="pd-dispatch"><b>오늘출발 · 출고 안내</b><p>출고 마감 시간과 발송 예정일은 주문 시 확인해 주세요.</p></div>
         <div className="pd-total"><span>총 상품금액</span><strong>{money(total)}</strong></div>
         <div className="pd-actions"><button onClick={purchase} disabled={sold}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13" /><path d="M12 8C3 8 5 0 9 3l3 5c9 0 7-8 3-5z" /></svg>선물하기</button><button onClick={addCart} disabled={sold}>장바구니</button><button onClick={buyNow} disabled={sold}>{sold ? '일시품절' : '구매하기'}</button></div>
-        <button className="pd-npay" onClick={() => setNotice("네이버페이 연동 준비 중입니다.")} disabled={sold}><b>Ⓝ pay</b> 결제하기</button>
+
         {notice && <p role="status">{notice}</p>}
         {/* 팝업은 상품 상세 스타일(.pd button 등)이 섞이지 않도록 body에 띄움 */}
         {createPortal(<>

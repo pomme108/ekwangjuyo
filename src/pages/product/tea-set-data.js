@@ -14,7 +14,7 @@ export const teaSets = catalog.products
     const { id, name, selling_price: price, retail_price: retailPrice } = product
     const originalPrice = retailPrice > price ? retailPrice : undefined
     const pair = heritagePairs.find(ids => ids.includes(id))
-    const colorVariants = pair && [id, pair.find(other => other !== id)].map(colorId => {
+    const colorVariants = pair && pair.map(colorId => {
       const color = productsById.get(colorId)
       const isBlack = colorId === pair[0]
       return {
