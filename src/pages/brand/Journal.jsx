@@ -66,6 +66,8 @@ export const Journal = () => {
   const [sort, setSort] = useState('latest')
   const [page, setPage] = useState(1)
   const swipeStart = useRef(null)
+  const mouseDrag = useRef(null)
+  const [dragOffset, setDragOffset] = useState(null)
   const suppressClick = useRef(false)
   const onTouchStart = e => {
     if (e.touches.length !== 1) { swipeStart.current = null; return }
@@ -96,6 +98,32 @@ export const Journal = () => {
     setDirection(delta)
     timer.current = setTimeout(finishMove, 950)
   }
+  const onMouseDragStart = e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return
+    suppressClick.current = false
+    if (moving.current) return
+    mouseDrag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, active: false }
+  }
+  const onMouseDrag = e => {
+    const drag = mouseDrag.current
+    if (!drag || drag.id !== e.pointerId || !(e.buttons & 1)) return
+    const dx = e.clientX - drag.x
+    if (!drag.active) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(e.clientY - drag.y)) return
+      drag.active = true
+      suppressClick.current = true
+      e.currentTarget.setPointerCapture(e.pointerId)
+    }
+    setDragOffset(dx)
+  }
+  const finishMouseDrag = (e, advance = false) => {
+    const drag = mouseDrag.current
+    if (!drag || drag.id !== e.pointerId) return
+    mouseDrag.current = null
+    setDragOffset(null)
+    const dx = e.clientX - drag.x
+    if (advance && drag.active && Math.abs(dx) >= 45) move(dx < 0 ? 1 : -1)
+  }
   const goTo = i => {
     if (i === slide) return
     move((i - slide + featured.length) % featured.length === 1 ? 1 : -1)
@@ -121,18 +149,23 @@ export const Journal = () => {
   return <main className="brand-page brand-journal">
     <BrandHeading title="매거진" />
     <section className="brand-featured" aria-label="추천 매거진">
-      <div className="brand-featured__track"
+      <div className="brand-featured__track" data-dragging={dragOffset !== null ? true : undefined}
         style={{
-          transform: `translateX(calc(-50% - ${direction} * (var(--slide-width) + var(--slide-gap))))`,
+          transform: `translateX(calc(-50% - ${direction} * (var(--slide-width) + var(--slide-gap)) + ${dragOffset ?? 0}px))`,
           transition: direction ? 'transform 850ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
         }}
         onTransitionEnd={e => {
           if (e.target === e.currentTarget && e.propertyName === 'transform') finishMove()
         }}
+        onPointerDown={onMouseDragStart} onPointerMove={onMouseDrag}
+        onPointerUp={e => finishMouseDrag(e, true)}
+        onPointerCancel={finishMouseDrag} onLostPointerCapture={finishMouseDrag}
+        onPointerLeave={e => { if (!mouseDrag.current?.active) finishMouseDrag(e) }}
+        onDragStart={e => e.preventDefault()}
         onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
         onTouchCancel={() => { swipeStart.current = null }}
         onClickCapture={e => {
-          if (suppressClick.current) {
+          if (suppressClick.current && e.detail !== 0) {
             suppressClick.current = false
             e.preventDefault()
             e.stopPropagation()

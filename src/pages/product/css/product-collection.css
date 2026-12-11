@@ -95,9 +95,9 @@
 }
 .product-collection .product-intro .collection-banner {
   height: min(26.041667vw, 500px);
-  background-image: url("/images/product/collection/collection-visual-pc.png");
-  background-size: 100% auto;
-  background-position: center bottom -14px;
+  background-image: url("/images/product/collection/collection-visual-pc.webp");
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
 }
 @media (max-width: 1024px) {
@@ -156,4 +156,11 @@
 }
 .collection-detail .product-catalog-colors:empty {
   display: none;
+}
+@media (max-width: 800px) {
+  .product-collection .product-intro .collection-banner {
+    height: clamp(180px, 45vw, 300px);
+    background-size: cover;
+    background-position: center;
+  }
 }

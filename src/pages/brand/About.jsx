@@ -13,31 +13,31 @@ const assets = {
       image: 'design-05.png',
       title: '구슬잔',
       description: '삼국시대 방울잔의 재해석',
-      link: ''
+      link: '/brand/journal/3'
     },
     {
       image: 'design-01.png',
       title: '한결',
       description: '삼베의 결을 담다',
-      link: ''
+      link: '/brand/journal/2'
     },
     {
       image: 'design-03.png',
       title: '월백',
       description: '은은한 백자의 표정',
-      link: ''
+      link: '/brand/journal/wolbaek'
     },
     {
       image: 'design-02.png',
       title: '미각',
       description: '선과 면의 아름다움',
-      link: ''
+      link: '/brand/journal/4'
     },
     {
       image: 'design-04.png',
       title: '백합',
       description: '자연에서 얻은 곡선',
-      link: ''
+      link: '/brand/journal/5'
     },
   ],
   closing: ['closing-01.png', 'closing-02.png', 'closing-03.png'],

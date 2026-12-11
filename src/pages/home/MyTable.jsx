@@ -1,9 +1,43 @@
-import { Link } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import './scss/my-table.scss';
 
+const loadShowroom = () => import('../product/ProductShowroom');
+const TableStylingPopup = lazy(() =>
+  loadShowroom().then(module => ({ default: module.TableStylingPopup }))
+);
+
 export default function MyTable() {
-  return (
-    <section className="my-table">
+  const [mounted, setMounted] = useState(false);
+  const [open, setOpen] = useState(false);
+  const popupButton = useRef(null);
+  const banner = useRef(null);
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || navigator.connection?.saveData) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setMounted(true);
+      loadShowroom().then(module => module.preloadDefaultTable()).catch(() => {
+        // The popup can still show its built-in table when preloading fails.
+      });
+      observer.disconnect();
+    }, { rootMargin: '600px 0px' });
+    observer.observe(banner.current);
+    return () => observer.disconnect();
+  }, []);
+
+  function openPopup() {
+    setMounted(true);
+    setOpen(true);
+  }
+
+  function closePopup() {
+    setOpen(false);
+    popupButton.current?.focus();
+  }
+
+  return (<>
+    <section ref={banner} className="my-table">
 
       {/* 배경 이미지 */}
       <div
@@ -29,8 +63,12 @@ export default function MyTable() {
           </p>
         </div>
 
-        <Link
-          to="/my-table"
+        <button
+          ref={popupButton}
+          type="button"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={openPopup}
           className="my-table__button"
         >
           <span>내 식탁 꾸미기</span>
@@ -39,9 +77,12 @@ export default function MyTable() {
             src="/images/icon/my-table-plus.svg"
             alt=""
           />
-        </Link>
+        </button>
       </div>
 
     </section>
-  );
+    {mounted && <Suspense fallback={open ? <p role="status">3D 테이블 스타일링을 불러오는 중입니다.</p> : null}>
+      <TableStylingPopup open={open} onClose={closePopup} />
+    </Suspense>}
+  </>);
 }

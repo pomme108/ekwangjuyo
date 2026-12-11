@@ -349,7 +349,7 @@
 // =====================================================
 
 .site-footer {
-  --footer-background: #FBF8F2;
+  --footer-background: #fff9e7;
   margin-top: auto;
   background-color: var(--footer-background);
   font-family: $font-main;
@@ -533,13 +533,88 @@
 }
 
 @media (min-width: 1201px) {
+  .site-footer__inner {
+    min-height: 480px;
+    padding-top: 30px;
+  }
+
   .site-footer__info {
-    min-height: 192px;
-    max-width: min(912px, calc(100% - 330px));
+    min-height: 158px;
+    max-width: min(912px, calc(100% - 285px));
+    margin-top: 25.5px;
+    font-size: 16px;
+    line-height: 24px;
   }
 
   .site-footer__cs {
     margin-top: 12px;
+
+    dt {
+      font-size: 18px;
+      line-height: 24px;
+    }
+  }
+
+  .site-footer__family {
+    top: 143px;
+    right: clamp(20px, 8.594vw, 165px);
+    width: 220px;
+  }
+
+  .site-footer__family-toggle {
+    box-sizing: border-box;
+    height: 50px;
+    padding-inline: 15.2px;
+    border-width: 0.76px;
+    border-radius: 6.08px;
+    font-size: 18.25px;
+    line-height: 24.33px;
+  }
+
+  .site-footer__family-arrow {
+    width: 19.01px;
+    height: 19.01px;
+    background-image: url(/images/header-footer/footer-chevron.svg);
+    background-size: auto;
+  }
+
+  .site-footer__family[data-open='true'] {
+    .site-footer__family-toggle {
+      height: 51.19px;
+      border-radius: 6.11px 6.11px 0 0;
+    }
+
+    .site-footer__family-arrow {
+      width: 19.1px;
+      height: 19.1px;
+      background-image: url(/images/header-footer/footer-chevron-open.svg);
+      transform: scaleY(-1);
+    }
+  }
+
+  .site-footer__family-list {
+    box-sizing: border-box;
+    min-height: 152.81px;
+    gap: 15.28px;
+    padding: 22.92px 15.28px;
+    border-width: 0.76px;
+    border-radius: 0 0 6.11px 6.11px;
+
+    a {
+      font-size: 15.28px;
+      line-height: 24.45px;
+    }
+  }
+
+  .site-footer__family-icon {
+    width: 15.28px;
+    height: 15.28px;
+    background-image: url(/images/header-footer/footer-external-link.svg);
+    background-size: auto;
+  }
+
+  .site-footer__bottom {
+    bottom: 41px;
   }
 }
 
