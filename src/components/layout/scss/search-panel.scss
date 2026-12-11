@@ -108,16 +108,12 @@
 
   &:not(.site-header--overlay) { z-index: 110; }
 
-  &::before {
-    content: '';
-    display: block;
+  // 검색창 배경 오버레이 (챗봇 배경과 같은 수치)
+  .site-search-backdrop {
     position: fixed;
     inset: var(--search-backdrop-top) 0 0;
-    height: auto;
-    pointer-events: auto;
-    transition: none;
-    background: rgb(0 0 0 / 18%);
-    opacity: 1;
+    z-index: 3;
+    background: rgb(0 0 0 / 45%);
   }
 
   @media (width <= 1024px) {
