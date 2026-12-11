@@ -52,8 +52,8 @@ export const BrandStory = () => {
           </div>
 
           <p className="brand-story__description">
-            1963년 시작된 광주요는 한국 도자의 아름다움을
-            오늘의 쓰임에 맞게 이어갑니다.<br />
+            1963년 시작된 광주요는 한국 도자의 아름다움을<br />
+            <span style={{ whiteSpace: 'nowrap' }}>오늘의 쓰임에 맞게 이어갑니다.</span><br />
             장인의 손길과 현대적인 감각을 담아<br />
             매일의 식탁에서 오래 함께할 그릇을 만듭니다.
           </p>

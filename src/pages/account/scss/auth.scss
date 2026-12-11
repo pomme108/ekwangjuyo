@@ -303,3 +303,10 @@
   .account-auth--signup .signup-section h2,
   .account-auth--signup .signup-section h2 span { font-size: 18px; font-weight: 700; }
 }
+
+/* 로그인 처리 중(버튼 비활성) 상태: 청색 대신 회색으로 표시 (다른 화면의 비활성 회색과 동일) */
+.account-auth--login .account-action:disabled {
+  border-color: var(--account-line);
+  background: #f1f1f1;
+  color: #888;
+}

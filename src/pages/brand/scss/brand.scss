@@ -5013,3 +5013,15 @@ $brand-mobile: 767px;
     }
   }
 }
+
+@media (any-pointer: fine) {
+  .brand-page.brand-journal .brand-featured__track {
+    cursor: grab;
+    user-select: none;
+
+    &[data-dragging] {
+      cursor: grabbing;
+      a { cursor: grabbing; }
+    }
+  }
+}

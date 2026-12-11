@@ -84,16 +84,6 @@
   pointer-events: none;
 }
 
-.main-hero__english {
-  position: absolute;
-  inset: 43% 20px auto;
-  z-index: 2;
-  color: white;
-  font-size: clamp(24px, 3vw, 56px);
-  font-weight: 600;
-  text-align: center;
-}
-
 @media (min-width: 1201px) {
   .main-hero__controls {
     bottom: 28px;
