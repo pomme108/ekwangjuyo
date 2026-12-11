@@ -54,7 +54,7 @@ export const MainHero = () => {
         ref={setVideoEl}
         className="main-hero__video"
         src="/videos/main-hero.mp4"
-        poster="/images/main/hero-poster.jpg"
+        poster="/images/main/hero-poster.png"
         autoPlay
         muted={isMuted}
         loop

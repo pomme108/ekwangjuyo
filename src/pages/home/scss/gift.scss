@@ -483,3 +483,7 @@
     transition: none;
   }
 }
+
+@media (width >= 1440px) {
+  .gift { margin-top: 140px; padding-block: 119px 59px; }
+}

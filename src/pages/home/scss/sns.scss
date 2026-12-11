@@ -275,3 +275,15 @@
     transition: none;
   }
 }
+
+@media (width >= 1440px) {
+  .sns {
+    margin-top: 140px;
+    padding-bottom: 88px;
+    &__heading {
+      min-height: 137px;
+      margin-bottom: 80px;
+      p { font-size: 20px; line-height: 30px; }
+    }
+  }
+}
