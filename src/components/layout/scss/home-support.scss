@@ -65,7 +65,7 @@
   box-shadow: 0 12px 36px rgb(0 0 0 / 16%);
 
   &[open] { display: flex; flex-direction: column; }
-  &::backdrop { background: rgb(0 0 0 / 45%); }
+  &::backdrop { background: rgb(0 0 0 / 32%); }
 }
 .home-support__header {
   display: flex;
