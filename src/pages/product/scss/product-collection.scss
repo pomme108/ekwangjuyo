@@ -113,8 +113,8 @@
   .product-intro .collection-banner {
     height: min(26.041667vw, 500px);
     background-image: url('/images/product/collection/collection-visual-pc.png');
-    background-size: 100% auto;
-    background-position: center bottom -14px;
+    background-size: cover;
+    background-position: center;
     background-repeat: no-repeat;
   }
 

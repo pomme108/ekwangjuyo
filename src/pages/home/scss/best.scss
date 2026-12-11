@@ -112,25 +112,23 @@
 
   &__viewer-face {
     box-sizing: border-box;
-    border: 5px solid #e8d8c2;
-    background-color: #FBF8F2;
+    border: 5px solid #efe3c1;
+    background-color: #fff9e7;
     transform: rotateY(180deg);
   }
 
-  &__viewer-back {
+  &__viewer-poster {
     position: absolute;
-    left: 5%;
-    bottom: 5%;
-    padding: 6px 10px;
-    border: 1px solid #e8d8c2;
-    border-radius: 6px;
-    background: #FBF8F2;
-    color: #54565a;
-    font: 500 clamp(12px, .8333cqw, 16px) / 1.5 Pretendard, sans-serif;
-    cursor: pointer;
+    top: 28.59%;
+    left: 1.54%;
+    width: 97.11%;
+    height: 42.96%;
+    pointer-events: none;
   }
 
   &__featured {
+    --best-detail-bottom: 36px;
+    --best-detail-line-height: 24px;
     color: white;
     text-align: left;
 
@@ -188,9 +186,12 @@
   &__featured--folded-bowl,
   &__featured--folded-plate {
     .best__featured-info {
-      top: 63.33%;
       right: 15.85%;
     }
+  }
+
+  &__featured--2 .best__featured-image {
+    object-fit: fill;
   }
 
   &__featured--folded-plate .best__featured-image {
@@ -206,8 +207,6 @@
     }
 
     .best__featured-info {
-      top: 63.33%;
-      bottom: auto;
       right: 15.85%;
     }
   }
@@ -224,7 +223,7 @@
   &__featured-info {
     position: absolute;
     z-index: 2;
-    inset: 60.56% 10.38% auto 5.66%;
+    inset: auto 10.38% calc(var(--best-detail-bottom) + var(--best-detail-line-height) + 20px) 5.66%;
     display: grid;
     justify-items: start;
     gap: clamp(4px, .52cqw, 10px);
@@ -240,6 +239,8 @@
     font: 500 clamp(10px, 1.04cqw, 20px) / 1.4 Pretendard, sans-serif;
   }
 
+  &__tablet-size { display: none; }
+
   &__featured-name {
     font: 600 clamp(19px, 1.875cqw, 36px) / 1.55 "Noto Serif KR", serif;
   }
@@ -254,11 +255,22 @@
     font: 500 clamp(16px, 1.667cqw, 32px) / 1.25 Pretendard, sans-serif;
   }
 
+  &__featured-detail {
+    position: absolute;
+    z-index: 2;
+    left: 5.66%;
+    bottom: var(--best-detail-bottom);
+    color: #fff;
+    font: 400 clamp(12px, .8333cqw, 16px) / var(--best-detail-line-height) Pretendard, sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   &__featured-3d {
     position: absolute;
     z-index: 2;
-    right: 1.7%;
-    bottom: 3.3%;
+    top: 4.1667%;
+    right: .3774%;
     width: 22.26%;
     display: grid;
     justify-items: center;
@@ -289,7 +301,7 @@
 
   &__viewer-info {
     position: absolute;
-    top: 11.3%;
+    top: calc(14.583% - 3.54px);
     inset-inline: 5%;
     text-align: center;
     pointer-events: none;
@@ -304,13 +316,13 @@
 
   &__viewer-guide {
     margin: 0;
-    font: 400 clamp(12px, .8333cqw, 16px) / 1.5 Pretendard, sans-serif;
+    font: 500 clamp(12px, .8333cqw, 16px) / 1.5 Pretendard, sans-serif;
     color: #767676;
   }
 
   &__viewer-rotation {
     position: absolute;
-    top: 37.04%;
+    top: calc(37.222% - 1.28px);
     left: 50%;
     width: 38.68%;
     aspect-ratio: 1;
@@ -325,19 +337,25 @@
 
   &__viewer-detail {
     position: absolute;
-    right: 1.7%;
-    bottom: 3.3%;
-    width: 22.26%;
+    top: calc(4.583% - 4.54px);
+    right: 0;
+    width: 22.69%;
     display: grid;
     justify-items: center;
     gap: clamp(4px, .52cqw, 10px);
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: #a1a1a1;
     font: 500 clamp(10px, .8333cqw, 16px) / 1.5 Pretendard, sans-serif;
-    text-decoration: none;
     white-space: nowrap;
+    cursor: pointer;
 
-    img { display: block; width: clamp(22px, 2.1354cqw, 41px); height: auto; }
+    img {
+      display: block;
+    }
   }
+
   // ==============================
   // 주변 상품 이미지 공통
   // ==============================
@@ -510,6 +528,96 @@
   // 모바일 반응형
   // ==============================
 
+  @media (744px <= width <= 1024px) {
+    &__stage {
+      min-height: calc(415px + clamp(78px, 18.5714px + 5.80357vw, 130px) - var(--best-stage-offset));
+    }
+
+    &__viewer {
+      left: calc(50% - 153px);
+      width: 306px;
+      height: 415px;
+      border-radius: 14px;
+    }
+
+    &__featured {
+      --best-detail-bottom: 19px;
+      --best-detail-line-height: 17.32px;
+
+      &::after {
+        z-index: 1;
+        background: linear-gradient(to top, rgb(0 0 0 / 30%), transparent 41.111%);
+        backdrop-filter: blur(2.887px);
+        mask-image: linear-gradient(to top, #000, transparent 55%);
+      }
+    }
+
+    &__featured--1 .best__featured-image {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: bottom;
+    }
+
+    &__featured--1 .best__featured-info {
+      inset: 235.56px 31.75px auto 17.32px;
+    }
+
+    &__featured-info {
+      gap: 5.774px;
+      bottom: calc(var(--best-detail-bottom) + var(--best-detail-line-height) + 11.55px);
+    }
+
+    &__rank {
+      display: grid;
+      place-items: center;
+      width: 51.96px;
+      height: 20.785px;
+      padding: 0;
+      font-size: 12.79px;
+    }
+
+    &__tablet-size { display: inline; }
+
+    &__featured-name {
+      font-size: 20.785px;
+      line-height: 32.332px;
+    }
+
+    &__featured-description {
+      font-size: 13.857px;
+      line-height: 18.475px;
+    }
+
+    &__featured-price {
+      padding-block-start: 5.774px;
+      padding-top: 0;
+      height: 17.32px;
+      font-size: 18.475px;
+      line-height: 23.094px;
+    }
+
+    &__featured-detail {
+      font-size: 9.238px;
+      line-height: 13.857px;
+      height: var(--best-detail-line-height);
+      text-underline-offset: auto;
+    }
+
+    &__featured-3d {
+      top: 17.32px;
+      right: 1.15px;
+      width: 68.128px;
+      gap: 2.309px;
+      color: #767676;
+      font-size: 9.238px;
+      line-height: 13.857px;
+
+      img { width: auto; }
+    }
+  }
+
   @media (width < 744px) {
     padding-top: 60px;
 
@@ -573,15 +681,6 @@
         font-size: 11px;
         line-height: 16px;
       }
-    }
-
-    &__featured-info,
-    &__featured--sori .best__featured-info,
-    &__featured--vase .best__featured-info,
-    &__featured--folded-bowl .best__featured-info,
-    &__featured--folded-plate .best__featured-info {
-      top: auto;
-      bottom: 8%;
     }
 
   }

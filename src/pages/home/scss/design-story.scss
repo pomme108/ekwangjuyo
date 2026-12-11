@@ -134,6 +134,10 @@
       transform: scale(0.602);
     }
 
+    img[src$="/collaboration-products/mokbuyong-damhwa-plate.png"] {
+      scale: 0.95;
+    }
+
     // 헤리티지 시리즈 피그마 크롭
     &--heritage img {
       position: absolute;
@@ -284,6 +288,8 @@
   // ==============================
 
   &__more {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: 20px;
@@ -386,20 +392,56 @@
     }
   }
 
+  &__heritage-catalog#design-story-heritage-catalog {
+    .design-story__catalog-image:has(> img[src$="/sori-cup.jpg"]) {
+      translate: 0 -20px;
+    }
+  }
+
+  &__heritage-catalog#design-story-mokbuyong-catalog {
+    .design-story__catalog-image:has(> img[src$="/6734.webp"]) {
+      translate: 0 -20px;
+    }
+  }
+
+  &__heritage-catalog#design-story-mokdan-catalog {
+    .design-story__catalog-image:has(> img[src$="/6793.webp"]) {
+      translate: 0 10px;
+    }
+  }
+
+  &__heritage-catalog#design-story-wonho-catalog {
+    .design-story__catalog-image:has(> img:is([src$="/8814.webp"], [src$="/8012.webp"])) {
+      translate: 0 10px;
+    }
+  }
+
   // Align the dishes in the Yeonhwa photos despite their different bottom margins.
   &__heritage-catalog#design-story-yeonhwa-catalog .design-story__catalog-image {
+    &:has(> img[src$="/8412.jpg"]) { translate: 0 -20px; }
+    &:has(> img[src$="/8417.jpg"]) { translate: 0 -10px; }
+
     img[src$="/8416.jpg"] { --catalog-image-offset: -3%; }
     img[src$="/8412.jpg"] { --catalog-image-offset: -2%; }
     img[src$="/8419.jpg"] { --catalog-image-offset: 12%; }
     img[src$="/8417.jpg"] { --catalog-image-offset: 17%; }
   }
 
+  &__heritage-catalog#design-story-jeobi-catalog .design-story__catalog-image {
+    translate: 0 10px;
+  }
+
   &__heritage-catalog#design-story-hwadam-catalog .design-story__catalog-image {
-    img[src$="/8154.jpg"] { --catalog-image-offset: 4%; }
-    img[src$="/8155.jpg"] { --catalog-image-offset: -17%; }
+    translate: 0 10px;
+
+    img[src$="/8154-white.jpg"] { --catalog-image-offset: 3%; }
+    &:has(> img[src$="/8155.jpg"]) { translate: 0 20px; }
+    img[src$="/8155.jpg"] { --catalog-image-offset: -17%; filter: grayscale(1) brightness(1.03); }
   }
 
   &__heritage-catalog#design-story-wolbaek-catalog .design-story__catalog-image {
+    &:has(> img[src$="/8829.jpg"]) { translate: 0 10px; }
+
     img[src$="/8102.jpg"] { --catalog-image-offset: 8%; }
     img[src$="/8829.jpg"] { --catalog-image-offset: -6%; }
     img[src$="/8092.jpg"] { --catalog-image-offset: 13%; }
@@ -407,6 +449,8 @@
   }
 
   &__heritage-catalog#design-story-hangyeol-catalog .design-story__catalog-image {
+    &:has(> img[src$="/8397.jpg"]) { translate: 0 -10px; }
+
     img[src$="/8569.jpg"] { --catalog-image-offset: 13%; }
     img[src$="/8484.jpg"] { --catalog-image-offset: 12%; }
     img[src$="/8397.jpg"] { --catalog-image-offset: 23%; }
@@ -414,6 +458,8 @@
   }
 
   &__heritage-catalog#design-story-baekhap-catalog .design-story__catalog-image {
+    &:has(> img:is([src$="/8254.jpg"], [src$="/8250.jpg"])) { translate: 0 -10px; }
+
     img[src$="/8254.jpg"] { --catalog-image-offset: -6%; }
     img[src$="/8249.jpg"] { --catalog-image-offset: -5%; }
     img[src$="/8262.jpg"] { --catalog-image-offset: 9%; }
@@ -421,10 +467,34 @@
   }
 
   &__heritage-catalog#design-story-migak-catalog .design-story__catalog-image {
+    &:has(> img[src$="/7824.jpg"]) { translate: 0 10px; }
+    &:has(> img[src$="/7819.jpg"]) { translate: 0 -10px; }
+    &:has(> img[src$="/7815.jpg"]) { translate: 0 -20px; }
+
     img[src$="/8481.jpg"] { --catalog-image-offset: 7%; }
     img[src$="/7824.jpg"] { --catalog-image-offset: 2%; }
     img[src$="/7819.jpg"] { --catalog-image-offset: 10%; }
     img[src$="/7815.jpg"] { --catalog-image-offset: 17%; }
+  }
+
+  &__heritage-catalog#design-story-migak-color-catalog {
+    img[src$="/8647-light-sand.png"] {
+      --catalog-image-bottom-crop: 18%;
+    }
+
+    .design-story__catalog-image:has(> img[src$="/8636.jpg"]) {
+      translate: 0 -10px;
+    }
+  }
+
+  &__heritage-catalog#design-story-dam-catalog {
+    .design-story__catalog-image:has(> img[src$="/8140.jpg"]) {
+      translate: 0 -10px;
+    }
+
+    .design-story__catalog-image img[src$="/8613-dam-gray.jpg"] {
+      --catalog-image-bottom-crop: 18%;
+    }
   }
 
   &__heritage-catalog#design-story-su-catalog .design-story__catalog-image {
@@ -433,14 +503,44 @@
     img[src$="/8438.jpg"] { --catalog-image-offset: 14%; }
   }
 
+  &__heritage-catalog#design-story-seon-catalog .design-story__catalog-image {
+    translate: 0 -10px;
+  }
+
   &__heritage-catalog#design-story-hwajomun-catalog .design-story__catalog-image {
+    &:has(> img[src$="/5535.jpg"]) { translate: 0 10px; }
+
     img[src$="/5533.jpg"] { --catalog-image-offset: 12%; }
     img[src$="/5534.jpg"] { --catalog-image-offset: 11%; }
     img[src$="/5535.jpg"] { --catalog-image-offset: 6%; }
   }
 
   &__heritage-catalog#design-story-gwiyal-catalog .design-story__catalog-image {
+    &:has(> img:is([src$="/8309.jpg"], [src$="/8307.jpg"], [src$="/8311.jpg"])) {
+      translate: 0 15px;
+    }
+
     img[src$="/8310.jpg"] { --catalog-image-offset: 4%; }
+  }
+
+  &__heritage-catalog#design-story-collaboration-catalog .design-story__catalog-image img[src$="/8802.png"] {
+    scale: 0.90;
+    translate: -5px calc(var(--catalog-image-bottom-crop, 0%) + var(--catalog-image-offset, 0%));
+  }
+
+  &__heritage-catalog#design-story-collaboration-catalog .design-story__catalog-image:has(> img[src$="/8804.jpg"]) {
+    translate: 0 10px;
+
+    > img {
+      scale: 0.85;
+    }
+  }
+
+  &__catalog-name,
+  &__catalog-price,
+  &__catalog-status {
+    position: relative;
+    z-index: 1;
   }
 
   &__catalog-name {
@@ -597,6 +697,51 @@
     }
   }
 }
+
+:root:active-view-transition-type(design-story-slide) {
+  view-transition-name: none;
+
+  .design-story__main-image {
+    view-transition-name: design-story-hero;
+  }
+
+  &::view-transition {
+    pointer-events: none;
+  }
+
+  &::view-transition-group(design-story-hero) {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: clip;
+  }
+
+  &::view-transition-old(design-story-hero),
+  &::view-transition-new(design-story-hero) {
+    mix-blend-mode: normal;
+  }
+
+  &::view-transition-old(design-story-hero) {
+    animation: design-story-slide-out 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  &::view-transition-new(design-story-hero) {
+    animation: design-story-slide-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes design-story-slide-out {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes design-story-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+
 
 // 모션 감소 설정 대응
 @media (prefers-reduced-motion: reduce) {
@@ -767,6 +912,171 @@
     &__summary {
       font-size: calc(14px + 10px * var(--desktop-progress));
       line-height: calc(24px + 16px * var(--desktop-progress));
+    }
+  }
+}
+
+.design-story__more picture {
+  display: flex;
+}
+
+.design-story__catalog-colors {
+  display: none;
+}
+
+@media (width >= 1440px) {
+  .design-story {
+    &__header {
+      gap: 8px;
+    }
+
+    &__description {
+      margin-top: 22px;
+      font-size: 20px;
+      line-height: 30px;
+    }
+
+    &__products {
+      position: static;
+    }
+
+    &__next {
+      z-index: 1;
+      top: calc(min(100vw - 80px, 1600px) * 0.166875);
+      left: calc(57.1875% - 49px);
+      right: auto;
+      transform: none;
+    }
+
+    .design-story__previous {
+      left: -12px;
+
+      img {
+        transform: scaleY(-1);
+      }
+    }
+
+    &__content:has(.design-story__image-layer--heritage) {
+      min-height: min(32.96875vw, 633px);
+      grid-template-columns: minmax(0, 62.1875%) minmax(0, 1fr);
+
+      .design-story__main-image {
+        width: 57.1875%;
+      }
+
+      .design-story__image-layer {
+        aspect-ratio: 915 / 633;
+
+        img {
+          width: 107.54%;
+          height: 155.45%;
+          left: -3.96%;
+          top: -31.54%;
+        }
+      }
+
+      .design-story__detail {
+        margin: 0;
+        padding: clamp(28px, 2.29vw, 44px) 0 0;
+      }
+
+      .design-story__products {
+        width: 100%;
+        margin: 0 0 clamp(48px, 4.17vw, 80px);
+        justify-content: center;
+        gap: clamp(24px, 3.125vw, 60px);
+      }
+
+      .design-story__product {
+        flex: 0 1 265px;
+        gap: 15px;
+
+        img {
+          object-fit: fill;
+          object-view-box: inset(11.24% 5.7%);
+        }
+
+        span {
+          font-weight: 500;
+        }
+      }
+
+      .design-story__text {
+        gap: 31px;
+      }
+
+      .design-story__summary {
+        color: var(--color-neutral-gray);
+        font-size: 20px;
+        line-height: 30px;
+        word-break: normal;
+      }
+
+      .design-story__more {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 25px;
+        margin: 0;
+      }
+    }
+
+    &__heritage-catalog {
+      max-width: 1600px;
+    }
+
+    &__heritage-catalog#design-story-heritage-catalog {
+      --catalog-image-ratio: 1;
+      width: min(calc(100% - 80px), 1644px);
+      max-width: none;
+      margin: 50px auto 0 max(40px, calc((100% - 1590px) / 2));
+      padding-bottom: 0;
+
+      .design-story__catalog-image {
+        translate: none;
+
+        &:has(> img[src$="/sori-cup.jpg"]) {
+          translate: none;
+        }
+
+        img {
+          inset: 0 auto auto 0;
+          clip-path: none;
+        }
+
+        img[src$="/sori-cup.jpg"] {
+          width: 98.21%;
+          top: -0.75%;
+          left: 0.89%;
+        }
+
+        img[src$="/coffee-set.jpg"] {
+          width: 99%;
+          left: 0.5%;
+        }
+      }
+
+      .design-story__catalog-badges {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 7px;
+      }
+
+      .design-story__catalog-status {
+        margin: 0;
+        line-height: 22px;
+      }
+
+      .design-story__catalog-colors {
+        display: inline-block;
+        padding-inline: 11px;
+        color: var(--color-neutral-medium-gray-2);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 24px;
+      }
     }
   }
 }

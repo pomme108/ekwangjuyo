@@ -2,8 +2,8 @@
   position: relative;
   width: 100%;
   isolation: isolate;
-  padding-top: clamp(150px, 18.5vw, 355px);
-  background: #a48e81 url("/images/product/gift/hero.png") center top/cover no-repeat;
+  padding-top: 0;
+  background: #a48e81;
 }
 
 .product-gift-banner__offers {
@@ -14,19 +14,19 @@
   gap: clamp(4px, 1vw, 16px);
   min-height: clamp(46px, 5vw, 92px);
   padding: 8px 19% 12px 5%;
-  background: #0e3324;
+  background: var(--color-celadon-600);
   color: white;
   text-decoration: none;
 }
 .product-gift-banner__offers strong {
   border-right: 1px solid rgba(255, 255, 255, 0.55);
-  font-size: clamp(11px, 1.04vw, 20px);
+  font-size: clamp(0.6875rem, 1.04vw, 1.25rem);
   text-align: center;
   white-space: nowrap;
 }
 .product-gift-banner__offers .product-gift-banner__offer {
   color: inherit;
-  font-size: clamp(10px, 0.94vw, 18px);
+  font-size: clamp(0.625rem, 0.94vw, 1.125rem);
   text-align: center;
   white-space: nowrap;
 }
@@ -34,7 +34,8 @@
   color: #e8d8c2;
 }
 
-.product-gift-banner__snow, .product-gift-banner__boxes {
+.product-gift-banner__snow,
+.product-gift-banner__boxes {
   position: absolute;
   pointer-events: none;
 }
@@ -64,7 +65,12 @@
 
 @media (max-width: 800px) {
   .product-intro .product-gift-banner {
-    padding-top: clamp(115px, 37vw, 296px);
+    box-sizing: border-box;
+    height: var(--product-mobile-hero-height);
+    padding-top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     background-position: center top;
   }
   .product-gift-banner__offers {
@@ -78,10 +84,10 @@
     grid-column: 1/-1;
     border: 0;
     text-align: left;
-    font-size: clamp(10px, 2.5vw, 14px);
+    font-size: clamp(0.625rem, 2.5vw, 0.875rem);
   }
   .product-gift-banner__offers .product-gift-banner__offer {
-    font-size: clamp(8px, 2.1vw, 12px);
+    font-size: clamp(0.5rem, 2.1vw, 0.75rem);
   }
   .product-gift-banner__boxes {
     right: 0;
@@ -123,5 +129,29 @@
   to {
     transform: translate(8px, 30px);
     opacity: 0;
+  }
+}
+@media (max-width: 800px) {
+  .product-gift-banner__offers strong,
+  .product-gift-banner__offers .product-gift-banner__offer {
+    font-size: 0.625rem;
+    line-height: 16px;
+  }
+}
+.product-intro .product-gift-banner::before {
+  content: "";
+  display: block;
+  height: clamp(150px, 18.5vw, 355px);
+  background: url("/images/product/gift/hero.png") center 42%/100% 120% no-repeat;
+}
+
+@media (max-width: 800px) {
+  .product-intro .product-gift-banner::before {
+    height: auto;
+    min-height: 0;
+    flex: 1 1 0;
+  }
+  .product-gift-banner__offers {
+    flex-shrink: 0;
   }
 }
