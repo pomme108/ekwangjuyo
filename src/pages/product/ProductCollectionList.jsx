@@ -1,7 +1,6 @@
+import { catalog, collectionItems, classicItems } from './product-catalog-data'
 import { useProductWidth, ProductPagination } from './ProductPagination'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { catalog } from './product-catalog-data'
-import { collectionItems, classicItems } from './product-collections'
 import { ProductCatalogCard } from './ProductCatalogCard'
 import './scss/product-list.scss'
 import './scss/product-collection.scss'

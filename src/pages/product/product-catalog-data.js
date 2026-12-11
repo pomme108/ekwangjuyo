@@ -149,3 +149,7 @@ export const shouldHideColorChip = (p, url) => {
     (p?.color_chip_images || []).some(src => imageKey(src) === key) ||
     (catalog.products.find(item => String(item.id) === String(p?.id))?.color_chip_images || []).some(src => imageKey(src) === key)
 }
+
+export const { categoryItems, classicItems, modernItems, collectionBanner, giftProducts } = catalog.storefront
+export const collectionItems = [...classicItems, ...modernItems]
+export const { bowls, cupsAndMugs, cupSeries, plates, riceBowlSets, sauceDishes, sideDishes } = catalog.storefront.categoryLists

@@ -3,7 +3,7 @@ import { maskAuthor, reviewAge, reviewToday } from './review-format'
 import { ReviewPagination } from './ReviewPagination'
 import { useEffect, useRef, useState } from 'react'
 import reviewData from './review-data.json'
-import { giftProducts } from '../product/product-gift-data'
+import { giftProducts } from '../product/product-catalog-data'
 import './scss/review-list.scss'
 
 const assetPath = '/images/community/review/'
