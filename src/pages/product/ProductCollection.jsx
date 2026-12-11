@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { classicItems, modernItems } from './product-collections'
+import { classicItems, modernItems } from './product-catalog-data'
 import { ProductIntro } from './ProductIntro'
 import { ProductNav } from './ProductNav'
 import './scss/product-collection.scss'
