@@ -725,6 +725,11 @@
     overflow: clip;
   }
 
+  &::view-transition-old(design-story-hero),
+  &::view-transition-new(design-story-hero) {
+    mix-blend-mode: normal;
+  }
+
   &::view-transition-old(design-story-hero) {
     animation: design-story-slide-out 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -736,15 +741,13 @@
 
 @keyframes design-story-slide-out {
   to {
-    opacity: 0;
-    transform: translateX(-8%);
+    transform: translateX(-100%);
   }
 }
 
 @keyframes design-story-slide-in {
   from {
-    opacity: 0;
-    transform: translateX(8%);
+    transform: translateX(100%);
   }
 }
 

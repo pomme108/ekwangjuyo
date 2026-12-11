@@ -1,16 +1,6 @@
-import { objets } from './objet-data'
-import { spoonRests } from './spoon-rest-data'
-import { teaSets } from './tea-set-data'
-import { wonhoProducts } from './wonho-data'
-import { giftProducts } from './product-gift-data'
-import detailColors0 from './bowl-data.json'
-import detailColors1 from './cup-mug-data.json'
-import detailColors2 from './cup-series-data.json'
-import detailColors3 from './plate-data.json'
-import detailColors4 from './rice-bowl-set-data.json'
-import detailColors5 from './sauce-dish-data.json'
-import detailColors6 from './side-dish-data.json'
-import { catalog, swatchColor, optionImage, shouldHideColorChip } from './product-catalog-data'
+import { objets, spoonRests, teaSets, wonhoProducts } from './product-category-data'
+import { giftProducts, bowls as detailColors0, cupsAndMugs as detailColors1, cupSeries as detailColors2, plates as detailColors3, riceBowlSets as detailColors4, sauceDishes as detailColors5, sideDishes as detailColors6, catalog, swatchColor, optionImage, shouldHideColorChip, categoryItems } from './product-catalog-data'
+import reviewData from '../community/review-data.json'
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
@@ -18,14 +8,30 @@ import { useAccount } from '../account/AccountContext'
 import { AccountPopup } from '../account/AccountPopup'
 import { itemKey } from '../../service/accountProducts'
 import { ProductCatalogCard } from './ProductCatalogCard'
-import { categoryItems } from './product-categories'
 import './scss/product-detail.scss'
 import './scss/product-list.scss'
+
+import { showroomHash } from './showroom-links'
+
+
+// Inline SVG marks keep sharing independent of external image files and packages.
+function ShareIcon({ name }) {
+  const marks = {
+    kakao: <><path fill="currentColor" d="M12 3C5.9 3 1 6.7 1 11.3c0 3 2.1 5.6 5.3 7.1l-1.2 4 5-3.1c.6.1 1.2.1 1.9.1 6.1 0 11-3.7 11-8.2S18.1 3 12 3Z"/><text x="12" y="13.5" textAnchor="middle" fontSize="5.8" fontWeight="800" fill="#fee500">TALK</text></>,
+    facebook: <path fill="currentColor" d="M14 24V13h3.7l.6-4H14V6.5c0-1.2.4-2 2.2-2H19V.9A35 35 0 0 0 15.6.7C12.1.7 10 2.8 10 6.7V9H6v4h4v11Z"/>,
+    x: <path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.488 3.24H4.3z"/>,
+    naver: <path fill="currentColor" d="M16.27 12.845 7.376 0H0v24h7.73V11.155L16.624 24H24V0h-7.73z"/>,
+    band: <><path d="M6 3h7a5 5 0 0 1 0 10H6V3Zm0 10h8a4.5 4.5 0 0 1 0 9H6v-9Z" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinejoin="round"/><path d="m3 6 17 14" stroke="#53645a" strokeWidth="2"/></>,
+    line: <><path fill="currentColor" d="M12 2C5.9 2 1 5.8 1 10.6c0 4.3 4 7.9 9.4 8.5.8.2.7.7.5 1.7-.2.9-.4 1.7 1 1.1 1.4-.6 7.6-4.5 10-8.2.8-1.1 1.1-2.1 1.1-3.1C23 5.8 18.1 2 12 2Z"/><text x="12" y="13" textAnchor="middle" fontSize="6" fontWeight="800" fill="#06c755">LINE</text></>,
+  }
+  return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{marks[name]}</svg>
+}
 
 const ProductShowroom = lazy(() => import('./ProductShowroom'))
 
 const money = n => `${Number(n || 0).toLocaleString('ko-KR')}원`
 const unique = a => [...new Set(a.filter(Boolean))]
+const reviewsByProductId = new Map(reviewData.products.map(item => [String(item.productId), item]))
 
 const detailChipImageKeys = new Set([
   "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/1a08ef81c3456d49027cce47d4e46ddf.jpg",
@@ -107,7 +113,7 @@ const detailChipImageKeys = new Set([
   "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/f4cd55e8a0a7391cffeeea145a93c89c.jpg"
 ])
 const detailImageKey = url => String(url || '').split(/[?#]/)[0]
-  .replace(/\/web\/product\/(?:big|medium|small)\//i, '/web/product/size/')
+  .replace(/\/web\/product\/(extra\/)?(?:big|medium|small)\//i, (_, extra) => `/web/product/${extra || ''}size/`)
 
 const detailColorRows = [detailColors0, detailColors1, detailColors2, detailColors3, detailColors4, detailColors5, detailColors6, spoonRests, teaSets, wonhoProducts, objets, giftProducts].flatMap(data => Array.isArray(data) ? data : data.products || [])
 const detailOptions = p => {
@@ -155,7 +161,6 @@ function Detail({ p }) {
   const [image, setImage] = useState(initialImage)
   const [color, setColor] = useState('')
   const [qty, setQty] = useState(1)
-  const [tab, setTab] = useState('detail')
   const [expanded, setExpanded] = useState(false)
   const [extras, setExtras] = useState([])
   const shareDialog = useRef(null)
@@ -175,7 +180,19 @@ function Detail({ p }) {
     return () => window.clearTimeout(timer)
   }, [toast])
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, search, hash } = useLocation()
+  const tab = hash === showroomHash ? '3d' : 'detail'
+
+  function setTab(nextTab) {
+    if (nextTab === tab) return
+    navigate({ pathname, search, hash: nextTab === '3d' ? showroomHash : '' }, { preventScrollReset: true })
+  }
+
+  useEffect(() => {
+    if (hash !== showroomHash) return
+    const frame = requestAnimationFrame(() => detailRef.current?.scrollIntoView({ block: 'start' }))
+    return () => cancelAnimationFrame(frame)
+  }, [hash])
   const { user, ready, wishlist, setWishlist, setCart, recordProductView } = useAccount()
   const productId = String(p.id)
   const liked = Boolean(user) && wishlist.includes(productId)
@@ -196,18 +213,27 @@ function Detail({ p }) {
     let cancelled = false
 
     const removeDuplicates = async () => {
+      const originalOptions = p.options?.find(o => o.name === '색상')?.values || []
+      const aliases = new Map()
+      for (const c of colors) {
+        const original = originalOptions.find(o => String(o.label || o.value).trim() === String(c.label || c.value).trim())
+        const replacement = optionImage(p, c)
+        if (original?.image && replacement) aliases.set(detailImageKey(original.image), replacement)
+      }
+      const canonical = url => aliases.get(detailImageKey(url)) || url
       const protectedImages = new Set(colors.map(c => optionImage(p, c)).filter(Boolean))
       const candidates = unique([
         initialImage,
         ...(p.gallery_images || []).filter(url => initialImage === p.main_image || detailImageKey(url) !== detailImageKey(p.main_image)),
-        ...colors.map(c => optionImage(p, c))
-      ]).filter(url => protectedImages.has(url) || !url.includes('/small/') || url.includes('/extra/small/'))
+        ...protectedImages
+      ].map(canonical)).filter(url => protectedImages.has(url) || !url.includes('/small/') || url.includes('/extra/small/'))
       const preferred = candidates.filter(url => protectedImages.has(url) || !url.includes('/extra/small/') || !candidates.some(other => other === url.replace('/extra/small/', '/extra/big/')))
 
       const result = []
       const signatures = []
 
       const seenKeys = new Set()
+      const representatives = new Map()
 
       for (const url of preferred) {
         const key = detailImageKey(url)
@@ -216,9 +242,11 @@ function Detail({ p }) {
 
         const signature = await getImageSignature(url)
 
-        const duplicated = signatures.some(
+        const duplicateIndex = protectedImages.has(url) ? -1 : signatures.findIndex(
           prev => isSameImage(prev, signature)
         )
+        const duplicated = duplicateIndex >= 0
+        representatives.set(key, duplicated ? result[duplicateIndex] : url)
 
         if (!duplicated) {
           result.push(url)
@@ -227,7 +255,10 @@ function Detail({ p }) {
         }
       }
 
-      if (!cancelled) setGallery(result)
+      if (!cancelled) {
+        setGallery(result)
+        setImage(current => representatives.get(detailImageKey(canonical(current))) || canonical(current))
+      }
     }
 
     removeDuplicates()
@@ -292,13 +323,18 @@ function Detail({ p }) {
     setImage(nextImage || p.main_image)
   }
   const selectedColor = colors.find(c => c.value === color)
-  const parseReviewNumber = value => {
-    if (value == null || String(value).trim() === '') return null
-    const n = Number(String(value).replace(/,/g, ''))
-    return Number.isFinite(n) && n >= 0 ? n : null
-  }
-  const reviewCount = parseReviewNumber(p.review_count)
-  const rating = parseReviewNumber(p.rating)
+  // 커뮤니티에 실제 등록된 후기만 사용 (공식몰 집계값과 분리).
+  const reviewProduct = reviewsByProductId.get(String(p.id))
+  const reviews = reviewProduct?.reviews ?? []
+  const reviewCount = reviews.length
+  const ratedReviews = reviews.filter(review => review.rating != null)
+  const rating = reviewProduct?.averageRating ?? (ratedReviews.length
+    ? ratedReviews.reduce((sum, review) => sum + Number(review.rating), 0) / ratedReviews.length
+    : null)
+  const reviewPath = `/community/review?product=${encodeURIComponent(String(p.id))}`
+  const reviewImages = unique(reviews.flatMap(review => [
+    review.image, ...(review.images ?? []),
+  ])).slice(0, 3)
   const purchase = () => setNotice('선물하기는 준비 중입니다.')
   // 장바구니 · 구매하기에 담을 상품(색상이 있으면 색상까지) 확인
   const cartItem = () => {
@@ -341,7 +377,7 @@ function Detail({ p }) {
           {gallery.map(url => (
             <button
               key={url}
-              aria-pressed={image === url}
+              aria-pressed={detailImageKey(image) === detailImageKey(url)}
               onClick={() => setImage(url)}
             >
               <img
@@ -386,20 +422,20 @@ function Detail({ p }) {
           <span className="pd-review-star">★</span>
 
           <strong>
-            {reviewCount !== 0 && rating > 0 && rating <= 5 ? rating.toFixed(1) : '-'}
+            {reviewCount !== 0 && rating > 0 && rating <= 5 ? Number(rating).toFixed(1) : '-'}
           </strong>
 
           <span className="pd-review-divider">|</span>
 
           <Link
-            to={`/product/${p.id}/reviews`}
+            to={reviewPath}
             className="pd-review-link"
           >
-            {reviewCount == null ? '리뷰 정보 없음' : `리뷰 ${reviewCount.toLocaleString('ko-KR')}개`}
+            {`리뷰 ${reviewCount.toLocaleString('ko-KR')}개`}
           </Link>
 
           <div className="pd-review-images">
-            {(p.review_images || []).slice(0, 3).map((url, i) => (
+            {reviewImages.map((url, i) => (
               <img
                 key={url}
                 src={url}
@@ -522,20 +558,20 @@ function Detail({ p }) {
           />
           <dialog ref={shareDialog} className="pd-share-dialog" aria-label="상품 공유하기" onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
             <div className="pd-share-panel">
-              <button type="button" className="pd-share-close" aria-label="닫기" onClick={() => shareDialog.current.close()}>×</button>
+              <button type="button" className="pd-share-close" aria-label="닫기" onClick={() => shareDialog.current.close()}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
               <div className="pd-share-grid">
                 {[
-                  ['카카오톡', 'TALK', '#fee500', null],
-                  ['페이스북', 'f', '#1877f2', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`],
-                  ['트위터', '𝕏', '#000', `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(p.name)}`],
-                  ['네이버', 'N', '#03c75a', `https://share.naver.com/web/shareView?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(p.name)}`],
-                  ['밴드', 'BAND', '#53645a', `https://band.us/plugin/share?body=${encodeURIComponent(p.name + ' ' + shareUrl)}`],
-                  ['라인', 'LINE', '#06c755', `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}`]
+                  ['카카오톡', 'kakao', '#fee500', null],
+                  ['페이스북', 'facebook', '#1877f2', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`],
+                  ['트위터', 'x', '#000', `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(p.name)}`],
+                  ['네이버', 'naver', '#03c75a', `https://share.naver.com/web/shareView?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(p.name)}`],
+                  ['밴드', 'band', '#53645a', `https://band.us/plugin/share?body=${encodeURIComponent(p.name + ' ' + shareUrl)}`],
+                  ['라인', 'line', '#06c755', `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}`]
                 ].map(([label, mark, bg, url]) => <button key={label} type="button" onClick={() => {
                   if (url) window.open(url, '_blank', 'noopener,noreferrer')
                   else if (window.Kakao?.isInitialized?.() && window.Kakao.Share) window.Kakao.Share.sendDefault({ objectType: 'feed', content: { title: p.name, imageUrl: new URL(p.main_image, shareUrl).href, link: { mobileWebUrl: shareUrl, webUrl: shareUrl } } })
                   else setShareNotice('카카오톡 공유는 카카오 SDK 설정이 필요합니다. 아래 주소를 복사해 주세요.')
-                }}><span style={{ background: bg, color: label === '카카오톡' ? '#352000' : '#fff' }}>{mark}</span>{label}</button>)}
+                }}><span style={{ background: bg, color: label === '카카오톡' ? '#352000' : '#fff' }}><ShareIcon name={mark} /></span>{label}</button>)}
               </div>
               <div className="pd-share-copy"><input aria-label="상품 주소" readOnly value={shareUrl} onFocus={e => e.target.select()} /><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(shareUrl); setShareNotice('상품 링크를 복사했습니다.') } catch { setShareNotice('주소를 선택하여 직접 복사해 주세요.') } }}>주소 복사</button></div>
               <p role="status">{shareNotice}</p>
@@ -554,8 +590,8 @@ function Detail({ p }) {
           />
         </>, document.body)}
       </section>
-      <section className="pd-content" ref={detailRef}>
-        <div className="pd-tabs" role="tablist"><button role="tab" aria-selected={tab === 'detail'} onClick={() => setTab('detail')}>상세정보</button><button role="tab" aria-selected={tab === '3d'} onClick={() => setTab('3d')}>3D 광주요 소품</button></div>
+      <section id="showroom" className="pd-content" ref={detailRef}>
+        <div className="pd-tabs" role="tablist"><button role="tab" aria-selected={tab === 'detail'} onClick={() => setTab('detail')}>상세정보</button><button role="tab" aria-selected={tab === '3d'} onClick={() => setTab('3d')}>3D 광주요 쇼룸</button></div>
         {tab === 'detail' ? <div className="pd-description"><div className={`pd-description-images ${expanded ? 'is-expanded' : ''}`}><img
           src="/images/product/year-end-gift.webp"
           alt="광주요 연말 선물전"
@@ -569,7 +605,7 @@ function Detail({ p }) {
           {<button
             className="pd-expand"
             aria-expanded={expanded}
-            onClick={() => { if (expanded) detailRef.current?.scrollIntoView({ block: 'start' }); setExpanded(v => !v) }}>{expanded ? '상세정보 접기' : '상세정보 펼치기'}</button>}{expanded && !images.length && <p>등록된 상세 이미지가 없습니다.</p>}</div> : <Suspense fallback={<p role="status">3D 광주요 소품을 불러오는 중입니다.</p>}><ProductShowroom productName={p.name} productColor={selectedColor?.label || color} /></Suspense>}
+            onClick={() => { if (expanded) detailRef.current?.scrollIntoView({ block: 'start' }); setExpanded(v => !v) }}>{expanded ? '상세정보 접기' : '상세정보 펼치기'}</button>}{expanded && !images.length && <p>등록된 상세 이미지가 없습니다.</p>}</div> : <Suspense fallback={<p role="status">3D 광주요 쇼룸을 불러오는 중입니다.</p>}><ProductShowroom productId={productId} productName={p.name} productColor={selectedColor?.label || color} /></Suspense>}
         {recommendations.length > 0 &&
           <section className="pd-related">
             <h2>고객님을 위한 추천상품</h2>

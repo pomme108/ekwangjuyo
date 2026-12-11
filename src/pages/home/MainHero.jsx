@@ -65,17 +65,8 @@ export const MainHero = () => {
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
       />
 
-      {/* 언어에 따른 메인 로고 및 문구 변경 */}
-      {language === 'en' ? (
-        <h1 className="main-hero__english">
-          Korean ceramics for everyday rituals
-        </h1>
-      ) : (
-        <>
-          <h1 className="main-hero__sr-title">광주요</h1>
-          {caption && <p className="main-hero__caption">{caption.text}</p>}
-        </>
-      )}
+      <h1 className="main-hero__sr-title">{language === 'en' ? 'Kwangjuyo' : '광주요'}</h1>
+      {language !== 'en' && caption && <p className="main-hero__caption">{caption.text}</p>}
 
       {/* 영상 위 컨트롤 */}
       <div className="main-hero__controls">

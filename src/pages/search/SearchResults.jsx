@@ -1,50 +1,19 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAccount } from '../account/AccountContext'
-import { money } from '../../service/sampleData'
-import { findProducts } from '../../service/productSearch'
-import catalog from '../../json/gwangjuyo-products.json'
 import reviewData from '../community/review-data.json'
-import { localSearchImages } from './search-images'
+import { ProductGiftCard } from '../product/ProductGiftCard'
+import { findProductPageItems } from './search-products'
+import '../product/scss/dinnerware-sets.scss'
 import './search-results.scss'
 
 import clearIcon from './search-clear.png'
 import searchIcon from './search-submit.png'
 
 const getPageSize = () => window.matchMedia('(max-width: 767px)').matches ? 10 : window.matchMedia('(max-width: 1200px)').matches ? 15 : 20
-const catalogById = new Map(catalog.products.map(p => [String(p.id), p]))
 const reviews = new Map(reviewData.products.map(p => [String(p.productId), p.reviewCount]))
 const popular = ['소리잔', '세트', '홈세트', '4인세트', '접시', '선물', '보자기 포장']
 const sorts = [['newest','신상품순'],['name','상품명순'],['lowest','낮은 가격순'],['highest','높은 가격순'],['reviews','리뷰순']]
-
-function ResultCard({ product }) {
-  const [image, setImage] = useState(localSearchImages[product.id] ?? product.image)
-
-  const raw = catalogById.get(String(product.id))
-  const original = Number(raw?.retail_price) > product.price ? Number(raw.retail_price) : 0
-  const colors = raw?.options?.find(o => /색상|컬러|color/i.test(o.name ?? o.label ?? ''))?.values?.length ?? 0
-  return (
-    <li>
-      <a className="catalog-search__card" href={product.url}>
-        <div className="catalog-search__photo">
-          {image && (
-            <img
-              src={image}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              onError={() => setImage(image === product.image ? null : product.image)}
-            />
-          )}
-        </div>
-        <span>{product.name}</span>
-        {original > 0 && <del>{money(original)}</del>}
-        {product.price > 0 && <div className="catalog-search__price">{original > 0 && <b>{Math.round((1-product.price/original)*100)}%</b>}<strong>{money(product.price)}</strong></div>}
-        {colors > 1 && <small>+{colors}Colors</small>}
-      </a>
-    </li>
-  )
-}
 
 function Results({ query, english }) {
   const [page, setPage] = useState(1)
@@ -56,7 +25,8 @@ function Results({ query, english }) {
     return () => window.removeEventListener('resize', resize)
   }, [])
   const [sort, setSort] = useState('newest')
-  const products = [...findProducts(query)]
+  // 검색 결과 = 우리 제품페이지 목록의 상품 (search-products.js)
+  const products = findProductPageItems(query)
   const comparators = {newest:(a,b)=>Number(b.id)-Number(a.id), name:(a,b)=>a.name.localeCompare(b.name,'ko'), lowest:(a,b)=>a.price-b.price, highest:(a,b)=>b.price-a.price, reviews:(a,b)=>(reviews.get(String(b.id))??0)-(reviews.get(String(a.id))??0)}
   products.sort(comparators[sort])
   const pageCount = Math.ceil(products.length / pageSize)
@@ -71,9 +41,12 @@ function Results({ query, english }) {
   return (
     <>
       <div className="catalog-search__toolbar" ref={toolbarRef}><div className="catalog-search__sort">{sorts.map(([id,label])=><button key={id} type="button" aria-pressed={sort===id} onClick={()=>{setSort(id);setPage(1)}}>{label}</button>)}</div><p className="catalog-search__count" role="status"><b>{products.length}</b> Items</p></div>
-      <ul className="catalog-search__grid">
-        {visibleProducts.map(product => <ResultCard key={product.id} product={product} />)}
-      </ul>
+      {/* 상품 카드는 제품페이지와 같은 카드·스타일 사용 */}
+      <div className="dinnerware-sets catalog-search__products">
+        <div className="product-gift__grid">
+          {visibleProducts.map(item => <ProductGiftCard key={item.id} item={item} showColorCount detailPath={`/products/detail/${item.id}`} />)}
+        </div>
+      </div>
       {pageCount > 1 && (
         <nav className="catalog-search__pagination" aria-label={english ? 'Result pages' : '검색 결과 페이지'}>
           <button type="button" disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} aria-label="이전 페이지">‹</button>

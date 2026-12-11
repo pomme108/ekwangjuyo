@@ -38,9 +38,9 @@
 .product-intro .product-intro-banner {
   width: 100%;
   height: 500px;
-  background-image: url("/images/product/product-intro.png");
+  background-image: url("/images/product/product-intro.webp");
   background-size: cover;
-  background-position: center;
+  background-position: center bottom;
   background-repeat: no-repeat;
   display: flex;
   align-items: center;

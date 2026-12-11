@@ -72,7 +72,7 @@ const bestItems = [
     featuredImage: 'featured-bead-cups.png',
     description: '구슬을 닮은 아담하고 둥근 형태로, 손안에 편안하게 감기며 술자리의 멋을 더하는 술잔.',
     price: '34,000원',
-    image: 'best-bead-cups.png',
+    image: 'featured-bead-cups.png',
     model: 'mi-bead-cup-web.glb',
   },
   {
@@ -152,7 +152,7 @@ const ProductModel = ({ asset, displaySize, visible = true, onReady }) => {
   )
 }
 
-const ProgressiveProduct = ({ model, isActive }) => {
+const ProgressiveProduct = ({ model, isActive, onPreviewReady }) => {
   const displaySize = modelDisplaySizes[model] ?? 2.85
   const [loadDetail, setLoadDetail] = useState(false)
   const [showDetail, setShowDetail] = useState(false)
@@ -163,12 +163,13 @@ const ProgressiveProduct = ({ model, isActive }) => {
   }, [isActive, loadDetail, model])
 
   const showFullModel = useCallback(() => setShowDetail(true), [])
+  const showPreview = useCallback(() => onPreviewReady?.(model), [model, onPreviewReady])
 
   return (
     <>
       {!showDetail && (
         <Suspense fallback={null}>
-          <ProductModel asset={previewModel(model)} displaySize={displaySize} />
+          <ProductModel asset={previewModel(model)} displaySize={displaySize} onReady={showPreview} />
         </Suspense>
       )}
       {loadDetail && (
@@ -193,7 +194,7 @@ const ViewerFrames = () => {
 
 const viewerCamera = { position: [4, 3, 5], fov: 40 }
 
-const ProductViewer = ({ model, isActive }) => {
+const ProductViewer = ({ model, isActive, onPreviewReady }) => {
   const [loadStudioLight, setLoadStudioLight] = useState(false)
 
   useEffect(() => {
@@ -218,7 +219,7 @@ const ProductViewer = ({ model, isActive }) => {
       {model && (
         <>
           {isActive && <ViewerFrames />}
-          <ProgressiveProduct key={model} model={model} isActive={isActive} />
+          <ProgressiveProduct key={model} model={model} isActive={isActive} onPreviewReady={onPreviewReady} />
         </>
       )}
 
@@ -277,6 +278,8 @@ export const Best = () => {
 
   // 스크롤 감지 영역
   const stageRef = useRef(null)
+  const [readyPreviewModel, setReadyPreviewModel] = useState(null)
+  const isHangyeolViewer = activeItem?.productId === 8400
 
   useEffect(() => {
     const stage = stageRef.current
@@ -456,6 +459,9 @@ export const Best = () => {
 
           <div className="best__flip">
             <div className="best__viewer-face" inert={!activeItem}>
+              {isHangyeolViewer && readyPreviewModel !== activeItem.model && (
+                <img className="best__viewer-poster" src="/images/main/best/back-hangyeol.png" alt="" />
+              )}
               {(isViewerReady || activeItem) && (
                 <div
                   className="best__canvas"
@@ -463,7 +469,7 @@ export const Best = () => {
                     if (event.buttons & 1) setShowRotationGuide(false)
                   } : undefined}
                 >
-                  <ProductViewer model={activeItem?.model ?? preparedModel ?? featuredCard.model} isActive={Boolean(activeItem)} />
+                  <ProductViewer model={activeItem?.model ?? preparedModel ?? featuredCard.model} isActive={Boolean(activeItem)} onPreviewReady={setReadyPreviewModel} />
                 </div>
               )}
 
@@ -476,40 +482,40 @@ export const Best = () => {
 
                   {showRotationGuide && (
                     <div className="best__viewer-rotation" aria-hidden="true">
-                      <img src="/images/main/best/viewer-rotation-arrows.svg" alt="" />
-                      <img src="/images/main/best/viewer-rotation-label.svg" alt="" />
+                      <img src="/images/main/best/back-rotation-arrows.svg" alt="" />
+                      <img src="/images/main/best/back-rotation-label.svg" alt="" />
                     </div>
                   )}
 
                   <button
                     type="button"
-                    className="best__viewer-back"
-                    onClick={() => setActiveItem(null)}
-                    aria-label="상품 사진으로 돌아가기"
-                  >
-                    사진 보기
-                  </button>
-
-                  <Link
                     className="best__viewer-detail"
-                    to={`/products/detail/${activeItem.productId}`}
-                    aria-label={`${activeItem.name} 상품 상세 보기`}
+                    onClick={() => setActiveItem(null)}
+                    aria-label="Detail View · 상품 사진으로 돌아가기"
                   >
-                    <img src="/images/main/best/viewer-detail.svg" alt="" />
+                    <img src="/images/main/best/back-return.svg" alt="" />
                     Detail View
-                  </Link>
+                  </button>
                 </>
               )}
             </div>
             <div inert={Boolean(activeItem)} className={`best__featured best__featured--${featuredCard.featuredStyle ?? featuredCard.rank}`}>
-              <img className="best__featured-image" src={`/images/main/best/${featuredCard.featuredImage}`} alt="" />
+              <picture>
+                {featuredCard.rank === 1 && (
+                  <source media="(744px <= width <= 1024px)" srcSet="/images/main/best/featured-lotus-tablet.png" />
+                )}
+                <img className="best__featured-image" src={`/images/main/best/${featuredCard.featuredImage}`} alt="" />
+              </picture>
               <div className="best__featured-info">
                 {featuredCard.rank && <span className="best__rank">Best {featuredCard.rank}</span>}
-                <p className="best__featured-name">{featuredCard.label}</p>
+                <p className="best__featured-name">{featuredCard.label}{featuredCard.rank === 1 && <span className="best__tablet-size"> 20cm</span>}</p>
                 <p className="best__featured-description">{featuredCard.description}</p>
                 <p className="best__featured-price">{featuredCard.price}</p>
               </div>
-              {featuredCard.model ? (
+              <Link className="best__featured-detail" to={`/products/detail/${featuredCard.productId}`}>
+                자세히보기
+              </Link>
+              {featuredCard.model && (
                 <button
                   type="button"
                   className="best__featured-3d"
@@ -518,14 +524,12 @@ export const Best = () => {
                   onClick={() => selectItem(featuredCard)}
                   aria-label={`${featuredCard.label} 3D 보기`}
                 >
-                  <img src="/images/main/best/featured-3d.svg" alt="" />
+                  <picture>
+                    <source media="(744px <= width <= 1024px)" srcSet="/images/main/best/featured-3d-tablet.svg" />
+                    <img src="/images/main/best/featured-3d.svg" alt="" />
+                  </picture>
                   3D View
                 </button>
-              ) : (
-                <Link className="best__featured-3d" to={`/products/detail/${featuredCard.productId}`}>
-                  <img src="/images/main/best/viewer-detail.svg" alt="" />
-                  Detail View
-                </Link>
               )}
             </div>
           </div>
