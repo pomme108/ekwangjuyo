@@ -1,5 +1,6 @@
 import { useProductWidth, ProductPagination } from './ProductPagination'
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { ProductGiftBanner } from './ProductGiftBanner'
 import { ProductGiftFilter } from './ProductGiftFilter'
 import { ProductIntro } from './ProductIntro'
@@ -7,6 +8,11 @@ import { ProductNav } from './ProductNav'
 import { ProductGiftCard, ProductGiftSort } from './ProductGiftCard'
 import { giftProducts } from './product-gift-data'
 import './scss/product-gift.scss'
+
+const purposeOptions = [
+  '전체',
+  ...new Set(giftProducts.flatMap(item => item.purposes ?? [])),
+]
 
 const sortProducts = {
   newest: () => 0,
@@ -36,6 +42,7 @@ export const ProductGift = () => {
     .filter(item => !price || item.priceGroups?.includes(price))
     .filter(item => purpose === '전체' || item.purposes?.includes(purpose))
     .sort(sortProducts[sort])
+
 
   const pageSize = width <= 1024 ? 12 : Math.max(1, visibleProducts.length)
   const pageCount = Math.max(1, Math.ceil(visibleProducts.length / pageSize))

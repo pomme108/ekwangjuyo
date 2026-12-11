@@ -85,6 +85,83 @@ export const ProductYearEndGift = () => {
     return () => window.clearTimeout(timer)
   }, [moving, active])
   const [paused, setPaused] = useState(false)
+  const gesture = useRef(null)
+  const [dragging, setDragging] = useState(false)
+  const suppressClick = useRef(false)
+  const [dragOffset, setDragOffset] = useState(0)
+  const finishDrag = (event, cancelled = false) => {
+    const g = gesture.current
+    if (!g || g.id !== event.pointerId) return
+    gesture.current = null
+    setDragOffset(0)
+    setDragging(false)
+    setPaused(false)
+    if (g.dragging) {
+      suppressClick.current = true
+      const dx = event.clientX - g.x
+      if (!cancelled && Math.abs(dx) >= 30) move(dx < 0 ? 1 : -1)
+    }
+  }
+  const carouselRef = useRef(null)
+  const touchHandlers = useRef(null)
+  touchHandlers.current = {
+    start(event) {
+      if (event.touches.length !== 1 || event.target.closest('button')) return
+      const t = event.changedTouches[0]
+      suppressClick.current = false
+      if (lock.current) {
+        lock.current = false
+        setMoving(false)
+        setPosition(featured.length + active)
+      }
+      gesture.current = { id: t.identifier, x: t.clientX, y: t.clientY, dragging: false, touch: true }
+      setPaused(true)
+    },
+    move(event) {
+      const g = gesture.current
+      if (!g?.touch) return
+      if (event.touches.length !== 1) {
+        finishDrag({ pointerId: g.id, clientX: g.x }, true)
+        return
+      }
+      const t = Array.from(event.touches).find(t => t.identifier === g.id)
+      if (!t) return
+      const dx = t.clientX - g.x, dy = t.clientY - g.y
+      if (!g.dragging && Math.max(Math.abs(dx), Math.abs(dy)) < 8) return
+      if (!g.dragging && Math.abs(dy) >= Math.abs(dx)) {
+        finishDrag({ pointerId: g.id, clientX: t.clientX }, true)
+        return
+      }
+      if (event.cancelable) event.preventDefault()
+      g.dragging = true
+      setDragging(true)
+      setDragOffset(dx)
+    },
+    end(event) {
+      const g = gesture.current
+      if (!g?.touch) return
+      const t = Array.from(event.changedTouches).find(t => t.identifier === g.id)
+      if (!t) return
+      finishDrag({ pointerId: g.id, clientX: t.clientX }, event.type === 'touchcancel')
+    },
+  }
+  useEffect(() => {
+    const el = carouselRef.current
+    if (!el) return
+    const start = e => touchHandlers.current.start(e)
+    const move = e => touchHandlers.current.move(e)
+    const end = e => touchHandlers.current.end(e)
+    el.addEventListener('touchstart', start, { passive: true })
+    el.addEventListener('touchmove', move, { passive: false })
+    el.addEventListener('touchend', end)
+    el.addEventListener('touchcancel', end)
+    return () => {
+      el.removeEventListener('touchstart', start)
+      el.removeEventListener('touchmove', move)
+      el.removeEventListener('touchend', end)
+      el.removeEventListener('touchcancel', end)
+    }
+  }, [])
   const [category, setCategory] = useState('gift')
   const [sort, setSort] = useState('newest')
   const [page, setPage] = useState(1)
@@ -124,7 +201,7 @@ export const ProductYearEndGift = () => {
         ))}
 
         <div>
-          <h1 id="year-end-gift-title">마음을 담아, 오래도록 기억될 선물</h1>
+          <h1 id="year-end-gift-title"><span>마음을 담아,</span>{' '}<span>오래도록 기억될 선물</span></h1>
           <p>한 해의 고마움을 광주요의 그릇에 담아 전하세요.</p>
         </div>
       </section>
@@ -135,8 +212,51 @@ export const ProductYearEndGift = () => {
 
         <div
           className="year-end-gift__carousel"
-          onPointerEnter={() => setPaused(true)}
-          onPointerLeave={() => setPaused(false)}
+          ref={carouselRef}
+          data-dragging={dragging}
+          onPointerEnter={event => { if (event.pointerType === 'mouse') setPaused(true) }}
+          onPointerLeave={event => {
+            if (event.pointerType !== 'mouse') return
+            if (gesture.current && !gesture.current.dragging) finishDrag(event, true)
+            else if (!gesture.current) setPaused(false)
+          }}
+          onPointerDown={event => {
+            suppressClick.current = false
+            if (event.pointerType !== 'mouse' || event.isPrimary === false || event.button !== 0 || event.target.closest('button')) return
+            if (lock.current) {
+              lock.current = false
+              setMoving(false)
+              setPosition(featured.length + active)
+            }
+            gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false }
+            setPaused(true)
+          }}
+          onPointerMove={event => {
+            const g = gesture.current
+            if (event.pointerType !== 'mouse' || !g || g.id !== event.pointerId) return
+            const dx = event.clientX - g.x
+            const dy = event.clientY - g.y
+            if (!g.dragging && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+              finishDrag(event, true); return
+            }
+            if (!g.dragging && Math.abs(dx) > 8) {
+              g.dragging = true
+              setDragging(true)
+              if (event.currentTarget.hasPointerCapture?.(event.pointerId) === false) {
+                event.currentTarget.setPointerCapture(event.pointerId)
+              }
+            }
+            if (g.dragging) setDragOffset(dx)
+          }}
+          onPointerUp={event => { if (event.pointerType === 'mouse') finishDrag(event) }}
+          onPointerCancel={event => { if (event.pointerType === 'mouse') finishDrag(event, true) }}
+          onLostPointerCapture={event => { if (event.pointerType === 'mouse') finishDrag(event, true) }}
+          onDragStart={event => event.preventDefault()}
+          onClickCapture={event => {
+            if (suppressClick.current && event.detail !== 0) {
+              event.preventDefault(); event.stopPropagation(); suppressClick.current = false
+            }
+          }}
           onFocus={() => setPaused(true)}
           onBlur={event => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -144,7 +264,7 @@ export const ProductYearEndGift = () => {
             }
           }}
         >
-          <div className="year-end-gift__track" style={{ '--slide-position': position, transition: moving ? 'transform 600ms cubic-bezier(.22,.61,.36,1)' : 'none' }}>
+          <div className="year-end-gift__track" style={{ '--slide-position': position, '--drag-offset': `${dragOffset}px`, transition: moving && !dragging ? 'transform 600ms cubic-bezier(.22,.61,.36,1)' : 'none' }}>
             {[...featured, ...featured, ...featured].map((item, index) => {
               const offset = index - position
 
@@ -157,7 +277,7 @@ export const ProductYearEndGift = () => {
                   aria-hidden={offset !== 0 || undefined}
                 >
                   <div className="year-end-gift__feature-photo">
-                    <Link to={detail(item.id)} aria-label={item.name}><img src={image(item.image)} alt="" /></Link>
+                    <Link to={detail(item.id)} aria-label={item.name}><img src={image(item.image)} alt="" draggable={false} /></Link>
                     {item.discount && <span>{item.discount}%</span>}
                   </div>
 

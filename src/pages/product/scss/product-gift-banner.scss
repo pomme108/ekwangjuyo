@@ -27,7 +27,7 @@
   img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom right; }
 }
 @media (max-width: 800px) {
-  .product-intro .product-gift-banner { padding-top: clamp(115px, 37vw, 296px); background-position: center top; }
+  .product-intro .product-gift-banner { box-sizing: border-box; height: var(--product-mobile-hero-height); padding-top: 0; display: flex; flex-direction: column; justify-content: flex-end; background-position: center top; }
   .product-gift-banner__offers {
     grid-template-columns: repeat(3, max-content);
     justify-content: start;
@@ -80,3 +80,5 @@
 }
 
 
+
+@media (max-width: 800px) { .product-gift-banner__offers { strong, .product-gift-banner__offer { font-size: .625rem; line-height: 16px; } } }
