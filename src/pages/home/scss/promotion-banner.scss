@@ -309,10 +309,20 @@
   to { transform: translateX(var(--slide-exit)); }
 }
 
-@media (width >= 1800px) {
+@media (width >= 1440px) {
   .promotion-banner {
     margin-top: 140px;
+    &__image { aspect-ratio: 910 / 560; }
+    &__content { padding-right: clamp(40px, calc(100vw - 1810px), 110px); }
+  }
+}
+
+@media (width >= 1800px) {
+  .promotion-banner {
     padding-bottom: 24px;
-    &__inner { min-height: 560px; }
+
+    &__inner {
+      min-height: 560px;
+    }
   }
 }

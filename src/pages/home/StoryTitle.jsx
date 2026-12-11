@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import './scss/story-title.scss'
 
 export const StoryTitle = ({ children }) => (
@@ -7,7 +7,6 @@ export const StoryTitle = ({ children }) => (
 
 export const StoryIntro = ({ children, className }) => {
   const headerRef = useRef(null)
-  const [isHeaderVisible, setIsHeaderVisible] = useState(false)
 
   useEffect(() => {
     const header = headerRef.current
@@ -15,18 +14,19 @@ export const StoryIntro = ({ children, className }) => {
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.intersectionRatio < 0.2) return
-      setIsHeaderVisible(true)
+
+      header.dataset.storyIntro = 'visible'
       observer.disconnect()
     }, { threshold: 0.2 })
 
-    header.setAttribute('data-story-intro', '')
+    header.dataset.storyIntro = 'pending'
     observer.observe(header)
-    return () => observer.disconnect()
+
+    return () => {
+      observer.disconnect()
+      delete header.dataset.storyIntro
+    }
   }, [])
 
-  return (
-    <div ref={headerRef} className={className} data-story-intro-visible={isHeaderVisible || undefined}>
-      {children}
-    </div>
-  )
+  return <div ref={headerRef} className={className}>{children}</div>
 }

@@ -852,6 +852,10 @@ html:active-view-transition-type(best-card-swap) {
   }
 }
 
+@media (width >= 1440px) {
+  .best { margin-top: 185px; }
+}
+
 .best__responsive-description {
   display: none;
 }
