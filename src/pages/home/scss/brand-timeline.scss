@@ -13,6 +13,10 @@
     min-height: 43px;
     margin: 0 0 35px;
     padding-left: 4.0104167%;
+
+    @media (width >= 1800px) {
+      padding-left: max(8.17708333%, calc((100% - 1920px) / 2 + 157px));
+    }
     font-family: 'Noto Serif KR', serif;
     font-size: 32px;
     font-weight: 500;

@@ -85,6 +85,12 @@
 }
 
 @media (min-width: 1201px) {
+  .main-hero__caption {
+    top: calc(50% - 24px);
+    transform: none;
+    font-weight: 500;
+  }
+
   .main-hero__controls {
     bottom: 28px;
     width: 520px;

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { getInstagramPosts } from '../../service/instagramService';
 
+import { StoryIntro } from './StoryTitle';
 import './scss/sns.scss';
 
 // Snapshot of the Instagram feed embedded on the official Kwangjuyo shop.
@@ -18,6 +19,8 @@ const fallbackPosts = [
   image: `/images/main/instagram/${id}.webp`,
   link: `https://www.instagram.com/p/${id}/`,
 }));
+
+const designPhotoOrder = [1, 2, 3, 3, 4, 4, 5, 6];
 
 function SNS() {
   const [posts, setPosts] = useState(fallbackPosts);
@@ -67,13 +70,13 @@ function SNS() {
       <div className="sns__inner">
 
         {/* 타이틀 */}
-        <div className="sns__heading">
+        <StoryIntro className="sns__heading">
           <h2>당신의 식탁, 당신의 이야기</h2>
 
           <p>
             손끝으로 고유함을 빚는 창작자와 제작자의 이야기
           </p>
-        </div>
+        </StoryIntro>
 
         <div
           ref={gridRef}
@@ -88,11 +91,17 @@ function SNS() {
               className={`sns__item sns__item--${index + 1}`}
               aria-label={`광주요 인스타그램 게시물 ${index + 1}`}
             >
-              <img
+              <picture className="sns__photo">
+                <source
+                  media="(744px <= width <= 1024px), (width >= 1800px)"
+                  srcSet={`/images/main/instagram/desktop-${designPhotoOrder[index]}.jpg`}
+                />
+                <img
                 src={post.image}
                 alt={`광주요 인스타그램 ${index + 1}`}
                 loading="lazy"
-              />
+                />
+              </picture>
 
               <div className="sns__overlay">
                 <svg

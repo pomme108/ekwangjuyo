@@ -308,3 +308,11 @@
   from { transform: translateX(0); }
   to { transform: translateX(var(--slide-exit)); }
 }
+
+@media (width >= 1800px) {
+  .promotion-banner {
+    margin-top: 140px;
+    padding-bottom: 24px;
+    &__inner { min-height: 560px; }
+  }
+}

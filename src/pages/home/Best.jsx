@@ -20,6 +20,7 @@ import {
 import { flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
 
+import { StoryIntro } from './StoryTitle'
 import './scss/best.scss'
 
 // ==============================
@@ -34,6 +35,7 @@ const bestItems = [
     label: '청자 네 쪽 접이 접시',
     featuredImage: 'best-folded-plate.png',
     featuredStyle: 'folded-plate',
+    responsiveDescription: '독특한 형태와 은은한 청자빛이 어우러져, 반찬부터 디저트까지 담기 좋은 접시.',
     description: '독특한 조형과 은은한 청자빛이 어우러져, 반찬과 디저트 등 다양한 음식을 담기 좋은 접시.',
     price: '90,000원',
     image: 'best-folded-plate.png',
@@ -107,6 +109,7 @@ const bestItems = [
     label: '청자 두 쪽 접이 밥그릇',
     featuredImage: 'best-rice-bowl.png',
     featuredStyle: 'folded-bowl',
+    responsiveDescription: '은은한 청자빛에 양쪽을 접은 듯한 형태가 돋보이는 밥그릇.',
     description: '은은한 청자빛과 양쪽을 접은 듯한 독특한 조형미가 어우러져, 일상의 식탁에 멋을 더하는 밥그릇.',
     price: '45,000원',
     image: 'best-rice-bowl.png',
@@ -349,7 +352,8 @@ export const Best = () => {
         setPreparedModel(item.model ?? null)
       }
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (document.startViewTransition && !reduceMotion) {
+      const isMobile = window.matchMedia('(width < 744px)').matches
+      if (document.startViewTransition && !reduceMotion && !isMobile) {
         document.startViewTransition({
           update: () => flushSync(swapCards),
           types: ['best-card-swap'],
@@ -427,7 +431,7 @@ export const Best = () => {
     >
 
       {/* 상단 타이틀 */}
-      <div className="best__header">
+      <StoryIntro className="best__header">
 
         <h2 className="best__title">
           Best Seller
@@ -443,7 +447,7 @@ export const Best = () => {
           광주요의 그릇을 만나보세요.
         </p>
 
-      </div>
+      </StoryIntro>
 
       {/* 상품 이미지 및 3D 뷰어 영역 */}
       <div
@@ -454,6 +458,7 @@ export const Best = () => {
         {/* 가운데 3D 뷰어 */}
         <div
           className={`best__viewer${activeItem ? ' is-viewing' : ''}`}
+          data-hangyeol={featuredCard.rank === 2}
           style={activeItem ? undefined : { viewTransitionName: `best-${featuredCard.rank ? 'rank-' + featuredCard.rank : 'product-' + featuredCard.id}` }}
         >
 
@@ -502,14 +507,17 @@ export const Best = () => {
             <div inert={Boolean(activeItem)} className={`best__featured best__featured--${featuredCard.featuredStyle ?? featuredCard.rank}`}>
               <picture>
                 {featuredCard.rank === 1 && (
-                  <source media="(744px <= width <= 1024px)" srcSet="/images/main/best/featured-lotus-tablet.png" />
+                  <source media="(width <= 1024px)" srcSet="/images/main/best/featured-lotus-tablet.png" />
                 )}
                 <img className="best__featured-image" src={`/images/main/best/${featuredCard.featuredImage}`} alt="" />
               </picture>
               <div className="best__featured-info">
                 {featuredCard.rank && <span className="best__rank">Best {featuredCard.rank}</span>}
                 <p className="best__featured-name">{featuredCard.label}{featuredCard.rank === 1 && <span className="best__tablet-size"> 20cm</span>}</p>
-                <p className="best__featured-description">{featuredCard.description}</p>
+                <p className="best__featured-description">
+                  <span>{featuredCard.description}</span>
+                  {featuredCard.responsiveDescription && <span className="best__responsive-description">{featuredCard.responsiveDescription}</span>}
+                </p>
                 <p className="best__featured-price">{featuredCard.price}</p>
               </div>
               <Link className="best__featured-detail" to={`/products/detail/${featuredCard.productId}`}>
@@ -525,6 +533,15 @@ export const Best = () => {
                   aria-label={`${featuredCard.label} 3D 보기`}
                 >
                   <picture>
+                    {featuredCard.featuredStyle === 'folded-bowl' && (
+                      <source media="(width <= 1024px)" srcSet="/images/main/best/featured-3d-bowl.svg" />
+                    )}
+                    {featuredCard.featuredStyle === 'folded-plate' && (
+                      <source media="(width <= 1024px)" srcSet="/images/main/best/featured-3d-hangyeol-mobile.svg" />
+                    )}
+                    <source media="(width < 744px)" srcSet={featuredCard.rank === 2
+                      ? "/images/main/best/featured-3d-hangyeol-mobile.svg"
+                      : "/images/main/best/featured-3d-mobile.svg"} />
                     <source media="(744px <= width <= 1024px)" srcSet="/images/main/best/featured-3d-tablet.svg" />
                     <img src="/images/main/best/featured-3d.svg" alt="" />
                   </picture>

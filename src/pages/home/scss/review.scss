@@ -441,3 +441,14 @@
     }
   }
 }
+
+@media (width >= 1800px) {
+  .review {
+    --review-gallery-width: 59.6875%;
+    min-height: 779px;
+    margin-top: 140px;
+    &__description { font-size: 20px; line-height: 30px; }
+    &__gallery { padding-top: 107px; }
+    &__more { right: 8.1771%; }
+  }
+}

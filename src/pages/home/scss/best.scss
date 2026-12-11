@@ -851,3 +851,97 @@ html:active-view-transition-type(best-card-swap) {
     animation-timing-function: cubic-bezier(.22, 1, .36, 1);
   }
 }
+
+.best__responsive-description {
+  display: none;
+}
+
+@media (width <= 1024px) {
+  .best__featured:is(.best__featured--folded-plate, .best__featured--folded-bowl) {
+    container-type: inline-size;
+    --best-featured-blur: 1.981px;
+    --best-detail-bottom: 6.7386cqw;
+    --best-detail-line-height: 5.6603cqw;
+
+    &.best__featured--folded-plate .best__featured-image {
+      inset: 0 auto auto -85.44%;
+      width: 210.04%;
+      height: 100%;
+      object-fit: fill;
+    }
+
+    .best__featured-info {
+      inset: 63.056% 10.38% auto 5.66%;
+      gap: 1.8869cqw;
+    }
+
+    .best__featured-name { font-size: 6.7926cqw; line-height: 10.566cqw; }
+
+    .best__featured-description {
+      display: block;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 4.5283cqw;
+      line-height: 6.0377cqw;
+
+      > span:first-child { display: none; }
+      .best__responsive-description { display: inline; }
+    }
+
+    .best__featured-price {
+      padding-top: 1.8869cqw;
+      font-size: 6.0377cqw;
+      line-height: 7.5471cqw;
+    }
+
+    .best__featured-detail {
+      left: 5.66%;
+      height: var(--best-detail-line-height);
+      font-size: 3.0189cqw;
+      line-height: 4.5283cqw;
+      text-underline-offset: auto;
+    }
+
+    .best__featured-3d {
+      inset: 4.1664% .3786% auto auto;
+      width: 22.2643%;
+      gap: 2.642px;
+      color: #ddd;
+      font-size: 3.0189cqw;
+      line-height: 4.5283cqw;
+
+      img { width: auto; }
+    }
+  }
+}
+
+@media (744px <= width <= 1024px) {
+  .best__viewer:has(:is(.best__featured--folded-plate, .best__featured--folded-bowl)) {
+    height: auto;
+    aspect-ratio: 350 / 475.472;
+    border-radius: 14px;
+  }
+}
+@media (width <= 1024px) {
+  .best__featured--folded-bowl {
+    --best-featured-blur: 1.975px;
+    background: url('/images/main/best/small-vase.png') center / cover;
+
+    &::before { mask-image: none; }
+    .best__featured-image { object-position: center; }
+  }
+}
+
+@media (width >= 1800px) {
+  .best__header { padding-top: 4px; }
+  .best__title { margin-bottom: 4px; }
+
+  .best__description {
+    max-width: 718px;
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .best__viewer {
+    top: calc(145px - var(--best-stage-offset));
+  }
+}

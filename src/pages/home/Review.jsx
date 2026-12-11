@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { RollingText } from '../../components/layout/RollingText';
 import { ReviewPhotoModal } from '../community/ReviewPhotoModal';
 import reviewData from '../community/review-data.json';
+import { StoryIntro } from './StoryTitle';
 import './scss/review.scss';
 
 const reviewItems = reviewData.products
@@ -267,7 +268,7 @@ export default function Review() {
     <section className="review">
 
       {/* 왼쪽 제목 영역 */}
-      <div className="review__heading">
+      <StoryIntro className="review__heading">
         <h2 className="review__title">
           함께 만든 순간의 기록
         </h2>
@@ -275,7 +276,7 @@ export default function Review() {
         <p className="review__description">
           고객님들의 솔직한 후기를 포토리뷰로 담았어요.
         </p>
-      </div>
+      </StoryIntro>
 
       {/* 더보기 버튼 */}
       <Link
