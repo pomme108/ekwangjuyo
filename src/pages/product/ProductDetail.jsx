@@ -1,16 +1,6 @@
-import { objets } from './objet-data'
-import { spoonRests } from './spoon-rest-data'
-import { teaSets } from './tea-set-data'
-import { wonhoProducts } from './wonho-data'
-import { giftProducts } from './product-gift-data'
-import detailColors0 from './bowl-data.json'
-import detailColors1 from './cup-mug-data.json'
-import detailColors2 from './cup-series-data.json'
-import detailColors3 from './plate-data.json'
-import detailColors4 from './rice-bowl-set-data.json'
-import detailColors5 from './sauce-dish-data.json'
-import detailColors6 from './side-dish-data.json'
-import { catalog, swatchColor, optionImage, shouldHideColorChip } from './product-catalog-data'
+import { objets, spoonRests, teaSets, wonhoProducts } from './product-category-data'
+import { giftProducts, bowls as detailColors0, cupsAndMugs as detailColors1, cupSeries as detailColors2, plates as detailColors3, riceBowlSets as detailColors4, sauceDishes as detailColors5, sideDishes as detailColors6, catalog, swatchColor, optionImage, shouldHideColorChip, categoryItems } from './product-catalog-data'
+import reviewData from '../community/review-data.json'
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
@@ -18,7 +8,6 @@ import { useAccount } from '../account/AccountContext'
 import { AccountPopup } from '../account/AccountPopup'
 import { itemKey } from '../../service/accountProducts'
 import { ProductCatalogCard } from './ProductCatalogCard'
-import { categoryItems } from './product-categories'
 import './scss/product-detail.scss'
 import './scss/product-list.scss'
 
@@ -28,6 +17,7 @@ const ProductShowroom = lazy(() => import('./ProductShowroom'))
 
 const money = n => `${Number(n || 0).toLocaleString('ko-KR')}원`
 const unique = a => [...new Set(a.filter(Boolean))]
+const reviewsByProductId = new Map(reviewData.products.map(item => [String(item.productId), item]))
 
 const detailChipImageKeys = new Set([
   "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202610/1a08ef81c3456d49027cce47d4e46ddf.jpg",
@@ -305,13 +295,18 @@ function Detail({ p }) {
     setImage(nextImage || p.main_image)
   }
   const selectedColor = colors.find(c => c.value === color)
-  const parseReviewNumber = value => {
-    if (value == null || String(value).trim() === '') return null
-    const n = Number(String(value).replace(/,/g, ''))
-    return Number.isFinite(n) && n >= 0 ? n : null
-  }
-  const reviewCount = parseReviewNumber(p.review_count)
-  const rating = parseReviewNumber(p.rating)
+  // 커뮤니티에 실제 등록된 후기만 사용 (공식몰 집계값과 분리).
+  const reviewProduct = reviewsByProductId.get(String(p.id))
+  const reviews = reviewProduct?.reviews ?? []
+  const reviewCount = reviews.length
+  const ratedReviews = reviews.filter(review => review.rating != null)
+  const rating = reviewProduct?.averageRating ?? (ratedReviews.length
+    ? ratedReviews.reduce((sum, review) => sum + Number(review.rating), 0) / ratedReviews.length
+    : null)
+  const reviewPath = `/community/review?product=${encodeURIComponent(String(p.id))}`
+  const reviewImages = unique(reviews.flatMap(review => [
+    review.image, ...(review.images ?? []),
+  ])).slice(0, 3)
   const purchase = () => setNotice('선물하기는 준비 중입니다.')
   // 장바구니 · 구매하기에 담을 상품(색상이 있으면 색상까지) 확인
   const cartItem = () => {
@@ -399,20 +394,20 @@ function Detail({ p }) {
           <span className="pd-review-star">★</span>
 
           <strong>
-            {reviewCount !== 0 && rating > 0 && rating <= 5 ? rating.toFixed(1) : '-'}
+            {reviewCount !== 0 && rating > 0 && rating <= 5 ? Number(rating).toFixed(1) : '-'}
           </strong>
 
           <span className="pd-review-divider">|</span>
 
           <Link
-            to={`/product/${p.id}/reviews`}
+            to={reviewPath}
             className="pd-review-link"
           >
-            {reviewCount == null ? '리뷰 정보 없음' : `리뷰 ${reviewCount.toLocaleString('ko-KR')}개`}
+            {`리뷰 ${reviewCount.toLocaleString('ko-KR')}개`}
           </Link>
 
           <div className="pd-review-images">
-            {(p.review_images || []).slice(0, 3).map((url, i) => (
+            {reviewImages.map((url, i) => (
               <img
                 key={url}
                 src={url}

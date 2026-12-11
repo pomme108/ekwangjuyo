@@ -2,7 +2,7 @@ import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls, useGLTF, useTexture } from '@react-three/drei'
 import { Box3, Plane, Vector3 } from 'three'
-import models from './showroom-models.json'
+import models from '../../json/showroom-models.json'
 import { getShowroomProduct } from './showroom-links'
 import { applyTableclothPhoto } from './showroom-tablecloth'
 import { normalizeDishThumbnail } from './showroom-thumbnails'
@@ -646,7 +646,7 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
             if (!el) return
             if (atThumbEnd) el.scrollTo({ top: 0, behavior: 'smooth' })
             else el.scrollBy({ top: Math.max(80, el.clientHeight * .75), behavior: 'smooth' })
-          }}><img src={new URL('./normal-next.png', import.meta.url).href} alt="" /></button>}
+          }}><img src="/images/product/showroom/normal-next.png" alt="" /></button>}
         </div>
         <div className="kw3d-product-stage">
           <div className="kw3d-orbit-stage"
@@ -672,7 +672,7 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
               <OrbitControls enablePan={false} minDistance={2.25} maxDistance={6} />
             </Canvas>
           </SceneBoundary>
-          {showOrbitHint && <img className="kw3d-orbit-hint" src={new URL('./orbit-hint.webp', import.meta.url).href} alt="" aria-hidden="true" draggable={false} />}
+          {showOrbitHint && <img className="kw3d-orbit-hint" src="/images/product/showroom/orbit-hint.webp" alt="" aria-hidden="true" draggable={false} />}
           </div>
           <div className="kw3d-colors" aria-label="모델 색상">
             {preview.variants.map((variant, index) => <button key={variant.name} type="button"
@@ -748,7 +748,7 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
     </section>
 
     <dialog ref={dialog} className="kw3d-dialog" aria-label="나만의 식탁 꾸미기 확대 보기" onClose={() => { setExpanded(false); setDragging(false) }}>
-      <header className="kw3d-expanded-header"><h2>3D 테이블 스타일링</h2><button type="button" aria-label="닫기" onClick={() => dialog.current.close()}><img src={new URL('./showroom-close.png', import.meta.url).href} alt="" /></button></header>
+      <header className="kw3d-expanded-header"><h2>3D 테이블 스타일링</h2><button type="button" aria-label="닫기" onClick={() => dialog.current.close()}><img src="/images/product/showroom/showroom-close.png" alt="" /></button></header>
       <div className="kw3d-expanded-layout">
         <section className="kw3d-expanded-main">
           <h3>나만의 식탁 꾸미기</h3>

@@ -1,4 +1,4 @@
-import models from './showroom-models.json'
+import models from '../../json/showroom-models.json'
 
 export const showroomHash = '#showroom'
 
