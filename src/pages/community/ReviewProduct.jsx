@@ -2,7 +2,7 @@ import { ReviewPagination } from './ReviewPagination'
 import { useState } from 'react'
 import { ReviewProductCard } from './ReviewProductCard'
 import reviewData from './review-data.json'
-import { giftProducts } from '../product/product-gift-data'
+import { giftProducts } from '../product/product-catalog-data'
 
 const giftProductsById = new Map(giftProducts.map(product => [product.id, product]))
 const pageSize = 12
