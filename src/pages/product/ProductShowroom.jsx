@@ -1,6 +1,6 @@
-import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { OrbitControls, useGLTF, useTexture } from '@react-three/drei'
+import { Html, OrbitControls, useGLTF, useTexture } from '@react-three/drei'
 import { Box3, Plane, Vector3 } from 'three'
 import models from '../../json/showroom-models.json'
 import { getShowroomProduct } from './showroom-links'
@@ -62,7 +62,7 @@ function dishCategoryOf(item) {
   return 'plates'
 }
 
-const showroomDishes = [...models.items, cutlery].filter(item => item.variants.some(variant => variant.url))
+const showroomDishes = [...models.items, cutlery].filter(item => !item.previewOnly && item.variants.some(variant => variant.url))
 
 function dishLabel(item) {
   return item.group && item.group !== '잔' && item.group !== '인기상품' ? `${item.group} ${item.name}` : item.name
@@ -118,15 +118,22 @@ class SceneBoundary extends Component {
   static getDerivedStateFromError() {
     return { failed: true }
   }
+  componentDidCatch(error) {
+    this.props.onError?.(error)
+  }
   render() {
     return this.state.failed
-      ? <p className="kw3d-status" role="status">3D 화면을 열 수 없습니다. 모델 파일 또는 브라우저의 WebGL 설정을 확인해 주세요.</p>
+      ? this.props.fallback ?? <p className="kw3d-status" role="status">3D 화면을 열 수 없습니다. 모델 파일 또는 브라우저의 WebGL 설정을 확인해 주세요.</p>
       : this.props.children
   }
 }
 
+function showroomAsset(path) {
+  return path.startsWith('/') ? import.meta.env.BASE_URL + path.slice(1) : base + path
+}
+
 function useModel(variant) {
-  const { scene } = useGLTF(base + variant.url)
+  const { scene } = useGLTF(showroomAsset(variant.url))
   return useMemo(() => {
     const original = variant.node
       ? scene.children.find(child => child.name.startsWith(variant.node))
@@ -167,11 +174,62 @@ function PhotoTablecloth({ scene, image, onClothStatus }) {
   return <primitive object={cloth?.scene ?? scene} />
 }
 
-function DiningRoom({ table, image, onClothStatus }) {
+function DiningRoom({ table, image, onClothStatus, onStatus }) {
   const { scene } = useGLTF(base + table.url)
+  useEffect(() => { onStatus?.('ready') }, [onStatus])
   return image
     ? <PhotoTablecloth scene={scene} image={image} onClothStatus={onClothStatus} />
     : <primitive object={scene} />
+}
+
+function SceneNotice({ position, children }) {
+  return <Html center position={position} style={{ pointerEvents: 'none' }}>
+    <span className="kw3d-scene-notice" role="status">{children}</span>
+  </Html>
+}
+
+function BackupTable({ table }) {
+  const linen = table.key.includes('linen')
+  return <group raycast={() => null}>
+    <mesh position={[0, -0.016, 0]} receiveShadow raycast={() => null}>
+      <boxGeometry args={[8, 0.03, 8]} />
+      <meshStandardMaterial color="#d7cbb6" roughness={0.96} />
+    </mesh>
+    <mesh position={[0, surface - 0.028, 0]} raycast={() => null}>
+      <boxGeometry args={[1.58, 0.056, 0.78]} />
+      <meshStandardMaterial color={table.color} roughness={0.86} />
+    </mesh>
+    {[-0.69, 0.69].flatMap(x => [-0.29, 0.29].map(z =>
+      <mesh key={`${x}:${z}`} position={[x, (surface - 0.056) / 2, z]} raycast={() => null}>
+        <boxGeometry args={[0.055, surface - 0.056, 0.055]} />
+        <meshStandardMaterial color="#755434" roughness={0.92} />
+      </mesh>))}
+    {linen && [-1, 1].map(side => <group key={side}>
+      <mesh position={[0, surface - 0.12, side * 0.387]} raycast={() => null}>
+        <boxGeometry args={[1.58, 0.19, 0.008]} />
+        <meshStandardMaterial color={table.color} roughness={0.95} />
+      </mesh>
+      <mesh position={[side * 0.787, surface - 0.12, 0]} raycast={() => null}>
+        <boxGeometry args={[0.008, 0.19, 0.78]} />
+        <meshStandardMaterial color={table.color} roughness={0.95} />
+      </mesh>
+    </group>)}
+  </group>
+}
+
+function TableLoadingSurface({ table, failed = false, onStatus }) {
+  useEffect(() => { onStatus?.(failed ? 'backup' : 'loading') }, [failed, onStatus])
+  return <>
+    <BackupTable table={table} />
+    {!onStatus && !failed && <SceneNotice position={[0, surface + 0.24, 0]}>
+      3D 식탁을 불러오는 중입니다.
+    </SceneNotice>}
+  </>
+}
+
+function TableUnavailable({ onStatus, children }) {
+  useEffect(() => { onStatus?.('error') }, [onStatus])
+  return onStatus ? null : children
 }
 
 // Choose the outline with the greater contrast against the tabletop.
@@ -257,11 +315,11 @@ function TableObject({ entry, selected, outlineColor, onSelect, onMove, onDraggi
 }
 
 function Thumb({ variant }) {
-  return <img src={base + variant.thumb} alt="" width="160" height="120" loading="lazy" />
+  return <img src={showroomAsset(variant.thumb)} alt="" width="160" height="120" loading="lazy" />
 }
 
 function DishThumb({ variant, compact = false }) {
-  const source = base + variant.thumb
+  const source = showroomAsset(variant.thumb)
   const [thumbnail, setThumbnail] = useState(null)
   const src = thumbnail?.source === source ? thumbnail.url : source
 
@@ -284,11 +342,16 @@ function productSeries(name) {
   return null
 }
 
+export function TableStylingPopup({ open, onClose }) {
+  return <SeriesShowroom productName="" productColor="" previewSeries={[]} tablePopup={{ open, onClose }} />
+}
+
 export default function ProductShowroom({ productId, productName = '', productColor = '' }) {
   const exactProduct = getShowroomProduct(productId)
   if (exactProduct) {
     return <SeriesShowroom key={exactProduct.id} productName={productName} productColor={productColor}
-      previewSeries={[exactProduct]} preferredDish={exactProduct} />
+      previewSeries={[exactProduct]} preferredDish={exactProduct.previewOnly ? undefined : exactProduct}
+      showTableStyling={!exactProduct.previewOnly} />
   }
 
   const group = productSeries(productName)
@@ -340,8 +403,14 @@ function DishPages({ label, items, compact }) {
         if (currentPage === 1 && event.detail === 0) focusDirection.current = 'next'
         setPage(currentPage - 1)
       }}><img src={arrow} alt="" /></button>}
-    <div className="kw3d-category-products" style={{ '--dish-columns': pageSize }}>
-      {items.slice(currentPage * pageSize, (currentPage + 1) * pageSize)}
+    <div className="kw3d-dish-window">
+      <div className="kw3d-dish-track" style={{ transform: `translateX(-${currentPage * 100}%)` }}>
+        {Array.from({ length: pageCount }, (_, index) =>
+          <div className="kw3d-category-products" key={index} style={{ '--dish-columns': pageSize }}
+            inert={index !== currentPage} aria-hidden={index !== currentPage}>
+            {items.slice(index * pageSize, (index + 1) * pageSize)}
+          </div>)}
+      </div>
     </div>
     {hasNext && <button ref={next} className="kw3d-dish-next" type="button" aria-label="다음 상품 보기"
       onClick={event => {
@@ -381,22 +450,31 @@ function MobileDishRail({ label, items }) {
   </div>
 }
 
-function SeriesShowroom({ productName, productColor, previewSeries, preferredDish }) {
+function SeriesShowroom({ productName, productColor, previewSeries, preferredDish, showTableStyling = true, tablePopup }) {
   const [previewId, setPreviewId] = useState(() =>
     previewSeries.find(item => productName.includes(item.name))?.id ?? previewSeries[0]?.id)
   const [colorIndex, setColorIndex] = useState(null)
   const [showOrbitHint, setShowOrbitHint] = useState(true)
   const orbitGesture = useRef(null)
   const [table, setTable] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches ? whiteLinenTable : defaultTable)
+    tablePopup || (typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches)
+      ? whiteLinenTable : defaultTable)
   const [step, setStep] = useState(1)
   const stepNavigation = useRef(null)
-  const [dishCategory, setDishCategory] = useState(() => preferredDish ? dishCategoryOf(preferredDish) : null)
+  const [dishCategory, setDishCategory] = useState(() => preferredDish ? dishCategoryOf(preferredDish) : tablePopup ? dishCategories[0].id : null)
   const [customImage, setCustomImage] = useState(null)
   const [customLuminance, setCustomLuminance] = useState(null)
   const [clothMatched, setClothMatched] = useState(null)
   const imageRequest = useRef(0)
   const activeTable = customImage ? whiteLinenTable : table
+  const [tableLoad, setTableLoad] = useState(null)
+  const [canvasAttempt, setCanvasAttempt] = useState(0)
+  const automaticRetry = useRef(false)
+  const reportTableStatus = useCallback(status => {
+    setTableLoad({ table: activeTable, image: customImage, status })
+  }, [activeTable, customImage])
+  const tableStatus = tableLoad?.table === activeTable && tableLoad.image === customImage
+    ? tableLoad.status : 'loading'
   const brightness = customImage ? (customLuminance ?? tableLuminance(activeTable.color)) : tableLuminance(table.color)
   const outlineColor = brightness > 0.179 ? "#171717" : "#ffffff"
   const [imageError, setImageError] = useState('')
@@ -466,6 +544,16 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
   const [expanded, setExpanded] = useState(false)
   const nextId = useRef(1)
   const dialog = useRef(null)
+  const popupOpen = tablePopup?.open
+  useEffect(() => {
+    if (!popupOpen) return
+    const popup = dialog.current
+    if (!popup.open) popup.showModal()
+    const frame = requestAnimationFrame(() => {
+      if (popup.open) setExpanded(true)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [popupOpen])
   const preview = previewSeries.find(item => item.id === previewId) ?? previewSeries[0]
   const activeColor = preview?.variants?.[colorIndex ?? Math.max(0,
     preview.variants.findIndex(variant => variant.name === productColor))] ?? preview?.variants?.[0]
@@ -589,26 +677,54 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
     dialog.current.showModal()
     setExpanded(true)
   }
+  useEffect(() => {
+    if (!popupOpen) {
+      automaticRetry.current = false
+      return
+    }
+    if (tableStatus !== 'error' || automaticRetry.current) return
+    const timeout = window.setTimeout(() => {
+      automaticRetry.current = true
+      reportTableStatus('loading')
+      setCanvasAttempt(attempt => attempt + 1)
+    }, 500)
+    return () => window.clearTimeout(timeout)
+  }, [popupOpen, tableStatus, reportTableStatus])
+
   function tableCanvas() {
-    return <SceneBoundary key={activeTable.url + (customImage ? "-photo" : "")}>
-      <Canvas dpr={[1, 1.6]} camera={camera} fallback={<p className="kw3d-status">브라우저에서 WebGL을 사용할 수 없습니다.</p>}
+    const onStatus = tablePopup ? reportTableStatus : undefined
+    const unavailable = <TableUnavailable onStatus={onStatus}>
+      <p className="kw3d-status" role="status">3D 화면을 열 수 없습니다.</p>
+    </TableUnavailable>
+    return <SceneBoundary key={canvasAttempt} fallback={unavailable}
+      onError={error => console.error('Table styling renderer:', error)}>
+      <Canvas style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+        frameloop="demand" dpr={[1, 1.25]} camera={camera} fallback={unavailable}
         onPointerMissed={() => setSelectedId(null)}>
         <Lighting />
-        <Suspense fallback={null}><DiningRoom table={activeTable} image={customImage} onClothStatus={setClothMatched} /></Suspense>
-        {entries.map(entry => <Suspense key={entry.id} fallback={null}>
-          <TableObject entry={entry} selected={entry.id === selectedId} outlineColor={outlineColor}
-            onSelect={setSelectedId} onDragging={setDragging}
-            onMove={move} />
-        </Suspense>)}
+        <SceneBoundary key={activeTable.url + (customImage ? '-photo' : '')}
+          fallback={<TableLoadingSurface table={activeTable} failed onStatus={onStatus} />}>
+          <Suspense fallback={<TableLoadingSurface table={activeTable} onStatus={onStatus} />}>
+            <DiningRoom table={activeTable} image={customImage} onClothStatus={setClothMatched} onStatus={onStatus} />
+          </Suspense>
+        </SceneBoundary>
+        {entries.map(entry => <SceneBoundary key={`${entry.id}:${entry.variant.url}:${entry.variant.node ?? ''}`}
+          fallback={<SceneNotice position={[entry.x, surface + 0.1, entry.z]}>식기 모델을 불러오지 못했어요.</SceneNotice>}>
+          <Suspense fallback={<SceneNotice position={[entry.x, surface + 0.1, entry.z]}>식기 불러오는 중</SceneNotice>}>
+            <TableObject entry={entry} selected={entry.id === selectedId} outlineColor={outlineColor}
+              onSelect={setSelectedId} onDragging={setDragging}
+              onMove={move} />
+          </Suspense>
+        </SceneBoundary>)}
         <OrbitControls makeDefault target={[0, 0.79, 0]} enablePan={false}
           enableRotate={!dragging} minDistance={1.35} maxDistance={3.15}
           minAzimuthAngle={-0.52} maxAzimuthAngle={0.9} minPolarAngle={0.24} maxPolarAngle={1.27} />
       </Canvas>
     </SceneBoundary>
   }
-  if (!preview || !activeColor) return <div className="kw3d"><p className="kw3d-status">3D 모델 정보가 없습니다.</p></div>
-  return <div className="kw3d">
-    <section aria-labelledby="kw3d-view-title">
+  if (!tablePopup && (!preview || !activeColor)) return <div className="kw3d"><p className="kw3d-status">3D 모델 정보가 없습니다.</p></div>
+  return <div className={tablePopup ? "kw3d kw3d--table-popup" : "kw3d"}>
+    {!tablePopup && <section aria-labelledby="kw3d-view-title">
       <header className="kw3d-heading">
         <h2 id="kw3d-view-title">360° 제품 보기</h2>
       </header>
@@ -681,9 +797,10 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
           </div>
         </div>
       </div>
-    </section>
+    </section>}
 
-    <section className="kw3d-styling" data-step={step} aria-labelledby="kw3d-styling-title">
+    {showTableStyling && <>
+    {!tablePopup && <section className="kw3d-styling" data-step={step} aria-labelledby="kw3d-styling-title">
       <header className="kw3d-heading">
         <h2 id="kw3d-styling-title">3D 테이블 스타일링</h2>
       </header>
@@ -700,7 +817,7 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
         <h3>01. 식탁 고르기</h3>
         <p>마음에 드는 소재를 선택한 후 다음 단계로 이동하세요.</p>
         {renderTableChoices()}
-        <input ref={fileInput} type="file" accept="image/*" hidden onChange={registerImage} />
+        {!expanded && <input ref={fileInput} type="file" accept="image/*" hidden onChange={registerImage} />}
       </div>
       <div className="kw3d-mobile-nav kw3d-nav-one"><button type="button" onClick={() => goToStep(2)}>다음 단계</button></div>
 
@@ -745,15 +862,27 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
         <div className="kw3d-table-stage">{!expanded && tableCanvas()}</div>
       </div>
       <div className="kw3d-mobile-nav kw3d-nav-three"><button type="button" onClick={() => goToStep(2)}>이전으로</button></div>
-    </section>
+    </section>}
 
-    <dialog ref={dialog} className="kw3d-dialog" aria-label="나만의 식탁 꾸미기 확대 보기" onClose={() => { setExpanded(false); setDragging(false) }}>
+    <dialog ref={dialog} className="kw3d-dialog" aria-label="나만의 식탁 꾸미기 확대 보기" onClose={() => {
+      setExpanded(false)
+      setDragging(false)
+      tablePopup?.onClose()
+    }}>
+      {expanded && <input ref={fileInput} type="file" accept="image/*" hidden onChange={registerImage} />}
       <header className="kw3d-expanded-header"><h2>3D 테이블 스타일링</h2><button type="button" aria-label="닫기" onClick={() => dialog.current.close()}><img src="/images/product/showroom/showroom-close.png" alt="" /></button></header>
       <div className="kw3d-expanded-layout">
         <section className="kw3d-expanded-main">
           <h3>나만의 식탁 꾸미기</h3>
           {renderTools()}
-          <div className="kw3d-table-stage">{expanded && tableCanvas()}</div>
+          <div className="kw3d-table-stage">
+            {expanded && tableCanvas()}
+            {tablePopup && (tableStatus === 'loading' || tableStatus === 'error') &&
+              <div className="kw3d-popup-load-status" role="status" aria-label="열심히 불러오고 있어요.">
+                <div className="kw3d-loading-ceramic" aria-hidden="true"
+                  style={{ backgroundImage: `url(${new URL('./table-loading-ceramic.webp', import.meta.url).href})` }} />
+              </div>}
+          </div>
         </section>
         <aside className="kw3d-expanded-side">
           <h3>01. 식탁 고르기</h3>
@@ -765,5 +894,6 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
         </aside>
       </div>
     </dialog>
+    </>}
   </div>
 }
