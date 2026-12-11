@@ -295,19 +295,14 @@ export const Header = () => {
   }
 
   const accountLabel = english ? 'My account' : '마이페이지'
-  const loginLabel = english ? 'Log in / Sign up' : '로그인/회원가입'
+  const loginLabel = english ? 'Log in' : '로그인'
+  const signupLabel = english ? 'Sign up' : '회원가입'
   const logoutLabel = english ? 'Log out' : '로그아웃'
 
+  // 로그인 상태: 마이페이지 / 비로그인 상태: 회원가입
   const accountLink = user
     ? <Link to="/mypage">{accountLabel}</Link>
-    : (
-      <span
-        className="site-header__account-disabled"
-        aria-disabled="true"
-      >
-        {accountLabel}
-      </span>
-    )
+    : <Link to="/signup">{signupLabel}</Link>
 
   const logoutButton = user && (
     <button
@@ -458,7 +453,7 @@ export const Header = () => {
               {utility === 'account' && (
                 <div className="site-header__account-panel">
                   {user ? logoutButton : <Link to="/login">{loginLabel}</Link>}
-                  <Link to="/mypage">{accountLabel}</Link>
+                  {accountLink}
                 </div>
               )}
             </div>
