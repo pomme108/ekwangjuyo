@@ -13,7 +13,7 @@
   }
 
   // 스크롤 시 배경 이미지 고정 효과
-  @media (width >= 744px) and (prefers-reduced-motion: no-preference) {
+  @media (width > 700px) and (prefers-reduced-motion: no-preference) {
     &__background {
       background-attachment: fixed;
     }
@@ -109,73 +109,44 @@
   }
 }
 
-// ==============================
-// 데스크톱 버튼
-@media (min-width: 1201px) {
-  .my-table__button {
-    width: max-content;
-    height: 68px;
-    gap: 120px;
-    padding-inline: 24px;
-    font-family: 'Pretendard', sans-serif;
-    font-size: 18px;
-    line-height: 24px;
-  }
+.my-table-viewport {
+  container-type: inline-size;
+  overflow-x: clip;
 }
 
-// 태블릿 반응형
-// ==============================
+.my-table-viewport > .my-table {
+  --my-table-reference: 1920px;
+  width: var(--my-table-reference);
+  zoom: calc(100cqw / var(--my-table-reference));
 
-@media (max-width: 1200px) {
-  .my-table {
-    height: 650px;
+  .my-table__description { font-size: 20px; line-height: 30px; }
+  .my-table__button { width: 220px; height: 60px; font-size: 20px; line-height: 30px; }
+}
+
+@media (max-width: 1100px) {
+  .my-table-viewport > .my-table {
+    --my-table-reference: 1024px;
+    height: auto;
+    aspect-ratio: 1024 / 453.333;
     margin-top: 100px;
 
-    &__content {
-      bottom: 60px;
-      gap: 32px;
-    }
-
-    &__title {
-      font-size: 38px;
-      line-height: 48px;
-    }
-
-    &__description {
-      font-size: 18px;
-      line-height: 28px;
-    }
+    .my-table__content { bottom: 4%; gap: 28px; }
+    .my-table__text { gap: 16px; }
+    .my-table__title { font-size: 24px; line-height: 32px; }
+    .my-table__description { font-size: 12px; line-height: 20px; }
+    .my-table__button { width: 158px; height: 46px; font-size: 12.73px; line-height: 21.82px; }
   }
 }
 
-// ==============================
-// 모바일 반응형
-// ==============================
-
-@media (width < 744px) {
-  .my-table {
+@media (max-width: 700px) {
+  .my-table-viewport > .my-table {
+    --my-table-reference: 390px;
     height: 500px;
+    aspect-ratio: auto;
     margin-top: 80px;
 
-    &__content {
-      bottom: 40px;
-      gap: 28px;
-    }
-
-    &__text {
-      gap: 12px;
-    }
-
-    &__title {
-      font-size: 26px;
-      line-height: 38px;
-      word-break: keep-all;
-    }
-
-    &__description {
-      font-size: 15px;
-      line-height: 24px;
-      word-break: keep-all;
-    }
+    .my-table__content { bottom: 49px; gap: 18px; }
+    .my-table__text { gap: 8px; }
+    .my-table__title, .my-table__description { word-break: keep-all; }
   }
 }

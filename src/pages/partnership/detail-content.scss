@@ -1,6 +1,6 @@
 .pt-subpage {
-  --pt-detail-width: min(1280px, calc(100% - 2 * clamp(44px, 12.5vw, 320px)));
-  --pt-detail-gap: clamp(80px, 6.8vw, 130px);
+  --pt-detail-width: min(1280px, calc(100% - 2 * clamp(44px, 12.5cqw, 320px)));
+  --pt-detail-gap: clamp(80px, 6.8cqw, 130px);
   display: flex;
   flex-direction: column;
   gap: var(--pt-detail-gap);
@@ -55,7 +55,7 @@
   figcaption {
     position: absolute;
     inset: auto 0 0;
-    padding: 24px 12px clamp(8px, 1.2vw, 24px);
+    padding: 24px 12px clamp(8px, 1.2cqw, 24px);
     background: linear-gradient(transparent, #0009);
     color: white;
     text-shadow: 0 1px 3px #000b;
@@ -139,6 +139,8 @@
 }
 
 .pt-sub-contact p {
+  font-size: 16px;
+  line-height: 24px;
   margin: 12px 0 20px;
 }
 
@@ -157,6 +159,8 @@
 }
 
 .pt-sub-faq dl {
+  font-size: 16px;
+  line-height: 24px;
   margin-top: 32px;
   border-top: 1px solid #ddd;
 }
@@ -263,9 +267,9 @@
   cursor: pointer;
 }
 
-@media (max-width: 1100px) {
+@container pt-design (max-width: 1100px) {
   .pt-subpage {
-    --pt-detail-width: min(764px, calc(100% - 2 * clamp(36px, 12.7vw, 130px)));
+    --pt-detail-width: min(764px, calc(100% - 2 * clamp(36px, 12.7cqw, 130px)));
     --pt-detail-gap: 80px;
     padding: 21px 0 84px;
   }
@@ -298,9 +302,9 @@
   }
 }
 
-@media (max-width: 700px) {
+@container pt-design (max-width: 700px) {
   .pt-subpage {
-    --pt-detail-width: min(100% - 48px, calc(100% - 18.46vw));
+    --pt-detail-width: min(100% - 48px, calc(100% - 18.46cqw));
     --pt-detail-gap: 60px;
     padding: 9px 0 54px;
   }

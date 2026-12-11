@@ -2,9 +2,12 @@ import { Component, Suspense, useCallback, useEffect, useInsertionEffect, useMem
 import { Canvas, createRoot as createThreeRoot, events as threeEvents, extend, useThree } from '@react-three/fiber'
 import { Html, OrbitControls, useGLTF, useTexture } from '@react-three/drei'
 import * as THREE from 'three'
+import { Link } from 'react-router-dom'
+import { useAccount } from '../account/AccountContext'
 import { Box3, Plane, Vector3 } from 'three'
 import models from '../../json/showroom-models.json'
 import { getShowroomProduct } from './showroom-links'
+import { isShowroomSet, planShowroomCart } from './showroom-cart'
 import { applyTableclothPhoto } from './showroom-tablecloth'
 import { normalizeDishThumbnail } from './showroom-thumbnails'
 import './scss/product-showroom.scss'
@@ -445,14 +448,14 @@ export default function ProductShowroom({ productId, productName = '', productCo
     previewSeries={previewSeries.length ? previewSeries : series} />
 }
 
-function DishPages({ label, items, compact }) {
+function DishPages({ label, items, compact, fixedLayout = false }) {
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches)
   const [page, setPage] = useState(0)
   const previous = useRef(null)
   const next = useRef(null)
   const focusDirection = useRef(null)
-  const pageSize = isMobile ? 2 : compact ? 3 : 4
+  const pageSize = fixedLayout ? 3 : isMobile ? 2 : compact ? 3 : 4
   const pageCount = Math.ceil(items.length / pageSize)
   const currentPage = Math.min(page, pageCount - 1)
   const hasPrevious = currentPage > 0
@@ -460,6 +463,7 @@ function DishPages({ label, items, compact }) {
   const arrow = new URL('./showroom-dish-arrow.png', import.meta.url).href
 
   useEffect(() => {
+    if (fixedLayout) return
     const media = window.matchMedia('(max-width: 700px)')
     function sync() {
       setIsMobile(media.matches)
@@ -467,7 +471,7 @@ function DishPages({ label, items, compact }) {
     }
     media.addEventListener('change', sync)
     return () => media.removeEventListener('change', sync)
-  }, [])
+  }, [fixedLayout])
 
   useEffect(() => {
     if (focusDirection.current === 'previous') previous.current?.focus()
@@ -617,6 +621,8 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
     reader.readAsDataURL(file)
   }
   const [entries, setEntries] = useState([])
+  const { ready, setCart } = useAccount()
+  const [cartResult, setCartResult] = useState(null)
   const [selectedId, setSelectedId] = useState(null)
   const [dragging, setDragging] = useState(false)
   const [expanded, setExpanded] = useState(false)
@@ -626,28 +632,41 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
   const popupStage = useRef(null)
   const [popupSize, setPopupSize] = useState(null)
   useEffect(() => {
-    if (!popupOpen) return
+    if (!popupOpen && !expanded) return
     const popup = dialog.current
     const stage = popupStage.current
-    if (!popup.open) popup.showModal()
+    function fitPopup() {
+      const scale = Math.min(
+        (window.innerWidth - 24) / 1280,
+        (window.innerHeight - 24) / 748,
+        window.innerWidth * 0.905 / 1280,
+      )
+      popup.style.setProperty('--kw3d-popup-scale', String(Math.max(0.05, scale)))
+    }
 
     function syncSize() {
-      const { width, height } = stage.getBoundingClientRect()
+      // The renderer uses layout pixels. The dialog transform scales the rendered canvas.
+      const width = stage.clientWidth
+      const height = stage.clientHeight
       if (!popup.open || width < 1 || height < 1) return
       setPopupSize(current =>
         current?.width === width && current.height === height ? current : { width, height })
       setExpanded(true)
     }
 
+    fitPopup()
+    if (!popup.open) popup.showModal()
+    window.addEventListener('resize', fitPopup)
     const observer = new ResizeObserver(syncSize)
     observer.observe(stage)
     syncSize()
     const frame = requestAnimationFrame(syncSize)
     return () => {
+      window.removeEventListener('resize', fitPopup)
       observer.disconnect()
       cancelAnimationFrame(frame)
     }
-  }, [popupOpen])
+  }, [popupOpen, expanded])
   const preview = previewSeries.find(item => item.id === previewId) ?? previewSeries[0]
   const activeColor = preview?.variants?.[colorIndex ?? Math.max(0,
     preview.variants.findIndex(variant => variant.name === productColor))] ?? preview?.variants?.[0]
@@ -689,6 +708,36 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
   }
   function move(id, x, z) {
     update(id, { manualX:x, manualZ:z })
+  }
+
+  function addSelectedDishesToCart(surface) {
+    if (!ready || !entries.length) return
+    const { lines, unavailable } = planShowroomCart(entries)
+    const quantities = Object.entries(lines)
+    if (quantities.length) {
+      setCart(current => {
+        const next = { ...current }
+        for (const [key, quantity] of quantities) next[key] = Math.min(99, (next[key] || 0) + quantity)
+        return next
+      })
+    }
+    setCartResult({ surface, added: quantities.length > 0, unavailable })
+  }
+
+  function renderCartFeedback(surface) {
+    if (cartResult?.surface !== surface) return null
+    return <div className="kw3d-cart-result" role="status">
+      {cartResult.added && <p>선택한 상품을 장바구니에 담았어요. <Link to="/cart" onClick={() => {
+        if (dialog.current?.open) dialog.current.close()
+      }}>장바구니 보기</Link></p>}
+      {cartResult.unavailable.length > 0 &&
+        <p>담을 수 없는 상품 또는 색상 · {cartResult.unavailable.join(', ')}</p>}
+    </div>
+  }
+
+  function renderCartButton(surface) {
+    return <button type="button" className="kw3d-add-selected" disabled={!ready || !entries.length}
+      onClick={() => addSelectedDishesToCart(surface)}>선택 상품 담기</button>
   }
 
   function renderTableChoices() {
@@ -738,7 +787,7 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
       </div>
       {activeCategory && (mobile
         ? <MobileDishRail key={activeCategory.id} label={activeCategory.label} items={items} />
-        : <DishPages key={activeCategory.id} label={activeCategory.label} items={items} compact={compact} />)}
+        : <DishPages key={activeCategory.id} label={activeCategory.label} items={items} compact={compact} fixedLayout={compact} />)}
     </>
   }
 
@@ -772,7 +821,7 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
     setExpanded(true)
   }
   useEffect(() => {
-    if (!popupOpen) {
+    if (!expanded) {
       automaticRetry.current = false
       return
     }
@@ -783,10 +832,10 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
       setCanvasAttempt(attempt => attempt + 1)
     }, 500)
     return () => window.clearTimeout(timeout)
-  }, [popupOpen, tableStatus, reportTableStatus])
+  }, [expanded, tableStatus, reportTableStatus])
 
-  function tableCanvas() {
-    const onStatus = tablePopup ? reportTableStatus : undefined
+  function tableCanvas(inDialog = false) {
+    const onStatus = inDialog ? reportTableStatus : undefined
     const unavailable = <TableUnavailable onStatus={onStatus}>
       <p className="kw3d-status" role="status">3D 화면을 열 수 없습니다.</p>
     </TableUnavailable>
@@ -811,21 +860,22 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
           enableRotate={!dragging} minDistance={1.35} maxDistance={3.15}
           minAzimuthAngle={-0.52} maxAzimuthAngle={0.9} minPolarAngle={0.24} maxPolarAngle={1.27} />
     </>
-    if (tablePopup) {
+    if (inDialog) {
       const frameloop = tableStatus === 'loading' || tableStatus === 'preview' ? 'always' : 'demand'
       return <PopupTableCanvas key={canvasAttempt} size={popupSize} frameloop={frameloop}
         onPointerMissed={onPointerMissed} onStatus={onStatus}>{scene}</PopupTableCanvas>
     }
     return <SceneBoundary fallback={unavailable}>
       <Canvas style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-        frameloop="demand" dpr={[1, 1.25]} camera={camera}
+        resize={{ offsetSize: true }} frameloop="demand" dpr={[1, 1.25]} camera={camera}
         fallback={<p className="kw3d-status" role="status">브라우저에서 3D 캔버스를 표시할 수 없어요.</p>}
         onPointerMissed={onPointerMissed}>{scene}</Canvas>
     </SceneBoundary>
   }
   if (!tablePopup && (!preview || !activeColor)) return <div className="kw3d"><p className="kw3d-status">3D 모델 정보가 없습니다.</p></div>
   return <div className={tablePopup ? "kw3d kw3d--table-popup" : "kw3d"}>
-    {!tablePopup && <section aria-labelledby="kw3d-view-title">
+    {!tablePopup && <div className="kw3d-design-viewport"><div className="kw3d-design-frame">
+    <section aria-labelledby="kw3d-view-title">
       <header className="kw3d-heading">
         <h2 id="kw3d-view-title">360° 제품 보기</h2>
       </header>
@@ -882,11 +932,12 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
             onPointerUpCapture={() => { orbitGesture.current = null }}
             onPointerCancelCapture={() => { orbitGesture.current = null }}>
           <SceneBoundary key={activeColor.url + activeColor.node}>
-            <Canvas dpr={[1, 1.7]} camera={{ position: [2.4, 1.55, 3.6], fov: 34 }}
+            <Canvas style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+              resize={{ offsetSize: true }} dpr={[1, 1.7]} camera={{ position: [2.4, 1.55, 3.6], fov: 34 }}
               fallback={<Thumb variant={activeColor} />}>
               <Lighting />
               <Suspense fallback={null}><ProductModel variant={activeColor} /></Suspense>
-              <OrbitControls enablePan={false} minDistance={2.25} maxDistance={6} />
+              <OrbitControls target={[0, 0, 0]} enablePan={false} minDistance={2.25} maxDistance={6} />
             </Canvas>
           </SceneBoundary>
           {showOrbitHint && <img className="kw3d-orbit-hint" src="/images/product/showroom/orbit-hint.webp" alt="" aria-hidden="true" draggable={false} />}
@@ -898,10 +949,9 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
           </div>
         </div>
       </div>
-    </section>}
+    </section>
 
-    {showTableStyling && <>
-    {!tablePopup && <section className="kw3d-styling" data-step={step} aria-labelledby="kw3d-styling-title">
+    {showTableStyling && <section className="kw3d-styling" data-step={step} aria-labelledby="kw3d-styling-title">
       <header className="kw3d-heading">
         <h2 id="kw3d-styling-title">3D 테이블 스타일링</h2>
       </header>
@@ -953,36 +1003,48 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
       </section>
 
       <div className="kw3d-mobile-nav kw3d-nav-two"><button type="button" onClick={() => goToStep(3)}>다음 단계</button><button type="button" onClick={() => goToStep(1)}>이전으로</button></div>
-      <div className="kw3d-card kw3d-step-three">
+      <div className="kw3d-card kw3d-step-three" data-has-selection={!!selected}>
         <div className="kw3d-step-heading">
           <h3>03. 나만의 식탁 꾸미기</h3>
           <button type="button" className="kw3d-outline" onClick={openExpanded}>확대해서 보기 <span aria-hidden="true">⌕</span></button>
         </div>
-        <p>놓은 식기를 선택하면 색상을 바꿀 수 있어요. 드래그해서 식탁 위 원하는 위치로 자유롭게 옮길 수 있어요.</p>
+        <p>그릇을 선택해 식탁에 놓아보세요. 놓은 그릇은 원하는 위치로 옮길 수 있어요.</p>
         {renderTools()}
         <div className="kw3d-table-stage">{!expanded && tableCanvas()}</div>
+        <div className="kw3d-desktop-cart">
+          {entries.some(entry => isShowroomSet(entry.item)) &&
+            <p className="kw3d-cart-note">2P로 판매되는 식기는 세트 단위로 담겨요.</p>}
+          {renderCartButton('desktop')}
+          {renderCartFeedback('desktop')}
+        </div>
       </div>
-      <div className="kw3d-mobile-nav kw3d-nav-three"><button type="button" onClick={() => goToStep(2)}>이전으로</button></div>
+      <div className="kw3d-mobile-nav kw3d-nav-three">
+        {entries.some(entry => isShowroomSet(entry.item)) &&
+          <p className="kw3d-cart-note">2P로 판매되는 식기는 세트 단위로 담겨요.</p>}
+        {renderCartButton('mobile')}
+        <button type="button" onClick={() => goToStep(2)}>이전으로</button>
+        {renderCartFeedback('mobile')}
+      </div>
     </section>}
+    </div></div>}
 
-    <dialog ref={dialog} className="kw3d-dialog" aria-label="나만의 식탁 꾸미기 확대 보기" onClose={() => {
+    {showTableStyling && <><dialog ref={dialog} className="kw3d-dialog kw3d-dialog--fit" aria-label="나만의 식탁 꾸미기 확대 보기" onClose={() => {
       setExpanded(false)
+      setCartResult(current => current?.surface === 'popup' ? null : current)
       setDragging(false)
-      if (tablePopup) {
-        setPopupSize(null)
-        reportTableStatus('loading')
-        tablePopup.onClose()
-      }
+      setPopupSize(null)
+      reportTableStatus('loading')
+      tablePopup?.onClose()
     }}>
       {expanded && <input ref={fileInput} type="file" accept="image/*" hidden onChange={registerImage} />}
-      <header className="kw3d-expanded-header"><h2>3D 테이블 스타일링</h2><button type="button" aria-label="닫기" onClick={() => dialog.current.close()}><img src="/images/product/showroom/showroom-close.png" alt="" /></button></header>
+      <header className="kw3d-expanded-header"><h2>3D 테이블 스타일링</h2></header>
       <div className="kw3d-expanded-layout">
         <section className="kw3d-expanded-main">
           <h3>나만의 식탁 꾸미기</h3>
           {renderTools()}
-          <div className="kw3d-table-stage" ref={tablePopup ? popupStage : undefined}>
-            {expanded && tableCanvas()}
-            {tablePopup && (tableStatus === 'loading' || tableStatus === 'error') &&
+          <div className="kw3d-table-stage" ref={popupStage}>
+            {expanded && popupSize && tableCanvas(true)}
+            {(tableStatus === 'loading' || tableStatus === 'error') &&
               <div className="kw3d-popup-load-status" role="status" aria-label="열심히 불러오고 있어요.">
                 <div className="kw3d-loading-ceramic" aria-hidden="true"
                   style={{ backgroundImage: `url(${new URL('./table-loading-ceramic.webp', import.meta.url).href})` }} />
@@ -990,14 +1052,27 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
           </div>
         </section>
         <aside className="kw3d-expanded-side">
-          <h3>01. 식탁 고르기</h3>
-          {renderTableChoices()}
-          <div className="kw3d-expanded-divider" />
-          <h3>02. 식기 선택</h3>
-          <p>카테고리를 고른 뒤 상품을 선택해 식탁에 놓아보세요.</p>
-          {renderDishChoices({ compact: true })}
+          <div className="kw3d-expanded-table-settings">
+            <h3>01. 식탁 고르기</h3>
+            {renderTableChoices()}
+            <div className="kw3d-expanded-divider" />
+          </div>
+          <div className="kw3d-expanded-dish-settings">
+            <h3>02. 식기 선택</h3>
+            <p>카테고리를 고른 뒤 상품을 선택해 식탁에 놓아보세요.</p>
+            {renderDishChoices({ compact: true })}
+          </div>
         </aside>
       </div>
+      <footer className="kw3d-expanded-footer">
+        {renderCartFeedback('popup')}
+        {cartResult?.surface !== 'popup' && entries.some(entry => isShowroomSet(entry.item)) &&
+          <p className="kw3d-cart-note">2P로 판매되는 식기는 세트 단위로 담겨요.</p>}
+        <div className="kw3d-expanded-actions">
+          <button type="button" onClick={() => dialog.current.close()}>취소</button>
+          {renderCartButton('popup')}
+        </div>
+      </footer>
     </dialog>
     </>}
   </div>

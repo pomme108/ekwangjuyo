@@ -37,7 +37,7 @@ export default function MyTable() {
   }
 
   return (<>
-    <section ref={banner} className="my-table">
+    <div className="my-table-viewport"><section ref={banner} className="my-table">
 
       {/* 배경 이미지 */}
       <div
@@ -80,7 +80,7 @@ export default function MyTable() {
         </button>
       </div>
 
-    </section>
+    </section></div>
     {mounted && <Suspense fallback={open ? <p role="status">3D 테이블 스타일링을 불러오는 중입니다.</p> : null}>
       <TableStylingPopup open={open} onClose={closePopup} />
     </Suspense>}
