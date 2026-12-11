@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { RollingText } from '../../components/layout/RollingText'
 import { StoryTitle } from './StoryTitle'
@@ -187,7 +188,7 @@ const heritageProducts = [
     price: '250,000원',
   },
   {
-    name: '헤리티지 목단 현玄 디저트접시 22+오동나무 케이스',
+    name: '헤리티지 목단 현玄 디저트접시 22+오동나무\n케이스',
     productId: 6783,
     image: 'dessert-plate-22.jpg',
     price: '300,000원',
@@ -383,18 +384,18 @@ const seriesCatalogs = {
     slug: 'migak-color',
     products: [
       { name: '미각 색 일자 머그 380ml', productId: 8636, image: '8636.jpg', topCrop: 19, price: '28,000원', hasColorSwatches: true },
-      { name: '미각 색 참외형 접시 19cm', productId: 8647, image: '8647.jpg', topCrop: 31, price: '33,000원', hasColorSwatches: true },
-      { name: '미각 색 직사각 접시 30cm', productId: 8639, image: '8639.jpg', topCrop: 36, price: '56,000원', hasColorSwatches: true },
-      { name: '미각 색 종지 9cm', productId: 8650, image: '8650.jpg', topCrop: 33, price: '16,000원', hasColorSwatches: true },
+      { name: '미각 색 참외형 접시 19cm', productId: 8647, image: '8647-light-sand.png', topCrop: 31, price: '33,000원' },
+      { name: '미각 색 직사각 접시 30cm', productId: 8639, image: '/images/product/plate/8639-1.jpg', topCrop: 36, price: '56,000원', hasColorSwatches: true },
+      { name: '미각 색 종지 9cm', productId: 8650, image: '/images/product/sauce-dish/8650-1.jpg', topCrop: 33, price: '16,000원', hasColorSwatches: true },
     ],
   },
   13: {
     slug: 'dam',
     products: [
       { name: '담 시리즈 소리잔', productId: 8140, image: '8140.jpg', topCrop: 26, price: '19,550원', hasColorSwatches: true },
-      { name: '담 시리즈 낮은 머그 300ML', productId: 8609, image: '8609.jpg', topCrop: 33, price: '18,700원', hasColorSwatches: true },
-      { name: '담 시리즈 원형 턱 접시 20cm', productId: 8292, image: '8292.jpg', topCrop: 32, price: '26,350원', hasColorSwatches: true },
-      { name: '담 시리즈 손잡이 볼', productId: 8613, image: '8613.jpg', topCrop: 28, price: '20,400원', hasColorSwatches: true },
+      { name: '담 시리즈 낮은 머그 300ML', productId: 8609, image: '/images/product/cup-mug/8609-1.jpg', topCrop: 33, price: '18,700원', hasColorSwatches: true },
+      { name: '담 시리즈 원형 턱 접시 20cm', productId: 8292, image: '/images/product/plate/8292-1.jpg', topCrop: 32, price: '26,350원', hasColorSwatches: true },
+      { name: '담 시리즈 손잡이 볼', productId: 8613, image: '8613-dam-gray.jpg', topCrop: 28, price: '20,400원' },
     ],
   },
   14: {
@@ -444,7 +445,7 @@ const seriesCatalogs = {
   19: {
     slug: 'hwadam',
     products: [
-      { name: '호리형 화병 소', productId: 8154, image: '8154.jpg', topCrop: 24, price: '20,000원', soldOut: true },
+      { name: '호리형 화병 소', productId: 8154, image: '8154-white.jpg', topCrop: 24, price: '20,000원', soldOut: true },
       { name: '호리형 화병 대', productId: 8155, image: '8155.jpg', topCrop: 16, price: '85,000원', soldOut: true, hasColorSwatches: true },
     ],
   },
@@ -473,7 +474,7 @@ const THUMBNAILS_PER_PAGE = 2
 export const DesignStory = () => {
   const [activeTab, setActiveTab] = useState('classic')
   const [activeIndex, setActiveIndex] = useState(0)
-  const [thumbnailPage, setThumbnailPage] = useState(0)
+  const mainImageRef = useRef(null)
 
   const items = designData[activeTab]
   const activeItem = items[activeIndex]
@@ -483,13 +484,6 @@ export const DesignStory = () => {
   const handleTabChange = (tab) => {
     setActiveTab(tab)
     setActiveIndex(0)
-    setThumbnailPage(0)
-  }
-
-  // 시리즈 선택
-  const selectSeries = (index) => {
-    setActiveIndex(index)
-    setThumbnailPage(0)
   }
 
   // 선택한 시리즈 다음 번호부터 순환하는 썸네일 목록
@@ -503,24 +497,29 @@ export const DesignStory = () => {
     ...indexedItems.slice(0, activeIndex),
   ]
 
-  const thumbnailPageCount = Math.ceil(
-    otherItems.length / THUMBNAILS_PER_PAGE
-  )
+  const visibleThumbnails = otherItems.slice(0, THUMBNAILS_PER_PAGE)
 
-  const firstThumbnail = thumbnailPage * THUMBNAILS_PER_PAGE
+  const selectSeries = (nextIndex) => {
+    if (
+      !document.startViewTransition ||
+      !CSS.supports('selector(:active-view-transition-type(design-story-slide))') ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setActiveIndex(nextIndex)
+      return
+    }
 
-  const visibleThumbnails = otherItems.slice(
-    firstThumbnail,
-    firstThumbnail + THUMBNAILS_PER_PAGE
-  )
-
-  // 모던의 마지막 묶음은 첫 썸네일을 이어 붙여 두 칸을 채웁니다.
-  if (activeTab === 'modern' && visibleThumbnails.length === 1 && otherItems.length > 1) {
-    visibleThumbnails.push(otherItems[0])
+    document.startViewTransition({
+      types: ['design-story-slide'],
+      update: async () => {
+        flushSync(() => setActiveIndex(nextIndex))
+        await mainImageRef.current?.decode().catch(() => {})
+      },
+    })
   }
 
-  const handleNextThumbnails = () => {
-    setThumbnailPage((page) => (page + 1) % thumbnailPageCount)
+  const moveSeries = (direction) => {
+    selectSeries((index) => (index + direction + items.length) % items.length)
   }
 
   return (
@@ -536,10 +535,8 @@ export const DesignStory = () => {
         </h3>
 
         <p className="design-story__description">
-          광주요는 한국의 미학을 계승하며
-          아름다움과 쓰임을 담은 그릇을 만듭니다.<br />
-          감각적인 디자인으로 일상의 품격을 높이고,
-          우리 식탁의 맛과 멋을 전합니다.
+          광주요는 한국의 미학을 계승하며 아름다움과 쓰임을 담은 그릇을 만듭니다.<br />
+          감각적인 디자인으로 일상의 품격을 높이고, 우리 식탁의 맛과 멋을 전합니다.
         </p>
 
       </div>
@@ -578,15 +575,15 @@ export const DesignStory = () => {
 
             {/* 왼쪽 메인 이미지 */}
             <div className="design-story__main-image">
-              <div className={`design-story__image-layer${activeItem.image === 'heritage.png' ? ' design-story__image-layer--heritage' : ''}`}>
-                <img src={`/images/main/${activeItem.image}`} alt={activeItem.name} />
+              <div key={activeItem.id} className={`design-story__image-layer${activeItem.image === 'heritage.png' ? ' design-story__image-layer--heritage' : ''}`}>
+                <img ref={mainImageRef} src={`/images/main/${activeItem.image}`} alt={activeItem.name} />
               </div>
             </div>
 
             {/* 오른쪽 콘텐츠 */}
             <div className="design-story__detail">
 
-              <div className="design-story__text">
+              <div className="design-story__text" aria-live="polite" aria-atomic="true">
 
                 <h4 className="design-story__subtitle">
                   {String(activeIndex + 1).padStart(2, '0')}.
@@ -622,26 +619,29 @@ export const DesignStory = () => {
                   </button>
                 ))}
 
-                {thumbnailPageCount > 1 && (
+                {items.length > 1 && (
                   <>
                   <button
                     type="button"
                     className="design-story__next design-story__previous"
-                    onClick={() => setThumbnailPage(page => (page - 1 + thumbnailPageCount) % thumbnailPageCount)}
-                    aria-label="이전 썸네일 목록"
+                    onClick={() => moveSeries(-1)}
+                    aria-label="이전 시리즈"
                   >
-                    <img src="/images/icon/design-next.svg" alt="" />
+                    <picture>
+                      <source media="(min-width: 1440px)" srcSet="/images/main/design-story-arrow.svg" />
+                      <img src="/images/icon/design-next.svg" alt="" />
+                    </picture>
                   </button>
                   <button
                     type="button"
                     className="design-story__next"
-                    onClick={handleNextThumbnails}
-                    aria-label="다음 썸네일 목록"
+                    onClick={() => moveSeries(1)}
+                    aria-label="다음 시리즈"
                   >
-                    <img
-                      src="/images/icon/design-next.svg"
-                      alt=""
-                    />
+                    <picture>
+                      <source media="(min-width: 1440px)" srcSet="/images/main/design-story-arrow.svg" />
+                      <img src="/images/icon/design-next.svg" alt="" />
+                    </picture>
                   </button>
                   </>
                 )}
@@ -654,7 +654,10 @@ export const DesignStory = () => {
                   to={`/products/collection/${catalog.slug}`}
                 >
                   <RollingText>더보기</RollingText>
-                  <img src="/images/icon/review-plus.svg" alt="" width={16} height={16} />
+                  <picture>
+                    {activeItem.id === 1 && <source media="(min-width: 1440px)" srcSet="/images/main/design-story-plus.svg" />}
+                    <img src="/images/icon/review-plus.svg" alt="" width={16} height={16} />
+                  </picture>
                 </Link>
               )}
 
@@ -687,7 +690,7 @@ export const DesignStory = () => {
                   style={topCrop === undefined ? undefined : { '--catalog-image-top-crop': `-${topCrop}%` }}
                 >
                   <img
-                    src={`/images/main/${catalog.slug}-products/${image}`}
+                    src={image.startsWith('/') ? image : `/images/main/${catalog.slug}-products/${image}`}
                     data-color-swatches={hasColorSwatches || undefined}
                     alt=""
                     width={500}
@@ -705,10 +708,11 @@ export const DesignStory = () => {
                 {price}
               </p>
 
-              {soldOut && (
-                <span className="design-story__catalog-status">
-                  일시품절
-                </span>
+              {(soldOut || catalog.slug === 'heritage') && (
+                <div className="design-story__catalog-badges">
+                  {soldOut && <span className="design-story__catalog-status">일시품절</span>}
+                  {catalog.slug === 'heritage' && <span className="design-story__catalog-colors">+4Colors</span>}
+                </div>
               )}
 
             </li>
