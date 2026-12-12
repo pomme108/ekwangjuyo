@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import BrandContent from './BrandContent';
 import { brandData } from './brand-data';
@@ -125,7 +126,7 @@ export default function DetailContent({ partner }) {
         {guides.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
       </section>
 
-      {photo && <PhotoDialog photo={photo} onClose={() => setPhoto(null)} />}
+      {photo && createPortal(<PhotoDialog photo={photo} onClose={() => setPhoto(null)} />, document.body)}
     </main>
   );
 }
