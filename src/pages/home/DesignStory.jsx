@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { RollingText } from '../../components/layout/RollingText'
-import { StoryTitle } from './StoryTitle'
+import { StoryIntro, StoryTitle } from './StoryTitle'
 import './scss/design-story.scss'
 
 const designData = {
@@ -526,7 +526,7 @@ export const DesignStory = () => {
     <section className="design-story">
 
       {/* 상단 타이틀 */}
-      <div className="design-story__header">
+      <StoryIntro className="design-story__header">
 
         <StoryTitle>Design Story</StoryTitle>
 
@@ -539,7 +539,7 @@ export const DesignStory = () => {
           감각적인 디자인으로 일상의 품격을 높이고, 우리 식탁의 맛과 멋을 전합니다.
         </p>
 
-      </div>
+      </StoryIntro>
 
       <div className="design-story__inner">
 
@@ -611,7 +611,7 @@ export const DesignStory = () => {
                       alt={item.name}
                     />
 
-                    <span>
+                    <span className="design-story__product-label">
                       {String(item.index + 1).padStart(2, '0')}.
                       {item.name}
                     </span>

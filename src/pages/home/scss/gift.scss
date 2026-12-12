@@ -477,3 +477,11 @@
     transition: none;
   }
 }
+
+@media (width >= 1440px) {
+  .gift { margin-top: 140px; padding-block: 119px 59px; }
+}
+
+@media (width >= 1800px) {
+  .gift__product-image--housewarming img { object-fit: cover; }
+}

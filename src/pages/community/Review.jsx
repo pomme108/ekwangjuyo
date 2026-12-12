@@ -25,7 +25,7 @@ export const Review = () => {
 
   return (
     <section className="community-review">
-      <CommunityBreadcrumb current="상품리뷰" />
+      <CommunityBreadcrumb current="구매후기" />
 
       <h1 className="review-title">구매후기</h1>
 

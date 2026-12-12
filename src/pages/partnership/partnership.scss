@@ -32,7 +32,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  min-height: clamp(315px, 38.125vw, 732px);
+  min-height: clamp(315px, 38.125cqw, 732px);
   isolation: isolate;
   text-align: center;
   color: #fff;
@@ -63,16 +63,16 @@
 }
 
 .pt-hero h1 {
-  font: 600 clamp(26px, 3vw, 48px)/1.3 'Partnership Serif', 'Noto Serif KR', serif;
+  font: 600 clamp(26px, 3cqw, 48px)/1.3 'Partnership Serif', 'Noto Serif KR', serif;
 }
 
 .pt-hero p {
   margin-top: 22px;
-  font-size: clamp(14px, 1.15vw, 20px);
+  font-size: clamp(14px, 1.15cqw, 20px);
 }
 
 .pt-content {
-  width: min(1600px, calc(100% - clamp(40px, 13.67vw, 320px)));
+  width: min(1600px, calc(100% - clamp(40px, 13.67cqw, 320px)));
   margin-inline: auto;
   padding-bottom: 100px;
 }
@@ -81,7 +81,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin: 24px 0 clamp(48px, 5.6vw, 110px);
+  margin: 24px 0 clamp(48px, 5.6cqw, 110px);
   font-size: 13px;
 }
 
@@ -99,16 +99,16 @@
 }
 
 .pt-heading h2 {
-  font: 600 clamp(28px, 3vw, 56px)/1.35 'Partnership Serif', 'Noto Serif KR', serif;
+  font: 600 clamp(28px, 3cqw, 56px)/1.35 'Partnership Serif', 'Noto Serif KR', serif;
 }
 
 .pt-tabs {
   display: flex;
   max-width: 100%;
   overflow-x: auto;
-  gap: clamp(16px, 2.1vw, 40px);
+  gap: clamp(16px, 2.1cqw, 40px);
   padding-inline: 3px;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
 
 .pt-tabs a {
@@ -194,8 +194,8 @@
 .pt-pagination {
   display: flex;
   justify-content: center;
-  gap: clamp(8px, 1vw, 12px);
-  margin-top: clamp(32px, 5vw, 72px);
+  gap: clamp(8px, 1cqw, 12px);
+  margin-top: clamp(32px, 5cqw, 72px);
 }
 
 .pt-pagination :is(a, span) {
@@ -229,12 +229,12 @@
 
 .pt-contact-hero {
   background: #e7efeb;
-  padding-block: clamp(32px, 4vw, 60px);
+  padding-block: clamp(32px, 4cqw, 60px);
 }
 
 .pt-contact-shell,
 .pt-contact-body {
-  width: min(1600px, calc(100% - clamp(40px, 13.67vw, 320px)));
+  width: min(1600px, calc(100% - clamp(40px, 13.67cqw, 320px)));
   margin-inline: auto;
 }
 
@@ -242,7 +242,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(24px, 4vw, 80px);
+  gap: clamp(24px, 4cqw, 80px);
 }
 
 .pt-contact-shell img {
@@ -259,7 +259,7 @@
 
 .pt-contact-hero h1,
 .pt-contact-body h2 {
-  font: 600 clamp(30px, 3vw, 50px)/1.22 'Partnership Serif', 'Noto Serif KR', serif;
+  font: 600 clamp(30px, 3cqw, 50px)/1.22 'Partnership Serif', 'Noto Serif KR', serif;
   margin-top: 24px;
 }
 
@@ -276,7 +276,7 @@
 }
 
 .pt-contact-body {
-  padding-block: clamp(60px, 7vw, 136px);
+  padding-block: clamp(60px, 7cqw, 136px);
 }
 
 .pt-contact-body h2 {
@@ -293,7 +293,7 @@
 }
 
 .pt-contact-body h3 {
-  font: 600 clamp(21px, 2vw, 32px)/1.4 'Partnership Serif', 'Noto Serif KR', serif;
+  font: 600 clamp(21px, 2cqw, 32px)/1.4 'Partnership Serif', 'Noto Serif KR', serif;
 }
 
 .pt-contact-body p {
@@ -315,9 +315,9 @@
   min-width: 3em;
 }
 
-@media (max-width: 1100px) {
+@container pt-design (max-width: 1100px) {
   .pt-pagination :is(a, span) {
-    width: clamp(40px, 4.2vw, 46px);
+    width: clamp(40px, 4.2cqw, 46px);
     font-size: 16px;
   }
 
@@ -327,9 +327,9 @@
   }
 }
 
-@media (max-width: 700px) {
+@container pt-design (max-width: 700px) {
   .pt-pagination :is(a, span) {
-    width: clamp(36px, 10vw, 40px);
+    width: clamp(36px, 10cqw, 40px);
     font-size: 14px;
   }
 
@@ -366,10 +366,10 @@
     min-width: 0;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 0 clamp(4px, 1.55vw, 9px);
+    gap: 0 clamp(4px, 1.55cqw, 9px);
     padding-inline: 0;
     overflow: visible;
-    font-size: clamp(12px, 3.33vw, 14px);
+    font-size: clamp(12px, 3.33cqw, 14px);
   }
 
   .pt-tabs a {
@@ -404,7 +404,7 @@
 /* Dining solution — Figma 3665:135808 responsive layout */
 .pt-main-page {
   .pt-hero {
-    min-height: clamp(500px, 41.6667vw, 800px);
+    min-height: clamp(500px, 41.6667cqw, 800px);
   }
 
   .pt-hero>img {
@@ -511,7 +511,7 @@
   }
 }
 
-@media (max-width: 1100px) {
+@container pt-design (max-width: 1100px) {
   .pt-main-page {
     .pt-hero {
       min-height: 500px;
@@ -593,7 +593,7 @@
   }
 }
 
-@media (max-width: 700px) {
+@container pt-design (max-width: 700px) {
   .pt-main-page {
     .pt-hero {
       min-height: 462px;
@@ -634,7 +634,7 @@
 
     .pt-heading h2 {
       font-size: 22px;
-      line-height: 34px;
+      line-height: 33px;
     }
 
     .pt-tabs {
@@ -720,19 +720,80 @@
   }
 }
 
-/* Contact introduction only — preserve eyebrow and contact details. */
-.pt-contact-hero .pt-contact-shell > div > p:not(.pt-contact-eyebrow) {
-  font-size: 24px;
+.pt-contact-page {
+  --pt-contact-eyebrow: 16px;
+  --pt-contact-eyebrow-line: 24px;
+  --pt-contact-hero-title: 48px;
+  --pt-contact-hero-title-line: 56px;
+  --pt-contact-section-title: 48px;
+  --pt-contact-section-title-line: 56px;
+  --pt-contact-info-title: 32px;
+  --pt-contact-info-title-line: 40px;
+  --pt-contact-hero-copy: 24px;
+  --pt-contact-hero-copy-line: 40px;
+  --pt-contact-copy: 20px;
+  --pt-contact-copy-line: 30px;
+  --pt-contact-address: 24px;
+  --pt-contact-address-line: 40px;
+
+  .pt-contact-eyebrow { font-size: var(--pt-contact-eyebrow); line-height: var(--pt-contact-eyebrow-line); }
+  .pt-contact-hero h1 { font-size: var(--pt-contact-hero-title); line-height: var(--pt-contact-hero-title-line); }
+  .pt-contact-body h2 { font-size: var(--pt-contact-section-title); line-height: var(--pt-contact-section-title-line); }
+  .pt-contact-body h3 { font-size: var(--pt-contact-info-title); line-height: var(--pt-contact-info-title-line); }
+  .pt-contact-hero p:not(.pt-contact-eyebrow) { font-size: var(--pt-contact-hero-copy); line-height: var(--pt-contact-hero-copy-line); }
+  .pt-contact-body p { font-size: var(--pt-contact-copy); line-height: var(--pt-contact-copy-line); }
+  .pt-contact-body dl { font-size: var(--pt-contact-address); line-height: var(--pt-contact-address-line); }
+}
+
+@container pt-design (max-width: 1100px) {
+  .pt-contact-page {
+    --pt-contact-eyebrow: 15px;
+    --pt-contact-eyebrow-line: 20px;
+    --pt-contact-hero-title: 32px;
+    --pt-contact-hero-title-line: 40px;
+    --pt-contact-section-title: 24px;
+    --pt-contact-section-title-line: 32px;
+    --pt-contact-info-title: 24px;
+    --pt-contact-info-title-line: 32px;
+    --pt-contact-hero-copy: 16px;
+    --pt-contact-hero-copy-line: 24px;
+    --pt-contact-copy: 14px;
+    --pt-contact-copy-line: 24px;
+    --pt-contact-address: 16px;
+    --pt-contact-address-line: 24px;
+  }
+}
+
+@container pt-design (max-width: 700px) {
+  .pt-contact-page {
+    --pt-contact-eyebrow: 12px;
+    --pt-contact-eyebrow-line: 16px;
+    --pt-contact-hero-title: 24px;
+    --pt-contact-hero-title-line: 32px;
+    --pt-contact-info-title: 20px;
+    --pt-contact-info-title-line: 30px;
+    --pt-contact-hero-copy: 14px;
+    --pt-contact-address: 15px;
+    --pt-contact-address-line: 20px;
+  }
+}
+
+.pt-design-viewport {
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+.pt-design-frame {
+  --pt-reference-width: 1920px;
+  width: var(--pt-reference-width);
+  zoom: calc(100cqw / var(--pt-reference-width));
+  container: pt-design / inline-size;
 }
 
 @media (max-width: 1100px) {
-  .pt-contact-hero .pt-contact-shell > div > p:not(.pt-contact-eyebrow) {
-    font-size: 16px;
-  }
+  .pt-design-frame { --pt-reference-width: 1024px; }
 }
 
 @media (max-width: 700px) {
-  .pt-contact-hero .pt-contact-shell > div > p:not(.pt-contact-eyebrow) {
-    font-size: 14px;
-  }
+  .pt-design-frame { --pt-reference-width: 390px; }
 }
