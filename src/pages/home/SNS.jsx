@@ -20,6 +20,8 @@ const fallbackPosts = [
   link: `https://www.instagram.com/p/${id}/`,
 }));
 
+const designPhotoOrder = [1, 2, 3, 3, 4, 4, 5, 6];
+
 function SNS() {
   const [posts, setPosts] = useState(fallbackPosts);
   const [revealed, setRevealed] = useState(false);
@@ -89,11 +91,17 @@ function SNS() {
               className={`sns__item sns__item--${index + 1}`}
               aria-label={`광주요 인스타그램 게시물 ${index + 1}`}
             >
-              <img
+              <picture className="sns__photo">
+                <source
+                  media="(744px <= width <= 1024px), (width >= 1800px)"
+                  srcSet={`/images/main/instagram/desktop-${designPhotoOrder[index]}.jpg`}
+                />
+                <img
                 src={post.image}
                 alt={`광주요 인스타그램 ${index + 1}`}
                 loading="lazy"
-              />
+                />
+              </picture>
 
               <div className="sns__overlay">
                 <svg

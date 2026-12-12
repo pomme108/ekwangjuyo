@@ -123,10 +123,12 @@ export const Gift = () => {
                       gift__product-image--${item.type}
                     `}
                   >
-                    <img
-                      src={`/images/main/gift/${item.image}`}
-                      alt={item.name}
-                    />
+                    <picture>
+                      {item.type === 'housewarming' && (
+                        <source media="(744px <= width <= 1024px), (width >= 1800px)" srcSet="/images/main/gift/housewarming-desktop.png" />
+                      )}
+                      <img src={`/images/main/gift/${item.image}`} alt={item.name} />
+                    </picture>
                   </div>
 
                   <p className="gift__product-name">

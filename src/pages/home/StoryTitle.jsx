@@ -14,12 +14,14 @@ export const StoryIntro = ({ children, className }) => {
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.intersectionRatio < 0.2) return
+
       header.dataset.storyIntro = 'visible'
       observer.disconnect()
     }, { threshold: 0.2 })
 
     header.dataset.storyIntro = 'pending'
     observer.observe(header)
+
     return () => {
       observer.disconnect()
       delete header.dataset.storyIntro
