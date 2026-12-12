@@ -11,6 +11,10 @@ const groups = [
   { key: 'collaboration', label: '컬래버레이션' },
 ];
 
+function PartnershipLayout({ children }) {
+  return <div className="pt-design-viewport"><div className="pt-design-frame">{children}</div></div>;
+}
+
 function PartnerCard({ partner }) {
   const title = partner.title.replaceAll('_', ' ');
   return (
@@ -30,7 +34,7 @@ function PartnerCard({ partner }) {
 
 function PartnershipContact() {
   return (
-    <main className="pt-page pt-contact-page">
+    <PartnershipLayout><main className="pt-page pt-contact-page">
       <section className="pt-contact-hero">
         <div className="pt-contact-shell">
           <div>
@@ -57,7 +61,7 @@ function PartnershipContact() {
           </div>
         </div>
       </section>
-    </main>
+    </main></PartnershipLayout>
   );
 }
 
@@ -126,7 +130,7 @@ export function Partnership({ initialContact = false }) {
   if (initialContact) return <PartnershipContact />;
 
   return (
-    <main ref={mainRef} className="pt-page pt-main-page">
+    <PartnershipLayout><main ref={mainRef} className="pt-page pt-main-page">
       <section className="pt-hero">
         <img src="/images/partnership/figma-main.webp" alt="" fetchPriority="high" />
         <div>
@@ -177,7 +181,7 @@ export function Partnership({ initialContact = false }) {
         </section>
 
       </div>
-    </main>
+    </main></PartnershipLayout>
   );
 }
 
@@ -192,5 +196,5 @@ export function PartnershipDetail() {
   if (!partner) {
     return <main className="pt-content"><Link to="/partnership">파트너십 목록으로</Link></main>;
   }
-  return <DetailContent key={id} partner={partner} />;
+  return <PartnershipLayout><DetailContent key={id} partner={partner} /></PartnershipLayout>;
 }
