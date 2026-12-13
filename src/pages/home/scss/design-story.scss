@@ -698,11 +698,6 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .design-story__image-layer {
-    animation: design-story-image-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-}
 
 :root:active-view-transition-type(design-story-slide) {
   view-transition-name: none;
@@ -751,17 +746,6 @@
   }
 }
 
-@keyframes design-story-image-in {
-  from {
-    opacity: 0.25;
-    transform: translateX(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
 
 // 모션 감소 설정 대응
 @media (prefers-reduced-motion: reduce) {
@@ -1258,6 +1242,273 @@
       padding-bottom: 10px;
 
       .design-story__catalog-item { min-height: 477px; }
+    }
+  }
+}
+
+// PC: size the selected representatives against Heritage (02 uses visible height).
+// View boxes exclude source-image whitespace while keeping a small edge margin.
+@media (width > 1024px) {
+  .design-story__main-image > .design-story__image-layer:is([data-series-id='2'], [data-series-id='3'], [data-series-id='6'], [data-series-id='7']) {
+    --representative-width: 33.68208%;
+    --representative-height: 60.71736%;
+    --representative-x: 51.62958%;
+    --representative-y: 51.75224%;
+    scale: 1;
+    translate: none;
+
+    > picture > img {
+      position: absolute;
+      left: var(--representative-x);
+      top: var(--representative-y);
+      width: calc(var(--representative-width) * var(--representative-edge-scale));
+      height: calc(var(--representative-height) * var(--representative-edge-scale));
+      max-width: none;
+      object-fit: contain;
+      object-position: center;
+      object-view-box: inset(var(--representative-crop));
+      transform: translate(-50%, -50%);
+    }
+
+    &[data-series-id='2'] {
+      // Match Heritage's visible height while preserving the teapot's proportions.
+      --representative-width: 80%;
+      --representative-crop: 28.766348% 20.074163% 26.214514% 19.675439%;
+      --representative-edge-scale: 1.022717;
+    }
+    &[data-series-id='3'] {
+      --representative-crop: 30.633333% 23.9% 26.633333% 23.433333%;
+      --representative-edge-scale: 1.019355;
+    }
+    &[data-series-id='6'] {
+      --representative-crop: 32.753589% 15.369219% 35.145933% 15.289474%;
+      --representative-edge-scale: 1.014632;
+    }
+    &[data-series-id='7'] {
+      --representative-crop: 25.337321% 26.374003% 22.386762% 26.692982%;
+      --representative-edge-scale: 1.021771;
+    }
+
+    @media (width >= 1440px) {
+      width: calc(min(100vw - 80px, 1600px) * 0.615);
+      bottom: auto;
+      aspect-ratio: 984 / 633;
+      --representative-width: 37.6%;
+      --representative-height: 67.7763%;
+      --representative-x: 46.42%;
+      --representative-y: 49.9158%;
+    }
+  }
+}
+
+@media (width >= 1440px) {
+  .design-story__main-image:has(> .design-story__image-layer[data-series-id='7']) { width: 100%; }
+}
+
+// PC: center the visible 04 vessel between the existing navigation arrows.
+@media (width > 1024px) {
+  .design-story__main-image > .design-story__image-layer[data-series-id='4'] {
+    scale: 1;
+    translate: none;
+    > picture > img {
+      position: absolute;
+      left: calc(261 * var(--story-unit));
+      top: calc(173.5 * var(--story-unit));
+      width: 108.85%;
+      height: 108.85%;
+      max-width: none;
+      object-fit: contain;
+      transform: translate(-49.97244%, -53.269537%);
+    }
+    @media (width >= 1440px) {
+      > picture > img {
+        left: calc(min(100vw - 80px, 1600px) * 0.2859375 - 2px);
+        top: calc(min(100vw - 80px, 1600px) * 0.166875 + 28.5px);
+        transform: translate(-49.97435%, -53.269537%);
+      }
+    }
+    @media (width >= 1800px) {
+      > picture > img { left: calc(min(100vw - 80px, 1600px) * 0.270625 + 22.5px); }
+    }
+  }
+}
+
+// PC: center the visible Wonho vase between the existing navigation arrows.
+@media (width > 1024px) {
+  .design-story__main-image > .design-story__image-layer[data-series-id='5'] {
+    scale: 1;
+    translate: none;
+    > picture > img {
+      position: absolute;
+      left: calc(261 * var(--story-unit));
+      top: calc(173.5 * var(--story-unit));
+      width: 108.85%;
+      height: 108.85%;
+      max-width: none;
+      object-fit: contain;
+      transform: translate(-49.590293%, -51.947502%);
+    }
+    @media (width >= 1440px) {
+      > picture > img {
+        left: calc(min(100vw - 80px, 1600px) * 0.2859375 - 2px);
+        top: calc(min(100vw - 80px, 1600px) * 0.166875 + 28.5px);
+        transform: translate(-49.618709%, -51.947502%);
+      }
+    }
+    @media (width >= 1800px) {
+      > picture > img { left: calc(min(100vw - 80px, 1600px) * 0.270625 + 22.5px); }
+    }
+  }
+}
+
+// PC: every series shares Heritage's product-row position and a 10px gap below More.
+@media (width > 1024px) {
+  .design-story {
+    --series-more-height: 30px;
+    --series-more-offset: 10px;
+
+    &__content:has(.design-story__more) .design-story__more {
+      position: absolute;
+      top: calc(100% + var(--series-more-offset));
+      margin: 0;
+    }
+    &__heritage-catalog {
+      margin-top: calc(var(--series-more-offset) + var(--series-more-height) + 10px);
+    }
+
+    @media (width < 1440px) {
+      --series-more-height: calc(20 * var(--story-unit));
+      --series-more-offset: 0px;
+    }
+    @media (width >= 1440px) {
+      &__content:has(.design-story__more) { min-height: min(32.96875vw, 633px); }
+      &__content:has(.design-story__more) .design-story__more { left: auto; right: 25px; }
+      &__heritage-catalog {
+        width: min(calc(100% - 80px), 1644px);
+        max-width: none;
+        margin-left: max(40px, calc((100% - 1590px) / 2));
+        margin-right: auto;
+      }
+    }
+    @media (width >= 1800px) {
+      &__heritage-catalog { margin-left: max(40px, calc((100% - 1602px) / 2)); }
+      &__content:has(.design-story__more) .design-story__more { left: 92.9375%; right: auto; width: 108px; }
+    }
+  }
+}
+
+// PC modern representatives: match Heritage's visible height, with a safe width limit for wide dishes.
+@media (width > 1024px) {
+  .design-story[data-active-tab='modern'] .design-story__main-image > .design-story__image-layer {
+    --modern-vessel-height: 60.71736%;
+    --modern-vessel-width: 80%;
+    --modern-vessel-size: 1;
+    scale: 1;
+    translate: none;
+
+    > picture > img {
+      position: absolute;
+      left: calc(261 * var(--story-unit));
+      top: calc(173.5 * var(--story-unit));
+      width: calc(var(--modern-vessel-width) * var(--modern-vessel-edge-x));
+      height: calc(var(--modern-vessel-height) * var(--modern-vessel-edge-y) * var(--modern-vessel-size));
+      max-width: none;
+      object-fit: contain;
+      object-position: center;
+      object-view-box: inset(var(--modern-vessel-crop));
+      scale: 1;
+      transform: translate(-50%, -50%);
+    }
+
+    // Broad bowls and plates need a smaller visual footprint beside cups and vases.
+    &:is([data-series-id='8'], [data-series-id='9'], [data-series-id='11'], [data-series-id='12'], [data-series-id='15'], [data-series-id='16']) {
+      --modern-vessel-width: 55%;
+      --modern-vessel-size: 0.8;
+    }
+
+    &[data-series-id='8'] {
+      --modern-vessel-crop: 40.409091% 31.477671% 34.268740% 31.716906%;
+      --modern-vessel-edge-x: 1.027929;
+      --modern-vessel-edge-y: 1.041115;
+    }
+    &[data-series-id='9'] {
+      --modern-vessel-crop: 11.516575% 3.919890% 10.273481% 3.919890%;
+      --modern-vessel-edge-x: 1.010970;
+      --modern-vessel-edge-y: 1.012952;
+    }
+    &[data-series-id='10'] {
+      --modern-vessel-crop: 27.251196% 21.270335% 25.257576% 28.686603%;
+      --modern-vessel-edge-x: 1.020390;
+      --modern-vessel-edge-y: 1.021509;
+    }
+    &[data-series-id='11'] {
+      --modern-vessel-crop: 27.039063% 12.976563% 26.746094% 13.041667%;
+      --modern-vessel-edge-x: 1.013702;
+      --modern-vessel-edge-y: 1.022117;
+    }
+    &[data-series-id='12'] {
+      --modern-vessel-crop: 35.066188% 25.417065% 35.066188% 25.417065%;
+      --modern-vessel-edge-x: 1.020762;
+      --modern-vessel-edge-y: 1.034641;
+    }
+    &[data-series-id='13'] {
+      --modern-vessel-crop: 31.716906% 31.397927% 26.055024% 31.477671%;
+      --modern-vessel-edge-x: 1.027682;
+      --modern-vessel-edge-y: 1.024255;
+    }
+    &[data-series-id='14'] {
+      --modern-vessel-crop: 35.145933% 29.962520% 34.826954% 29.723285%;
+      --modern-vessel-edge-x: 1.025436;
+      --modern-vessel-edge-y: 1.034451;
+    }
+    &[data-series-id='15'] {
+      --modern-vessel-crop: 22.949831% 9.364713% 18.665727% 8.970124%;
+      --modern-vessel-edge-x: 1.012397;
+      --modern-vessel-edge-y: 1.017426;
+    }
+    &[data-series-id='16'] {
+      --modern-vessel-crop: 37.299043% 21.429825% 37.857257% 21.031100%;
+      --modern-vessel-edge-x: 1.017687;
+      --modern-vessel-edge-y: 1.041940;
+    }
+    &[data-series-id='17'] {
+      --modern-vessel-crop: 15.613281% 11.609375% 13.660156% 12.000000%;
+      --modern-vessel-edge-x: 1.013264;
+      --modern-vessel-edge-y: 1.014342;
+    }
+    &[data-series-id='18'] {
+      --modern-vessel-crop: 31.477671% 35.464912% 26.692982% 34.906699%;
+      --modern-vessel-edge-x: 1.034930;
+      --modern-vessel-edge-y: 1.024492;
+    }
+    &[data-series-id='19'] {
+      --modern-vessel-crop: 22.546252% 35.385167% 21.190590% 36.023126%;
+      --modern-vessel-edge-x: 1.036243;
+      --modern-vessel-edge-y: 1.018095;
+    }
+    &[data-series-id='20'] {
+      --modern-vessel-crop: 31.397927% 30.600478% 24.779107% 30.440989%;
+      --modern-vessel-edge-x: 1.026345;
+      --modern-vessel-edge-y: 1.023352;
+    }
+    &[data-series-id='21'] {
+      --modern-vessel-crop: 14.571770% 15.608453% 15.847687% 14.890750%;
+      --modern-vessel-edge-x: 1.014598;
+      --modern-vessel-edge-y: 1.014581;
+    }
+
+    @media (width >= 1440px) {
+      --modern-vessel-height: 67.7763%;
+      width: calc(min(100vw - 80px, 1600px) * 0.615);
+      bottom: auto;
+      aspect-ratio: 984 / 633;
+      > picture > img {
+        left: calc(min(100vw - 80px, 1600px) * 0.2859375 - 2px);
+        top: calc(min(100vw - 80px, 1600px) * 0.166875 + 28.5px);
+      }
+    }
+    @media (width >= 1800px) {
+      > picture > img { left: calc(min(100vw - 80px, 1600px) * 0.270625 + 22.5px); }
     }
   }
 }
