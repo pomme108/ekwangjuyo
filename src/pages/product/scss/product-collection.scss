@@ -205,3 +205,71 @@
  .product-collection .collection-card h4 { margin-top: 8px; font-size: .875rem; }
  .product-collection .collection-section { margin-bottom: 60px; }
 }
+
+// Figma MO/컬렉션 상세페이지 (4465:63458)
+@media (max-width: 800px) {
+  .product-collection {
+    .product-intro .collection-banner { height: auto; aspect-ratio: 390 / 260; }
+    .product-intro .product-breadcrumb { padding-top: 12px; }
+    .product-nav { --product-nav-size: 64px; margin: 16px auto 48px;
+      .product-nav-item { gap: 7px; span { font-size: 12px; line-height: 16px; letter-spacing: 0; } }
+    }
+    .collection-title {
+      h2 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: 0; }
+      p { font-size: 14px; line-height: 24px; font-weight: 400; letter-spacing: 0; word-break: keep-all; }
+    }
+    .collection-section { margin-bottom: 32px; &:last-child { margin-bottom: 0; } }
+    .collection-section-title {
+      h3 { font-size: 20px; line-height: 30px; font-weight: 500; letter-spacing: 0; padding-bottom: 8px; border-color: #c1c1c1; }
+      p { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0; word-break: keep-all; }
+    }
+    .collection-list { gap: 24px 10px; }
+    .collection-card {
+      .collection-card-image { aspect-ratio: 170 / 123.958; }
+      h4 { font-size: 14px; line-height: 24px; font-weight: 600; letter-spacing: 0; color: #3a3b3e; word-break: keep-all; }
+    }
+  }
+}
+
+// Figma MO/컬렉션>헤리티지 (4465:63951), shared collection product lists.
+@media (max-width: 800px) {
+  .collection-detail {
+    .collection-detail-banner, .collection-detail-banner--heritage {
+      height: auto;
+      aspect-ratio: 390 / 260;
+      background-size: cover;
+    }
+    .collection-detail-inner { width: calc(100% - 40px); padding: 0 0 60px; }
+    .product-list-breadcrumb { min-height: 65px; box-sizing: border-box; align-items: center; font-size: 11px; gap: 6px; }
+    .product-list-title {
+      padding: 0 0 16px; border-bottom: 2px solid #ddd;
+      h1 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: 0; color: #111; }
+    }
+    .product-list-tabs {
+      padding: 0; margin-top: 16px; gap: 18px; min-height: 44px;
+      button { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: 0; color: #767676; padding: 8px 0 10px; white-space: nowrap; }
+      button[aria-pressed=true] { color: #111; font-weight: 600; border-color: #111; }
+    }
+    .product-list-toolbar {
+      margin: 16px 0; gap: 8px; flex-wrap: wrap;
+      p { font-size: 14px; line-height: 24px; font-weight: 500; color: #111; }
+      strong { font-weight: 700; color: #b19968; }
+    }
+    .product-list-sort {
+      flex: 1 1 260px; min-width: 0; gap: 8px; flex-wrap: wrap;
+      font-size: 12px; line-height: 16px; letter-spacing: 0;
+      button { font-weight: 500; color: #54565a; white-space: nowrap; }
+      button[aria-pressed=true] { color: #111; }
+    }
+    .product-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 10px; }
+    .product-list-tabs + .product-catalog-grid { margin-top: 16px; }
+    .product-catalog-card {
+      h2 { margin: 8px 0 3px; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0; color: #111; word-break: keep-all; overflow-wrap: anywhere; }
+      del { font-size: 12px; line-height: 20px; font-weight: 400; }
+      small { margin-top: 3px; font-size: 11px; line-height: 16px; }
+    }
+    .product-catalog-image { aspect-ratio: 1; overflow: hidden; img { object-fit: cover; } }
+    .product-catalog-price { margin: 3px 0 0; font-size: 14px; line-height: 24px; font-weight: 600; letter-spacing: 0; color: #111; strong { margin-right: 6px; } }
+    .product-catalog-soldout { margin-top: 4px; padding: 2px 8px; min-width: 57px; box-sizing: border-box; text-align: center; background: #3a3b3e; font-size: 11px; line-height: 16px; font-weight: 500; }
+  }
+}

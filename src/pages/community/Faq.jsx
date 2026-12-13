@@ -152,19 +152,16 @@ export function Faq() {
               else clearSearch()
             }}
           />
-          {search && (
+          
             <button
               type="button"
-              className="notice-search-clear"
+              className="faq-search-clear-button"
               aria-label="검색어 지우기"
               onClick={clearSearch}
             >
-              <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-                <circle cx="11" cy="11" r="9.17" fill="#c1c1c1" />
-                <path d="m8 8 6 6m0-6-6 6" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" />
-              </svg>
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAdRJREFUeAHtVjtuwkAQHRsXlI4oQKJxhARtKkqCb5DcgJyA3CDiBuEE4QbJDUzgArTQhAYJChToaMB5Y9mK8Wd3vSnjJ1leecczb+fN7C5RiRL/HQZpwvM8u1qt2jw+nU4H13UPpIFCBDioZVlD3/f7/CSmF4ZhjM/n8xRk1oou1QnMZrMHBH3D0JaYrkFk1Ov1JqQAU8VoPp+/IPi7QnCGw0T5HwVbeQaw8kG48sK4XC6PkOODdAlAc8c0TQ9Dh/RwAIlbUYEKJahUKv1k8G63S61WK2Xb6XSCuQRsLOCZBBASQOqHyW/H45GazSa12+2r4PV6nfb7fcoHCvKeBMiVgFsO7L+z5qKA2+2WAwTj3W5Hy+Uy0xdkuMmTwaJ85FZ8FKjRaARvUfCYr0wCSm0oA6QiXYgykFu5kQS8ckaUidVqVdhXbgZYM+g7TX7nDohrzg+PmUS8MGNYaLchUvuZ/Far1VKa83iz2ZBtp8sGBTgmAWQbEXfCF6ltwVlYg4ArOpyEGeDUwcETaQL/jmQno7QLeC9nR1QQYfCJzE75OIYcA8jBJ5wjMQ2yJjuEChMISTh49UGEt+i7K0foGFxGuGhfi9yO/nQlo9/i1L6SlShR4gfg/M1pnj81lgAAAABJRU5ErkJggg==" alt="" width="32" height="32" />
             </button>
-          )}
+
           <button type="submit" aria-label="검색">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <circle cx="10.5" cy="10.5" r="7" />

@@ -1437,3 +1437,36 @@ html { scrollbar-gutter: stable; }
 }
 
 .site-footer__family-links { display: none; }
+
+
+// MO footer — Figma 1705:34212. Shared by all pages.
+@media (width < 744px) {
+  .site-footer { --footer-background: #fff9e7; }
+  .site-footer .site-footer__inner {
+    display: flex; flex-direction: column; align-items: stretch;
+    min-height: 460px; height: auto; padding: 30px 26px 21px 24px;
+    font-family: Pretendard, sans-serif; letter-spacing: 0;
+  }
+  .site-footer .site-footer__logo { width: 120px; height: 63.36px; margin: 0 0 16.64px -10px; }
+  .site-footer .site-footer__mobile-links, .site-footer .site-footer__family { display: none; }
+  .site-footer .site-footer__info {
+    order: 1; margin: 0; font-size: 14px; font-weight: 500;
+    line-height: 24px; color: #767676; overflow-wrap: anywhere; word-break: keep-all;
+  }
+  .site-footer .site-footer__info p { margin: 0; }
+  .site-footer .site-footer__info .site-footer__gap { display: block; margin: 0; }
+  .site-footer .site-footer__cs {
+    order: 2; display: grid; grid-template-columns: minmax(0, 102px) minmax(0, 1fr);
+    gap: 0; margin: 16px 0 0;
+  }
+  .site-footer .site-footer__cs dl { display: block; min-width: 0; margin: 0; }
+  .site-footer .site-footer__cs dl:nth-child(2) dt { display: block; }
+  .site-footer .site-footer__cs dt { font-size: 14px; font-weight: 500; line-height: 24px; color: #111; }
+  .site-footer .site-footer__cs dd { margin: 4px 0 0; font-size: 12px; font-weight: 500; line-height: 16px; color: #3a3b3e; }
+  .site-footer .site-footer__family-links { order: 3; display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 29px; }
+  .site-footer .site-footer__family-links a { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; line-height: 16px; color: #111; }
+  .site-footer .site-footer__family-links .site-footer__family-icon { width: 12px; height: 12px; }
+  .site-footer .site-footer__bottom { display: contents; }
+  .site-footer .site-footer__policy { order: 4; display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 27px 0 0; padding: 0; border: 0; list-style: none; font-size: 14px; font-weight: 500; line-height: 24px; }
+  .site-footer .site-footer__copy { order: 5; margin: 8px 0 0; padding: 0; font-size: 12px; font-weight: 400; line-height: 20px; color: #a1a1a1; overflow-wrap: anywhere; }
+}
