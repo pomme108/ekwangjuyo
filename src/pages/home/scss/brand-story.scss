@@ -233,3 +233,16 @@
     line-height: 30px;
   }
 }
+
+// Compact desktop: keep comfortable content gutters without changing tablet or wide desktop layouts.
+
+@media (1201px <= width < 1800px) {
+  .brand-story__inner { width: calc(100% - 2 * min(7.12890625vw, calc(113.28125px - 0.7378472222vw))); }
+}
+
+// Fluid PC typography: scale with viewport width up to the existing 1920px type sizes.
+@media (width > 1024px) {
+  .brand-story__heading { font-size: clamp(42px, 3.22916667vw, 62px); line-height: clamp(58.8px, 4.16666667vw, 80px); }
+  .brand-story__description { font-size: clamp(16px, 1.04166667vw, 20px); line-height: clamp(24px, 1.56250000vw, 30px); }
+  .brand-story__link { font-size: clamp(16px, 1.04166667vw, 20px); line-height: clamp(24px, 1.56250000vw, 30px); }
+}

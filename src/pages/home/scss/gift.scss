@@ -499,3 +499,49 @@
     &__description { font-size: 20px; line-height: 30px; }
   }
 }
+
+// Compact desktop: keep comfortable content gutters without changing tablet or wide desktop layouts.
+
+@media (1201px <= width < 1800px) {
+  .gift {
+    --gift-content-gutter: min(7.12890625vw, calc(113.28125px - 0.7378472222vw));
+    --gift-layout-unit: calc((100vw - 2 * var(--gift-content-gutter)) / 1600);
+
+    // Figma: 800px background around 1600px of content, with 123px/63px padding.
+    min-height: calc(800 * var(--gift-layout-unit));
+    padding-block: calc(123 * var(--gift-layout-unit)) calc(63 * var(--gift-layout-unit));
+
+    &__inner {
+      width: calc(100% - 2 * var(--gift-content-gutter));
+      gap: calc(40 * var(--gift-layout-unit));
+    }
+
+    &__content { gap: calc(60 * var(--gift-layout-unit)); }
+    &__detail { gap: calc(40 * var(--gift-layout-unit)); }
+    &__text { gap: calc(16 * var(--gift-layout-unit)); }
+    &__products { gap: calc(20 * var(--gift-layout-unit)); }
+    &__product { gap: calc(12 * var(--gift-layout-unit)); }
+
+    &__services {
+      min-height: calc(88 * var(--gift-layout-unit));
+      padding: calc(6 * var(--gift-layout-unit)) calc(16 * var(--gift-layout-unit));
+      gap: calc(67 * var(--gift-layout-unit));
+    }
+
+    &__service {
+      gap: calc(8 * var(--gift-layout-unit));
+
+      &:first-child {
+        padding: calc(13 * var(--gift-layout-unit)) calc(64 * var(--gift-layout-unit)) calc(13 * var(--gift-layout-unit)) calc(22 * var(--gift-layout-unit));
+      }
+    }
+  }
+}
+
+// Fluid PC typography: scale with viewport width up to the existing 1920px type sizes.
+@media (width > 1024px) {
+  .gift__banner-label { font-size: clamp(14px, 0.83333333vw, 16px); line-height: clamp(20px, 1.25000000vw, 24px); }
+  .gift__banner-heading { font-size: clamp(24px, 1.66666667vw, 32px); line-height: clamp(32px, 2.08333333vw, 40px); }
+  .gift__heading { font-size: clamp(32px, 2.50000000vw, 48px); line-height: clamp(40px, 2.91666667vw, 56px); }
+  .gift__description, .gift__more, .gift__product-name, .gift__service { font-size: clamp(16px, 1.04166667vw, 20px); line-height: clamp(24px, 1.56250000vw, 30px); }
+}

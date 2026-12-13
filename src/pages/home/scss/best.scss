@@ -1016,3 +1016,65 @@ html:active-view-transition-type(best-card-swap) {
     }
   }
 }
+
+// Fluid PC typography: scale with viewport width up to the existing 1920px type sizes.
+@media (width > 1024px) {
+  .best .best__title { font-size: clamp(12px, 1.04166667vw, 20px); line-height: clamp(20px, 1.56250000vw, 30px); }
+  .best .best__heading { font-size: clamp(32px, 2.91666667vw, 56px); line-height: clamp(40px, 4.16666667vw, 80px); }
+  .best .best__description { font-size: clamp(16px, 1.04166667vw, 20px); line-height: clamp(24px, 1.56250000vw, 30px); }
+}
+
+// Keep card typography proportional to the already responsive image stage.
+@media (1024px < width < 1920px) {
+  .best {
+    .best__featured {
+      --best-detail-bottom: clamp(20px, 1.875cqw, 36px);
+      --best-detail-line-height: clamp(16px, 1.25cqw, 24px);
+
+      .best__rank {
+        font-size: clamp(12px, 1.15385417cqw, 22.154px);
+        line-height: clamp(18px, 1.73078125cqw, 33.231px);
+      }
+
+      .best__featured-name {
+        font-size: clamp(19px, 1.875cqw, 36px);
+        line-height: clamp(30px, 2.91666667cqw, 56px);
+      }
+
+      .best__featured-description {
+        font-size: clamp(13px, 1.25cqw, 24px);
+        line-height: clamp(18px, 1.66666667cqw, 32px);
+      }
+
+      .best__featured-price {
+        font-size: clamp(17px, 1.66666667cqw, 32px);
+        line-height: clamp(22px, 2.08333333cqw, 40px);
+      }
+
+      .best__featured-detail { font-size: clamp(12px, .83333333cqw, 16px); }
+    }
+
+    .best__featured-info {
+      bottom: calc(var(--best-detail-bottom) + var(--best-detail-line-height) + clamp(12px, 1.04166667cqw, 20px));
+    }
+
+    .best__featured-3d {
+      font-size: clamp(12px, .83333333cqw, 16px);
+      line-height: clamp(18px, 1.25cqw, 24px);
+    }
+
+    .best__overlay {
+      gap: clamp(4px, .3125cqw, 6px);
+
+      span:not(.best__rank) {
+        font-size: clamp(14px, 1.25cqw, 24px);
+        line-height: clamp(20px, 1.66666667cqw, 32px);
+      }
+
+      .best__rank {
+        font-size: clamp(11px, .9615625cqw, 18.462px);
+        line-height: clamp(16px, 1.44229167cqw, 27.692px);
+      }
+    }
+  }
+}
