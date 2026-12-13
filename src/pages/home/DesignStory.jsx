@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { RollingText } from '../../components/layout/RollingText'
-import { StoryTitle } from './StoryTitle'
+import { StoryIntro, StoryTitle } from './StoryTitle'
 import './scss/design-story.scss'
 
 const designData = {
@@ -470,20 +470,177 @@ const seriesCatalogs = {
 }
 
 const THUMBNAILS_PER_PAGE = 2
+const MOBILE_SERIES_QUERY = '(width < 744px)'
+const SERIES_SWIPE_THRESHOLD = 40
+const SERIES_SLIDE_STEP = 0.56
+
+const wrapSeriesIndex = (index, count) => count > 0 ? ((index % count) + count) % count : 0
+
+const getSeriesSwipeDirection = (start, end) => {
+  const distanceX = end.x - start.x
+  const distanceY = end.y - start.y
+  return Math.abs(distanceX) > SERIES_SWIPE_THRESHOLD && Math.abs(distanceX) > Math.abs(distanceY)
+    ? distanceX < 0 ? 1 : -1
+    : 0
+}
+
+const clearSeriesDrag = (element) => {
+  if (!element) return
+  delete element.dataset.dragging
+  delete element.dataset.motion
+  element.style.removeProperty('--series-track-offset')
+  element.style.removeProperty('--series-transition-duration')
+}
 
 export const DesignStory = () => {
   const [activeTab, setActiveTab] = useState('classic')
   const [activeIndex, setActiveIndex] = useState(0)
   const mainImageRef = useRef(null)
+  const swipeStartRef = useRef(null)
+  const carouselRef = useRef(null)
+  const [interactedTabs, setInteractedTabs] = useState({ classic: false, modern: false })
+  const [guideInView, setGuideInView] = useState(false)
+  const mobileAnimatingRef = useRef(false)
+  const mobileStepRef = useRef(0)
+  const mobileQueueRef = useRef([])
+  const queuedFrameRef = useRef(null)
 
   const items = designData[activeTab]
   const activeItem = items[activeIndex]
+  const mobileSlides = [-2, -1, 0, 1, 2].map(slot => ({
+    slot,
+    item: items[wrapSeriesIndex(activeIndex + slot, items.length)],
+  }))
+  const previewImage = (item) => item.id === 3
+    ? '/images/main/design-story-mobile/mokdan-mobile-cutout.png'
+    : item.id === 7
+    ? '/images/main/design-story-mobile/previous.png'
+    : item.id === 2
+      ? '/images/main/design-story-mobile/next.png'
+      : '/images/main/' + item.image
   const catalog = activeItem?.hideRelatedProducts ? undefined : seriesCatalogs[activeItem?.id]
+
+  const markMobileInteraction = useCallback(() => {
+    setInteractedTabs(current => current[activeTab] ? current : { ...current, [activeTab]: true })
+  }, [activeTab])
+
+  const moveMobileSeries = useCallback((direction) => {
+    markMobileInteraction()
+    const stepDirection = Math.sign(direction)
+    if (mobileAnimatingRef.current) {
+      if (stepDirection) {
+        const queue = mobileQueueRef.current
+        if (queue[queue.length - 1] === -stepDirection) queue.pop()
+        else if (queue.length < 3) queue.push(stepDirection)
+      }
+      return
+    }
+    const carousel = carouselRef.current
+    const step = (carousel?.clientWidth ?? 0) * SERIES_SLIDE_STEP
+    const current = Number.parseFloat(carousel?.style.getPropertyValue('--series-track-offset')) || 0
+    const target = -stepDirection * step
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!carousel || reducedMotion || Math.abs(target - current) < 0.5) {
+      if (stepDirection) flushSync(() => setActiveIndex(index => wrapSeriesIndex(index + stepDirection, items.length)))
+      clearSeriesDrag(carousel)
+      return
+    }
+    mobileAnimatingRef.current = true
+    mobileStepRef.current = stepDirection
+    const duration = Math.max(160, Math.min(420, 420 * Math.abs(target - current) / step))
+    delete carousel.dataset.dragging
+    carousel.dataset.motion = 'sliding'
+    carousel.style.setProperty('--series-transition-duration', duration + 'ms')
+    carousel.style.setProperty('--series-track-offset', target + 'px')
+  }, [items.length, markMobileInteraction])
+
+  const finishMobileSlide = useCallback((event) => {
+    if (event.target !== event.currentTarget || event.propertyName !== 'transform' || !mobileAnimatingRef.current) return
+    const direction = mobileStepRef.current
+    mobileAnimatingRef.current = false
+    mobileStepRef.current = 0
+    // Re-index the same keyed dishes and reset the track in one paint: no loop jump or image replacement.
+    if (direction) flushSync(() => setActiveIndex(index => wrapSeriesIndex(index + direction, items.length)))
+    clearSeriesDrag(carouselRef.current)
+    const next = mobileQueueRef.current.shift()
+    if (next) {
+      queuedFrameRef.current = requestAnimationFrame(() => {
+        queuedFrameRef.current = requestAnimationFrame(() => {
+          queuedFrameRef.current = null
+          moveMobileSeries(next)
+        })
+      })
+    }
+  }, [items.length, moveMobileSeries])
+
+  useEffect(() => {
+    const query = window.matchMedia(MOBILE_SERIES_QUERY)
+    const carousel = carouselRef.current
+    const reset = () => {
+      mobileAnimatingRef.current = false
+      mobileStepRef.current = 0
+      mobileQueueRef.current = []
+      swipeStartRef.current = null
+      if (queuedFrameRef.current !== null) cancelAnimationFrame(queuedFrameRef.current)
+      queuedFrameRef.current = null
+      clearSeriesDrag(carousel)
+    }
+    query.addEventListener('change', reset)
+    return () => {
+      query.removeEventListener('change', reset)
+      reset()
+    }
+  }, [])
+
+  // The guide only animates its own image; visibility never advances the series.
+  useEffect(() => {
+    const carousel = carouselRef.current
+    if (!carousel || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(([entry]) => {
+      setGuideInView(entry.intersectionRatio >= 0.35)
+    }, { threshold: [0, 0.35] })
+    observer.observe(carousel)
+    return () => observer.disconnect()
+  }, [])
+
+  // Horizontal wheel/trackpad input changes the mobile series; vertical scrolling stays native.
+  useEffect(() => {
+    const carousel = carouselRef.current
+    if (!carousel) return
+    let distance = 0
+    let lastInput = -Infinity
+    const handleWheel = (event) => {
+      if (!window.matchMedia(MOBILE_SERIES_QUERY).matches || event.ctrlKey) return
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) {
+        distance = 0
+        return
+      }
+      event.preventDefault()
+      markMobileInteraction()
+      const now = performance.now()
+      if (now - lastInput > 180) distance = 0
+      lastInput = now
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? carousel.clientWidth : 1
+      distance += event.deltaX * unit
+      if (Math.abs(distance) <= SERIES_SWIPE_THRESHOLD) return
+      moveMobileSeries(distance > 0 ? 1 : -1)
+      distance = 0
+    }
+    carousel.addEventListener('wheel', handleWheel, { passive: false })
+    return () => carousel.removeEventListener('wheel', handleWheel)
+  }, [markMobileInteraction, moveMobileSeries])
 
   // 카테고리 변경
   const handleTabChange = (tab) => {
     setActiveTab(tab)
     setActiveIndex(0)
+    mobileAnimatingRef.current = false
+    mobileStepRef.current = 0
+    mobileQueueRef.current = []
+    if (queuedFrameRef.current !== null) cancelAnimationFrame(queuedFrameRef.current)
+    queuedFrameRef.current = null
+    swipeStartRef.current = null
+    clearSeriesDrag(carouselRef.current)
   }
 
   // 선택한 시리즈 다음 번호부터 순환하는 썸네일 목록
@@ -519,6 +676,10 @@ export const DesignStory = () => {
   }
 
   const moveSeries = (direction) => {
+    if (window.matchMedia(MOBILE_SERIES_QUERY).matches) {
+      moveMobileSeries(direction)
+      return
+    }
     selectSeries((index) => (index + direction + items.length) % items.length)
   }
 
@@ -526,7 +687,7 @@ export const DesignStory = () => {
     <section className="design-story">
 
       {/* 상단 타이틀 */}
-      <div className="design-story__header">
+      <StoryIntro className="design-story__header">
 
         <StoryTitle>Design Story</StoryTitle>
 
@@ -539,7 +700,7 @@ export const DesignStory = () => {
           감각적인 디자인으로 일상의 품격을 높이고, 우리 식탁의 맛과 멋을 전합니다.
         </p>
 
-      </div>
+      </StoryIntro>
 
       <div className="design-story__inner">
 
@@ -574,9 +735,71 @@ export const DesignStory = () => {
           <div className="design-story__content">
 
             {/* 왼쪽 메인 이미지 */}
-            <div className="design-story__main-image">
-              <div key={activeItem.id} className={`design-story__image-layer${activeItem.image === 'heritage.png' ? ' design-story__image-layer--heritage' : ''}`}>
-                <img ref={mainImageRef} src={`/images/main/${activeItem.image}`} alt={activeItem.name} />
+            <div
+              ref={carouselRef}
+              className="design-story__main-image"
+              data-swipe-guide={guideInView && !interactedTabs[activeTab]}
+              onPointerDown={(event) => {
+                if (mobileAnimatingRef.current || !window.matchMedia(MOBILE_SERIES_QUERY).matches || event.button !== 0 || event.isPrimary === false || event.target.closest('button')) return
+                swipeStartRef.current = { x: event.clientX, y: event.clientY, pointerId: event.pointerId }
+                event.currentTarget.setPointerCapture(event.pointerId)
+              }}
+              onPointerMove={(event) => {
+                const start = swipeStartRef.current
+                if (!start || start.pointerId !== event.pointerId) return
+                const distanceX = event.clientX - start.x
+                const distanceY = event.clientY - start.y
+                if (Math.abs(distanceX) <= 8 || Math.abs(distanceX) <= Math.abs(distanceY)) return
+                markMobileInteraction()
+                const limit = event.currentTarget.clientWidth * SERIES_SLIDE_STEP
+                const offset = Math.max(-limit, Math.min(limit, distanceX))
+                event.currentTarget.dataset.dragging = 'true'
+                event.currentTarget.style.setProperty('--series-track-offset', offset + 'px')
+              }}
+              onPointerCancel={(event) => {
+                swipeStartRef.current = null
+                if (event.currentTarget.dataset.dragging === 'true') moveMobileSeries(0)
+                else if (!mobileAnimatingRef.current) clearSeriesDrag(event.currentTarget)
+              }}
+              onLostPointerCapture={(event) => {
+                if (!swipeStartRef.current) return
+                swipeStartRef.current = null
+                if (event.currentTarget.dataset.dragging === 'true') moveMobileSeries(0)
+                else if (!mobileAnimatingRef.current) clearSeriesDrag(event.currentTarget)
+              }}
+              onPointerUp={(event) => {
+                const start = swipeStartRef.current
+                swipeStartRef.current = null
+                if (!start || start.pointerId !== event.pointerId) return
+                const direction = getSeriesSwipeDirection(start, { x: event.clientX, y: event.clientY })
+                if (direction) moveSeries(direction)
+                else if (event.currentTarget.dataset.dragging === 'true') moveMobileSeries(0)
+                else clearSeriesDrag(event.currentTarget)
+              }}
+            >
+              <div className="design-story__mobile-carousel">
+                <div className="design-story__mobile-track" onTransitionEnd={finishMobileSlide} aria-hidden="true">
+                  {mobileSlides.map(({ item, slot }) => (
+                    <div key={item.id} className={`design-story__mobile-slide design-story__image-layer${item.id === 1 ? ' design-story__image-layer--heritage' : ''}`} data-series-id={item.id} style={{ '--series-slot': slot }}>
+                      <img src={previewImage(item)} alt="" draggable={false} />
+                    </div>
+                  ))}
+                </div>
+                {!interactedTabs[activeTab] && (
+                  <img key={activeTab} className="design-story__swipe-hint" src="/images/main/design-story-mobile/swipe.svg" alt="" aria-hidden="true" />
+                )}
+                <button type="button" className="design-story__mobile-arrow design-story__mobile-arrow--previous" onClick={() => moveSeries(-1)} aria-label="이전 시리즈">
+                  <img src="/images/main/design-story-mobile/arrow.svg" alt="" />
+                </button>
+                <button type="button" className="design-story__mobile-arrow design-story__mobile-arrow--next" onClick={() => moveSeries(1)} aria-label="다음 시리즈">
+                  <img src="/images/main/design-story-mobile/arrow.svg" alt="" />
+                </button>
+              </div>
+              <div key={activeItem.id} data-series-id={activeItem.id} className={`design-story__image-layer${activeItem.image === 'heritage.png' ? ' design-story__image-layer--heritage' : ''}`}>
+                <picture>
+                  <source media="(width < 744px)" srcSet={previewImage(activeItem)} />
+                  <img ref={mainImageRef} src={`/images/main/${activeItem.image}`} alt={activeItem.name} />
+                </picture>
               </div>
             </div>
 
@@ -611,7 +834,7 @@ export const DesignStory = () => {
                       alt={item.name}
                     />
 
-                    <span>
+                    <span className="design-story__product-label">
                       {String(item.index + 1).padStart(2, '0')}.
                       {item.name}
                     </span>
@@ -656,6 +879,7 @@ export const DesignStory = () => {
                   <RollingText>더보기</RollingText>
                   <picture>
                     {activeItem.id === 1 && <source media="(min-width: 1440px)" srcSet="/images/main/design-story-plus.svg" />}
+                    <source media="(width < 744px)" srcSet="/images/main/design-story-mobile/plus.svg" />
                     <img src="/images/icon/review-plus.svg" alt="" width={16} height={16} />
                   </picture>
                 </Link>
@@ -700,7 +924,12 @@ export const DesignStory = () => {
                 </div>
 
                 <p className="design-story__catalog-name">
-                  {name}
+                  {catalog.slug === 'heritage' && productId === 6780 ? (
+                    <>
+                      <span className="design-story__desktop-copy">{name}</span>
+                      <span className="design-story__mobile-copy">{'헤리티지 목단 현玄 커피잔 2조 세트 (4p)+오동나무\n케이스'}</span>
+                    </>
+                  ) : name}
                 </p>
               </Link>
 

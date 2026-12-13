@@ -129,9 +129,8 @@ const mainMenu = [
     class: 'community',
     children: [
       { id: 31, name: '공지사항', path: '/community/notice' },
-      { id: 32, name: 'FAQ', path: '/community/faq' },
-      { id: 33, name: '문의하기', path: '/community/contact' },
-      { id: 34, name: '상품리뷰', path: '/community/review' },
+      { id: 32, name: '자주 찾는 질문', path: '/community/faq' },
+      { id: 34, name: '구매후기', path: '/community/review' },
       { id: 35, name: '프로모션', path: '/community/promotion' },
     ],
   },

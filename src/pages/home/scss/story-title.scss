@@ -11,3 +11,20 @@
     font-size: 16px;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-story-intro] > :is(h2, h3, p):not(.story-title, .best__title) {
+    transition:
+      opacity 0.9s ease,
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-story-intro='pending'] > :is(h2, h3, p):not(.story-title, .best__title) {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  [data-story-intro='visible'] > p {
+    transition-delay: 0.2s;
+  }
+}

@@ -62,6 +62,15 @@ export const Footer = () => {
           </dl>
         </div>
 
+        <nav className="site-footer__family-links" aria-label="관련 사이트">
+          {familySites.map(({ id, name, url }) => (
+            <a key={id} href={url} target="_blank" rel="noreferrer">
+              <span>{name}</span>
+              <i className="site-footer__family-icon" aria-hidden="true" />
+            </a>
+          ))}
+        </nav>
+
         {/* Family Site: 바깥 div + 버튼 + 펼침 목록 */}
         <div
           className="site-footer__family"

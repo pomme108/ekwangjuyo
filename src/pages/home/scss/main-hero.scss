@@ -85,6 +85,12 @@
 }
 
 @media (min-width: 1201px) {
+  .main-hero__caption {
+    top: calc(50% - 24px);
+    transform: none;
+    font-weight: 500;
+  }
+
   .main-hero__controls {
     bottom: 28px;
     width: 520px;
@@ -141,5 +147,16 @@
       left: 7px;
       right: 7px;
     }
+  }
+}
+
+@media (width >= 1201px) {
+  .main-hero__caption { inset-block-start: calc(50% - 24px); font-weight: 500; }
+}
+
+@media (width >= 1440px) {
+  .main-hero__caption {
+    font-size: 32px;
+    line-height: 40px;
   }
 }

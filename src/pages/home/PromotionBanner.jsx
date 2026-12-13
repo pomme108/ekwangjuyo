@@ -5,9 +5,9 @@ import './scss/promotion-banner.scss';
 const promotionItems = [
   {
     id: 1,
-    title: ['빛나는 순간', '마음을 담은 축복'],
+    title: ['광주요와 함께 마음을', '나누는 따뜻한 연말 식탁'],
     discount: '24% OFF',
-    image: '/images/community/promotion/holiday-hero.png',
+    image: '/images/main/promotion/holiday-table.png',
     link: '/community/promotion/holiday',
   },
   {

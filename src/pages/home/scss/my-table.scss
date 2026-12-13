@@ -150,3 +150,41 @@
     .my-table__title, .my-table__description { word-break: keep-all; }
   }
 }
+
+@media (width >= 1440px) {
+  .my-table {
+    margin-top: 140px;
+    &__button { font-family: Pretendard, sans-serif; }
+  }
+}
+
+@media (width >= 1800px) {
+  .my-table {
+    &__background {
+      background-size: 122% auto;
+      background-position: center 24%;
+    }
+
+    &__description {
+      font-size: 20px;
+      line-height: 30px;
+    }
+
+    &__button {
+      min-height: 56px;
+      height: auto;
+      gap: 49px;
+      padding: 14px 19.5px;
+      font-size: 20px;
+      line-height: 30px;
+    }
+  }
+}
+
+@media (width >= 1800px) {
+  .my-table-viewport > .my-table .my-table__content {
+    bottom: 81px;
+    width: 563px;
+    padding-inline: 0;
+  }
+}

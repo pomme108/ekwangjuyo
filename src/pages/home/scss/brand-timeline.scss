@@ -13,6 +13,10 @@
     min-height: 43px;
     margin: 0 0 35px;
     padding-left: 4.0104167%;
+
+    @media (width >= 1800px) {
+      padding-left: max(8.17708333%, calc((100% - 1920px) / 2 + 157px));
+    }
     font-family: 'Noto Serif KR', serif;
     font-size: 32px;
     font-weight: 500;
@@ -227,6 +231,18 @@
 
     &__description {
       font-size: 11px;
+    }
+  }
+}
+
+@media (width >= 1800px) {
+  .brand-timeline {
+    padding-top: 132px;
+
+    &__title {
+      min-height: 42.8889px;
+      margin-bottom: 32.1111px;
+      padding-left: max(162px, calc((100% - 1920px) / 2 + 162px));
     }
   }
 }

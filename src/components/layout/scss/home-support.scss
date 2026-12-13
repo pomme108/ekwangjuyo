@@ -240,3 +240,10 @@
 .home-support__compose button:focus-visible {
   outline-color: #fff;
 }
+
+@media (width >= 1800px) {
+  .home-support {
+    --support-edge: max(65px, calc((100vw - 1920px) / 2 + 65px));
+    --support-bottom: max(22px, env(safe-area-inset-bottom, 0px));
+  }
+}
