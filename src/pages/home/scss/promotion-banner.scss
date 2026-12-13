@@ -217,7 +217,7 @@
     transition: background 0.3s;
 
     &.is-active {
-      background: #c8b99a;
+      background: #B19968;
     }
   }
 }
@@ -309,10 +309,27 @@
   to { transform: translateX(var(--slide-exit)); }
 }
 
+// Scale the complete desktop panel from Figma's 1600 x 560 layout.
+@media (width > 1024px) {
+  .promotion-banner__inner {
+    min-height: 0;
+    aspect-ratio: 1600 / 560;
+  }
+
+  .promotion-banner__image {
+    position: relative;
+    aspect-ratio: auto;
+
+    img {
+      position: absolute;
+      inset: 0;
+    }
+  }
+}
+
 @media (width >= 1440px) {
   .promotion-banner {
     margin-top: 140px;
-    &__image { aspect-ratio: 910 / 560; }
     &__content { padding-right: clamp(40px, calc(100vw - 1810px), 110px); }
 
     .promotion-banner__title { font-size: 48px; line-height: 56px; }
@@ -323,10 +340,6 @@
 @media (width >= 1800px) {
   .promotion-banner {
     padding-bottom: 24px;
-
-    &__inner {
-      min-height: 560px;
-    }
   }
 }
 
@@ -339,4 +352,23 @@
     font-size: 20px;
     line-height: 30px;
   }
+}
+
+// Keep the label and plus icon on one line within compact desktop buttons.
+@media (1201px <= width < 1800px) {
+  .promotion-banner__more {
+    justify-content: space-between;
+    gap: 16px;
+    white-space: nowrap;
+
+    > span, > img { flex: 0 0 auto; }
+  }
+}
+
+// Fluid PC typography: scale with viewport width up to the existing 1920px type sizes.
+@media (width > 1024px) {
+  .promotion-banner .promotion-banner__title { font-size: clamp(24px, 2.50000000vw, 48px); line-height: clamp(32px, 2.91666667vw, 56px); }
+  .promotion-banner__discount { font-size: clamp(18px, 1.25000000vw, 24px); line-height: clamp(24px, 1.56250000vw, 30px); }
+  .promotion-banner .promotion-banner__more { font-size: clamp(16px, 1.04166667vw, 20px); line-height: clamp(24px, 1.56250000vw, 30px); }
+  .promotion-banner .promotion-banner__more { font-weight: 400; }
 }
