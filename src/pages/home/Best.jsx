@@ -129,7 +129,8 @@ const mobileCardImages = {
   8400: '/images/main/best/mobile-cards/8400.png',
   8169: '/images/main/best/best-bead-cups.png',
   8134: '/images/main/best/best-sori-cups.png',
-  8864: '/images/main/best/jeobi.jpg',
+  8864: '/images/main/best/best-folded-plate.png',
+  8415: '/images/main/best/mobile-cards/8415.webp',
   8813: '/images/main/best/small-vase.png',
   8160: '/images/main/best/best-rice-bowl.png',
 }
@@ -346,7 +347,7 @@ export const Best = () => {
         setCardPositions(positions => {
           const current = positions[featuredItem.id]
           const next = positions[slotId]
-          const returnSlot = (!current.rank || !next.rank) && current !== featuredItem
+          const returnSlot = !window.matchMedia('(width < 744px)').matches && (!current.rank || !next.rank) && current !== featuredItem
             ? current.id
             : slotId
 
@@ -479,6 +480,7 @@ export const Best = () => {
               {(isViewerReady || activeItem) && (
                 <div
                   className="best__canvas"
+                  onPointerDown={() => setShowRotationGuide(false)}
                   onPointerMove={showRotationGuide ? (event) => {
                     if (event.buttons & 1) setShowRotationGuide(false)
                   } : undefined}
@@ -516,7 +518,10 @@ export const Best = () => {
             <div inert={Boolean(activeItem)} className={`best__featured best__featured--${featuredCard.featuredStyle ?? featuredCard.rank}`}>
               <picture>
                 {featuredCard.rank === 1 && (
-                  <source media="(width <= 1024px)" srcSet="/images/main/best/featured-lotus-tablet.png" />
+                  <>
+                    <source media="(max-width: 743px)" srcSet="/images/main/best/featured-lotus-mobile-sharp.webp" />
+                    <source media="(744px <= width <= 1024px)" srcSet="/images/main/best/featured-lotus-tablet.png" />
+                  </>
                 )}
                 <img className="best__featured-image" src={`/images/main/best/${featuredCard.featuredImage}`} alt="" />
               </picture>

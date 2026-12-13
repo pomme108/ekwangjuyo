@@ -28,3 +28,7 @@
     transition-delay: 0.2s;
   }
 }
+// Fluid PC typography: scale with viewport width up to the existing 1920px type sizes.
+@media (width > 1024px) {
+  .story-title { font-size: clamp(12px, 1.04166667vw, 20px); line-height: clamp(20px, 1.56250000vw, 30px); }
+}

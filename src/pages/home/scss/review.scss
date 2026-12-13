@@ -488,3 +488,24 @@
     &__progress { margin-top: 31.9263px; }
   }
 }
+
+// Compact desktop: keep comfortable content gutters without changing tablet or wide desktop layouts.
+
+@media (1201px <= width < 1800px) {
+  .review {
+    --review-content-gutter: min(7.12890625vw, calc(113.28125px - 0.7378472222vw));
+    --review-gallery-width: calc(59.6875% - var(--review-content-gutter));
+    &__heading { left: var(--review-content-gutter); }
+    &__more { right: var(--review-content-gutter); }
+    &__gallery { margin-left: 40.3125%; margin-right: var(--review-content-gutter); }
+  }
+}
+
+// Fluid PC typography: scale with viewport width up to the existing 1920px type sizes.
+@media (width > 1024px) {
+  .review__title { font-size: clamp(32px, 2.91666667vw, 56px); line-height: clamp(40px, 4.16666667vw, 80px); }
+  .review__description, .review__more { font-size: clamp(16px, 1.04166667vw, 20px); line-height: clamp(24px, 1.56250000vw, 30px); }
+  .review__info .review__product { font-size: clamp(18px, 1.45833333vw, 28px); line-height: clamp(24px, 1.82291667vw, 35px); }
+  .review__info .review__comment { font-size: clamp(14px, 1.04166667vw, 20px); line-height: clamp(21px, 1.56250000vw, 30px); }
+  .review__info .review__rating { font-size: clamp(14px, 1.04166667vw, 20px); line-height: clamp(21px, 1.56250000vw, 30px); }
+}

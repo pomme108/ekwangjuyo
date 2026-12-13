@@ -331,3 +331,15 @@
 
   .sns + .site-footer { margin-top: 59.0737px; }
 }
+
+// Compact desktop: keep comfortable content gutters without changing tablet or wide desktop layouts.
+
+@media (1201px <= width < 1800px) {
+  .sns__inner { width: calc(100% - 2 * min(7.12890625vw, calc(113.28125px - 0.7378472222vw))); }
+}
+
+// Fluid PC typography: scale with viewport width up to the existing 1920px type sizes.
+@media (width > 1024px) {
+  .sns__heading h2 { font-size: clamp(32px, 2.91666667vw, 56px); line-height: clamp(40px, 4.16666667vw, 80px); }
+  .sns__heading p { font-size: clamp(16px, 1.04166667vw, 20px); line-height: clamp(24px, 1.56250000vw, 30px); }
+}
