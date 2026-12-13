@@ -218,7 +218,7 @@ export function Page({ title, description, actions, crumbs = [], dashboard = fal
             aria-disabled={locked || undefined}
             onClick={locked ? event => event.preventDefault() : undefined}
           >
-            마이메뉴
+            메뉴보기
           </summary>
           <AccountTabs />
         </details>
@@ -344,6 +344,12 @@ export function ProductInfo({ product, price, children, onOpen }) {
       </div>
     </div>
   )
+}
+
+// 작성한 후기는 주문과 상품별로 확인하고, 예전 게시글은 상품으로 확인합니다.
+export function hasOrderReview(posts, orderId, productId) {
+  return posts.some(post => String(post.productId) === String(productId)
+    && (!post.orderId || String(post.orderId) === String(orderId)))
 }
 
 // 주문 내역

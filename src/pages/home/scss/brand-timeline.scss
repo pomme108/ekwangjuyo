@@ -234,3 +234,15 @@
     }
   }
 }
+
+@media (width >= 1800px) {
+  .brand-timeline {
+    padding-top: 132px;
+
+    &__title {
+      min-height: 42.8889px;
+      margin-bottom: 32.1111px;
+      padding-left: max(162px, calc((100% - 1920px) / 2 + 162px));
+    }
+  }
+}

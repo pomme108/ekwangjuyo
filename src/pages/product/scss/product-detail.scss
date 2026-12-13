@@ -687,14 +687,14 @@
   }
 
   &-actions {
-    grid-template-columns: 54px 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
 
     button {
       padding: 12px 4px;
     }
 
-    button:first-child {
+    button.pd-gift {
       border: 0;
       display: flex;
       flex-direction: column;
@@ -802,7 +802,7 @@
 
 
 .pd .pd-actions button { min-height: 0; height: 44px; padding: 4px; font-size: 0.875rem; }
-.pd .pd-actions button:first-child { font-size: 0.6875rem; }
+.pd .pd-actions button.pd-gift { font-size: 0.6875rem; }
 @media (max-width: 1024px) {
  .pd .pd-layout { grid-template-columns: minmax(0, 1fr); gap: 48px; }
  .pd .pd-gallery { width: min(100%, 680px); margin-inline: auto; grid-template-columns: 56px minmax(0, 1fr); gap: 20px; }
@@ -813,7 +813,7 @@
  .pd .pd-price { font-size: 1.25rem; }
  .pd .pd-total strong { font-size: 1.5rem; }
  .pd .pd-content { grid-column: 1; margin-top: 52px; }
- .pd .pd-actions { grid-template-columns: 48px 1fr 1fr; }
+ .pd .pd-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
  .pd .pd-tabs button { font-size: 0.875rem; padding: 10px 4px; }
 }
 @media (max-width: 800px) {
@@ -825,19 +825,19 @@
  .pd .pd-name h1 { font-size: 1rem; }
  .pd .pd-price { font-size: 1.125rem; }
  .pd .pd-total strong { font-size: 1.25rem; }
- .pd .pd-actions { grid-template-columns: 42px 1fr 1fr; gap: 6px; }
+ .pd .pd-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
  .pd .pd-actions button { height: 40px; font-size: 0.75rem; }
- .pd .pd-actions button:first-child { font-size: 0.625rem; }
+ .pd .pd-actions button.pd-gift { font-size: 0.625rem; }
  .pd .pd-tabs button { font-size: 0.75rem; }
 }
 
 
 .pd .pd-main-image > img.hide-color-chip,
 .pd .pd-thumbs img.hide-color-chip { clip-path: inset(0 0 20% 0) !important; }
-.pd .pd-actions button:first-child {
+.pd .pd-actions button.pd-gift {
   padding: 0; gap: 2px; white-space: nowrap; line-height: 12px;
 }
-.pd .pd-actions button:first-child svg {
+.pd .pd-actions button.pd-gift svg {
   display: block; flex: 0 0 22px; width: 22px; height: 22px;
   min-width: 22px; min-height: 22px; visibility: visible;
 }
@@ -883,5 +883,19 @@
     --pd-showroom-width: 350;
     --pd-showroom-tab-size: 12;
     --pd-showroom-tab-line: 16;
+  }
+}
+
+// The purchase panel follows the complete detail column and stops before the footer.
+@media (width > 1024px) {
+  .pd-layout > .pd-gallery { grid-column: 1; grid-row: 1; }
+  .pd-layout > .pd-content { grid-column: 1; grid-row: 2; }
+  .pd-layout > .pd-buy {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: var(--pd-sticky-top, 100px);
+    align-self: start;
+    min-height: 0;
   }
 }

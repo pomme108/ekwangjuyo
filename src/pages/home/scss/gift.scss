@@ -479,9 +479,23 @@
 }
 
 @media (width >= 1440px) {
-  .gift { margin-top: 140px; padding-block: 119px 59px; }
+  .gift {
+    margin-top: 140px;
+    padding-block: 119px 59px;
+
+    &__banner-label { font-weight: 600; }
+    &__description { font-size: 20px; line-height: 30px; }
+  }
 }
 
 @media (width >= 1800px) {
   .gift__product-image--housewarming img { object-fit: cover; }
+}
+
+@media (width >= 1800px) {
+  .gift {
+    padding-block: 123px 63px;
+
+    &__description { font-size: 20px; line-height: 30px; }
+  }
 }

@@ -853,7 +853,28 @@ html:active-view-transition-type(best-card-swap) {
 }
 
 @media (width >= 1440px) {
-  .best { margin-top: 185px; }
+  .best {
+    margin-top: 157px;
+
+    .best__title { font-size: 20px; line-height: 30px; }
+    .best__heading { font-size: 56px; line-height: 80px; }
+    .best__description { font-size: 20px; line-height: 30px; }
+
+    .best__featured {
+      .best__rank { font-size: 22.154px; line-height: 33.231px; }
+      .best__featured-name { font-size: 36px; line-height: 56px; }
+      .best__featured-description { font-size: 24px; line-height: 32px; }
+      .best__featured-price { font-size: 32px; line-height: 40px; }
+      .best__featured-detail { font-size: 16px; }
+    }
+
+    .best__featured-3d { font-size: 16px; line-height: 24px; }
+
+    .best__overlay {
+      span:not(.best__rank) { font-size: 24px; font-weight: 500; }
+      .best__rank { font-size: 18.462px; line-height: 27.692px; }
+    }
+  }
 }
 
 .best__responsive-description {
@@ -935,10 +956,12 @@ html:active-view-transition-type(best-card-swap) {
   }
 }
 
-@media (width >= 1800px) {
+@media (width > 1024px) {
   .best__header { padding-top: 4px; }
   .best__title { margin-bottom: 4px; }
+}
 
+@media (width >= 1800px) {
   .best__description {
     max-width: 718px;
     font-size: 20px;
@@ -947,5 +970,49 @@ html:active-view-transition-type(best-card-swap) {
 
   .best__viewer {
     top: calc(145px - var(--best-stage-offset));
+  }
+}
+
+@media (width >= 1800px) {
+  .best {
+    &__stage {
+      --best-stage-offset: -208px;
+      aspect-ratio: 1920 / 1363.9263;
+    }
+
+    &__viewer {
+      left: calc(50% - 266px);
+      width: 530px;
+      height: 720px;
+    }
+
+    &__featured--1 {
+      .best__featured-info {
+        inset: 408px 55px auto 30px;
+        width: 445px;
+        gap: 10px;
+      }
+
+      .best__rank {
+        display: grid;
+        place-items: center;
+        width: 90px;
+        height: 36px;
+        padding: 0;
+        font-size: 22.154px;
+        line-height: 33.231px;
+      }
+
+      .best__featured-name { line-height: 56px; }
+      .best__featured-description { min-height: 64px; line-height: 32px; }
+
+      .best__featured-price {
+        height: 30px;
+        margin-top: 10px;
+        padding-top: 0;
+      }
+
+      .best__featured-detail { height: 30px; }
+    }
   }
 }

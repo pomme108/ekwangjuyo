@@ -204,15 +204,15 @@
 }
 
 
+@media (width > 1024px) {
+  .brand-story__header { gap: 20px; }
+}
+
 @media (width >= 1800px) {
   .brand-story {
-    &__header { gap: 20px; }
     &__heading { margin-left: 0; }
 
   &__link {
-    font-family: Pretendard, sans-serif;
-    font-size: 20px;
-    line-height: 30px;
 
     img { translate: none; }
   }
@@ -221,3 +221,15 @@
 
 .brand-story__tablet-break { display: none; }
 .brand-story__description-ending { white-space: nowrap; }
+
+@media (width >= 1800px) {
+  .brand-story__inner { translate: 5px 0; }
+}
+
+@media (width >= 1440px) {
+  .brand-story__link {
+    font-family: Pretendard, sans-serif;
+    font-size: 20px;
+    line-height: 30px;
+  }
+}

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useAccount } from '../account/AccountContext'
 import { categoryItems, catalog, giftProducts } from '../product/product-catalog-data'
 import { maskAuthor, reviewAge, reviewToday } from './review-format'
 import { ReviewPagination } from './ReviewPagination'
@@ -14,6 +15,8 @@ const photo = review => review.image || review.images?.find(Boolean)
 const countText = count => count.toLocaleString('ko-KR')
 
 export function ReviewProductDetail({ product }) {
+  const { user } = useAccount()
+  const writePath = '/mypage/posts?write=' + encodeURIComponent(String(product.productId))
   const [sort, setSort] = useState('최신순')
   const [page, setPage] = useState(1)
   const [helpful, setHelpful] = useState([])
@@ -54,7 +57,11 @@ export function ReviewProductDetail({ product }) {
             {category && <p className="review-product-detail__category">{category.name}</p>}
             <h2>{product.productName}</h2>
             <p className="review-product-detail__caption">이 상품에 대한 구매후기만 모아봤어요.</p>
-            {item && <Link className="review-product-detail__item-link" to={`/products/detail/${product.productId}`}>상품 상세 보기</Link>}
+            <div className="review-product-detail__item-actions">
+              {item && <Link className="review-product-detail__item-link" to={`/products/detail/${product.productId}`}>상품 상세 보기</Link>}
+              <Link className="review-product-detail__item-link review-product-detail__write-link"
+                to={user ? writePath : '/login'} state={user ? undefined : { from: writePath }}>리뷰 작성하기</Link>
+            </div>
           </div>
         </div>
 
