@@ -448,6 +448,13 @@
     min-height: 779px;
     margin-top: 140px;
     &__description { font-size: 20px; line-height: 30px; }
+
+    &__info {
+      .review__product { font-size: 28px; line-height: 35px; }
+      .review__comment { font-family: 'Gothic A1', sans-serif; font-size: 20px; line-height: 30px; }
+      .review__rating { font-family: 'Gothic A1', sans-serif; line-height: 30px; }
+    }
+
     &__gallery { margin-left: 40.3125%; padding-top: 107px; }
     &__progress { margin-top: 32px; }
   }
@@ -460,5 +467,24 @@
     &__gallery { margin-left: auto; }
     &__progress { margin-top: 31px; }
     &__more { right: 8.1771%; }
+  }
+}
+
+@media (width >= 1800px) {
+  .review {
+    --review-gallery-width: 66.0416667%;
+
+    &__gallery {
+      margin-left: 40.3125%;
+      padding-top: 107.0737px;
+    }
+
+    &__slider { grid-auto-columns: 452px; }
+    &__card { height: 618px; }
+    &__more { right: 160px; }
+    &__info { inset: auto 32px 32px; gap: 12px; }
+    &__rating { gap: 8px; margin-top: 0; }
+    &__rating img { width: 24px; height: 24px; }
+    &__progress { margin-top: 31.9263px; }
   }
 }

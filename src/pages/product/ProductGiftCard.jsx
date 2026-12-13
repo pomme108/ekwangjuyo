@@ -2,6 +2,7 @@ import './scss/product-gift-sort.scss'
 import { useRef, useState } from 'react'
 import { catalog, colorOptions, shouldHideColorChip } from './product-catalog-data'
 import { Link } from 'react-router-dom'
+import { ProductWishlistButton } from './ProductCatalogCard'
 import './scss/product-gift.scss'
 import './scss/product-color-gallery.scss'
 
@@ -16,6 +17,7 @@ export const ProductGiftCard = ({ item, showColorCount = false, detailPath }) =>
 
   return (
     <article className="product-gift-card">
+      <div className="product-card-media">
       {hasColorVariants ? (
         <ProductColorGallery name={item.name} item={item} colors={colors} detailPath={detailPath} />
       ) : item.image ? (
@@ -23,6 +25,8 @@ export const ProductGiftCard = ({ item, showColorCount = false, detailPath }) =>
       ) : (
         <div className="product-gift-card__placeholder" aria-hidden="true" />
       )}
+        <ProductWishlistButton productId={item.id} name={item.name} />
+      </div>
       <h2>{detailPath ? <Link to={detailPath}>{item.name}</Link> : item.name}</h2>
       {item.originalPrice && <del>{formatPrice.format(item.originalPrice)}원</del>}
       <p>

@@ -322,3 +322,12 @@
     --photo-fit: fill;
   }
 }
+
+@media (width >= 1800px) {
+  .sns__heading {
+    height: 137px;
+    min-height: 0;
+  }
+
+  .sns + .site-footer { margin-top: 59.0737px; }
+}
