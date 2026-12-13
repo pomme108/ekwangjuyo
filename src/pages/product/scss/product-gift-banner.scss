@@ -196,6 +196,17 @@
 }
 .product-intro .product-gift-banner {
   overflow: hidden;
+
+  // Cover the fractional-pixel seam where the SVG snow meets the white page.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    z-index: 4;
+    background: #fff;
+    pointer-events: none;
+  }
 }
 @media (max-width: 800px) {
   .product-intro .product-gift-banner__boxes {
