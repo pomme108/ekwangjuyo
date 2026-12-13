@@ -428,7 +428,7 @@
       background: transparent;
       &::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #e4e6ea; }
       &.is-active { background: transparent; }
-      &.is-active::after { background: #c8b99a; }
+      &.is-active::after { background: #B19968; }
     }
 
     &__more { width: 100%; height: 44px; }
@@ -462,7 +462,7 @@
 @media (width < 744px) {
   .main-hero {
     height: 542px;
-    &__caption { inset: 248px 16px auto; transform: none; font: 500 16px / 24px Pretendard, sans-serif; }
+    &__caption { inset: 248px 16px auto; transform: none; font: 400 16px / 24px Pretendard, sans-serif; }
     &__controls .story-timeline__chapter button { line-height: normal; }
   }
 

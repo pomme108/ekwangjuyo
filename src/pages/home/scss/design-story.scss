@@ -1512,3 +1512,89 @@
     }
   }
 }
+
+// PC: use Hangyeol's image-frame proportions and a 10px name gap for existing catalogs.
+@media (width > 1024px) {
+  .design-story {
+    .design-story__catalog-name { margin-top: 10px; }
+
+    @each $series in heritage, mokbuyong, mokdan, zodiac, wonho, jinsa, sipjangsaeng, wolbaek, hangyeol, baekhap, migak, migak-color, dam, su, seon, yeonhwa, hwajomun, jeobi, hwadam, gwiyal, collaboration {
+      .design-story__heritage-catalog#design-story-#{$series}-catalog {
+        --catalog-image-ratio: 100 / 80;
+      }
+
+      .design-story__heritage-catalog#design-story-#{$series}-catalog .design-story__catalog-image:has(> img) {
+        translate: none;
+      }
+    }
+  }
+}
+
+// Fit Heritage, Wolbaek, and the classic photos inside the shared Hangyeol frame.
+@media (width > 1024px) {
+  .design-story {
+    @each $series in heritage, wolbaek, mokbuyong, mokdan, zodiac, wonho, jinsa {
+      .design-story__heritage-catalog#design-story-#{$series}-catalog .design-story__catalog-image > img {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        object-fit: contain;
+        object-position: center;
+        translate: none;
+        clip-path: inset(0 0 var(--catalog-image-bottom-crop, 0%));
+      }
+    }
+  }
+}
+
+
+// Compact desktop: keep comfortable content gutters without changing tablet or wide desktop layouts.
+
+@media (1201px <= width < 1800px) {
+  .design-story {
+    --story-content-gutter: min(7.12890625vw, calc(113.28125px - 0.7378472222vw));
+    --story-content-width: calc(100vw - 2 * var(--story-content-gutter));
+    &__inner { width: calc(100% - 2 * var(--story-content-gutter)); }
+    &__heritage-catalog[id] {
+      width: calc(100% - 2 * var(--story-content-gutter));
+      max-width: none;
+      margin-inline: var(--story-content-gutter);
+    }
+
+    @media (width >= 1440px) {
+      &__next { top: calc(var(--story-content-width) * 0.166875); }
+
+      .design-story__main-image > .design-story__image-layer:is([data-series-id='2'], [data-series-id='3'], [data-series-id='6'], [data-series-id='7']) {
+        width: calc(var(--story-content-width) * 0.615);
+      }
+      .design-story__main-image > .design-story__image-layer:is([data-series-id='4'], [data-series-id='5']) > picture > img {
+        left: calc(var(--story-content-width) * 0.2859375 - 2px);
+        top: calc(var(--story-content-width) * 0.166875 + 28.5px);
+      }
+
+      &[data-active-tab='modern'] .design-story__main-image > .design-story__image-layer {
+        width: calc(var(--story-content-width) * 0.615);
+        > picture > img {
+          left: calc(var(--story-content-width) * 0.2859375 - 2px);
+          top: calc(var(--story-content-width) * 0.166875 + 28.5px);
+        }
+      }
+    }
+  }
+}
+
+// Fluid PC typography: scale with viewport width up to the existing 1920px type sizes.
+@media (width > 1024px) {
+  .design-story__header .story-title { font-size: clamp(12px, 1.04166667vw, 20px); line-height: clamp(20px, 1.56250000vw, 30px); }
+  .design-story__heading { font-size: clamp(32px, 2.91666667vw, 56px); line-height: clamp(40px, 4.16666667vw, 80px); }
+  .design-story__description { font-size: clamp(16px, 1.04166667vw, 20px); line-height: clamp(24px, 1.56250000vw, 30px); }
+  .design-story__tab { font-size: clamp(16px, 1.25000000vw, 24px); line-height: clamp(24px, 1.56250000vw, 30px); }
+  .design-story__series { font-size: clamp(14px, 1.04166667vw, 20px); line-height: clamp(22px, 1.56250000vw, 30px); }
+  .design-story__subtitle { font-size: clamp(20px, 1.87500000vw, 36px); line-height: clamp(28px, 2.08333333vw, 40px); }
+  .design-story__summary { font-size: clamp(16px, 1.04166667vw, 20px); line-height: clamp(24px, 1.56250000vw, 30px); }
+  .design-story .design-story__product-label { font-size: clamp(12px, 1.04166667vw, 20px); line-height: clamp(18px, 1.56250000vw, 30px); }
+  .design-story .design-story__catalog-name, .design-story .design-story__catalog-price { font-size: clamp(14px, 0.83333333vw, 16px); line-height: clamp(20px, 1.25000000vw, 24px); }
+  .design-story .design-story__more { font-size: clamp(14px, 1.04166667vw, 20px); line-height: clamp(24px, 1.56250000vw, 30px); }
+  .design-story .design-story__more { height: var(--series-more-height); white-space: nowrap; }
+}
