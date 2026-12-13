@@ -48,11 +48,11 @@ const groupIds = { gift: 1311, dam: 1312, seon: 1313 }
 const products = catalog.products.filter(p => p.category_ids?.includes(1310))
 const reviewCounts = new Map((reviewData.products || []).map(p => [Number(p.productId), p.reviews?.length || 0]))
 const giftImageIds = new Set([7830, 8133, 8139, 8169, 8422, 8608, 8621, 8654, 8813])
-const cardProduct = p => {
+const cardProduct = (p, category) => {
   const fixed = p.year_end_gift?.main_image || (giftImageIds.has(Number(p.id)) ? `/images/product/gift/year-end/gift-${p.id}.png` : null)
   const main = fixed || p.listing_image || p.main_image
   const hover = fixed ? null : [p.hover_image, ...(p.hover_images || []), ...(p.gallery_images || [])].find(url => url && url !== main)
-  return { ...p, listing_image: main, hover_image: hover, fixedGiftImage: Boolean(fixed), yearEndCard: true }
+  return { ...p, listing_image: main, hover_image: hover, fixedGiftImage: Boolean(fixed), yearEndCard: true, hideSeriesChip: !fixed && (category === 'dam' || category === 'seon') }
 }
 
 const comparators = {
@@ -264,6 +264,7 @@ export const ProductYearEndGift = () => {
             }
           }}
         >
+          <div className="year-end-gift__viewport">
           <div className="year-end-gift__track" style={{ '--slide-position': position, '--drag-offset': `${dragOffset}px`, transition: moving && !dragging ? 'transform 600ms cubic-bezier(.22,.61,.36,1)' : 'none' }}>
             {[...featured, ...featured, ...featured].map((item, index) => {
               const offset = index - position
@@ -298,6 +299,8 @@ export const ProductYearEndGift = () => {
                 </article>
               )
             })}
+          </div>
+
           </div>
 
           <button
@@ -388,7 +391,7 @@ export const ProductYearEndGift = () => {
 
         <ul className="product-catalog-grid product-gift__grid">
           {filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize).map(item => (
-            <ProductCatalogCard key={item.id} product={cardProduct(item)} />
+            <ProductCatalogCard key={item.id} product={cardProduct(item, category)} />
           ))}
         </ul>
 

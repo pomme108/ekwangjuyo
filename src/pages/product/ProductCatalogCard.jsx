@@ -18,10 +18,10 @@ export const ProductCatalogCard = ({ product: p }) => {
         src={image}
         alt={p.name}
         loading="lazy"
-        className={shouldHideColorChip(p, image) ? 'hide-color-chip' : ''}
+        className={(p.hideSeriesChip || shouldHideColorChip(p, image)) ? 'hide-color-chip' : ''}
       />
       {!p.fixedGiftImage && p.hover_image &&
-        <img className={`product-catalog-hover${shouldHideColorChip(p, p.hover_image) ? ' hide-color-chip' : ''}`} src={p.hover_image} alt="" loading="lazy" />}
+        <img className={`product-catalog-hover${(p.hideSeriesChip || shouldHideColorChip(p, p.hover_image)) ? ' hide-color-chip' : ''}`} src={p.hover_image} alt="" loading="lazy" />}
     </Link>
       <ProductWishlistButton productId={p.id} name={p.name} />
     </div>

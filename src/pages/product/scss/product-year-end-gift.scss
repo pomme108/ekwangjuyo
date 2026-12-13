@@ -764,6 +764,7 @@
   }
 }
 
+<<<<<<< HEAD
 
 // Mobile Figma alignment
 @media (width < 744px) {
@@ -777,4 +778,49 @@
  .year-end-gift__feature-photo img { object-fit:cover; }
  .year-end-gift__snow-left, .year-end-gift__snow-right { top:62px; width:125px; }
  .year-end-gift__snow-left { left:0; } .year-end-gift__snow-right { left:auto; right:0; }
+=======
+/* Clip the moving track to exactly one slide, leaving the arrows outside. */
+.year-end-gift__carousel {
+  container-type: inline-size;
+  --photo-share: .553;
+}
+.year-end-gift__viewport {
+  width: var(--slide-width);
+  margin-inline: auto;
+  overflow: hidden;
+}
+.year-end-gift__viewport .year-end-gift__track {
+  --slide-width: 100%;
+  transform: translateX(calc(-1 * var(--slide-position) * (100% + var(--slide-gap)) + var(--drag-offset, 0px)));
+}
+.year-end-gift__carousel > button {
+  top: calc(var(--slide-width) * var(--photo-share) * 160 / 472);
+  z-index: 2;
+}
+@media (width > 1200px) {
+  .year-end-gift__carousel { --photo-share: .5576; }
+}
+@media (max-width: 800px) {
+  .year-end-gift__carousel {
+    --slide-width: calc(100cqw - 40px);
+    --slide-gap: 20px;
+    --photo-share: 1;
+  }
+  .year-end-gift__carousel > button {
+    width: 32px;
+    height: 44px;
+    top: calc((100cqw - 40px) * 160 / 472);
+  }
+  .year-end-gift__previous { left: 0; }
+  .year-end-gift__next { right: 0; }
+}
+
+
+/* Mobile: keep the lower-left snow decoration inside the section. */
+@media (max-width: 744px) {
+  .year-end-gift__categories {
+    background-position: right top, left 12px bottom 16px;
+    background-size: 205px auto, clamp(112px, 28vw, 176px) auto;
+  }
+>>>>>>> bbed9fdde1d4d0c865a3f585662b58c6e8d16a2a
 }

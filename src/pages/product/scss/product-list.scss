@@ -346,6 +346,7 @@
   }
 }
 
+<<<<<<< HEAD
 // Figma shared discount typography (PC / Tablet / Mobile).
 // Scoped to discount percentages only, not the selling price.
 .product-catalog-card .product-catalog-price > strong,
@@ -356,4 +357,20 @@
   line-height: 20px !important;
   letter-spacing: 0 !important;
   color: #ff1e22 !important;
+=======
+
+// 품절 배지는 카드 전체 너비로 늘어나지 않도록 제한
+.product-catalog-card .product-catalog-soldout {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-self: flex-start;
+  justify-self: start;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(11px, .83vw, 14px);
+  line-height: 1.4;
+  padding: 2px clamp(8px, .83vw, 12px);
+  white-space: nowrap;
+>>>>>>> bbed9fdde1d4d0c865a3f585662b58c6e8d16a2a
 }

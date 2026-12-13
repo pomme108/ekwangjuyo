@@ -496,6 +496,9 @@ export const DesignStory = () => {
   const [activeTab, setActiveTab] = useState('classic')
   const [activeIndex, setActiveIndex] = useState(0)
   const mainImageRef = useRef(null)
+  const selectionRequestRef = useRef(0)
+  const pendingIndexRef = useRef(null)
+  const decodedImagesRef = useRef(new Map())
   const swipeStartRef = useRef(null)
   const carouselRef = useRef(null)
   const [interactedTabs, setInteractedTabs] = useState({ classic: false, modern: false })
@@ -577,6 +580,8 @@ export const DesignStory = () => {
     const query = window.matchMedia(MOBILE_SERIES_QUERY)
     const carousel = carouselRef.current
     const reset = () => {
+      selectionRequestRef.current += 1
+      pendingIndexRef.current = null
       mobileAnimatingRef.current = false
       mobileStepRef.current = 0
       mobileQueueRef.current = []
@@ -632,6 +637,8 @@ export const DesignStory = () => {
 
   // 카테고리 변경
   const handleTabChange = (tab) => {
+    selectionRequestRef.current += 1
+    pendingIndexRef.current = null
     setActiveTab(tab)
     setActiveIndex(0)
     mobileAnimatingRef.current = false
@@ -656,23 +663,52 @@ export const DesignStory = () => {
 
   const visibleThumbnails = otherItems.slice(0, THUMBNAILS_PER_PAGE)
 
-  const selectSeries = (nextIndex) => {
+  const selectSeries = async (nextIndex) => {
+    const index = typeof nextIndex === 'function'
+      ? nextIndex(pendingIndexRef.current ?? activeIndex)
+      : nextIndex
+    const item = items[index]
+    if (!item) return
+    const request = ++selectionRequestRef.current
+    pendingIndexRef.current = index
+    const source = window.matchMedia(MOBILE_SERIES_QUERY).matches
+      ? previewImage(item)
+      : item.id === 2 && window.matchMedia('(width > 1024px)').matches
+        ? '/images/main/mokbuyong-enhanced.png'
+        : '/images/main/' + item.image
+    let loaded = decodedImagesRef.current.get(source)
+    if (!loaded) {
+      const image = new Image()
+      image.src = source
+      loaded = image.decode().then(() => image).catch(error => {
+        decodedImagesRef.current.delete(source)
+        throw error
+      })
+      decodedImagesRef.current.set(source, loaded)
+    }
+    try { await loaded }
+    catch {
+      if (request === selectionRequestRef.current) pendingIndexRef.current = null
+      return
+    }
+    if (request !== selectionRequestRef.current) return
+    const update = async () => {
+      if (request !== selectionRequestRef.current) return
+      flushSync(() => setActiveIndex(index))
+      pendingIndexRef.current = null
+      await mainImageRef.current?.decode().catch(() => {})
+    }
     if (
       !document.startViewTransition ||
       !CSS.supports('selector(:active-view-transition-type(design-story-slide))') ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      setActiveIndex(nextIndex)
+      await update()
       return
     }
-
-    document.startViewTransition({
-      types: ['design-story-slide'],
-      update: async () => {
-        flushSync(() => setActiveIndex(nextIndex))
-        await mainImageRef.current?.decode().catch(() => {})
-      },
-    })
+    const transition = document.startViewTransition({ types: ['design-story-slide'], update })
+    // A newer navigation may skip this transition; its decoded image is still committed safely.
+    transition.ready.catch(() => {})
   }
 
   const moveSeries = (direction) => {
@@ -684,7 +720,7 @@ export const DesignStory = () => {
   }
 
   return (
-    <section className="design-story">
+    <section className="design-story" data-active-tab={activeTab}>
 
       {/* 상단 타이틀 */}
       <StoryIntro className="design-story__header">
@@ -795,9 +831,10 @@ export const DesignStory = () => {
                   <img src="/images/main/design-story-mobile/arrow.svg" alt="" />
                 </button>
               </div>
-              <div key={activeItem.id} data-series-id={activeItem.id} className={`design-story__image-layer${activeItem.image === 'heritage.png' ? ' design-story__image-layer--heritage' : ''}`}>
+              <div data-series-id={activeItem.id} className={`design-story__image-layer${activeItem.image === 'heritage.png' ? ' design-story__image-layer--heritage' : ''}`}>
                 <picture>
                   <source media="(width < 744px)" srcSet={previewImage(activeItem)} />
+                  {activeItem.id === 2 && <source media="(width > 1024px)" srcSet="/images/main/mokbuyong-enhanced.png" />}
                   <img ref={mainImageRef} src={`/images/main/${activeItem.image}`} alt={activeItem.name} />
                 </picture>
               </div>

@@ -139,15 +139,17 @@ const embeddedChipImages = new Set([
   "https://cafe24img.poxo.com/kwangjuyo2012/web/product/small/202611/ed2de7a77c9376c2c7fac2e3e8191b49.jpg"
 ])
 const imageKey = url => String(url || '').split(/[?#]/)[0].replace(/^https?:\/\/[^/]+(?=\/images\/product\/)/i, '')
+const normalizedChipKey = url => imageKey(url).replace(/\/web\/product\/(?:extra\/)?(?:big|medium|small|size)\//i, '/web/product/size/')
+const normalizedChipImages = new Set([...embeddedChipImages].map(normalizedChipKey))
 export const shouldHideColorChip = (p, url) => {
   if (!url) return false
   const key = imageKey(url)
   if (/\/gift-\d+\.png$/i.test(key)) return false
-  return embeddedChipImages.has(key) ||
+  return normalizedChipImages.has(normalizedChipKey(url)) ||
     /\/(?:0f052ce3f80567589cd405f7ddaff1bc|59ffd1f0a09d7f0fca5fb93f28c2b352)\.jpg$/i.test(key) ||
     key.endsWith("/hwadam-products/8155.jpg") ||
-    (p?.color_chip_images || []).some(src => imageKey(src) === key) ||
-    (catalog.products.find(item => String(item.id) === String(p?.id))?.color_chip_images || []).some(src => imageKey(src) === key)
+    (p?.color_chip_images || []).some(src => normalizedChipKey(src) === normalizedChipKey(url)) ||
+    (catalog.products.find(item => String(item.id) === String(p?.id))?.color_chip_images || []).some(src => normalizedChipKey(src) === normalizedChipKey(url))
 }
 
 export const { categoryItems, classicItems, modernItems, collectionBanner, giftProducts } = catalog.storefront

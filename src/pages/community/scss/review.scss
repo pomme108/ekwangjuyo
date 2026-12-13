@@ -422,6 +422,7 @@
   }
 }
 
+<<<<<<< HEAD
 // Mobile Figma alignment
 @media (width < 744px) {
  .community-review { width:calc(100% - 40px); }
@@ -430,4 +431,12 @@
  .community-review .review-nav button { height:50px; font-size:14px; line-height:24px; padding:0; }
  .community-review .review-pagination { gap:4px; }
  .community-review .review-pagination button { width:28px; height:28px; font-size:12px; }
+=======
+// 별과 평점은 붙이고 리뷰 개수 앞의 간격만 유지
+.review-product-card .review-product-rating {
+  gap: 0;
+}
+.review-product-card .review-product-rating .review-count {
+  margin-inline-start: 12px;
+>>>>>>> bbed9fdde1d4d0c865a3f585662b58c6e8d16a2a
 }
