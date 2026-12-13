@@ -901,16 +901,6 @@
 }
 
 
-<<<<<<< HEAD
-// Mobile Figma alignment
-@media (width < 744px) {
- .pd .pd-buy { width:min(318px,100%); margin-inline:auto; gap:16px; }
- .pd .pd-name h1 { font-size:20px; line-height:30px; font-weight:600; letter-spacing:0; word-break:keep-all; }
- .pd .pd-buy > del { font-size:14px; line-height:24px; }
- .pd .pd-price { font-size:18px; line-height:24px; gap:10px; }
- .pd .pd-actions button.pd-gift { font-size:11px; }
- .pd #showroom .pd-tabs button { font-size:max(11px,calc(12 * 100cqw / 350)); }
-=======
 // 상품 상세 리뷰 링크 및 모바일 공유 팝업
 .pd .pd-review .pd-review-link,
 .pd .pd-review .pd-review-link:is(:hover, :focus-visible, :active) {
@@ -931,5 +921,14 @@
   .pd-share-close { width: 30px; height: 30px; right: -8px; top: -8px; }
   .pd-share-close svg { width: 16px; height: 16px; }
   .pd-share-copy button { font-size: 12px; }
->>>>>>> bbed9fdde1d4d0c865a3f585662b58c6e8d16a2a
+}
+
+// Mobile Figma alignment
+@media (width < 744px) {
+ .pd .pd-buy { width:min(318px,100%); margin-inline:auto; gap:16px; }
+ .pd .pd-name h1 { font-size:20px; line-height:30px; font-weight:600; letter-spacing:0; word-break:keep-all; }
+ .pd .pd-buy > del { font-size:14px; line-height:24px; }
+ .pd .pd-price { font-size:18px; line-height:24px; gap:10px; }
+ .pd .pd-actions button.pd-gift { font-size:11px; }
+ .pd #showroom .pd-tabs button { font-size:max(11px,calc(12 * 100cqw / 350)); }
 }
