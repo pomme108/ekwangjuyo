@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useAccount } from '../account/AccountContext'
 
 import { StoryTimeline } from './StoryTimeline'
@@ -24,9 +24,50 @@ export const MainHero = () => {
   // 재생 상태 관리
   const [isPlaying, setIsPlaying] = useState(false)
 
+  useEffect(() => {
+    if (!videoEl) return
+    let disposed = false
+    let started = false
+    let pending = false
+    let failed = false
+    const start = async () => {
+      const intro = document.getElementById('site-intro')
+      if (disposed || started || pending || failed || (intro && !intro.hidden)) return
+      if (document.hidden || videoEl.error || videoEl.readyState < 2) return
+      pending = true
+      try {
+        await videoEl.play()
+        started = true
+      } catch (error) {
+        if (error.name === 'NotSupportedError') failed = true
+        if (!disposed) console.warn('히어로 자동 재생 실패:', error)
+      } finally {
+        pending = false
+      }
+    }
+    const markStarted = () => { started = true }
+    videoEl.addEventListener('play', markStarted)
+    const observer = new MutationObserver(start)
+    observer.observe(document.body, { childList: true })
+    window.addEventListener('kw-intro-finished', start)
+    videoEl.addEventListener('canplay', start)
+    document.addEventListener('visibilitychange', start)
+    document.addEventListener('pointerdown', start)
+    start()
+    return () => {
+      disposed = true
+      observer.disconnect()
+      window.removeEventListener('kw-intro-finished', start)
+      videoEl.removeEventListener('canplay', start)
+      videoEl.removeEventListener('play', markStarted)
+      document.removeEventListener('visibilitychange', start)
+      document.removeEventListener('pointerdown', start)
+    }
+  }, [videoEl])
+
   // 타임라인 라벨 클릭 → 해당 시간으로 이동
   const handleSeek = (start) => {
-    if (!videoEl) return
+    if (!videoEl || videoEl.readyState === 0 || videoEl.error) return
 
     videoEl.currentTime = start
     setTime(start)
@@ -34,7 +75,7 @@ export const MainHero = () => {
 
   // 영상 재생 및 일시정지
   const handlePlayToggle = async () => {
-    if (!videoEl) return
+    if (!videoEl || videoEl.error) return
 
     if (videoEl.paused) {
       try {
@@ -55,7 +96,6 @@ export const MainHero = () => {
         className="main-hero__video"
         src="/videos/main-hero.mp4"
         poster="/images/main/hero-poster.png"
-        autoPlay
         muted={isMuted}
         loop
         playsInline

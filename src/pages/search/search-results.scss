@@ -42,3 +42,15 @@
 /* 상품 카드 영역: 제품페이지(.dinnerware-sets) 카드 스타일만 쓰고, 바깥 여백·폭은 검색 페이지에 맞춤 */
 .catalog-search .catalog-search__products.dinnerware-sets { width:auto; margin:0 32px; padding:0; }
 @media(max-width:1200px) { .catalog-search .catalog-search__products.dinnerware-sets { margin-inline:0; } }
+
+
+// Mobile Figma alignment
+@media (width < 744px) {
+ .catalog-search h1 { margin-bottom:27px; font-weight:500; letter-spacing:0; }
+ .catalog-search__related div { gap:8px; }
+ .catalog-search__card { line-height:16px; word-break:keep-all; }
+ .catalog-search__card small { font-size:11px; }
+ .catalog-search__price { gap:6px; }
+ .catalog-search__pagination { gap:4px; }
+ .catalog-search__pagination button { font-size:12px; }
+}

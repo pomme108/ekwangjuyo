@@ -98,6 +98,32 @@ export const Journal = () => {
     setDirection(delta)
     timer.current = setTimeout(finishMove, 950)
   }
+  const [heroFocused, setHeroFocused] = useState(false)
+  const [heroHovered, setHeroHovered] = useState(false)
+  const autoMove = useRef(move)
+  useEffect(() => { autoMove.current = move })
+  useEffect(() => {
+    if (direction || heroFocused || heroHovered || dragOffset !== null) return
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let autoplay
+    const schedule = () => {
+      clearInterval(autoplay)
+      if (document.hidden || motion.matches) return
+      autoplay = setInterval(() => {
+        if (!moving.current && !mouseDrag.current && !swipeStart.current) {
+          autoMove.current(1)
+        }
+      }, 5000)
+    }
+    schedule()
+    document.addEventListener('visibilitychange', schedule)
+    motion.addEventListener('change', schedule)
+    return () => {
+      clearInterval(autoplay)
+      document.removeEventListener('visibilitychange', schedule)
+      motion.removeEventListener('change', schedule)
+    }
+  }, [slide, direction, heroFocused, heroHovered, dragOffset])
   const onMouseDragStart = e => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return
     suppressClick.current = false
@@ -148,7 +174,11 @@ export const Journal = () => {
 
   return <main className="brand-page brand-journal">
     <BrandHeading title="매거진" />
-    <section className="brand-featured" aria-label="추천 매거진">
+    <section className="brand-featured" aria-label="추천 매거진"
+      onPointerEnter={e => { if (e.pointerType === 'mouse') setHeroHovered(true) }}
+      onPointerLeave={e => { if (e.pointerType === 'mouse') setHeroHovered(false) }}
+      onFocus={e => { if (e.target.matches(':focus-visible')) setHeroFocused(true) }}
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHeroFocused(false) }}>
       <div className="brand-featured__track" data-dragging={dragOffset !== null ? true : undefined}
         style={{
           transform: `translateX(calc(-50% - ${direction} * (var(--slide-width) + var(--slide-gap)) + ${dragOffset ?? 0}px))`,
