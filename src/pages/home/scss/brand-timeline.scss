@@ -246,3 +246,10 @@
     }
   }
 }
+
+// Fluid PC typography: scale with viewport width up to the existing 1920px type sizes.
+@media (width > 1024px) {
+  .brand-timeline__title { font-size: clamp(28px, 1.66666667vw, 32px); line-height: clamp(35px, 2.08333333vw, 40px); }
+  .brand-timeline__name, .brand-timeline__description { font-size: clamp(14px, 0.83333333vw, 16px); line-height: clamp(20px, 1.25000000vw, 24px); }
+  .brand-timeline__year { font-size: clamp(14px, 1.04166667vw, 20px); line-height: clamp(22px, 1.56250000vw, 30px); }
+}

@@ -808,3 +808,18 @@
     background-size: 205px auto, clamp(112px, 28vw, 176px) auto;
   }
 }
+
+
+// Mobile Figma alignment
+@media (width < 744px) {
+ .year-end-gift__hero { height:370px; }
+ .year-end-gift__hero > div:not([class]) { padding:0 36px; }
+ .year-end-gift__hero p { margin-top:20px; }
+ .year-end-gift__featured { padding-block:44px; }
+ .year-end-gift__featured > p { margin:4px 20px 0; }
+ .year-end-gift__carousel { margin-top:32px; }
+ .year-end-gift__feature-photo { aspect-ratio:350 / 237; }
+ .year-end-gift__feature-photo img { object-fit:cover; }
+ .year-end-gift__snow-left, .year-end-gift__snow-right { top:62px; width:125px; }
+ .year-end-gift__snow-left { left:0; } .year-end-gift__snow-right { left:auto; right:0; }
+}

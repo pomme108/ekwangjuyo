@@ -59,7 +59,7 @@ function reveal() {
   clearTimeout(timeout);
   root.inert = false;
   overlay.classList.add("is-finished");
-  setTimeout(() => overlay.remove(), 260);
+  setTimeout(() => { overlay.remove(); window.dispatchEvent(new Event("kw-intro-finished")); }, 260);
 }
 
 function revealWhenReady() {

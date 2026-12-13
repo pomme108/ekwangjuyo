@@ -938,3 +938,97 @@
     text-align: center;
   }
 }
+
+.kw3d-home-popup-close { display: none; }
+@media (width < 744px) {
+  .kw3d.kw3d--table-popup .kw3d-dialog--fit[open] {
+    width: min(330.5px, calc(100vw - 24px)); height: auto; max-height: calc(100dvh - 24px);
+    transform: translate(-50%, -50%); padding: 17px; gap: 15px; border-radius: 8.5px;
+    background: #f4f4f4; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+    .kw3d-expanded-header { height: 43px; padding: 0 20px; }
+    .kw3d-expanded-header h2 { font: 500 20px / 30px Pretendard, sans-serif; }
+    .kw3d-home-popup-close { display: block; font-size: 24px; line-height: 24px; }
+    .kw3d-expanded-layout { display: flex; flex-direction: column; flex: none; gap: 15px; }
+    .kw3d-expanded-side { order: -1; display: flex; flex-direction: column; gap: 15px; padding: 0; background: transparent; overflow: visible; }
+    .kw3d-expanded-table-settings, .kw3d-expanded-dish-settings, .kw3d-expanded-main { background: white; border-radius: 8px; padding: 12px 14px; }
+    .kw3d-expanded-layout h3 { font: 500 14px / 20px Pretendard, sans-serif; color: #3a3b3e; margin: 0; }
+    .kw3d-expanded-divider { display: none; }
+    .kw3d-expanded-side .kw3d-table-choices { height: auto; margin-top: 6px; gap: 5px; }
+    .kw3d-expanded-side .kw3d-table-choices button { font-size: 11px; grid-template-rows: 33px auto; }
+    .kw3d-expanded-side .kw3d-table-choices :is(img, span) { width: 32px; height: 32px; }
+    .kw3d-expanded-dish-settings > p { height: auto; margin: 5px 0 8px; font: 400 11px / 17px Pretendard, sans-serif; }
+    // Mobile popup: all five categories visible in one row.
+    .kw3d-expanded-dish-settings { min-width: 0; }
+    .kw3d-expanded-side .kw3d-dish-categories {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-rows: auto;
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      gap: 3px;
+      overflow: visible;
+      > button {
+        min-width: 0;
+        width: 100%;
+        grid-template-rows: 36px auto;
+        font-size: 11px;
+        white-space: nowrap;
+        gap: 4px;
+      }
+      img {
+        width: min(100%, 36px);
+        height: 36px;
+        object-fit: contain;
+      }
+    }
+    .kw3d-dish-pages { grid-template-columns: 22px minmax(0,1fr) 22px; }
+    .kw3d-category-products button { grid-template-rows: 58px auto; font-size: 11px; }
+    .kw3d-category-products img { width: 100%; height: 58px; object-fit: contain; }
+    .kw3d-expanded-main { gap: 6px; }
+    .kw3d-expanded-main .kw3d-table-stage { flex: none; height: 171px; aspect-ratio: auto; }
+    .kw3d-expanded-main .kw3d-tools { font-size: 11px; flex-wrap: wrap; }
+    .kw3d-expanded-actions { width: 100%; gap: 8px; }
+    .kw3d-expanded-footer { padding: 0; }
+    .kw3d-expanded-footer > :is(.kw3d-cart-note, .kw3d-cart-result) { position: static; transform: none; max-width: 100%; font-size: 11px; }
+  }
+}
+
+// Mobile popup: stable two-line product labels and thumbnail rail.
+@media (width < 744px) {
+  .kw3d.kw3d--table-popup .kw3d-dialog--fit[open] .kw3d-expanded-dish-settings {
+    .kw3d-dish-pages { min-height: 116px; grid-template-columns: 16px minmax(0, 1fr) 16px; }
+    .kw3d-dish-pages > button { width: 16px; }
+    .kw3d-dish-pages > button img { width: 20px; height: 20px; }
+    .kw3d-category-products { gap: 4px; }
+    .kw3d-category-products button {
+      display: grid;
+      grid-template-rows: 58px 32px;
+      gap: 4px;
+      padding: 4px 0;
+      font-size: 11px;
+      line-height: 16px;
+      word-break: keep-all;
+      overflow-wrap: normal;
+    }
+    .kw3d-category-products button > img { margin: 0 auto; }
+    .kw3d-dish-name {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      height: 32px;
+      min-width: 0;
+      overflow: hidden;
+      text-align: center;
+      word-break: keep-all;
+      overflow-wrap: normal;
+    }
+    .kw3d-dish-name-prefix, .kw3d-dish-name-size {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}

@@ -248,3 +248,72 @@
 }
 
 @media (max-width: 800px) { .dinnerware-sets .product-gift-sort .product-gift-sort__count { font-size: .875rem; line-height: 24px; } }
+
+// Figma 4465:59249 — mobile category listing only.
+@media (max-width: 800px) {
+  main.dinnerware-sets {
+    width: calc(100% - 40px);
+    padding: 59px 0 60px;
+    letter-spacing: 0;
+    > .dinnerware-sets__breadcrumb { display: none; }
+    > h1 {
+      margin: 0;
+      padding: 0 0 16px;
+      font: 600 24px/32px var(--kw-serif-family, 'Noto Serif KR', serif);
+      letter-spacing: 0;
+      border-bottom: 2px solid #ddd;
+    }
+    > .dinnerware-sets__sizes {
+      margin-top: 16px;
+      gap: 30px;
+      min-height: 44px;
+      flex-wrap: wrap;
+      button {
+        padding: 10px 0;
+        font: 500 16px/24px $font-main;
+        letter-spacing: 0;
+        &[aria-pressed='true'] { font-weight: 600; }
+      }
+    }
+    > .product-gift-sort {
+      margin: 16px 0;
+      gap: 8px;
+      .product-gift-sort__options {
+        flex: 1 1 260px;
+        max-width: 260px;
+        gap: 8px;
+        font: 500 12px/16px $font-main;
+        letter-spacing: 0;
+        button { flex-shrink: 0; font-weight: 500; }
+      }
+      .product-gift-sort__count {
+        flex: 0 0 65px;
+        min-width: 65px;
+        margin: 0;
+        text-align: right;
+        font: 500 14px/24px $font-main;
+        span { font-weight: 700; color: #b19968; }
+      }
+    }
+    > .product-gift__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 10px;
+      padding-top: 0;
+      .product-gift-card {
+        gap: 3px;
+        font-family: $font-main;
+        letter-spacing: 0;
+        > .product-card-media { width: 100%; aspect-ratio: 1; margin-bottom: 5px; overflow: hidden; }
+        > .product-card-media > a { display: block; }
+        > .product-card-media > img, > .product-card-media > a > img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+        .product-gift-card__gallery .product-gift-card__variant-image { object-fit: cover; }
+        > h2 { font: 500 12px/16px $font-main; min-height: 32px; word-break: keep-all; overflow-wrap: anywhere; color: #111; }
+        > del { font: 400 12px/20px $font-main; color: #a1a1a1; }
+        > p { gap: 6px; align-items: center; font: 600 14px/24px $font-main; color: #111; }
+        > p > strong { font-weight: 600; }
+        > p > .product-gift-card__discount { font: 600 12px/20px $font-main; color: #ff1e22; }
+        > small { font: 400 11px/16px $font-main; color: #767676; }
+      }
+    }
+  }
+}
