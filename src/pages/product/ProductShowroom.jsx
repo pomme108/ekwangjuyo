@@ -772,7 +772,10 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
         return <button key={item.id} type="button" disabled={remaining <= 0}
           onClick={() => add(item)} aria-label={mobile ? `${label} 식탁에 놓기, ${remaining}개 선택 가능` : `${label} 식탁에 놓기`}>
           <DishThumb variant={placementVariant(item)} compact={role === 'rest'} />
-          <span>{label}</span>
+          <span className="kw3d-dish-name" title={label}>{compact && /^(.*) (접시|찬기|밥그릇) (\d+cm)$/.test(label) ? (() => {
+            const [, prefix, kind, size] = label.match(/^(.*) (접시|찬기|밥그릇) (\d+cm)$/)
+            return <><span className="kw3d-dish-name-prefix">{prefix}</span>{' '}<span className="kw3d-dish-name-size">{kind} {size}</span></>
+          })() : label}</span>
           {mobile && <small className="kw3d-dish-availability">{remaining}개 선택 가능</small>}
         </button>
       })
@@ -1037,7 +1040,7 @@ function SeriesShowroom({ productName, productColor, previewSeries, preferredDis
       tablePopup?.onClose()
     }}>
       {expanded && <input ref={fileInput} type="file" accept="image/*" hidden onChange={registerImage} />}
-      <header className="kw3d-expanded-header"><h2>3D 테이블 스타일링</h2></header>
+      <header className="kw3d-expanded-header"><h2>3D 테이블 스타일링</h2>{tablePopup && <button className="kw3d-home-popup-close" type="button" aria-label="닫기" onClick={() => dialog.current.close()}>×</button>}</header>
       <div className="kw3d-expanded-layout">
         <section className="kw3d-expanded-main">
           <h3>나만의 식탁 꾸미기</h3>

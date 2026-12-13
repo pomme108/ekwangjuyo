@@ -188,3 +188,87 @@
     }
   }
 }
+
+
+// Mobile Figma alignment
+@media (width < 744px) {
+ .notice-page.faq-page { width:calc(100% - 40px); padding-top:28px; }
+ .notice-page.faq-page .notice-title { font-size:24px; line-height:32px; letter-spacing:0; }
+ .notice-page.faq-page .notice-tabs button { font-size:12px; line-height:16px; }
+ .notice-page.faq-page .notice-search-form input { font-size:14px; line-height:24px; }
+}
+
+// Mobile FAQ: Figma 2868:17204.
+@media (width < 744px) {
+  .notice-page.faq-page {
+    --faq-category-width: 66px;
+    --faq-row-inset: 10px;
+    .notice-title { font-weight: 500; }
+    .notice-tabs button { font-weight: 500; letter-spacing: 0; }
+    .notice-search { margin-bottom: 30px; }
+    .notice-search-form input { font-weight: 400; letter-spacing: 0; }
+    .faq-list, .faq-entry { min-width: 0; max-width: 100%; }
+    .faq-columns, .faq-entry .faq-question {
+      box-sizing: border-box;
+      width: 100%;
+      grid-template-columns: 66px minmax(0, 1fr) 24px;
+      column-gap: 0;
+      padding: 10px 12px 10px 10px;
+      min-height: 52px;
+      height: auto;
+      font-family: Pretendard, sans-serif;
+      letter-spacing: 0;
+    }
+    .faq-columns { font-size: 14px; font-weight: 500; line-height: 24px; }
+    .faq-entry {
+      border-bottom-color: #e8f0ec;
+      .faq-question {
+        font-size: 12px; font-weight: 400; line-height: 20px;
+        &[aria-expanded='true'] { min-height: 52px; }
+        span { min-width: 0; max-width: 100%; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+        span:first-child { font-weight: 400; }
+        span:nth-child(2) { padding-right: 10px; }
+        img { grid-column: 3; width: 24px; height: 24px; justify-self: end; }
+      }
+      &:first-of-type .faq-question span:first-child { font-weight: 500; line-height: 16px; }
+    }
+    .faq-answer {
+      width: 100%; max-width: 100%; min-width: 0;
+      padding: 8px 46px 16px 76px;
+      font-family: Pretendard, sans-serif;
+      font-size: 14px; font-weight: 500; line-height: 24px; letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+@media (width < 744px) {
+  .notice-page.faq-page .notice-search-form {
+    .faq-search-clear-button { flex: 0 0 32px; width: 32px; height: 32px; margin: 0 7px 0 0; padding: 0; }
+    .faq-search-clear-button img { display: block; width: 32px; height: 32px; object-fit: contain; }
+    button[type='submit'] { flex: 0 0 22px; width: 22px; }
+    input { min-width: 0; }
+  }
+}
+
+.notice-page.faq-page .notice-search-form > button.faq-search-clear-button {
+  display: flex; align-items: center; justify-content: center;
+  flex: 0 0 32px; width: 32px; min-width: 32px; height: 32px;
+  padding: 0; margin-right: 7px; visibility: visible; opacity: 1;
+  border: 0; background: transparent; cursor: pointer;
+  > img { display: block; width: 32px; height: 32px; max-width: none; object-fit: contain; visibility: visible; opacity: 1; }
+}
+
+// FAQ search: retain the idle border and hide the hint while typing.
+.notice-page.faq-page .notice-search-form {
+  &:focus-within {
+    border-color: #ddd;
+    outline: none;
+    box-shadow: none;
+  }
+  input:focus {
+    outline: none;
+    box-shadow: none;
+    &::placeholder { color: transparent; opacity: 0; }
+  }
+}
