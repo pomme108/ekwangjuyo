@@ -345,3 +345,15 @@
     .product-card-wish__fill { width: 10.0625px; height: 8.75px; top: 9.625px; left: 9.1875px; }
   }
 }
+
+// Figma shared discount typography (PC / Tablet / Mobile).
+// Scoped to discount percentages only, not the selling price.
+.product-catalog-card .product-catalog-price > strong,
+.product-gift-card > p > .product-gift-card__discount {
+  font-family: 'Pretendard', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+  letter-spacing: 0 !important;
+  color: #ff1e22 !important;
+}

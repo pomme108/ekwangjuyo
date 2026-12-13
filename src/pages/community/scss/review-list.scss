@@ -165,3 +165,8 @@
     }
   }
 }
+
+// Mobile Figma alignment
+@media (width < 744px) {
+ .community-review .review-list .review-pagination button { width:28px; height:28px; font-size:12px; }
+}

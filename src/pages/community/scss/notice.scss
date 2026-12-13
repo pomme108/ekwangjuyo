@@ -1009,3 +1009,14 @@
     }
   }
 }
+
+
+// Mobile Figma alignment
+@media (width < 744px) {
+ .notice-page .notice-tabs { gap:12px; }
+ .notice-page .notice-tabs button { flex:0 0 70px; font-size:12px; line-height:16px; }
+ .notice-page.notice-page--detail .notice-detail-heading { width:min(318px,100%); margin-inline:auto; gap:16px; padding:4px 0; }
+ .notice-page.notice-page--detail .notice-detail-heading h2 { font-size:24px; line-height:32px; font-weight:600; letter-spacing:0; }
+ .notice-page.notice-page--detail .notice-detail-heading time { font-size:14px; line-height:24px; }
+ .notice-page.notice-page--detail .notice-detail-body { width:min(318px,100%); margin-inline:auto; padding-top:28px; }
+}

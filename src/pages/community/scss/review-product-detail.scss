@@ -553,3 +553,12 @@
     > .review-product-detail__item-link { font: 500 12px / 20px Pretendard, sans-serif; }
   }
 }
+
+
+// Mobile Figma alignment
+@media (width < 744px) {
+ .review-product-detail__item { gap:14px; }
+ .review-product-detail__item > img { width:min(112px,35%); border-radius:6px; }
+ .review-product-detail__item h2 { font-size:18px; line-height:24px; letter-spacing:0; word-break:keep-all; }
+ .review-product-detail__category { line-height:16px; }
+}

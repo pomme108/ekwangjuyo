@@ -42,3 +42,70 @@
 @media (max-width: 800px) { .product-gift__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 @media (max-width: 800px) { .product-gift__heading { gap: 8px; margin-bottom: 24px; } }
+
+// MO / 선물세트 상세페이지 (4465:65025)
+@media (max-width: 800px) {
+  .product-gift {
+    --product-mobile-hero-height: 260px;
+    letter-spacing: 0;
+    .product-intro .product-breadcrumb { display: none; }
+    .product-nav {
+      --product-nav-size: 64px;
+      margin: 24px auto 76px;
+      .product-nav-item { gap: 7px; }
+      .product-nav-item span { font-size: 12px; line-height: 16px; font-weight: 500; }
+    }
+    .product-gift__section { width: calc(100% - 40px); }
+    .product-gift__heading {
+      gap: 8px; margin-bottom: 24px;
+      h1 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: 0; }
+      p { font-size: 14px; line-height: 24px; font-weight: 400; word-break: keep-all; }
+    }
+    .product-gift-filter { gap: 12px; padding: 12px 0; border-color: #c1c1c1; }
+    .product-gift-filter__row {
+      gap: 8px; font-size: 12px; line-height: 16px;
+      strong { font-weight: 500; }
+    }
+    .product-gift-filter__track {
+      gap: 5px;
+      button { box-sizing: border-box; flex: 0 0 80px; min-width: 80px; min-height: 34px; height: 34px; padding: 0 3px; border-radius: 3px; font-size: 12px; line-height: 16px; font-weight: 500; }
+    }
+    .product-gift-sort {
+      gap: 8px; margin: 36px 0 0; font-size: 12px; line-height: 16px;
+      &__options { gap: 8px; flex: 1 1 260px; max-width: 260px; }
+      &__options button { font-weight: 500; }
+      &__count { flex: 0 0 auto; font-size: 14px; line-height: 24px; font-weight: 700; }
+    }
+    .product-gift__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 10px; padding-top: 10px; }
+    .product-gift-card {
+      gap: 3px; font-size: 12px; line-height: 16px; letter-spacing: 0;
+      .product-card-media { width: 100%; aspect-ratio: 1; margin-bottom: 5px; }
+      .product-card-media > a { display: block; }
+      .product-card-media img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+      h2 { font-size: 12px; line-height: 16px; font-weight: 500; word-break: keep-all; overflow-wrap: anywhere; }
+      del { font-size: 12px; line-height: 20px; }
+      small { font-size: 11px; line-height: 16px; }
+      p { gap: 6px; align-items: center; font-size: 14px; line-height: 24px; }
+      p strong { font-weight: 600; }
+      .product-gift-card__discount { font-size: 12px; line-height: 20px; font-weight: 600; color: #ff1e22; }
+      .product-gift-card__sold-out { font-size: 11px; line-height: 16px; }
+    }
+    .product-pagination {
+      gap: 4px; margin-top: 32px; flex-wrap: wrap;
+      button { box-sizing: border-box; width: 28px; height: 28px; min-height: 28px; border-radius: 5px; font-size: 11px; line-height: 16px; font-weight: 500; padding: 0; }
+    }
+    .product-intro .product-gift-banner { height: 260px; overflow: hidden; }
+    .product-intro .product-gift-banner::before { background-size: cover; background-position: center; }
+    .product-gift-banner__offers {
+      box-sizing: border-box; min-height: 53px; padding: 7px 0 9px 20px; gap: 3px 8px;
+      strong, .product-gift-banner__offer { font-size: 11px; line-height: 16px; }
+      strong { font-weight: 600; }
+      .product-gift-banner__offer { font-weight: 400; }
+    }
+    .product-gift-banner__boxes { width: 91px; right: 0; }
+  }
+}
+@media (max-width: 359px) {
+  .product-gift .product-gift-banner__offers { padding-left: 8px; gap: 3px 4px; }
+  .product-gift .product-gift-banner__boxes { width: 48px; }
+}
