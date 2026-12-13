@@ -1,4 +1,7 @@
 @media (744px <= width <= 1024px) {
+  .site-header--overlay .site-header__nav a,
+  .site-header--overlay .site-header__lang > button { font: 500 14px / 24px Pretendard, sans-serif; }
+
   .main-hero {
     height: 550px;
 
@@ -8,6 +11,7 @@
       left: 16px;
       transform: none;
       font-size: 18px;
+      font-weight: 400;
       line-height: 24px;
       text-align: right;
     }
@@ -23,6 +27,7 @@
         width: 70.76%;
       }
 
+      .story-timeline__chapter button { font: 500 8.908px / 11.877px Pretendard, sans-serif; }
       .story-timeline__track { top: 24.5px; height: 1.113px; }
       .story-timeline__dot { top: 24.868px; width: 5.196px; height: 5.196px; }
 
@@ -61,7 +66,7 @@
       left: 1px;
     }
 
-    &__content { flex: 397; gap: 0; }
+    &__content { flex: 397; height: 253px; gap: 0; > * { flex-shrink: 0; } }
     &__header { gap: 20px; }
     &__header .story-title { font-size: 12px; line-height: 20px; }
     &__heading { margin-left: 0; font-size: 32px; line-height: 40px; }
@@ -91,14 +96,25 @@
 
 
   .brand-timeline {
-    padding-top: 100px;
+    padding-top: 46px;
 
-    &__title { margin-bottom: 15px; padding-left: 6.84%; min-height: 30px; font-size: 20px; line-height: 30px; }
+    &__title { margin-bottom: 18px; padding-left: 6.84%; min-height: 30px; font-size: 20px; line-height: 30px; }
     &__group { gap: 20px; padding-right: 20px; }
     &__item { width: 120px; gap: 8px; }
     &__image { width: 120px; height: 120px; }
-    &__name, &__year { font-size: 14px; line-height: 24px; }
-    &__description { font-size: 12px; line-height: 20px; }
+    &__info { gap: 0; }
+    &__year { font-size: 14px; line-height: 24px; }
+    &__name, &__description { font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; }
+  }
+
+  .design-story {
+    padding-top: 93px;
+    &__subtitle, &__summary { font-weight: 500; }
+    &__catalog-name, &__catalog-price { font: 500 10.763px / 14.351px Pretendard, sans-serif; }
+    &__catalog-price { margin-top: 0; }
+    &__catalog-status, &__catalog-colors { font: 500 8.072px / 10.245px Pretendard, sans-serif; }
+    &__more { top: calc(100% + 28 * var(--story-unit)); }
+    &__heritage-catalog { --catalog-top-gap: calc(56 * var(--story-unit)); min-height: calc(311.235 * var(--story-unit)); }
   }
 
   .best {
@@ -106,6 +122,10 @@
     padding-top: 0;
 
     &__title { margin-bottom: 4px; font-size: 12px; line-height: 20px; }
+    &__overlay {
+      span:not(.best__rank) { font: 600 14px / 24px 'Noto Serif KR', serif; }
+      .best__rank { font: 500 12px / 16px Pretendard, sans-serif; }
+    }
     &__heading { margin-bottom: 16px; font-size: 32px; line-height: 40px; }
     &__description { max-width: 383px; font-size: 12px; line-height: 20px; }
     &__stage { margin-top: -6.4px; aspect-ratio: 1024 / 614; }
@@ -162,18 +182,25 @@
       img { width: clamp(22px, 3.125cqw, 32px); }
     }
 
+    &__viewer:has(.best__featured--1) {
+      left: calc(50% - 153px);
+      width: 306px;
+      height: 415px;
+    }
+
     &__featured--1 {
-      --best-detail-bottom: 22px;
+      --best-detail-bottom: 20.089px;
 
       .best__featured-image { object-fit: fill; }
 
       &::after {
         background: linear-gradient(to top, rgb(0 0 0 / 30%), transparent 41.111%);
         backdrop-filter: blur(2.887px);
+        mask-image: none;
       }
 
       .best__featured-info {
-        inset: 56.76% 10.38% auto 5.66%;
+        inset: 235.56px 31.755px auto 17.32px;
         gap: 5.774px;
       }
 
@@ -193,12 +220,26 @@
         line-height: 18.475px;
       }
 
-      .best__featured-price { font-size: 18.475px; line-height: 23.094px; }
-      .best__featured-detail { left: 5.66%; }
+      .best__featured-price {
+        width: 100%;
+        height: 17.321px;
+        margin-top: 5.773px;
+        padding: 0;
+        font-size: 18.475px;
+        line-height: 23.094px;
+      }
+      .best__featured-detail {
+        top: 377.59px;
+        bottom: auto;
+        left: 17.32px;
+        height: 17.321px;
+      }
 
       .best__featured-3d {
         inset: 17.32px 1.15px auto auto;
         width: 68.128px;
+        height: 39.841px;
+        grid-template-rows: 26.558px 10.974px;
         gap: 2.309px;
         color: #767676;
         font-size: 9.238px;
@@ -221,9 +262,9 @@
   }
 
   .gift {
-    min-height: 427px;
+    min-height: 426.667px;
     margin-top: 100px;
-    padding: 58px 0 26px;
+    padding: 58.033px 0 25.7px;
     background-color: #e8f0ec;
 
     &__inner { width: 86.13%; gap: 20px; }
@@ -238,7 +279,7 @@
     &__text { gap: 8px; }
     &__heading { font-size: 24px; line-height: 32px; letter-spacing: 0; }
     &__description { font-size: 12px; line-height: 20px; }
-    &__more { font-size: 16px; line-height: 24px; color: var(--color-neutral-black); }
+    &__more { font-size: 14px; font-weight: 500; line-height: 24px; color: var(--color-neutral-black); }
     &__products { gap: 14px; }
     &__product { gap: 4px; }
     &__product-image { aspect-ratio: 215 / 160; }
@@ -318,14 +359,16 @@
       background: #fff;
     }
     &__title { font-size: 24px; line-height: 32px; }
+    &__text { gap: 20px; }
     &__discount { font-size: 16px; line-height: 24px; }
     &__more {
       justify-content: flex-start;
-      gap: 40px;
-      padding: 8px 20px;
+      gap: 68px;
+      padding: 10px 16px;
       border-color: #d7dbe1;
       border-radius: 4px;
       font-size: 14px;
+      font-weight: 500;
       line-height: 24px;
       white-space: nowrap;
 
@@ -334,6 +377,13 @@
 
     &__arrow img { width: 24px; height: 40px; }
     &__arrow--next img { transform: none; }
+  }
+
+  .my-table-viewport { margin-top: 100px; }
+  .my-table-viewport > .my-table {
+    margin-top: 0;
+    .my-table__content { bottom: 34.333px; }
+    .my-table__button { font-family: Pretendard, sans-serif; font-size: 12.73px; font-weight: 500; line-height: 21.823px; }
   }
 
   .my-table {
@@ -349,16 +399,17 @@
     &__content { bottom: 4%; gap: 28px; }
     &__text { gap: 16px; }
     &__title { font-size: 24px; line-height: 32px; }
-    &__description { font-size: 14px; line-height: 24px; }
+    &__description { font-size: 12px; line-height: 20px; }
   }
 
   .review {
     margin-top: 100px;
     padding-bottom: 0;
+    min-height: 545px;
 
-    &__heading { padding: 0 8%; gap: 8px; }
+    &__heading { padding: 0 7.91015625%; gap: 8px; }
     &__title { font-size: 24px; line-height: 32px; }
-    &__description { font-size: 12px; line-height: 20px; }
+    &__description { font-size: 12px; font-weight: 500; line-height: 16px; }
     &__more {
       top: 75px;
       right: 6.84%;
@@ -368,22 +419,33 @@
 
       img { width: 12.768px; height: 12.768px; }
     }
-    &__gallery { width: 84%; margin-inline: auto; padding-top: 50px; }
-    &__slider { --review-card-gap: 12px; grid-auto-columns: 33.6%; }
-    &__progress { margin-top: 20px; }
+    &__gallery { width: 86.3125%; margin-inline: auto; padding-top: 54.24px; }
+    &__slider { --review-card-gap: 8px; grid-auto-columns: calc((100% - 16px) / 3); }
+    &__card { aspect-ratio: 289.28 / 395.52; }
+    &__progress { width: 97.30313%; height: 3px; margin: 32px auto 0; }
+    &__progress-track, &__progress-bar { height: 3px; }
   }
 
   .sns {
     margin-top: 100px;
+    padding-bottom: 101.16px;
 
     &__inner { width: 85.99%; }
     &__heading {
       margin-bottom: 36px;
 
       h2 { font-size: 24px; line-height: 32px; }
-      p { margin-top: 8px; font-size: 12px; line-height: 20px; }
+      p { margin-top: 8px; font-size: 12px; font-weight: 500; line-height: 16px; }
     }
 
     &__grid { gap: 1.9922vw; }
+  }
+
+  .sns + .site-footer {
+    .site-footer__info { font: 500 16px / 24px Pretendard, sans-serif; }
+    .site-footer__cs dt { font: 500 16px / 24px Pretendard, sans-serif; }
+    .site-footer__cs dd { font: 500 15px / 20px Pretendard, sans-serif; }
+    .site-footer__copy, .site-footer__policy { font: 400 16px / 24px Pretendard, sans-serif; }
+    .site-footer__family-toggle { font: 400 18.25px / 24.333px Pretendard, sans-serif; }
   }
 }

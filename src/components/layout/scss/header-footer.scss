@@ -566,7 +566,7 @@
   }
 }
 
-@media (width >= 1201px), (960px <= width <= 1024px) {
+@media (width >= 1201px), (744px <= width <= 1024px) {
   .site-footer__family-toggle {
     box-sizing: border-box;
     height: 50px;
@@ -643,36 +643,45 @@
   }
 }
 
-@media (960px <= width <= 1024px) {
+@media (744px <= width <= 1024px) {
   .site-footer__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
     min-height: 400px;
     padding: 22px 0 30px;
   }
 
   .site-footer__logo {
+    flex: none;
     width: 160px;
     height: 84.598px;
-    margin-left: 4.296875%;
-  }
-
-  .site-footer__info,
-  .site-footer__cs {
-    margin-left: 6.4453125%;
+    margin: 0 0 0 4.296875%;
   }
 
   .site-footer__info {
-    max-width: calc(86.62109375% - 220px);
-    margin-top: 13.402px;
-    font-size: 16px;
-    line-height: 24px;
+    order: 0;
+    width: calc(86.62109375% - 220px);
+    max-width: 667px;
+    min-height: 120px;
+    margin: 13.402px 0 0 6.4453125%;
+    font: 500 16px / 24px Pretendard, sans-serif;
+    p { margin: 0; }
+    .site-footer__gap { display: inline; margin-left: 20px; }
   }
 
   .site-footer__cs {
-    margin-top: 18px;
-    font-weight: 500;
-
-    dt { font-size: 16px; line-height: 24px; }
-    dd { font-size: 15px; line-height: 20px; }
+    order: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 56px;
+    margin: 18px 0 0 6.4453125%;
+    dl { display: block; margin: 0; }
+    dl:first-child { flex: 0 0 102px; }
+    dl:nth-child(2) { width: 234px; }
+    dt { display: block; font: 500 16px / 24px Pretendard, sans-serif; }
+    dd { margin: 6px 0 0; white-space: nowrap; font: 500 15px / 20px Pretendard, sans-serif; }
   }
 
   .site-footer__family {
@@ -684,16 +693,32 @@
   }
 
   .site-footer__bottom {
-    position: absolute;
-    bottom: 30px;
-    left: 3.80859375%;
-    right: 4.78515625%;
-    margin: 0;
+    order: 2;
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 12px;
+    width: 91.40625%;
+    margin: 38px 0 0 3.80859375%;
+    font: 400 16px / 24px Pretendard, sans-serif;
   }
 
   .site-footer__copy {
-    font-size: 16px;
-    font-weight: 400;
+    margin: 0;
+    padding-left: 16px;
+    white-space: nowrap;
+    font: 400 16px / 24px Pretendard, sans-serif;
+  }
+
+  .site-footer__policy {
+    order: 0;
+    gap: 28px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+    font: 400 16px / 24px Pretendard, sans-serif;
   }
 }
 
@@ -902,7 +927,7 @@
 
 }
 
-@media (max-width: 800px) {
+@media (width < 744px) {
   // 모바일 푸터
   .site-footer__inner {
     display: grid;
@@ -1402,3 +1427,13 @@ html { scrollbar-gutter: stable; }
     line-height: 24px;
   }
 }
+
+@media (width >= 1800px) {
+  .site-header--overlay .site-header__inner { padding-inline: 80px; }
+}
+
+@media (width >= 1440px) {
+  .sns + .site-footer .site-footer__info { font-weight: 400; }
+}
+
+.site-footer__family-links { display: none; }

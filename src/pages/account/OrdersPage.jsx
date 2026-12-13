@@ -1,12 +1,13 @@
 import { OrderHistoryTabs } from './AccountSubTabs'
-import { Action, Page, OrderProduct, Pagination, myCrumbs, cancelLike } from './ui'
+import { Action, Page, OrderProduct, Pagination, myCrumbs, cancelLike, hasOrderReview } from './ui'
 import { RequestActions } from './AccountPopup'
 import { useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useAccount } from './AccountContext'
+import { productIdOf } from '../../service/accountProducts'
 
 export function OrdersPage() {
-  const { orders } = useAccount()
+  const { orders, posts } = useAccount()
   const { state } = useLocation()
   const [months, setMonths] = useState(3)
   const [page, setPage] = useState(1)
@@ -49,16 +50,23 @@ export function OrdersPage() {
         </div>
         {!visible.length && <p className="account-empty">조회 기간 내 주문 내역이 없습니다.</p>}
         <ul className="account-orders" ref={listRef}>
-          {pageOrders.map((order) => (
-            <li key={order.id}>
+          {pageOrders.map((order) => {
+            const reviewed = hasOrderReview(posts, order.id, order.product.id)
+            const reviewDisabled = reviewed || cancelLike(order)
+            const reviewPath = '/mypage/posts?' + new URLSearchParams({
+              write: productIdOf(order.product.id), order: order.id, item: String(order.product.id),
+            })
+            return <li key={order.id}>
               <p className="order-list-heading">
                 <span className="order-reference">{order.date} · 주문번호 <span className="order-id">{order.id}</span></span><span className={'order-status' + (cancelLike(order) ? ' order-status--cancel' : '')}>{order.status}</span>
               </p>
               <OrderProduct order={order} links={<RequestActions order={order} />}>
-                <Action kind="primary" to={`/mypage/orders/${order.id}`}>주문상세</Action>
+                <Action to={reviewDisabled ? undefined : reviewPath} disabled={reviewDisabled}
+                  title={reviewed ? '이미 리뷰를 작성한 상품입니다.' : undefined}>리뷰쓰기</Action>
+                <Action kind="primary" to={'/mypage/orders/' + order.id}>주문상세</Action>
               </OrderProduct>
             </li>
-          ))}
+          })}
         </ul>
         <Pagination page={currentPage} pageCount={pageCount} onChange={changePage} label="주문 내역" />
       </section>

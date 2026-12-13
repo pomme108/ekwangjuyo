@@ -125,6 +125,15 @@ const featuredItem = bestItems[1]
 const sideItems = bestItems.filter(item => item !== featuredItem)
 const initialCardPositions = Object.fromEntries(bestItems.map(item => [item.id, item]))
 
+const mobileCardImages = {
+  8400: '/images/main/best/mobile-cards/8400.png',
+  8169: '/images/main/best/best-bead-cups.png',
+  8134: '/images/main/best/best-sori-cups.png',
+  8864: '/images/main/best/jeobi.jpg',
+  8813: '/images/main/best/small-vase.png',
+  8160: '/images/main/best/best-rice-bowl.png',
+}
+
 const modelPath = model => '/models/' + model
 const previewModel = model => model.replace(/-web\.glb$/, '-preview.glb')
 const lastModelKey = 'best-seller-last-model'
@@ -554,6 +563,7 @@ export const Best = () => {
         </div>
 
         {/* 주변 상품 이미지 6개 */}
+        <div className="best__cards">
         {sideItems.map((slot) => {
           const item = cardPositions[slot.id]
           return (
@@ -561,6 +571,7 @@ export const Best = () => {
               type="button"
               key={slot.id}
               data-best-rank={item.rank}
+              data-best-product={item.productId}
               style={item.featuredImage ? { viewTransitionName: `best-${item.rank ? 'rank-' + item.rank : 'product-' + item.id}` } : undefined}
               className={`
                 best__item
@@ -579,23 +590,34 @@ export const Best = () => {
               disabled={!isExpanded}
             >
 
-              <img
-                src={`/images/main/best/${item.image}`}
-                alt={item.name}
-                draggable={false}
-              />
+              <picture>
+                {mobileCardImages[item.productId] && (
+                  <source media="(width < 744px)" srcSet={mobileCardImages[item.productId]} />
+                )}
+                <img
+                  src={`/images/main/best/${item.image}`}
+                  alt={item.name}
+                  draggable={false}
+                />
+              </picture>
 
               {/* 상품명과 순위 */}
               <div className="best__overlay">
 
                 {item.rank && <span className="best__rank">Best {item.rank}</span>}
-                <span>{item.label ?? item.name}</span>
+                {item.productId === 8160 ? (
+                  <>
+                    <span className="best__desktop-label">{item.label ?? item.name}</span>
+                    <span className="best__mobile-label">청자 두쪽 접이 밥그릇</span>
+                  </>
+                ) : <span>{item.label ?? item.name}</span>}
 
               </div>
 
             </button>
           )
         })}
+        </div>
 
       </div>
 
