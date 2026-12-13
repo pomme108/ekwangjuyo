@@ -1,5 +1,5 @@
 import { objets, spoonRests, teaSets, wonhoProducts } from './product-category-data'
-import { giftProducts, bowls as detailColors0, cupsAndMugs as detailColors1, cupSeries as detailColors2, plates as detailColors3, riceBowlSets as detailColors4, sauceDishes as detailColors5, sideDishes as detailColors6, catalog, swatchColor, optionImage, shouldHideColorChip, categoryItems } from './product-catalog-data'
+import { giftProducts, bowls as detailColors0, cupsAndMugs as detailColors1, cupSeries as detailColors2, plates as detailColors3, riceBowlSets as detailColors4, sauceDishes as detailColors5, sideDishes as detailColors6, catalog, colorOptions, swatchColor, optionImage, shouldHideColorChip, categoryItems } from './product-catalog-data'
 import reviewData from '../community/review-data.json'
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { createPortal } from 'react-dom'
@@ -113,18 +113,18 @@ const detailChipImageKeys = new Set([
   "https://cafe24img.poxo.com/kwangjuyo2012/web/product/size/202611/f4cd55e8a0a7391cffeeea145a93c89c.jpg"
 ])
 const detailImageKey = url => String(url || '').split(/[?#]/)[0]
-  .replace(/\/web\/product\/(extra\/)?(?:big|medium|small)\//i, (_, extra) => `/web/product/${extra || ''}size/`)
+  .replace(/\/web\/product\/(?:extra\/)?(?:big|medium|small|size)\//i, '/web/product/size/')
 
 const detailColorRows = [detailColors0, detailColors1, detailColors2, detailColors3, detailColors4, detailColors5, detailColors6, spoonRests, teaSets, wonhoProducts, objets, giftProducts].flatMap(data => Array.isArray(data) ? data : data.products || [])
 const detailOptions = p => {
-  const options = p.options?.find(o => o.name === '색상')?.values || []
+  const options = colorOptions(p).flatMap(o => o.values || [])
   const row = detailColorRows.find(r => String(r.id) === String(p.id) && r.colorVariants?.length)
   const variants = String(p.id) === '8666' ? [
     { name: '연백색', swatch: '#eeede7', image: '/images/community/review/seon-spoon-rest/ivory.png' },
     { name: '연하늘색', swatch: '#e2e8e7', image: '/images/community/review/seon-spoon-rest/sky-blue.png' },
     { name: '회청색', swatch: '#bfc2b9', image: '/images/community/review/seon-spoon-rest/gray-blue.png' }
   ] : row?.colorVariants || []
-  const matched = options.map(c => {
+  const matched = options.filter((c, i) => options.findIndex(o => String(o.value || o.label).trim() === String(c.value || c.label).trim()) === i).map(c => {
     const v = variants.find(v => v.name.trim() === String(c.label || c.value).trim())
     return v ? { ...c, swatch_color: v.swatch || c.swatch_color, image: v.image || c.image, detailPath: v.detailPath } : c
   })
@@ -139,6 +139,10 @@ const detailOptions = p => {
 const detailHasColorChip = (p, url) => {
   if (!url) return false
   if (shouldHideColorChip(p, url)) return true
+  if (p.category_ids?.some(id => [1312, 1313].includes(Number(id))) && colorOptions(p).some(o => o.values?.length)) {
+    const key = detailImageKey(url)
+    if ([p.main_image, p.listing_image, p.hover_image, ...(p.hover_images || []), ...colorOptions(p).flatMap(o => (o.values || []).map(c => c.image))].some(src => src && detailImageKey(src) === key)) return true
+  }
   const row = detailColorRows.find(r => String(r.id) === String(p.id) && r.colorVariants?.length)
   if (detailImageKey(url) === detailImageKey(p.main_image) && row?.image && shouldHideColorChip(p, row.image)) return true
   if (['8251', '8252', '8666', '8260', '8295'].includes(String(p.id)) && detailImageKey(url) === detailImageKey(p.main_image)) return true
@@ -164,6 +168,7 @@ function Detail({ p }) {
   const [expanded, setExpanded] = useState(false)
   const [extras, setExtras] = useState([])
   const shareDialog = useRef(null)
+  const couponDialog = useRef(null)
   const shareUrl = window.location.href
   const [shareNotice, setShareNotice] = useState('')
   const [notice, setNotice] = useState('')
@@ -234,7 +239,7 @@ function Detail({ p }) {
     let cancelled = false
 
     const removeDuplicates = async () => {
-      const originalOptions = p.options?.find(o => o.name === '색상')?.values || []
+      const originalOptions = colorOptions(p).flatMap(o => o.values || [])
       const aliases = new Map()
       for (const c of colors) {
         const original = originalOptions.find(o => String(o.label || o.value).trim() === String(c.label || c.value).trim())
@@ -260,10 +265,11 @@ function Detail({ p }) {
         const key = detailImageKey(url)
 
         if (seenKeys.has(key)) continue
+        seenKeys.add(key)
 
         const signature = await getImageSignature(url)
 
-        const duplicateIndex = protectedImages.has(url) ? -1 : signatures.findIndex(
+        const duplicateIndex = signatures.findIndex(
           prev => isSameImage(prev, signature)
         )
         const duplicated = duplicateIndex >= 0
@@ -301,7 +307,7 @@ function Detail({ p }) {
           canvas.height = 32
 
           const ctx = canvas.getContext('2d')
-          ctx.drawImage(img, 0, 0, 32, 32)
+          ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight * (detailHasColorChip(p, url) ? 0.8 : 1), 0, 0, 32, 32)
 
           resolve(ctx.getImageData(0, 0, 32, 32).data)
         } catch {
@@ -310,6 +316,7 @@ function Detail({ p }) {
       }
 
       img.onerror = () => resolve(null)
+      setTimeout(() => resolve(null), 5000)
       img.src = url
     })
 
@@ -437,7 +444,7 @@ function Detail({ p }) {
         <div className="pd-name"><h1>{p.name}</h1><button aria-label="관심상품" aria-pressed={liked} onClick={toggleLike}>{liked ? '♥' : '♡'}</button><button aria-label="공유" onClick={() => { setShareNotice(''); shareDialog.current?.showModal() }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m9 10 6-4m-6 8 6 4" /></svg></button></div>
         {discount > 0 && <del>{money(p.retail_price)}</del>}
         <div className="pd-price">{discount > 0 && <b>{discount}%</b>} <strong>{price > 0 ? money(price) : p.product_fields?.['판매가'] || '가격 문의'}</strong>{sold && <span>일시품절</span>}</div>
-        <div className="pd-swatches">{colors.filter(c => c.swatch_color).map(c => <button key={c.value} title={c.label} aria-label={c.label} aria-pressed={color === c.value || (!color && (c.detailPath === `/products/detail/${p.id}` || image === c.image))} disabled={c.disabled} onClick={() => choose(c)} style={{ background: swatchColor(c) }} />)}</div>
+        <div className="pd-swatches">{colors.map(c => <button key={c.value} title={c.label} aria-label={c.label} aria-pressed={color === c.value || (!color && (c.detailPath === `/products/detail/${p.id}` || image === c.image))} disabled={c.disabled} onClick={() => choose(c)} style={{ background: swatchColor(c) }} />)}</div>
         <div className="pd-review">
           <span className="pd-review-star">★</span>
 
@@ -488,7 +495,9 @@ function Detail({ p }) {
           </dl>
           <button
             className="pd-coupon"
-            onClick={() => setNotice("쿠폰 서비스 준비 중입니다.")}>쿠폰 받기 ↓</button>
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => couponDialog.current?.showModal()}>쿠폰 받기 ↓</button>
         </div>
         {purchaseColors.length > 0 && (
           <div className="pd-color-select">
@@ -558,6 +567,11 @@ function Detail({ p }) {
         {notice && <p role="status">{notice}</p>}
         {/* 팝업은 상품 상세 스타일(.pd button 등)이 섞이지 않도록 body에 띄움 */}
         {createPortal(<>
+          <AccountPopup
+            dialogRef={couponDialog}
+            title="받을 수 있는 쿠폰이 없습니다."
+            closeLabel="확인"
+          />
           <AccountPopup
             dialogRef={loginDialog}
             title="로그인이 필요합니다"
