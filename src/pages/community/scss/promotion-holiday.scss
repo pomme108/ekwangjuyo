@@ -9,6 +9,8 @@ $asset-path: "/images/community/promotion/holiday-";
 
   :where(h1, h2, h3, p, ul) { margin: 0; }
 
+  &__category, &__mobile-greeting { display: none; }
+
   &__heading {
     display: grid;
     gap: 20px;
@@ -226,12 +228,179 @@ $asset-path: "/images/community/promotion/holiday-";
 
     &__banner {
       grid-template-columns: 1fr;
-      padding: 24px 0;
+      width: min(100%, 318px);
+      min-height: 0;
+      margin-inline: auto;
+      padding: 0;
+      background: #fff9e7;
     }
 
-    &__banner-photo { width: min(72%, 300px); }
+    &__banner-photo {
+      width: 100%;
+      aspect-ratio: 318 / 240;
+
+      picture { display: block; }
+
+      img {
+        position: static;
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 318 / 240;
+        object-fit: contain;
+      }
+    }
     &__banner-copy { padding: 12px; }
     &__nav { min-height: 64px; }
+  }
+}
+
+// Mobile holiday article: 390px Figma proportions, scaled together within a modest range.
+@media (max-width: 700px) {
+  .promotion-holiday--holiday {
+    --holiday-unit: clamp(.88px, calc(100vw / 390), 1.15px);
+    width: min(calc(100% - 32px), calc(318 * var(--holiday-unit)));
+    padding: calc(52 * var(--holiday-unit)) 0 calc(60 * var(--holiday-unit));
+    font-family: 'Pretendard', sans-serif;
+
+    > .community-breadcrumb { display: none; }
+
+    .promotion-holiday__heading {
+      gap: calc(16 * var(--holiday-unit));
+      padding-block: calc(4 * var(--holiday-unit)) calc(4 * var(--holiday-unit) - 1px);
+
+      h1 {
+        margin: 0;
+        font-size: calc(24 * var(--holiday-unit));
+        line-height: calc(32 * var(--holiday-unit));
+        letter-spacing: 0;
+      }
+
+      time { font-size: calc(14 * var(--holiday-unit)); line-height: calc(24 * var(--holiday-unit)); }
+    }
+
+    .promotion-holiday__category {
+      display: block;
+      color: #54565a;
+      font-size: calc(14 * var(--holiday-unit));
+      font-weight: 500;
+      line-height: calc(24 * var(--holiday-unit));
+    }
+
+    .promotion-holiday__hero {
+      margin-top: calc(28 * var(--holiday-unit));
+      height: auto;
+      aspect-ratio: 318 / 149.0057;
+    }
+
+    .promotion-holiday__intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(12 * var(--holiday-unit));
+      margin-top: 0;
+      padding-block: calc(24 * var(--holiday-unit)) calc(20 * var(--holiday-unit));
+      font-size: calc(14 * var(--holiday-unit));
+      line-height: calc(24 * var(--holiday-unit));
+
+      img { width: calc(282 * var(--holiday-unit)); max-width: 100%; height: auto; margin: 0; }
+      h2 { margin: 0; font-size: calc(18 * var(--holiday-unit)); line-height: inherit; }
+    }
+
+    .promotion-holiday__period { font-size: inherit; line-height: inherit; }
+
+    .promotion-holiday__gifts {
+      margin-top: 0;
+      padding-top: calc(16 * var(--holiday-unit));
+
+      > h2 {
+        margin-bottom: calc(16 * var(--holiday-unit));
+        font-size: calc(20 * var(--holiday-unit));
+        line-height: calc(30 * var(--holiday-unit));
+      }
+    }
+
+    .promotion-holiday__gift {
+      gap: calc(12 * var(--holiday-unit));
+      padding-block: calc(16 * var(--holiday-unit));
+
+      img { height: auto; aspect-ratio: 318 / 211.69714; }
+
+      > div { display: flex; flex-direction: column; gap: calc(9 * var(--holiday-unit)); }
+      h3 { margin: 0; font-size: calc(18 * var(--holiday-unit)); line-height: calc(24 * var(--holiday-unit)); }
+      p { font-size: calc(14 * var(--holiday-unit)); font-weight: 500; line-height: calc(24 * var(--holiday-unit)); }
+
+      .promotion-holiday__note {
+        margin-top: 0;
+        font-size: calc(12 * var(--holiday-unit));
+        line-height: calc(16 * var(--holiday-unit));
+      }
+    }
+
+    .promotion-holiday__banner {
+      width: 100%;
+      margin-top: calc(28 * var(--holiday-unit));
+    }
+
+    .promotion-holiday__banner-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(12 * var(--holiday-unit));
+      padding: calc(24 * var(--holiday-unit)) calc(20 * var(--holiday-unit)) calc(28 * var(--holiday-unit));
+
+      h2 { font-size: calc(32 * var(--holiday-unit)); line-height: calc(40 * var(--holiday-unit)); }
+
+      ul {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        column-gap: calc(12 * var(--holiday-unit));
+        row-gap: calc(12 * var(--holiday-unit));
+        font-size: calc(14 * var(--holiday-unit));
+        font-weight: 500;
+        line-height: calc(24 * var(--holiday-unit));
+      }
+
+      li:first-child { grid-column: 1 / -1; }
+      li:last-child::before { content: '·'; margin-right: calc(12 * var(--holiday-unit)); }
+      strong { color: inherit; font-size: inherit; font-weight: inherit; }
+
+      a {
+        width: calc(174 * var(--holiday-unit));
+        min-width: 0;
+        min-height: 0;
+        height: calc(42 * var(--holiday-unit));
+        margin-top: 0;
+        border-radius: calc(22 * var(--holiday-unit));
+        font-size: calc(14 * var(--holiday-unit));
+        font-weight: 500;
+        line-height: calc(24 * var(--holiday-unit));
+      }
+    }
+
+    .promotion-holiday__greeting, .promotion-holiday__divider { display: none; }
+    .promotion-holiday__mobile-greeting {
+      display: block;
+      color: #752719;
+      font-size: calc(12 * var(--holiday-unit));
+      font-weight: 600;
+      line-height: calc(20 * var(--holiday-unit));
+    }
+
+    .promotion-holiday__nav {
+      grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+      gap: calc(24 * var(--holiday-unit));
+      min-height: 0;
+      margin-top: calc(32 * var(--holiday-unit));
+      padding-top: calc(34 * var(--holiday-unit));
+      border-color: #ddd;
+      color: #293a33;
+      font-size: calc(16 * var(--holiday-unit));
+      line-height: calc(24 * var(--holiday-unit));
+      white-space: nowrap;
+
+      span { color: inherit; }
+    }
   }
 }
 

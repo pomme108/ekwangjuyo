@@ -44,10 +44,14 @@ export const PromotionHoliday = () => (
 
     <section className="promotion-holiday__banner" aria-labelledby="holiday-banner-title">
       <div className="promotion-holiday__banner-photo">
-        <img src={asset('gifts.png')} alt="" loading="lazy" />
+        <picture>
+          <source media="(max-width: 700px)" srcSet={asset('gifts-mobile.png')} />
+          <img src={asset('gifts.png')} alt="광주요 홀리데이 선물 상자와 도자기" loading="lazy" />
+        </picture>
       </div>
       <div className="promotion-holiday__banner-copy">
         <img className="promotion-holiday__greeting" src={asset('greeting.svg')} alt="Merry Christmas" />
+        <p className="promotion-holiday__mobile-greeting">MERRY CHRISTMAS</p>
         <h2 id="holiday-banner-title">연말 GIFT 추천</h2>
         <img className="promotion-holiday__divider" src={asset('divider.svg')} alt="" />
         <ul>
