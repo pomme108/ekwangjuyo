@@ -168,6 +168,27 @@ function Detail({ p }) {
   const [shareNotice, setShareNotice] = useState('')
   const [notice, setNotice] = useState('')
   const detailRef = useRef(null)
+  const pageRef = useRef(null)
+  // Keep the desktop purchase panel below the actual sticky header height.
+  useEffect(() => {
+    const page = pageRef.current
+    const header = document.querySelector('.site-header')
+    if (!page || !header) return
+    const updateStickyOffset = () => {
+      const headerHeight = Math.ceil(header.getBoundingClientRect().height)
+      page.style.setProperty('--pd-sticky-top', (headerHeight + 16) + 'px')
+    }
+    updateStickyOffset()
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(updateStickyOffset)
+    observer?.observe(header)
+    window.addEventListener('resize', updateStickyOffset)
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', updateStickyOffset)
+      page.style.removeProperty('--pd-sticky-top')
+    }
+  }, [])
+
   const loginDialog = useRef(null)
   const cartDialog = useRef(null)
   const colorDialog = useRef(null)
@@ -335,8 +356,7 @@ function Detail({ p }) {
   const reviewImages = unique(reviews.flatMap(review => [
     review.image, ...(review.images ?? []),
   ])).slice(0, 3)
-  const purchase = () => setNotice('선물하기는 준비 중입니다.')
-  // 장바구니 · 구매하기에 담을 상품(색상이 있으면 색상까지) 확인
+  // 선물하기 · 장바구니 · 구매하기에 담을 상품(색상이 있으면 색상까지) 확인
   const cartItem = () => {
     if (sold) return null
     if (purchaseColors.length && !color) { setNotice(''); colorDialog.current?.showModal(); return null }
@@ -351,7 +371,7 @@ function Detail({ p }) {
     setCart(cart => ({ ...cart, [key]: Math.min(99, (cart[key] || 0) + qty) }))
     cartDialog.current?.showModal()
   }
-  // 구매하기: 고른 수량으로 담고 바로 주문·결제 페이지로 이동 (비회원은 비회원 주문)
+  // 선물하기 · 구매하기: 고른 수량으로 담고 바로 주문·결제 페이지로 이동 (비회원은 비회원 주문)
   const buyNow = () => {
     if (!ready) return
     const key = cartItem()
@@ -370,7 +390,7 @@ function Detail({ p }) {
     setWishlist(list => (list.includes(productId) ? list.filter(id => id !== productId) : [...list, productId]))
     setToast({ id: Date.now(), text: liked ? '찜을 해제했습니다.' : '위시리스트에 담았습니다.' })
   }
-  return <main className="pd">
+  return <main className="pd" ref={pageRef}>
     <div className="pd-layout">
       <section className="pd-gallery" aria-label="상품 이미지">
         <div className="pd-thumbs">
@@ -530,7 +550,10 @@ function Detail({ p }) {
         </details>
         <div className="pd-dispatch"><b>오늘출발 · 출고 안내</b><p>출고 마감 시간과 발송 예정일은 주문 시 확인해 주세요.</p></div>
         <div className="pd-total"><span>총 상품금액</span><strong>{money(total)}</strong></div>
-        <div className="pd-actions"><button onClick={purchase} disabled={sold}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13" /><path d="M12 8C3 8 5 0 9 3l3 5c9 0 7-8 3-5z" /></svg>선물하기</button><button onClick={addCart} disabled={sold}>장바구니</button><button onClick={buyNow} disabled={sold}>{sold ? '일시품절' : '구매하기'}</button></div>
+        <div className="pd-actions">
+          {/* <button className="pd-gift" onClick={buyNow} disabled={sold}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13" /><path d="M12 8C3 8 5 0 9 3l3 5c9 0 7-8 3-5z" /></svg>선물하기</button> */}
+          <button onClick={addCart} disabled={sold}>장바구니</button><button onClick={buyNow} disabled={sold}>{sold ? '일시품절' : '구매하기'}</button>
+        </div>
 
         {notice && <p role="status">{notice}</p>}
         {/* 팝업은 상품 상세 스타일(.pd button 등)이 섞이지 않도록 body에 띄움 */}
@@ -553,7 +576,7 @@ function Detail({ p }) {
           <AccountPopup
             dialogRef={colorDialog}
             title="색상을 선택해 주세요"
-            description="이 상품은 색상별로 판매됩니다. 가격 아래 색상 버튼이나 색상 선택칸에서 원하는 색상을 먼저 고른 뒤, 장바구니 또는 구매하기를 다시 눌러 주세요."
+            description="이 상품은 색상별로 판매됩니다. 가격 아래 색상 버튼이나 색상 선택칸에서 원하는 색상을 먼저 고른 뒤, 선물하기, 장바구니 또는 구매하기를 다시 눌러 주세요."
             closeLabel="확인"
           />
           <dialog ref={shareDialog} className="pd-share-dialog" aria-label="상품 공유하기" onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>

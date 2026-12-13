@@ -152,7 +152,10 @@
 }
 
 @media (width >= 1440px) {
-  .my-table { margin-top: 140px; }
+  .my-table {
+    margin-top: 140px;
+    &__button { font-family: Pretendard, sans-serif; }
+  }
 }
 
 @media (width >= 1800px) {
@@ -175,5 +178,13 @@
       font-size: 20px;
       line-height: 30px;
     }
+  }
+}
+
+@media (width >= 1800px) {
+  .my-table-viewport > .my-table .my-table__content {
+    bottom: 81px;
+    width: 563px;
+    padding-inline: 0;
   }
 }

@@ -514,3 +514,42 @@
     }
   }
 }
+
+// Reuse the existing review editor beside the product-detail action.
+.review-product-detail__item-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 370px;
+  max-width: 100%;
+  margin-top: 24px;
+  > .review-product-detail__item-link {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 0;
+    padding-inline: 4px;
+    border: 1px solid #0e3324;
+    font: 500 16px / 24px Pretendard, sans-serif;
+    text-align: center;
+    white-space: nowrap;
+  }
+  > .review-product-detail__write-link { background: transparent; color: #0e3324; }
+  > a:focus-visible { outline: 2px solid #0e3324; outline-offset: 3px; }
+}
+@media (width > 1024px) {
+  .review-product-detail__item-actions { margin-top: 18px; }
+}
+@media (744px <= width <= 1024px) {
+  .review-product-detail__item-actions {
+    gap: 8px;
+    margin-top: 16px;
+    > .review-product-detail__item-link { font-size: 12px; }
+  }
+}
+@media (width < 744px) {
+  .review-product-detail__item-actions {
+    gap: 8px;
+    margin-top: 10px;
+    > .review-product-detail__item-link { font: 500 12px / 20px Pretendard, sans-serif; }
+  }
+}

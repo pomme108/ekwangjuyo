@@ -24,7 +24,7 @@ const giftServices = [
     id: 1,
     name: '선물 서비스 안내',
     icon: 'gift-service.svg',
-    path: '/service',
+    path: '/products/detail/7263',
   },
   {
     id: 2,

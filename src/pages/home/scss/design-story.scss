@@ -880,11 +880,12 @@
 @media (width >= 1440px) {
   .design-story {
     &__header {
-      gap: 8px;
+      gap: 4px;
+      padding-top: 4px;
     }
 
     &__description {
-      margin-top: 22px;
+      margin-top: 26px;
       font-size: 20px;
       line-height: 30px;
     }
@@ -1015,7 +1016,7 @@
 
       .design-story__catalog-status {
         margin: 0;
-        line-height: 22px;
+        line-height: 16px;
       }
 
       .design-story__catalog-colors {
@@ -1024,7 +1025,7 @@
         color: var(--color-neutral-medium-gray-2);
         font-size: 12px;
         font-weight: 500;
-        line-height: 24px;
+        line-height: 16px;
       }
     }
   }
@@ -1164,8 +1165,8 @@
 
 @media (width >= 1800px) {
   .design-story {
-    &__header { gap: 8px; min-height: 208px; }
-    &__description { margin-top: 22px; font-size: 20px; line-height: 30px; }
+    &__header { gap: 4px; min-height: 208px; }
+    &__description { margin-top: 26px; font-size: 20px; line-height: 30px; }
   }
 }
 
@@ -1200,6 +1201,63 @@
       left: 92.9375%;
       right: auto;
       white-space: nowrap;
+    }
+  }
+}
+
+@media (width >= 1800px) {
+  .design-story {
+    &__inner { translate: 5px 0; }
+    &__tabs { height: 75px; box-sizing: border-box; }
+
+    &__content:has(.design-story__image-layer--heritage) {
+      .design-story__detail {
+        width: 604px;
+        margin-top: 44px;
+        padding: 0;
+      }
+
+      .design-story__products {
+        width: 609px;
+        height: 273.672px;
+        margin: 0 0 80px -2.5px;
+        gap: 60px;
+      }
+
+      .design-story__product {
+        flex: 0 0 264.844px;
+        height: 273.672px;
+        gap: 15.262px;
+
+        img {
+          flex-shrink: 0;
+          width: 264.844px;
+          height: 231.738px;
+        }
+      }
+
+      .design-story__product-label { flex-shrink: 0; }
+
+      .design-story__text {
+        width: 609px;
+        margin-left: -2.5px;
+        gap: 19.333px;
+      }
+
+      .design-story__subtitle {
+        min-height: 52px;
+        margin-bottom: 0;
+      }
+
+      .design-story__summary { min-height: 120px; }
+      .design-story__more { width: 108px; height: 30px; }
+    }
+
+    &__heritage-catalog#design-story-heritage-catalog {
+      margin-left: max(40px, calc((100% - 1602px) / 2));
+      padding-bottom: 10px;
+
+      .design-story__catalog-item { min-height: 477px; }
     }
   }
 }
