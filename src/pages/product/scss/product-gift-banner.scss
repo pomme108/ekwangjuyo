@@ -53,7 +53,7 @@
  .product-gift-banner__boxes {
    right: 4%;
    bottom: 0;
-   width: clamp(110px, 15vw, 290px);
+   width: clamp(180px, 24vw, 420px);
    aspect-ratio: 1;
    z-index: 2;
    overflow: hidden;
@@ -99,7 +99,16 @@
 
    .product-gift-banner__boxes {
      right: 0;
-     width: clamp(60px, 21vw, 150px);
+     bottom: -20px;
+     width: clamp(145px, 32vw, 250px);
+     overflow: visible;
+
+     img {
+       width: 100%;
+       height: 100%;
+       object-fit: contain;
+       object-position: bottom right;
+     }
    }
  }
 
@@ -174,3 +183,24 @@
      flex-shrink: 0;
    }
  }
+/* Align visible artwork (including transparent PNG padding) with foreground snow. */
+.product-intro .product-gift-banner__snow {
+  z-index: 3;
+}
+.product-intro .product-gift-banner__boxes {
+  top: auto;
+  bottom: clamp(-110px, -6.5vw, -48px);
+  width: clamp(140px, 19vw, 330px);
+  z-index: 2;
+  overflow: visible;
+}
+.product-intro .product-gift-banner {
+  overflow: hidden;
+}
+@media (max-width: 800px) {
+  .product-intro .product-gift-banner__boxes {
+    right: 0;
+    bottom: clamp(-65px, -8vw, -32px);
+    width: clamp(110px, 25vw, 190px);
+  }
+}

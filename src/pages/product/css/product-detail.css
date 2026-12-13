@@ -942,3 +942,26 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+
+// 상품 상세 리뷰 링크 및 모바일 공유 팝업
+.pd .pd-review .pd-review-link,
+.pd .pd-review .pd-review-link:is(:hover, :focus-visible, :active) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pd-share-grid button span svg { display: block; width: 26px; height: 26px; }
+.pd-share-close { display: grid; place-items: center; padding: 0; line-height: 0; }
+.pd-share-close svg { display: block; width: 20px; height: 20px; }
+@media (width <= 744px) {
+  .pd-share-dialog { width: min(320px, calc(100vw - 40px)); }
+  .pd-share-panel { padding: 24px 16px 16px; }
+  .pd-share-grid { gap: 14px 8px; margin-bottom: 18px; }
+  .pd-share-grid button { gap: 6px; font-size: 12px; }
+  .pd-share-grid button span { width: 40px; height: 40px; }
+  .pd-share-grid button span svg { width: 20px; height: 20px; }
+  .pd-share-close { width: 30px; height: 30px; right: -8px; top: -8px; }
+  .pd-share-close svg { width: 16px; height: 16px; }
+  .pd-share-copy button { font-size: 12px; }
+}

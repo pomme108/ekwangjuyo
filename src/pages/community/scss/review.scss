@@ -421,3 +421,11 @@
     }
   }
 }
+
+// 별과 평점은 붙이고 리뷰 개수 앞의 간격만 유지
+.review-product-card .review-product-rating {
+  gap: 0;
+}
+.review-product-card .review-product-rating .review-count {
+  margin-inline-start: 12px;
+}
