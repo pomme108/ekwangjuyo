@@ -206,7 +206,7 @@
     background:
       url('/images/product/gift/year-end-imgGroup59.svg') right top / 205px auto no-repeat,
       url('/images/product/gift/year-end-imgGroup60.svg') left bottom / 192px auto no-repeat,
-      #f8f2e4;
+      #fff9e7;
 
     >p {
       margin-top: 12px;
@@ -463,10 +463,22 @@
       min-height: 600px;
       align-content: start;
       padding-top: 97px;
-      background-image:
-        url('/images/product/gift/year-end-desktop-corner-right.svg'),
-        url('/images/product/gift/year-end-desktop-corner-left.svg');
-      background-size: min(19.75vw, 379px) auto, min(26.46vw, 508px) auto;
+      position: relative;
+      background-image: url('/images/product/gift/year-end-desktop-corner-right.svg');
+      background-position: right 13px top 10px;
+      background-size: min(19.75vw, 379px) auto;
+
+      &::before {
+        content: '';
+        position: absolute;
+        bottom: 20px;
+        left: 2px;
+        width: min(25vw, 480px);
+        aspect-ratio: 480 / 347;
+        pointer-events: none;
+        background: url('/images/product/gift/year-end-desktop-corner-left.svg') center / 100% 100% no-repeat;
+        transform: rotate(179.91deg);
+      }
 
       >p {
         margin-top: 20px;
