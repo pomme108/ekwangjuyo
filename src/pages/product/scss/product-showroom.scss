@@ -939,6 +939,12 @@
   }
 }
 
+@media (width >= 744px) {
+  .kw3d.kw3d--table-popup .kw3d-dialog--fit[open] {
+    transform: translate(-50%, -50%) scale(calc(var(--kw3d-popup-scale, 1) * 0.74));
+  }
+}
+
 .kw3d-home-popup-close { display: none; }
 @media (width < 744px) {
   .kw3d.kw3d--table-popup .kw3d-dialog--fit[open] {
